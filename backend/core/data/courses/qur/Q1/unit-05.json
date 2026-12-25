@@ -289,11 +289,11 @@
       "en": "Which letter has one dot below?"
      },
      "options": [
+      "ث",
       "ت",
-      "ب",
-      "ث"
+      "ب"
      ],
-     "answer": 1,
+     "answer": 2,
      "explain": {
       "bn": "⁨ب⁩-এর নিচে একটি নুকতা।",
       "en": "⁨ب⁩ has one dot below."
@@ -308,11 +308,11 @@
       "en": "Which letter has three dots above?"
      },
      "options": [
-      "س",
       "ش",
-      "ص"
+      "ص",
+      "س"
      ],
-     "answer": 1,
+     "answer": 0,
      "explain": {
       "bn": "⁨ش⁩-এর উপরে তিন নুকতা।",
       "en": "⁨ش⁩ has three dots above."
@@ -327,11 +327,11 @@
       "en": "Which one is Kha?"
      },
      "options": [
-      "ح",
       "ج",
-      "خ"
+      "خ",
+      "ح"
      ],
-     "answer": 2,
+     "answer": 1,
      "explain": {
       "bn": "⁨خ⁩-এর উপরে একটি নুকতা।",
       "en": "⁨خ⁩ has one dot above."
@@ -530,12 +530,12 @@
       "en": "⁨ع⁩ (Ain) — where does its sound come from (makhraj)?"
      },
      "options": [
-      "গলার মাঝখান / the middle of the throat",
       "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
       "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
-      "গলার উপরের অংশ (মুখের কাছে) / the top of the throat (near the mouth)"
+      "গলার উপরের অংশ (মুখের কাছে) / the top of the throat (near the mouth)",
+      "গলার মাঝখান / the middle of the throat"
      ],
-     "answer": 0,
+     "answer": 3,
      "explain": {
       "bn": "আইন-এর মাখরাজ: গলার মাঝখান।",
       "en": "The makhraj of Ain: the middle of the throat."
@@ -550,12 +550,12 @@
       "en": "⁨ق⁩ (Qaf) — where does its sound come from (makhraj)?"
      },
      "options": [
+      "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
       "দুই ঠোঁট / the lips",
       "জিহ্বার গোড়া / the back of the tongue",
-      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
-      "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)"
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
      ],
-     "answer": 1,
+     "answer": 2,
      "explain": {
       "bn": "ক্বাফ-এর মাখরাজ: জিহ্বার গোড়া।",
       "en": "The makhraj of Qaf: the back of the tongue."
@@ -570,12 +570,12 @@
       "en": "⁨ض⁩ (Dad) — where does its sound come from (makhraj)?"
      },
      "options": [
-      "জিহ্বার আগা / the tip of the tongue",
-      "দুই ঠোঁট / the lips",
       "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
-      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
+      "জিহ্বার আগা / the tip of the tongue",
+      "দুই ঠোঁট / the lips"
      ],
-     "answer": 2,
+     "answer": 0,
      "explain": {
       "bn": "দোয়াদ-এর মাখরাজ: জিহ্বার পাশ ও উপরের মাড়ির দাঁত।",
       "en": "The makhraj of Dad: the side of the tongue and the upper molars."
@@ -884,12 +884,12 @@
      "en": "What is this letter called? ⁨ث⁩"
     },
     "options": [
+     "নূন / Nun",
      "ছা / Tha",
      "লাম / Lam",
-     "মীম / Mim",
-     "নূন / Nun"
+     "মীম / Mim"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": {
      "bn": "⁨ث⁩ = ছা।",
      "en": "⁨ث⁩ = Tha."
@@ -904,12 +904,12 @@
      "en": "What is this letter called? ⁨ذ⁩"
     },
     "options": [
+     "যা / Zay",
      "দাল / Dal",
      "যাল / Dhal",
-     "রা / Ra",
-     "যা / Zay"
+     "রা / Ra"
     ],
-    "answer": 1,
+    "answer": 2,
     "explain": {
      "bn": "⁨ذ⁩ = যাল।",
      "en": "⁨ذ⁩ = Dhal."
@@ -924,12 +924,12 @@
      "en": "What is this letter called? ⁨ظ⁩"
     },
     "options": [
+     "আইন / Ain",
      "দোয়াদ / Dad",
      "তোয়া / Ta (heavy)",
-     "যোয়া / Dha (heavy)",
-     "আইন / Ain"
+     "যোয়া / Dha (heavy)"
     ],
-    "answer": 2,
+    "answer": 3,
     "explain": {
      "bn": "⁨ظ⁩ = যোয়া।",
      "en": "⁨ظ⁩ = Dha (heavy)."
@@ -944,12 +944,12 @@
      "en": "What is this letter called? ⁨غ⁩"
     },
     "options": [
+     "গাইন / Ghain",
      "দাল / Dal",
      "যাল / Dhal",
-     "রা / Ra",
-     "গাইন / Ghain"
+     "রা / Ra"
     ],
-    "answer": 3,
+    "answer": 0,
     "explain": {
      "bn": "⁨غ⁩ = গাইন।",
      "en": "⁨غ⁩ = Ghain."
@@ -964,12 +964,12 @@
      "en": "⁨ح⁩ (Ha (deep)) — where does its sound come from (makhraj)?"
     },
     "options": [
+     "গলার উপরের অংশ (মুখের কাছে) / the top of the throat (near the mouth)",
      "গলার মাঝখান / the middle of the throat",
      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
-     "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
-     "গলার উপরের অংশ (মুখের কাছে) / the top of the throat (near the mouth)"
+     "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": {
      "bn": "হা (হা-এ-হুত্তি)-এর মাখরাজ: গলার মাঝখান।",
      "en": "The makhraj of Ha (deep): the middle of the throat."
@@ -984,12 +984,12 @@
      "en": "⁨ش⁩ (Shin) — where does its sound come from (makhraj)?"
     },
     "options": [
+     "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
      "দুই ঠোঁট / the lips",
      "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
-     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
-     "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)"
+     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
     ],
-    "answer": 1,
+    "answer": 2,
     "explain": {
      "bn": "শীন-এর মাখরাজ: জিহ্বার মাঝখান ও উপরের তালু।",
      "en": "The makhraj of Shin: the middle of the tongue and the hard palate."
@@ -1004,12 +1004,12 @@
      "en": "⁨م⁩ (Mim) — where does its sound come from (makhraj)?"
     },
     "options": [
+     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
      "জিহ্বার আগা / the tip of the tongue",
-     "দুই ঠোঁট / the lips",
-     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
+     "দুই ঠোঁট / the lips"
     ],
-    "answer": 2,
+    "answer": 3,
     "explain": {
      "bn": "মীম-এর মাখরাজ: দুই ঠোঁট।",
      "en": "The makhraj of Mim: the lips."
@@ -1024,12 +1024,12 @@
      "en": "⁨ه⁩ (Ha (light)) — where does its sound come from (makhraj)?"
     },
     "options": [
+     "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
      "জিহ্বার আগা / the tip of the tongue",
-     "দুই ঠোঁট / the lips",
-     "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)"
+     "দুই ঠোঁট / the lips"
     ],
-    "answer": 3,
+    "answer": 0,
     "explain": {
      "bn": "হা (হা-এ-হাওয়াজ)-এর মাখরাজ: গলার একেবারে ভেতরের অংশ (বুকের কাছে)।",
      "en": "The makhraj of Ha (light): the deepest part of the throat (near the chest)."
@@ -1044,12 +1044,12 @@
      "en": "Which is Ain — at the start of a word?"
     },
     "options": [
+     "قـ",
      "عـ",
      "غـ",
-     "فـ",
-     "قـ"
+     "فـ"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": {
      "bn": "আইন শব্দের শুরুতে: ⁨عـ⁩",
      "en": "Ain at the start of a word: ⁨عـ⁩"
@@ -1064,12 +1064,12 @@
      "en": "Which is Ha (light) — at the start of a word?"
     },
     "options": [
+     "بـ",
      "يـ",
      "هـ",
-     "ـا",
-     "بـ"
+     "ـا"
     ],
-    "answer": 1,
+    "answer": 2,
     "explain": {
      "bn": "হা (হা-এ-হাওয়াজ) শব্দের শুরুতে: ⁨هـ⁩",
      "en": "Ha (light) at the start of a word: ⁨هـ⁩"
@@ -1084,11 +1084,11 @@
      "en": "Which letter never joins the next one?"
     },
     "options": [
-     "ب",
      "د",
-     "م"
+     "م",
+     "ب"
     ],
-    "answer": 1,
+    "answer": 0,
     "explain": {
      "bn": "⁨د⁩ (দাল) পরের হরফের সাথে জোড়া লাগে না।",
      "en": "⁨د⁩ (Dal) never joins the next letter."

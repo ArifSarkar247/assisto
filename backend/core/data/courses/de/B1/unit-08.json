@@ -1,0 +1,1891 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B1",
+ "unit": 8,
+ "id": "de-b1-u08",
+ "version": 1,
+ "title": {
+  "bn": "স্বপ্ন, ইচ্ছা আর ভবিষ্যতের পরিকল্পনা",
+  "en": "Dreams, wishes and plans for the future"
+ },
+ "can_do": {
+  "bn": "নিজের স্বপ্ন, ইচ্ছা আর ভবিষ্যতের পরিকল্পনা নিয়ে কথা বলতে পারবেন; অবাস্তব অবস্থা কল্পনা করতে পারবেন (Wenn ich mehr Zeit hätte, würde ich …); আফসোস বা ইচ্ছা প্রকাশ করতে পারবেন (Ich wünschte, …); আর werden দিয়ে ভবিষ্যতের কথা বলতে পারবেন।",
+  "en": "Talk about your dreams, wishes and plans for the future; imagine unreal situations (Wenn ich mehr Zeit hätte, würde ich …); express wishes or regrets (Ich wünschte, …); and talk about the future with werden."
+ },
+ "lessons": [
+  {
+   "id": "de-b1-u08-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: স্বপ্ন আর লক্ষ্য",
+    "en": "Words: dreams and goals"
+   },
+   "intro": {
+    "bn": "অনেকে জার্মানিতে আসেন একটা স্বপ্ন নিয়ে: ভালো কাজ, পড়াশোনা, পরিবারের জন্য ভালো জীবন। এই ইউনিটে আপনি নিজের স্বপ্নের কথা বলবেন — আর 'যদি … হতো' ধরনের বাক্য বানাবেন।",
+    "en": "Many people come to Germany with a dream: good work, studies, a better life for the family. In this unit you will talk about your own dream — and build 'if … were' sentences."
+   },
+   "items": [
+    {
+     "id": "de-b1-u08-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Traum",
+     "pron_bn": "ডের ট্রাউম",
+     "bn": "স্বপ্ন",
+     "en": "dream",
+     "gender": "m",
+     "plural": "die Träume",
+     "example": {
+      "target": "Mein Traum ist ein eigenes kleines Restaurant.",
+      "bn": "আমার স্বপ্ন নিজের একটা ছোট রেস্তোরাঁ।",
+      "en": "My dream is a small restaurant of my own."
+     }
+    },
+    {
+     "id": "de-b1-u08-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Wunsch",
+     "pron_bn": "ডের ভুন্শ",
+     "bn": "ইচ্ছা",
+     "en": "wish",
+     "gender": "m",
+     "plural": "die Wünsche",
+     "example": {
+      "target": "Mein größter Wunsch ist, dass meine Eltern mich besuchen.",
+      "bn": "আমার সবচেয়ে বড় ইচ্ছা, মা-বাবা আমাকে দেখতে আসুক।",
+      "en": "My biggest wish is that my parents visit me."
+     }
+    },
+    {
+     "id": "de-b1-u08-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Zukunft",
+     "pron_bn": "ডি ৎসুকুন্ফ্ট",
+     "bn": "ভবিষ্যৎ",
+     "en": "future",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "In Zukunft möchte ich mehr Zeit mit meiner Familie verbringen.",
+      "bn": "ভবিষ্যতে আমি পরিবারের সাথে আরও বেশি সময় কাটাতে চাই।",
+      "en": "In future I want to spend more time with my family."
+     }
+    },
+    {
+     "id": "de-b1-u08-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Chance",
+     "pron_bn": "ডি শাঁসে",
+     "bn": "সুযোগ",
+     "en": "chance, opportunity",
+     "gender": "f",
+     "plural": "die Chancen",
+     "example": {
+      "target": "Mit guten Kenntnissen in Deutsch hat man mehr Chancen.",
+      "bn": "ভালো জার্মান জানলে সুযোগ বেশি পাওয়া যায়।",
+      "en": "With good knowledge of German you have more chances."
+     }
+    },
+    {
+     "id": "de-b1-u08-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Erfolg",
+     "pron_bn": "ডের এয়ারফোল্গ",
+     "bn": "সাফল্য",
+     "en": "success",
+     "gender": "m",
+     "plural": "die Erfolge",
+     "example": {
+      "target": "Viel Erfolg bei der Prüfung!",
+      "bn": "পরীক্ষায় অনেক সাফল্য কামনা করি!",
+      "en": "Good luck with the exam!"
+     }
+    },
+    {
+     "id": "de-b1-u08-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Glück",
+     "pron_bn": "ডাস গ্ল্যুক",
+     "bn": "ভাগ্য; সুখ",
+     "en": "luck; happiness",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Ich hatte Glück und habe schnell eine Wohnung gefunden.",
+      "bn": "আমার ভাগ্য ভালো ছিল, দ্রুত একটা বাসা পেয়েছি।",
+      "en": "I was lucky and found a flat quickly."
+     }
+    },
+    {
+     "id": "de-b1-u08-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Plan",
+     "pron_bn": "ডের প্লান",
+     "bn": "পরিকল্পনা",
+     "en": "plan",
+     "gender": "m",
+     "plural": "die Pläne",
+     "example": {
+      "target": "Hast du schon Pläne für den Sommer?",
+      "bn": "গ্রীষ্মের জন্য কোনো পরিকল্পনা করেছ?",
+      "en": "Have you already got plans for the summer?"
+     }
+    },
+    {
+     "id": "de-b1-u08-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Rente",
+     "pron_bn": "ডি রেন্টে",
+     "bn": "অবসর; পেনশন",
+     "en": "retirement; pension",
+     "gender": "f",
+     "plural": "die Renten",
+     "example": {
+      "target": "Wenn ich in Rente bin, möchte ich zurück nach Sylhet.",
+      "bn": "অবসরে গেলে আমি সিলেটে ফিরে যেতে চাই।",
+      "en": "When I retire I want to go back to Sylhet."
+     }
+    },
+    {
+     "id": "de-b1-u08-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Abenteuer",
+     "pron_bn": "ডাস আবেন্টয়ার",
+     "bn": "রোমাঞ্চকর অভিজ্ঞতা, অ্যাডভেঞ্চার",
+     "en": "adventure",
+     "gender": "n",
+     "plural": "die Abenteuer",
+     "example": {
+      "target": "Die erste Zeit in Deutschland war ein großes Abenteuer.",
+      "bn": "জার্মানিতে প্রথম সময়টা একটা বড় অ্যাডভেঞ্চার ছিল।",
+      "en": "The first months in Germany were a big adventure."
+     }
+    },
+    {
+     "id": "de-b1-u08-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Welt",
+     "pron_bn": "ডি ভেল্ট",
+     "bn": "পৃথিবী, বিশ্ব",
+     "en": "world",
+     "gender": "f",
+     "plural": "die Welten",
+     "example": {
+      "target": "Ich möchte einmal eine Reise um die ganze Welt machen.",
+      "bn": "আমি একবার পুরো পৃথিবী ঘুরতে চাই।",
+      "en": "I'd like to travel around the whole world one day."
+     }
+    },
+    {
+     "id": "de-b1-u08-v11",
+     "type": "word",
+     "pos": "adj",
+     "target": "eigen",
+     "pron_bn": "আইগেন",
+     "bn": "নিজের",
+     "en": "own",
+     "example": {
+      "target": "Ich möchte später eine eigene Firma gründen.",
+      "bn": "আমি পরে নিজের একটা কোম্পানি গড়তে চাই।",
+      "en": "Later I want to start my own company."
+     }
+    },
+    {
+     "id": "de-b1-u08-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "reich",
+     "pron_bn": "রাইশ",
+     "bn": "ধনী",
+     "en": "rich",
+     "example": {
+      "target": "Wenn ich reich wäre, würde ich ein Haus für meine Eltern kaufen.",
+      "bn": "আমি ধনী হলে মা-বাবার জন্য একটা বাড়ি কিনতাম।",
+      "en": "If I were rich, I would buy a house for my parents."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u08-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: পরিকল্পনা আর পরিবর্তন",
+    "en": "Words: planning and change"
+   },
+   "items": [
+    {
+     "id": "de-b1-u08-n01",
+     "type": "word",
+     "pos": "verb",
+     "target": "träumen",
+     "pron_bn": "ট্রয়মেন",
+     "bn": "স্বপ্ন দেখা",
+     "en": "to dream",
+     "conj": {
+      "ich": "träume",
+      "du": "träumst",
+      "er": "träumt",
+      "wir": "träumen",
+      "ihr": "träumt",
+      "sie_pl": "träumen"
+     },
+     "forms": [
+      "geträumt"
+     ],
+     "example": {
+      "target": "Ich träume von einem Haus mit Garten.",
+      "bn": "আমি বাগানওয়ালা একটা বাড়ির স্বপ্ন দেখি।",
+      "en": "I dream of a house with a garden."
+     },
+     "note": {
+      "bn": "সাথে von + Dativ: von einem Haus träumen।",
+      "en": "With von + dative: von einem Haus träumen."
+     }
+    },
+    {
+     "id": "de-b1-u08-n02",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich wünschen",
+     "pron_bn": "জিশ ভ্যুন্শেন",
+     "bn": "কামনা করা, চাওয়া",
+     "en": "to wish for",
+     "conj": {
+      "ich": "wünsche mir",
+      "du": "wünschst dir",
+      "er": "wünscht sich",
+      "wir": "wünschen uns",
+      "ihr": "wünscht euch",
+      "sie_pl": "wünschen sich"
+     },
+     "forms": [
+      "gewünscht"
+     ],
+     "example": {
+      "target": "Zum Geburtstag wünsche ich mir ein Fahrrad.",
+      "bn": "জন্মদিনে আমি একটা সাইকেল চাই।",
+      "en": "For my birthday I'd like a bicycle."
+     }
+    },
+    {
+     "id": "de-b1-u08-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "planen",
+     "pron_bn": "প্লানেন",
+     "bn": "পরিকল্পনা করা",
+     "en": "to plan",
+     "conj": {
+      "ich": "plane",
+      "du": "planst",
+      "er": "plant",
+      "wir": "planen",
+      "ihr": "plant",
+      "sie_pl": "planen"
+     },
+     "forms": [
+      "geplant"
+     ],
+     "example": {
+      "target": "Wir planen eine Reise nach Bangladesch im Winter.",
+      "bn": "আমরা শীতে বাংলাদেশে যাওয়ার পরিকল্পনা করছি।",
+      "en": "We are planning a trip to Bangladesh in winter."
+     }
+    },
+    {
+     "id": "de-b1-u08-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "gründen",
+     "pron_bn": "গ্র্যুন্ডেন",
+     "bn": "প্রতিষ্ঠা করা, গড়ে তোলা",
+     "en": "to found, to start",
+     "conj": {
+      "ich": "gründe",
+      "du": "gründest",
+      "er": "gründet",
+      "wir": "gründen",
+      "ihr": "gründet",
+      "sie_pl": "gründen"
+     },
+     "forms": [
+      "gegründet"
+     ],
+     "example": {
+      "target": "Meine Schwester hat in Berlin eine kleine Firma gegründet.",
+      "bn": "আমার বোন বার্লিনে একটা ছোট কোম্পানি গড়েছে।",
+      "en": "My sister has founded a small company in Berlin."
+     }
+    },
+    {
+     "id": "de-b1-u08-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "sparen",
+     "pron_bn": "শপারেন",
+     "bn": "সঞ্চয় করা",
+     "en": "to save (money)",
+     "conj": {
+      "ich": "spare",
+      "du": "sparst",
+      "er": "spart",
+      "wir": "sparen",
+      "ihr": "spart",
+      "sie_pl": "sparen"
+     },
+     "forms": [
+      "gespart"
+     ],
+     "example": {
+      "target": "Ich spare jeden Monat hundert Euro für die Reise.",
+      "bn": "আমি প্রতি মাসে ভ্রমণের জন্য একশো ইউরো জমাই।",
+      "en": "I save a hundred euros every month for the trip."
+     }
+    },
+    {
+     "id": "de-b1-u08-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich verändern",
+     "pron_bn": "জিশ ফেয়ারএন্ডার্ন",
+     "bn": "বদলে যাওয়া",
+     "en": "to change",
+     "conj": {
+      "ich": "verändere mich",
+      "du": "veränderst dich",
+      "er": "verändert sich",
+      "wir": "verändern uns",
+      "ihr": "verändert euch",
+      "sie_pl": "verändern sich"
+     },
+     "forms": [
+      "verändert"
+     ],
+     "example": {
+      "target": "Mein Leben hat sich in Deutschland sehr verändert.",
+      "bn": "জার্মানিতে আমার জীবন অনেক বদলে গেছে।",
+      "en": "My life has changed a lot in Germany."
+     }
+    },
+    {
+     "id": "de-b1-u08-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "verwirklichen",
+     "pron_bn": "ফেয়ারভির্কলিশেন",
+     "bn": "বাস্তবায়ন করা",
+     "en": "to realise, to make come true",
+     "conj": {
+      "ich": "verwirkliche",
+      "du": "verwirklichst",
+      "er": "verwirklicht",
+      "wir": "verwirklichen",
+      "ihr": "verwirklicht",
+      "sie_pl": "verwirklichen"
+     },
+     "forms": [
+      "verwirklicht"
+     ],
+     "example": {
+      "target": "Mit viel Arbeit hat sie ihren Traum verwirklicht.",
+      "bn": "অনেক পরিশ্রম করে তিনি তাঁর স্বপ্ন সত্যি করেছেন।",
+      "en": "With a lot of work she made her dream come true."
+     }
+    },
+    {
+     "id": "de-b1-u08-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "werden",
+     "pron_bn": "ভের্ডেন",
+     "bn": "হওয়া; (ভবিষ্যৎ বোঝাতে) করবে",
+     "en": "to become; will (future)",
+     "conj": {
+      "ich": "werde",
+      "du": "wirst",
+      "er": "wird",
+      "wir": "werden",
+      "ihr": "werdet",
+      "sie_pl": "werden"
+     },
+     "forms": [
+      "geworden",
+      "wurde"
+     ],
+     "example": {
+      "target": "Ich werde nächstes Jahr die B1-Prüfung machen.",
+      "bn": "আমি আগামী বছর B1 পরীক্ষা দেব।",
+      "en": "I will take the B1 exam next year."
+     }
+    },
+    {
+     "id": "de-b1-u08-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "vermissen",
+     "pron_bn": "ফেয়ারমিসেন",
+     "bn": "মিস করা, অভাব বোধ করা",
+     "en": "to miss",
+     "conj": {
+      "ich": "vermisse",
+      "du": "vermisst",
+      "er": "vermisst",
+      "wir": "vermissen",
+      "ihr": "vermisst",
+      "sie_pl": "vermissen"
+     },
+     "forms": [
+      "vermisst"
+     ],
+     "example": {
+      "target": "Ich vermisse meine Familie und das Essen von meiner Mutter.",
+      "bn": "আমি আমার পরিবার আর মায়ের রান্না মিস করি।",
+      "en": "I miss my family and my mother's cooking."
+     }
+    },
+    {
+     "id": "de-b1-u08-n10",
+     "type": "word",
+     "pos": "adv",
+     "target": "irgendwann",
+     "pron_bn": "ইর্গেন্টভান",
+     "bn": "কোনো একদিন",
+     "en": "some day, at some point",
+     "example": {
+      "target": "Irgendwann möchte ich in Bangladesch eine Schule bauen.",
+      "bn": "কোনো একদিন আমি বাংলাদেশে একটা স্কুল বানাতে চাই।",
+      "en": "Some day I want to build a school in Bangladesh."
+     }
+    },
+    {
+     "id": "de-b1-u08-n11",
+     "type": "word",
+     "pos": "adv",
+     "target": "wahrscheinlich",
+     "pron_bn": "ভারশাইনলিশ",
+     "bn": "সম্ভবত",
+     "en": "probably",
+     "example": {
+      "target": "Wahrscheinlich ziehen wir nächstes Jahr um.",
+      "bn": "সম্ভবত আমরা আগামী বছর বাসা বদলাব।",
+      "en": "We will probably move next year."
+     }
+    },
+    {
+     "id": "de-b1-u08-n12",
+     "type": "word",
+     "pos": "adv",
+     "target": "endlich",
+     "pron_bn": "এন্টলিশ",
+     "bn": "অবশেষে",
+     "en": "finally",
+     "example": {
+      "target": "Endlich habe ich eine feste Stelle!",
+      "bn": "অবশেষে আমি একটা স্থায়ী চাকরি পেয়েছি!",
+      "en": "Finally I have a permanent job!"
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u08-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: জীবনের আরও শব্দ",
+    "en": "Words: more words about life"
+   },
+   "items": [
+    {
+     "id": "de-b1-u08-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Garten",
+     "pron_bn": "ডের গার্টেন",
+     "bn": "বাগান",
+     "en": "garden",
+     "gender": "m",
+     "plural": "die Gärten",
+     "example": {
+      "target": "Hinter dem Haus ist ein kleiner Garten.",
+      "bn": "বাড়ির পেছনে একটা ছোট বাগান আছে।",
+      "en": "Behind the house there is a small garden."
+     }
+    },
+    {
+     "id": "de-b1-u08-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kleidung",
+     "pron_bn": "ডি ক্লাইডুং",
+     "bn": "কাপড়চোপড়",
+     "en": "clothes, clothing",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Im Winter braucht man warme Kleidung.",
+      "bn": "শীতে গরম কাপড় লাগে।",
+      "en": "In winter you need warm clothes."
+     }
+    },
+    {
+     "id": "de-b1-u08-e03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Geschirr",
+     "pron_bn": "ডাস গেশির",
+     "bn": "থালাবাসন",
+     "en": "dishes, crockery",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Nach dem Essen wasche ich das Geschirr.",
+      "bn": "খাওয়ার পরে আমি থালাবাসন ধুই।",
+      "en": "After eating I wash the dishes."
+     }
+    },
+    {
+     "id": "de-b1-u08-e04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Ramadan",
+     "pron_bn": "ডের রামাদান",
+     "bn": "রমজান",
+     "en": "Ramadan",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Im Ramadan essen wir erst am Abend.",
+      "bn": "রমজানে আমরা শুধু সন্ধ্যায় খাই।",
+      "en": "During Ramadan we only eat in the evening."
+     }
+    },
+    {
+     "id": "de-b1-u08-e05",
+     "type": "word",
+     "pos": "verb",
+     "target": "verbringen",
+     "pron_bn": "ফেয়ারব্রিঙেন",
+     "bn": "(সময়) কাটানো",
+     "en": "to spend (time)",
+     "conj": {
+      "ich": "verbringe",
+      "du": "verbringst",
+      "er": "verbringt",
+      "wir": "verbringen",
+      "ihr": "verbringt",
+      "sie_pl": "verbringen"
+     },
+     "forms": [
+      "verbracht"
+     ],
+     "example": {
+      "target": "Am Wochenende verbringe ich viel Zeit mit meinen Kindern.",
+      "bn": "সপ্তাহান্তে আমি বাচ্চাদের সাথে অনেক সময় কাটাই।",
+      "en": "At the weekend I spend a lot of time with my children."
+     }
+    },
+    {
+     "id": "de-b1-u08-e06",
+     "type": "word",
+     "pos": "adj",
+     "target": "ganz",
+     "pron_bn": "গান্ৎস",
+     "bn": "পুরো, সম্পূর্ণ",
+     "en": "whole, entire",
+     "example": {
+      "target": "Ich habe den ganzen Tag gearbeitet.",
+      "bn": "আমি সারাদিন কাজ করেছি।",
+      "en": "I worked the whole day."
+     }
+    },
+    {
+     "id": "de-b1-u08-e07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "der erste Tag",
+     "pron_bn": "ডের এয়ার্স্টে টাগ",
+     "bn": "প্রথম দিন",
+     "en": "the first day",
+     "example": {
+      "target": "Der erste Tag im neuen Job war sehr spannend.",
+      "bn": "নতুন চাকরির প্রথম দিনটা খুব রোমাঞ্চকর ছিল।",
+      "en": "The first day in the new job was very exciting."
+     }
+    },
+    {
+     "id": "de-b1-u08-e08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "nächstes Jahr",
+     "pron_bn": "নেখস্টেস ইয়ার",
+     "bn": "আগামী বছর",
+     "en": "next year",
+     "example": {
+      "target": "Nächstes Jahr möchte ich nach Bangladesch fliegen.",
+      "bn": "আগামী বছর আমি বাংলাদেশে যেতে চাই।",
+      "en": "Next year I want to fly to Bangladesh."
+     }
+    },
+    {
+     "id": "de-b1-u08-e09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "vor allem",
+     "pron_bn": "ফোর আলেম",
+     "bn": "বিশেষ করে, সবার আগে",
+     "en": "above all, especially",
+     "example": {
+      "target": "Ich vermisse vor allem meine Mutter.",
+      "bn": "আমি বিশেষ করে মাকে মিস করি।",
+      "en": "Above all I miss my mother."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u08-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: স্বপ্ন আর ইচ্ছার কথা",
+    "en": "Phrases: talking about dreams and wishes"
+   },
+   "items": [
+    {
+     "id": "de-b1-u08-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wenn ich Zeit hätte, würde ich …",
+     "pron_bn": "ভেন ইশ ৎসাইট হেটে, ভ্যুর্ডে ইশ …",
+     "bn": "আমার সময় থাকলে আমি … করতাম।",
+     "en": "If I had time, I would …",
+     "example": {
+      "target": "Wenn ich Zeit hätte, würde ich mehr Sport machen.",
+      "bn": "আমার সময় থাকলে আমি আরও খেলাধুলা করতাম।",
+      "en": "If I had time, I would do more sport."
+     }
+    },
+    {
+     "id": "de-b1-u08-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wenn ich du wäre, …",
+     "pron_bn": "ভেন ইশ ডু ভেয়ারে, …",
+     "bn": "আমি তুমি হলে …",
+     "en": "If I were you, …",
+     "example": {
+      "target": "Wenn ich du wäre, würde ich den Kurs sofort buchen.",
+      "bn": "আমি তুমি হলে কোর্সটা এখনই বুক করতাম।",
+      "en": "If I were you, I would book the course right away."
+     }
+    },
+    {
+     "id": "de-b1-u08-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich wünschte, ich könnte …",
+     "pron_bn": "ইশ ভ্যুন্শটে, ইশ ক্যোন্টে …",
+     "bn": "আহা, যদি আমি … পারতাম!",
+     "en": "I wish I could …",
+     "example": {
+      "target": "Ich wünschte, ich könnte meine Familie öfter sehen.",
+      "bn": "আহা, যদি পরিবারকে আরও বেশি দেখতে পারতাম!",
+      "en": "I wish I could see my family more often."
+     }
+    },
+    {
+     "id": "de-b1-u08-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Am liebsten würde ich …",
+     "pron_bn": "আম লীবস্টেন ভ্যুর্ডে ইশ …",
+     "bn": "সবচেয়ে বেশি আমি … করতে চাইতাম",
+     "en": "Most of all I would like to …",
+     "example": {
+      "target": "Am liebsten würde ich als Lehrerin arbeiten.",
+      "bn": "সবচেয়ে বেশি আমি শিক্ষিকা হিসেবে কাজ করতে চাইতাম।",
+      "en": "Most of all I would like to work as a teacher."
+     }
+    },
+    {
+     "id": "de-b1-u08-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das wäre mein Traum.",
+     "pron_bn": "ডাস ভেয়ারে মাইন ট্রাউম",
+     "bn": "সেটাই হতো আমার স্বপ্ন।",
+     "en": "That would be my dream.",
+     "example": {
+      "target": "Ein Haus am Meer? Das wäre mein Traum!",
+      "bn": "সমুদ্রের ধারে একটা বাড়ি? সেটাই হতো আমার স্বপ্ন!",
+      "en": "A house by the sea? That would be my dream!"
+     }
+    },
+    {
+     "id": "de-b1-u08-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe vor, … zu …",
+     "pron_bn": "ইশ হাবে ফোর, … ৎসু …",
+     "bn": "আমার … করার পরিকল্পনা আছে",
+     "en": "I intend to …",
+     "example": {
+      "target": "Ich habe vor, nächstes Jahr eine Ausbildung zu machen.",
+      "bn": "আমার আগামী বছর একটা প্রশিক্ষণ নেওয়ার পরিকল্পনা আছে।",
+      "en": "I intend to start vocational training next year."
+     }
+    },
+    {
+     "id": "de-b1-u08-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wer weiß, was die Zukunft bringt.",
+     "pron_bn": "ভের ভাইস, ভাস ডী ৎসুকুন্ফ্ট ব্রিঙ্গট",
+     "bn": "কে জানে ভবিষ্যৎ কী আনে।",
+     "en": "Who knows what the future will bring.",
+     "example": {
+      "target": "Vielleicht gehe ich zurück, vielleicht bleibe ich. Wer weiß, was die Zukunft bringt.",
+      "bn": "হয়তো ফিরে যাব, হয়তো থেকে যাব। কে জানে ভবিষ্যৎ কী আনে।",
+      "en": "Maybe I'll go back, maybe I'll stay. Who knows what the future will bring."
+     }
+    },
+    {
+     "id": "de-b1-u08-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Hätte ich das nur früher gewusst!",
+     "pron_bn": "হেটে ইশ ডাস নুর ফ্র্যুয়ার গেভুস্ট",
+     "bn": "আহা, যদি আগে জানতাম!",
+     "en": "If only I had known that earlier!",
+     "example": {
+      "target": "Der Kurs ist kostenlos? Hätte ich das nur früher gewusst!",
+      "bn": "কোর্সটা বিনামূল্যে? আহা, যদি আগে জানতাম!",
+      "en": "The course is free? If only I had known that earlier!"
+     }
+    },
+    {
+     "id": "de-b1-u08-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich drücke dir die Daumen!",
+     "pron_bn": "ইশ ড্র্যুকে ডীর ডী ডাউমেন",
+     "bn": "তোমার জন্য শুভকামনা!",
+     "en": "I'll keep my fingers crossed for you!",
+     "example": {
+      "target": "Morgen ist dein Vorstellungsgespräch? Ich drücke dir die Daumen!",
+      "bn": "কাল তোমার ইন্টারভিউ? তোমার জন্য শুভকামনা!",
+      "en": "Your interview is tomorrow? I'll keep my fingers crossed for you!"
+     }
+    },
+    {
+     "id": "de-b1-u08-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist leichter gesagt als getan.",
+     "pron_bn": "ডাস ইস্ট লাইশটার গেজাগ্ট আলস গেটান",
+     "bn": "বলা সহজ, করা কঠিন।",
+     "en": "That's easier said than done.",
+     "example": {
+      "target": "Mehr sparen? Das ist leichter gesagt als getan.",
+      "bn": "আরও বেশি জমানো? বলা সহজ, করা কঠিন।",
+      "en": "Save more? That's easier said than done."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u08-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: যদি … হতো",
+    "en": "Sentences: if … were"
+   },
+   "items": [
+    {
+     "id": "de-b1-u08-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wenn ich mehr Geld hätte, würde ich eine größere Wohnung mieten.",
+     "pron_bn": "ভেন ইশ মেয়ার গেল্ট হেটে, ভ্যুর্ডে ইশ আইনে গ্র্যোসারে ভোনুং মীটেন",
+     "bn": "আমার আরও টাকা থাকলে আমি একটা বড় বাসা ভাড়া নিতাম।",
+     "en": "If I had more money, I would rent a bigger flat.",
+     "example": {
+      "target": "Wenn ich mehr Geld hätte, würde ich eine größere Wohnung im Zentrum mieten.",
+      "bn": "আমার আরও টাকা থাকলে আমি শহরের কেন্দ্রে একটা বড় বাসা ভাড়া নিতাম।",
+      "en": "If I had more money, I would rent a bigger flat in the centre."
+     }
+    },
+    {
+     "id": "de-b1-u08-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wenn das Wetter schön wäre, könnten wir grillen.",
+     "pron_bn": "ভেন ডাস ভেটার শ্যোন ভেয়ারে, ক্যোন্টেন ভীর গ্রিলেন",
+     "bn": "আবহাওয়া ভালো হলে আমরা বারবিকিউ করতে পারতাম।",
+     "en": "If the weather were nice, we could have a barbecue.",
+     "example": {
+      "target": "Wenn das Wetter heute schön wäre, könnten wir im Park grillen.",
+      "bn": "আজ আবহাওয়া ভালো হলে আমরা পার্কে বারবিকিউ করতে পারতাম।",
+      "en": "If the weather were nice today, we could have a barbecue in the park."
+     }
+    },
+    {
+     "id": "de-b1-u08-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich wünschte, meine Eltern wären hier.",
+     "pron_bn": "ইশ ভ্যুন্শটে, মাইনে এল্টার্ন ভেয়ারেন হীর",
+     "bn": "আহা, যদি মা-বাবা এখানে থাকতেন!",
+     "en": "I wish my parents were here.",
+     "example": {
+      "target": "Ich wünschte, meine Eltern wären heute hier und könnten mit uns feiern.",
+      "bn": "আহা, যদি মা-বাবা আজ এখানে থাকতেন আর আমাদের সাথে উৎসব করতে পারতেন!",
+      "en": "I wish my parents were here today and could celebrate with us."
+     }
+    },
+    {
+     "id": "de-b1-u08-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In fünf Jahren werde ich wahrscheinlich in Deutschland leben.",
+     "pron_bn": "ইন ফ্যুন্ফ ইয়ারেন ভের্ডে ইশ ভারশাইনলিশ ইন ডয়চলান্ট লেবেন",
+     "bn": "পাঁচ বছর পর আমি সম্ভবত জার্মানিতে থাকব।",
+     "en": "In five years I will probably live in Germany.",
+     "example": {
+      "target": "In fünf Jahren werde ich wahrscheinlich mit meiner Familie in Deutschland leben.",
+      "bn": "পাঁচ বছর পর আমি সম্ভবত পরিবারসহ জার্মানিতে থাকব।",
+      "en": "In five years I will probably live in Germany with my family."
+     }
+    },
+    {
+     "id": "de-b1-u08-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Später möchte ich ein eigenes Geschäft eröffnen.",
+     "pron_bn": "শপেটার ম্যোশটে ইশ আইন আইগেনেস গেশেফ্ট এয়ারঅফনেন",
+     "bn": "পরে আমি নিজের একটা দোকান খুলতে চাই।",
+     "en": "Later I want to open my own shop.",
+     "example": {
+      "target": "Später möchte ich in Köln ein eigenes Geschäft mit Kleidung eröffnen.",
+      "bn": "পরে আমি কোলনে নিজের একটা কাপড়ের দোকান খুলতে চাই।",
+      "en": "Later I want to open my own clothes shop in Cologne."
+     }
+    },
+    {
+     "id": "de-b1-u08-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wenn ich nicht nach Deutschland gekommen wäre, wäre ich Lehrer geworden.",
+     "pron_bn": "ভেন ইশ নিশট নাখ ডয়চলান্ট গেকমেন ভেয়ারে, ভেয়ারে ইশ লেরার গেভোর্ডেন",
+     "bn": "জার্মানিতে না এলে আমি শিক্ষক হতাম।",
+     "en": "If I hadn't come to Germany, I would have become a teacher.",
+     "example": {
+      "target": "Wenn ich nicht nach Deutschland gekommen wäre, wäre ich in Bangladesch Lehrer geworden.",
+      "bn": "জার্মানিতে না এলে আমি বাংলাদেশে শিক্ষক হতাম।",
+      "en": "If I hadn't come to Germany, I would have become a teacher in Bangladesh."
+     }
+    },
+    {
+     "id": "de-b1-u08-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mein Bruder träumt davon, Pilot zu werden.",
+     "pron_bn": "মাইন ব্রুডার ট্রয়ম্ট ডাফোন, পিলোট ৎসু ভের্ডেন",
+     "bn": "আমার ভাই পাইলট হওয়ার স্বপ্ন দেখে।",
+     "en": "My brother dreams of becoming a pilot.",
+     "example": {
+      "target": "Mein kleiner Bruder träumt schon lange davon, Pilot zu werden.",
+      "bn": "আমার ছোট ভাই অনেক দিন ধরে পাইলট হওয়ার স্বপ্ন দেখে।",
+      "en": "My little brother has long dreamed of becoming a pilot."
+     }
+    },
+    {
+     "id": "de-b1-u08-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ohne meine Familie hätte ich das nicht geschafft.",
+     "pron_bn": "ওনে মাইনে ফামীলিয়ে হেটে ইশ ডাস নিশট গেশাফ্ট",
+     "bn": "পরিবার ছাড়া আমি এটা পারতাম না।",
+     "en": "I wouldn't have managed it without my family.",
+     "example": {
+      "target": "Ohne die Hilfe meiner Familie hätte ich das Studium nicht geschafft.",
+      "bn": "পরিবারের সাহায্য ছাড়া আমি পড়াশোনা শেষ করতে পারতাম না।",
+      "en": "I wouldn't have managed my studies without my family's help."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u08-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: অবাস্তব শর্ত — Wenn ich … hätte, würde ich …",
+    "en": "Grammar: unreal conditions — Wenn ich … hätte, würde ich …"
+   },
+   "explain": {
+    "bn": "১) বাস্তব শর্ত (সম্ভব): Wenn ich Zeit habe, komme ich। (সময় পেলে আসব।) অবাস্তব শর্ত (এখন সত্যি নয়, শুধু কল্পনা): Wenn ich Zeit hätte, würde ich kommen। (সময় থাকলে আসতাম — কিন্তু সময় নেই।)\n২) অবাস্তব শর্তে দুই অংশেই Konjunktiv II: wenn-অংশে hätte/wäre/könnte বা würde, মূল অংশে würde + Infinitiv বা hätte/wäre/könnte: Wenn ich reich wäre, würde ich reisen।\n৩) ক্রিয়ার স্থান: wenn-বাক্যে ক্রিয়া শেষে; তারপর কমা, আর মূলবাক্য ক্রিয়া দিয়ে শুরু: Wenn ich mehr Zeit hätte, würde ich Gitarre lernen।\n৪) ইচ্ছা বা আফসোস: Ich wünschte, ich hätte mehr Zeit। Hätte ich nur mehr Zeit! অতীতের অবাস্তব: hätte/wäre + Partizip: Wenn ich das gewusst hätte, wäre ich gekommen।\n৫) ভবিষ্যৎ: werden + Infinitiv (শেষে): Ich werde nächstes Jahr heiraten। তবে সময় বোঝানো শব্দ থাকলে জার্মানরা সাধারণত Präsens বলে: Nächstes Jahr heirate ich। werden বেশি ব্যবহার হয় প্রতিজ্ঞা আর অনুমানে: Er wird wohl krank sein।",
+    "en": "1) Real condition (possible): Wenn ich Zeit habe, komme ich. (If I have time, I'll come.) Unreal condition (not true now, only imagined): Wenn ich Zeit hätte, würde ich kommen. (If I had time, I would come — but I don't.)\n2) In unreal conditions both parts use Konjunktiv II: in the wenn part hätte/wäre/könnte or würde, in the main part würde + infinitive or hätte/wäre/könnte: Wenn ich reich wäre, würde ich reisen.\n3) Word order: verb at the end of the wenn clause; then a comma, and the main clause starts with the verb: Wenn ich mehr Zeit hätte, würde ich Gitarre lernen.\n4) Wishes or regrets: Ich wünschte, ich hätte mehr Zeit. Hätte ich nur mehr Zeit! Unreal past: hätte/wäre + participle: Wenn ich das gewusst hätte, wäre ich gekommen.\n5) Future: werden + infinitive (at the end): Ich werde nächstes Jahr heiraten. But with a time word Germans usually use the present: Nächstes Jahr heirate ich. werden is used more for promises and guesses: Er wird wohl krank sein."
+   },
+   "table": [
+    [
+     "বাস্তব / real",
+     "অবাস্তব / unreal"
+    ],
+    [
+     "Wenn ich Zeit habe, komme ich.",
+     "Wenn ich Zeit hätte, würde ich kommen."
+    ],
+    [
+     "Wenn es nicht regnet, gehen wir raus.",
+     "Wenn es nicht regnen würde, würden wir rausgehen."
+    ],
+    [
+     "Wenn ich kann, helfe ich dir.",
+     "Wenn ich könnte, würde ich dir helfen."
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b1-u08-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wenn ich … hätte, würde ich …",
+     "pron_bn": "ভেন ইশ … হেটে, ভ্যুর্ডে ইশ …",
+     "bn": "আমার … থাকলে আমি … করতাম",
+     "en": "if I had …, I would …",
+     "example": {
+      "target": "Wenn ich ein Auto hätte, würde ich meine Freunde öfter besuchen.",
+      "bn": "আমার গাড়ি থাকলে বন্ধুদের সাথে আরও বেশি দেখা করতাম।",
+      "en": "If I had a car, I would visit my friends more often."
+     }
+    },
+    {
+     "id": "de-b1-u08-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wenn ich … wäre, würde ich …",
+     "pron_bn": "ভেন ইশ … ভেয়ারে, ভ্যুর্ডে ইশ …",
+     "bn": "আমি … হলে আমি … করতাম",
+     "en": "if I were …, I would …",
+     "example": {
+      "target": "Wenn ich Bürgermeister wäre, würde ich mehr Parks bauen.",
+      "bn": "আমি মেয়র হলে আরও পার্ক বানাতাম।",
+      "en": "If I were mayor, I would build more parks."
+     }
+    },
+    {
+     "id": "de-b1-u08-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wenn ich könnte, würde ich …",
+     "pron_bn": "ভেন ইশ ক্যোন্টে, ভ্যুর্ডে ইশ …",
+     "bn": "পারলে আমি … করতাম",
+     "en": "if I could, I would …",
+     "example": {
+      "target": "Wenn ich könnte, würde ich heute früher nach Hause gehen.",
+      "bn": "পারলে আজ আমি আগে বাসায় যেতাম।",
+      "en": "If I could, I would go home earlier today."
+     }
+    },
+    {
+     "id": "de-b1-u08-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich wünschte, ich hätte …",
+     "pron_bn": "ইশ ভ্যুন্শটে, ইশ হেটে …",
+     "bn": "আহা, যদি আমার … থাকত",
+     "en": "I wish I had …",
+     "example": {
+      "target": "Ich wünschte, ich hätte mehr Zeit zum Lernen.",
+      "bn": "আহা, যদি পড়ার জন্য আরও সময় থাকত!",
+      "en": "I wish I had more time for studying."
+     }
+    },
+    {
+     "id": "de-b1-u08-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wenn ich das gewusst hätte, …",
+     "pron_bn": "ভেন ইশ ডাস গেভুস্ট হেটে, …",
+     "bn": "অতীতের অবাস্তব: যদি জানতাম …",
+     "en": "unreal past: if I had known …",
+     "example": {
+      "target": "Wenn ich das gewusst hätte, wäre ich früher gekommen.",
+      "bn": "যদি জানতাম, আগে আসতাম।",
+      "en": "If I had known that, I would have come earlier."
+     }
+    },
+    {
+     "id": "de-b1-u08-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich werde + Infinitiv",
+     "pron_bn": "ইশ ভের্ডে + ইনফিনিটিফ",
+     "bn": "ভবিষ্যৎ: werde আর শেষে মূল ক্রিয়া",
+     "en": "future: werde with the main verb at the end",
+     "example": {
+      "target": "Ich werde dich morgen anrufen, ganz sicher!",
+      "bn": "আমি কাল তোমাকে ফোন করব, একদম নিশ্চিত!",
+      "en": "I will call you tomorrow, for sure!"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u08-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Konjunktiv II লিখুন (haben, ich)।",
+      "en": "Write the Konjunktiv II (haben, ich)."
+     },
+     "explain": {
+      "bn": "অবাস্তব শর্ত: wenn ich … hätte।",
+      "en": "Unreal condition: wenn ich … hätte."
+     },
+     "target": "Wenn ich mehr Geld ___, würde ich ein Auto kaufen.",
+     "answer": "hätte"
+    },
+    {
+     "id": "de-b1-u08-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Konjunktiv II লিখুন (sein, ich)।",
+      "en": "Write the Konjunktiv II (sein, ich)."
+     },
+     "explain": {
+      "bn": "wenn ich … wäre।",
+      "en": "wenn ich … wäre."
+     },
+     "target": "Wenn ich du ___, würde ich zum Arzt gehen.",
+     "answer": "wäre"
+    },
+    {
+     "id": "de-b1-u08-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোন বাক্যটি অবাস্তব (কল্পনা)?",
+      "en": "Which sentence is unreal (imagined)?"
+     },
+     "explain": {
+      "bn": "hätte … würde = অবাস্তব।",
+      "en": "hätte … würde = unreal."
+     },
+     "options": [
+      "Wenn ich Zeit hätte, würde ich kommen.",
+      "Wenn ich Zeit hatte, kam ich.",
+      "Wenn ich Zeit habe, komme ich."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b1-u08-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "wenn-বাক্যে ক্রিয়া (wäre) শেষে, তারপর মূলবাক্য ক্রিয়া (würde) দিয়ে শুরু।",
+      "en": "Verb (wäre) at the end of the wenn clause, then the main clause starts with the verb (würde)."
+     },
+     "answer": [
+      "Wenn",
+      "ich",
+      "reich",
+      "wäre,",
+      "würde",
+      "ich",
+      "reisen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u08-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: একজন শেফের গল্প",
+    "en": "Reading: a chef's story"
+   },
+   "text": {
+    "target": "Vom Tellerwäscher zum Chefkoch\nAls Jamal Uddin vor zwölf Jahren nach München kam, sprach er kein Wort Deutsch. Seine erste Arbeit war in der Küche eines großen Hotels: Er wusch Teller, jeden Tag zehn Stunden. „Damals dachte ich oft: Wenn ich nur zu Hause geblieben wäre!“, erzählt er heute und lacht. Aber Jamal gab nicht auf. Am Abend lernte er Deutsch, am Wochenende half er den Köchen. Ein Koch merkte, dass Jamal Talent hatte, und zeigte ihm viele Rezepte. Nach drei Jahren machte Jamal eine Ausbildung zum Koch. Heute leitet er die Küche in einem bekannten Restaurant, in dem deutsche und bengalische Gerichte zusammen auf der Karte stehen. Sein Lieblingsgericht ist Fischcurry mit bayerischen Kartoffeln. Hat er noch einen Traum? „Ja“, sagt Jamal. „Wenn ich genug Geld hätte, würde ich in Dhaka eine Kochschule für junge Leute eröffnen. Ich würde ihnen zeigen, dass man mit harter Arbeit viel erreichen kann.“",
+    "bn": "থালা ধোয়া থেকে প্রধান রাঁধুনি\nবারো বছর আগে জামাল উদ্দিন যখন মিউনিখে আসেন, তখন তিনি একটা জার্মান শব্দও বলতে পারতেন না। তাঁর প্রথম কাজ ছিল একটা বড় হোটেলের রান্নাঘরে: তিনি থালা ধুতেন, প্রতিদিন দশ ঘণ্টা। „তখন প্রায়ই ভাবতাম: আহা, যদি দেশেই থেকে যেতাম!“, আজ হাসতে হাসতে বলেন তিনি। কিন্তু জামাল হাল ছাড়েননি। সন্ধ্যায় তিনি জার্মান শিখতেন, সপ্তাহান্তে রাঁধুনিদের সাহায্য করতেন। একজন রাঁধুনি টের পেলেন যে জামালের প্রতিভা আছে, আর তাঁকে অনেক রেসিপি দেখালেন। তিন বছর পরে জামাল রাঁধুনি হওয়ার প্রশিক্ষণ নিলেন। আজ তিনি একটা পরিচিত রেস্তোরাঁর রান্নাঘর পরিচালনা করেন, যেখানে মেনুতে জার্মান আর বাঙালি খাবার একসাথে থাকে। তাঁর প্রিয় খাবার বাভারিয়ান আলুর সাথে মাছের তরকারি। তাঁর কি এখনো কোনো স্বপ্ন আছে? „হ্যাঁ“, বলেন জামাল। „যথেষ্ট টাকা থাকলে আমি ঢাকায় তরুণদের জন্য একটা রান্নার স্কুল খুলতাম। আমি তাদের দেখাতাম, কঠোর পরিশ্রমে অনেক কিছু অর্জন করা যায়।“",
+    "en": "From dishwasher to head chef\nWhen Jamal Uddin came to Munich twelve years ago, he didn't speak a word of German. His first job was in the kitchen of a big hotel: he washed plates, ten hours every day. \"Back then I often thought: if only I had stayed at home!\" he says today, laughing. But Jamal didn't give up. In the evenings he learned German; at weekends he helped the cooks. One cook noticed that Jamal had talent and showed him many recipes. After three years Jamal did vocational training as a cook. Today he runs the kitchen in a well-known restaurant where German and Bengali dishes are on the menu together. His favourite dish is fish curry with Bavarian potatoes. Does he still have a dream? \"Yes,\" says Jamal. \"If I had enough money, I would open a cookery school for young people in Dhaka. I would show them that you can achieve a lot with hard work.\""
+   },
+   "items": [
+    {
+     "id": "de-b1-u08-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Talent",
+     "pron_bn": "ডাস টালেন্ট",
+     "bn": "প্রতিভা",
+     "en": "talent",
+     "gender": "n",
+     "plural": "die Talente",
+     "example": {
+      "target": "Meine Tochter hat großes Talent für Musik.",
+      "bn": "আমার মেয়ের সংগীতে বড় প্রতিভা আছে।",
+      "en": "My daughter has a great talent for music."
+     }
+    },
+    {
+     "id": "de-b1-u08-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Gericht",
+     "pron_bn": "ডাস গেরিশট",
+     "bn": "খাবারের পদ",
+     "en": "dish (food)",
+     "gender": "n",
+     "plural": "die Gerichte",
+     "example": {
+      "target": "Biryani ist ein bekanntes Gericht aus Bangladesch.",
+      "bn": "বিরিয়ানি বাংলাদেশের একটা পরিচিত খাবার।",
+      "en": "Biryani is a well-known dish from Bangladesh."
+     },
+     "note": {
+      "bn": "আরেক অর্থ: আদালত (das Gericht)।",
+      "en": "Another meaning: court of law (das Gericht)."
+     }
+    },
+    {
+     "id": "de-b1-u08-r03",
+     "type": "word",
+     "pos": "adj",
+     "target": "bekannt",
+     "pron_bn": "বেকান্ট",
+     "bn": "পরিচিত, বিখ্যাত",
+     "en": "well-known",
+     "example": {
+      "target": "Das Restaurant ist in der ganzen Stadt bekannt.",
+      "bn": "রেস্তোরাঁটা পুরো শহরে পরিচিত।",
+      "en": "The restaurant is well known in the whole town."
+     }
+    },
+    {
+     "id": "de-b1-u08-r04",
+     "type": "word",
+     "pos": "verb",
+     "target": "waschen",
+     "pron_bn": "ভাশেন",
+     "bn": "ধোয়া",
+     "en": "to wash",
+     "conj": {
+      "ich": "wasche",
+      "du": "wäschst",
+      "er": "wäscht",
+      "wir": "waschen",
+      "ihr": "wascht",
+      "sie_pl": "waschen"
+     },
+     "forms": [
+      "gewaschen",
+      "wusch"
+     ],
+     "example": {
+      "target": "Nach dem Essen wasche ich immer das Geschirr.",
+      "bn": "খাওয়ার পরে আমি সবসময় থালাবাসন ধুই।",
+      "en": "After eating I always wash the dishes."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u08-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "মিউনিখে আসার সময় জামাল ভালো জার্মান জানতেন।",
+      "en": "Jamal spoke good German when he came to Munich."
+     },
+     "explain": {
+      "bn": "er sprach kein Wort Deutsch — একটা শব্দও না।",
+      "en": "er sprach kein Wort Deutsch — not a single word."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-b1-u08-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "জামাল কীভাবে রাঁধুনি হলেন?",
+      "en": "How did Jamal become a cook?"
+     },
+     "explain": {
+      "bn": "Nach drei Jahren machte Jamal eine Ausbildung zum Koch।",
+      "en": "After three years he did training as a cook."
+     },
+     "options": [
+      "Er hat in Dhaka studiert.",
+      "Er hat eine Ausbildung zum Koch gemacht.",
+      "Er hat ein Restaurant gekauft."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u08-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "জামালের স্বপ্ন কী?",
+      "en": "What is Jamal's dream?"
+     },
+     "explain": {
+      "bn": "eine Kochschule in Dhaka eröffnen।",
+      "en": "to open a cookery school in Dhaka."
+     },
+     "options": [
+      "ein Hotel in München kaufen",
+      "eine Kochschule in Dhaka eröffnen",
+      "wieder Teller waschen"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u08-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: দুই বন্ধুর গল্প — লটারি জিতলে?",
+    "en": "Listening: two friends — what if you won the lottery?"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Stell dir vor, du gewinnst eine Million Euro im Lotto. Was würdest du machen?",
+     "bn": "কল্পনা করো, তুমি লটারিতে দশ লাখ ইউরো জিতেছ। কী করতে?",
+     "en": "Imagine you win a million euros in the lottery. What would you do?"
+    },
+    {
+     "spk": "B",
+     "text": "Zuerst würde ich meinen Eltern ein Haus in Comilla kaufen. Sie wohnen schon so lange zur Miete.",
+     "bn": "প্রথমে আমি কুমিল্লায় মা-বাবার জন্য একটা বাড়ি কিনতাম। তাঁরা অনেক দিন ধরে ভাড়া বাসায় থাকেন।",
+     "en": "First I would buy my parents a house in Comilla. They have been renting for so long."
+    },
+    {
+     "spk": "A",
+     "text": "Und dann? Würdest du aufhören zu arbeiten?",
+     "bn": "তারপর? কাজ ছেড়ে দিতে?",
+     "en": "And then? Would you stop working?"
+    },
+    {
+     "spk": "B",
+     "text": "Nein, ich glaube nicht. Ohne Arbeit wäre mir langweilig. Aber ich würde nur noch drei Tage pro Woche arbeiten.",
+     "bn": "না, মনে হয় না। কাজ ছাড়া আমার একঘেয়ে লাগত। তবে আমি সপ্তাহে মাত্র তিন দিন কাজ করতাম।",
+     "en": "No, I don't think so. I would be bored without work. But I would only work three days a week."
+    },
+    {
+     "spk": "A",
+     "text": "Ich würde sofort eine Weltreise machen. Ein ganzes Jahr!",
+     "bn": "আমি সাথে সাথে বিশ্বভ্রমণে বের হতাম। পুরো এক বছর!",
+     "en": "I would go on a world trip right away. A whole year!"
+    },
+    {
+     "spk": "B",
+     "text": "Typisch! Aber ehrlich gesagt, wenn ich so viel Geld hätte, würde ich auch einen Teil spenden.",
+     "bn": "তোমার মতোই! তবে সত্যি বলতে, এত টাকা থাকলে আমি একটা অংশ দানও করতাম।",
+     "en": "Typical! But honestly, if I had so much money, I would also donate some of it."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b1-u08-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Lotto",
+     "pron_bn": "ডাস লোটো",
+     "bn": "লটারি",
+     "en": "lottery",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Mein Onkel spielt jede Woche Lotto, aber er hat nie gewonnen.",
+      "bn": "আমার চাচা প্রতি সপ্তাহে লটারি খেলেন, কিন্তু কখনো জেতেননি।",
+      "en": "My uncle plays the lottery every week, but he has never won."
+     }
+    },
+    {
+     "id": "de-b1-u08-h02",
+     "type": "word",
+     "pos": "verb",
+     "target": "gewinnen",
+     "pron_bn": "গেভিনেন",
+     "bn": "জেতা",
+     "en": "to win",
+     "conj": {
+      "ich": "gewinne",
+      "du": "gewinnst",
+      "er": "gewinnt",
+      "wir": "gewinnen",
+      "ihr": "gewinnt",
+      "sie_pl": "gewinnen"
+     },
+     "forms": [
+      "gewonnen",
+      "gewann"
+     ],
+     "example": {
+      "target": "Unsere Mannschaft hat das Spiel gewonnen.",
+      "bn": "আমাদের দল খেলাটা জিতেছে।",
+      "en": "Our team won the match."
+     }
+    },
+    {
+     "id": "de-b1-u08-h03",
+     "type": "word",
+     "pos": "verb",
+     "target": "spenden",
+     "pron_bn": "শপেন্ডেন",
+     "bn": "দান করা",
+     "en": "to donate",
+     "conj": {
+      "ich": "spende",
+      "du": "spendest",
+      "er": "spendet",
+      "wir": "spenden",
+      "ihr": "spendet",
+      "sie_pl": "spenden"
+     },
+     "forms": [
+      "gespendet"
+     ],
+     "example": {
+      "target": "Im Ramadan spenden viele Menschen Geld für Arme.",
+      "bn": "রমজানে অনেক মানুষ গরিবদের জন্য টাকা দান করেন।",
+      "en": "During Ramadan many people donate money to the poor."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u08-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ছেলেটা প্রথমে কী করত?",
+      "en": "Listen: what would he do first?"
+     },
+     "explain": {
+      "bn": "meinen Eltern ein Haus kaufen।",
+      "en": "buy his parents a house."
+     },
+     "tts": "Zuerst würde ich meinen Eltern ein Haus in Comilla kaufen. Sie wohnen schon so lange zur Miete.",
+     "options": [
+      "eine Weltreise machen",
+      "den Eltern ein Haus kaufen",
+      "aufhören zu arbeiten"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u08-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সে কি কাজ ছেড়ে দিত?",
+      "en": "Listen: would he stop working?"
+     },
+     "explain": {
+      "bn": "nur noch drei Tage pro Woche arbeiten।",
+      "en": "only work three days a week."
+     },
+     "tts": "Nein, ich glaube nicht. Ohne Arbeit wäre mir langweilig. Aber ich würde nur noch drei Tage pro Woche arbeiten.",
+     "options": [
+      "Nein, er würde mehr arbeiten.",
+      "Ja, sofort.",
+      "Nein, aber er würde weniger arbeiten."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b1-u08-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: মেয়েটা কী করত?",
+      "en": "Listen: what would she do?"
+     },
+     "explain": {
+      "bn": "eine Weltreise machen, ein ganzes Jahr।",
+      "en": "a world trip for a whole year."
+     },
+     "tts": "Ich würde sofort eine Weltreise machen. Ein ganzes Jahr!",
+     "options": [
+      "Geld spenden",
+      "ein Haus kaufen",
+      "eine Weltreise machen"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u08-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: আমার স্বপ্ন",
+    "en": "Writing: my dream"
+   },
+   "task": {
+    "bn": "একটা ম্যাগাজিন পাঠকদের জিজ্ঞেস করছে: „আপনার সবচেয়ে বড় স্বপ্ন কী?“ উত্তর লিখুন (৮০–১০০ শব্দ): আপনার স্বপ্ন কী আর কেন, এখন আপনি এর জন্য কী করছেন, কী বাধা আছে, আর Wenn ich …, würde ich … দিয়ে একটা অবাস্তব শর্ত।",
+    "en": "A magazine asks its readers: \"What is your biggest dream?\" Write an answer (80–100 words): what your dream is and why, what you are doing for it now, what obstacles there are, and one unreal condition with Wenn ich …, würde ich …."
+   },
+   "min_words": 80,
+   "checks": [
+    {
+     "any": [
+      "traum",
+      "träume",
+      "wunsch"
+     ],
+     "bn": "স্বপ্নের কথা লিখেছেন",
+     "en": "You described your dream"
+    },
+    {
+     "any": [
+      "weil",
+      "denn"
+     ],
+     "bn": "কারণ লিখেছেন",
+     "en": "You gave a reason"
+    },
+    {
+     "any": [
+      "spare",
+      "lerne",
+      "mache",
+      "arbeite"
+     ],
+     "bn": "এখন কী করছেন লিখেছেন",
+     "en": "You said what you are doing now"
+    },
+    {
+     "any": [
+      "aber",
+      "leider",
+      "problem",
+      "schwierig"
+     ],
+     "bn": "বাধার কথা লিখেছেন",
+     "en": "You named an obstacle"
+    },
+    {
+     "any": [
+      "hätte",
+      "wäre",
+      "könnte",
+      "würde"
+     ],
+     "bn": "অবাস্তব শর্ত (Konjunktiv II) লিখেছেন",
+     "en": "You wrote an unreal condition (Konjunktiv II)"
+    }
+   ],
+   "model": {
+    "target": "Mein größter Traum ist eine eigene kleine Bäckerei. Ich backe sehr gern, und ich möchte deutsches Brot und bengalische Süßigkeiten zusammen verkaufen. Im Moment arbeite ich in einer Bäckerei und lerne viel über die Arbeit. Außerdem spare ich jeden Monat etwas Geld. Leider ist es nicht leicht, weil man für ein Geschäft viel Geld und einen Meisterbrief braucht. Wenn ich mehr Zeit hätte, würde ich schon jetzt einen Kurs für Selbstständige machen. Aber ich bin sicher: Irgendwann werde ich meinen Traum verwirklichen.",
+    "bn": "আমার সবচেয়ে বড় স্বপ্ন নিজের একটা ছোট বেকারি। আমি বেক করতে খুব ভালোবাসি, আর জার্মান রুটি আর বাঙালি মিষ্টি একসাথে বিক্রি করতে চাই। এখন আমি একটা বেকারিতে কাজ করি আর কাজটা সম্পর্কে অনেক শিখছি। তাছাড়া প্রতি মাসে কিছু টাকা জমাই। দুঃখের বিষয়, এটা সহজ নয়, কারণ ব্যবসার জন্য অনেক টাকা আর মাস্টার সনদ লাগে। আরও সময় থাকলে আমি এখনই নিজের ব্যবসা করতে চাওয়াদের একটা কোর্স করতাম। তবে আমি নিশ্চিত: কোনো একদিন আমি আমার স্বপ্ন সত্যি করব।",
+    "en": "My biggest dream is a small bakery of my own. I love baking, and I would like to sell German bread and Bengali sweets together. At the moment I work in a bakery and am learning a lot about the work. I also save some money every month. Unfortunately it isn't easy, because you need a lot of money and a master craftsman's certificate for a business. If I had more time, I would already take a course for self-employed people. But I am sure: some day I will make my dream come true."
+   },
+   "items": [
+    {
+     "id": "de-b1-u08-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mein größter Traum ist eine eigene Bäckerei.",
+     "pron_bn": "মাইন গ্র্যোস্টার ট্রাউম ইস্ট আইনে আইগেনে বেকেরাই",
+     "bn": "আমার সবচেয়ে বড় স্বপ্ন নিজের একটা বেকারি।",
+     "en": "My biggest dream is a bakery of my own.",
+     "example": {
+      "target": "Mein größter Traum ist eine eigene Bäckerei mit Süßigkeiten aus Bangladesch.",
+      "bn": "আমার সবচেয়ে বড় স্বপ্ন বাংলাদেশি মিষ্টির নিজের একটা বেকারি।",
+      "en": "My biggest dream is a bakery of my own with sweets from Bangladesh."
+     }
+    },
+    {
+     "id": "de-b1-u08-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Irgendwann werde ich meinen Traum verwirklichen.",
+     "pron_bn": "ইর্গেন্টভান ভের্ডে ইশ মাইনেন ট্রাউম ফেয়ারভির্কলিশেন",
+     "bn": "কোনো একদিন আমি আমার স্বপ্ন সত্যি করব।",
+     "en": "Some day I will make my dream come true.",
+     "example": {
+      "target": "Es dauert lange, aber irgendwann werde ich meinen Traum verwirklichen.",
+      "bn": "অনেক সময় লাগবে, কিন্তু কোনো একদিন আমি আমার স্বপ্ন সত্যি করব।",
+      "en": "It will take a long time, but some day I will make my dream come true."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u08-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: যদি … হতো?",
+    "en": "Speaking: what if …?"
+   },
+   "task": {
+    "bn": "মাইক চেপে তিনটা প্রশ্নের উত্তর দিন, প্রতিটায় Konjunktiv II দিয়ে: (১) Was würdest du machen, wenn du eine Million Euro hättest? (২) Wenn du einen Tag Bürgermeister wärst, was würdest du ändern? (৩) Was wünschst du dir für die Zukunft?",
+    "en": "Hold the mic and answer three questions, each with Konjunktiv II: (1) Was würdest du machen, wenn du eine Million Euro hättest? (2) Wenn du einen Tag Bürgermeister wärst, was würdest du ändern? (3) Was wünschst du dir für die Zukunft?"
+   },
+   "checks": [
+    {
+     "any": [
+      "würde ich",
+      "ich würde"
+     ],
+     "bn": "würde ব্যবহার করেছেন",
+     "en": "You used würde"
+    },
+    {
+     "any": [
+      "wenn ich",
+      "hätte",
+      "wäre"
+     ],
+     "bn": "অবাস্তব শর্ত বলেছেন",
+     "en": "You used an unreal condition"
+    },
+    {
+     "any": [
+      "bürgermeister",
+      "ändern",
+      "stadt"
+     ],
+     "bn": "মেয়রের প্রশ্নের উত্তর দিয়েছেন",
+     "en": "You answered the mayor question"
+    },
+    {
+     "any": [
+      "zukunft",
+      "wünsche",
+      "ich wünschte",
+      "später"
+     ],
+     "bn": "ভবিষ্যতের ইচ্ছা বলেছেন",
+     "en": "You talked about your wishes for the future"
+    }
+   ],
+   "model": {
+    "target": "Wenn ich eine Million Euro hätte, würde ich zuerst meiner Familie helfen und dann ein kleines Haus kaufen. Wenn ich einen Tag Bürgermeister wäre, würde ich mehr Spielplätze und billige Wohnungen bauen. Für die Zukunft wünsche ich mir, dass meine Kinder gesund sind und eine gute Ausbildung bekommen. Und ich wünschte, ich könnte schon perfekt Deutsch sprechen!",
+    "bn": "আমার দশ লাখ ইউরো থাকলে প্রথমে পরিবারকে সাহায্য করতাম, তারপর একটা ছোট বাড়ি কিনতাম। এক দিনের জন্য মেয়র হলে আরও খেলার মাঠ আর সস্তা বাসা বানাতাম। ভবিষ্যতের জন্য আমার কামনা, আমার বাচ্চারা সুস্থ থাকুক আর ভালো শিক্ষা পাক। আর আহা, যদি এখনই নিখুঁত জার্মান বলতে পারতাম!",
+    "en": "If I had a million euros, I would first help my family and then buy a small house. If I were mayor for a day, I would build more playgrounds and cheap flats. For the future I wish that my children are healthy and get a good education. And I wish I could already speak perfect German!"
+   },
+   "items": [
+    {
+     "id": "de-b1-u08-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wenn ich Bürgermeister wäre, würde ich mehr Spielplätze bauen.",
+     "pron_bn": "ভেন ইশ ব্যুর্গারমাইস্টার ভেয়ারে, ভ্যুর্ডে ইশ মেয়ার শপীলপ্লেৎসে বাউয়েন",
+     "bn": "আমি মেয়র হলে আরও খেলার মাঠ বানাতাম।",
+     "en": "If I were mayor, I would build more playgrounds.",
+     "example": {
+      "target": "Wenn ich Bürgermeister wäre, würde ich in der ganzen Stadt mehr Spielplätze bauen.",
+      "bn": "আমি মেয়র হলে পুরো শহরে আরও খেলার মাঠ বানাতাম।",
+      "en": "If I were mayor, I would build more playgrounds in the whole town."
+     }
+    },
+    {
+     "id": "de-b1-u08-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Für die Zukunft wünsche ich mir Gesundheit für meine Familie.",
+     "pron_bn": "ফ্যুর ডী ৎসুকুন্ফ্ট ভ্যুন্শে ইশ মীর গেজুন্টহাইট ফ্যুর মাইনে ফামীলিয়ে",
+     "bn": "ভবিষ্যতের জন্য আমি পরিবারের সুস্বাস্থ্য কামনা করি।",
+     "en": "For the future I wish for good health for my family.",
+     "example": {
+      "target": "Für die Zukunft wünsche ich mir vor allem Gesundheit für meine Familie.",
+      "bn": "ভবিষ্যতের জন্য আমি সবার আগে পরিবারের সুস্বাস্থ্য কামনা করি।",
+      "en": "For the future I wish above all for good health for my family."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b1-u08-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Zukunft' মানে কী?",
+     "en": "What does 'die Zukunft' mean?"
+    },
+    "explain": {
+     "bn": "Zukunft = ভবিষ্যৎ।",
+     "en": "Zukunft = the future."
+    },
+    "options": [
+     "ভবিষ্যৎ / future",
+     "অতীত / past",
+     "বর্তমান / present"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u08-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'Ich drücke dir die Daumen!' মানে কী?",
+     "en": "What does 'Ich drücke dir die Daumen!' mean?"
+    },
+    "explain": {
+     "bn": "শুভকামনা জানানোর কথা।",
+     "en": "A way to wish someone luck."
+    },
+    "options": [
+     "তোমার জন্য শুভকামনা! / Fingers crossed for you!",
+     "তোমার হাত দাও। / Give me your hand.",
+     "আমি তোমাকে ব্যথা দিচ্ছি। / I'm hurting you."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u08-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'sparen' মানে কী?",
+     "en": "What does 'sparen' mean?"
+    },
+    "explain": {
+     "bn": "sparen = টাকা জমানো।",
+     "en": "sparen = to save money."
+    },
+    "options": [
+     "দান করা / to donate",
+     "জেতা / to win",
+     "টাকা জমানো / to save money"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b1-u08-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Konjunktiv II লিখুন (werden, ich)।",
+     "en": "Write the Konjunktiv II (werden, ich)."
+    },
+    "explain": {
+     "bn": "মূল অংশে würde + Infinitiv।",
+     "en": "Main part: würde + infinitive."
+    },
+    "target": "Wenn ich Zeit hätte, ___ ich dich besuchen.",
+    "answer": "würde"
+   },
+   {
+    "id": "de-b1-u08-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Konjunktiv II লিখুন (können, ich)।",
+     "en": "Write the Konjunktiv II (können, ich)."
+    },
+    "explain": {
+     "bn": "ich wünschte, ich könnte …",
+     "en": "ich wünschte, ich könnte …"
+    },
+    "target": "Ich wünschte, ich ___ besser kochen.",
+    "answer": "könnte"
+   },
+   {
+    "id": "de-b1-u08-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটি ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "wenn-বাক্যে ক্রিয়া শেষে, তারপর মূলবাক্যে আগে ক্রিয়া।",
+     "en": "Verb at the end of the wenn clause, then the main clause starts with the verb."
+    },
+    "options": [
+     "Wenn wäre ich reich, würde ich reisen.",
+     "Wenn ich reich wäre, ich würde reisen.",
+     "Wenn ich reich wäre, würde ich reisen."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b1-u08-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'আমি জানলে আসতাম' (অতীত) — কোনটা?",
+     "en": "'If I had known, I would have come' — which one?"
+    },
+    "explain": {
+     "bn": "অতীতের অবাস্তব: hätte gewusst … wäre gekommen।",
+     "en": "Unreal past: hätte gewusst … wäre gekommen."
+    },
+    "options": [
+     "Wenn ich das gewusst hätte, wäre ich gekommen.",
+     "Wenn ich das wusste, kam ich.",
+     "Wenn ich das wüsste, komme ich."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u08-q08",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "বন্ধুর কাল পরীক্ষা। কী লিখবেন?",
+     "en": "Your friend has an exam tomorrow. What do you write?"
+    },
+    "explain": {
+     "bn": "Viel Erfolg! = সাফল্য কামনা।",
+     "en": "Viel Erfolg! = good luck."
+    },
+    "options": [
+     "Gute Besserung!",
+     "Herzliches Beileid!",
+     "Viel Erfolg morgen!"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b1-u08-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটার স্বপ্ন কী?",
+     "en": "Listen: what is the man's dream?"
+    },
+    "explain": {
+     "bn": "ein eigenes Café = নিজের একটা ক্যাফে।",
+     "en": "ein eigenes Café = a café of his own."
+    },
+    "tts": "Mein Traum ist ein eigenes kleines Café mit Büchern, in dem man auch Deutsch lernen kann.",
+    "options": [
+     "ein eigenes Café",
+     "ein großes Auto",
+     "eine Weltreise"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u08-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মেয়েটা কেন আসতে পারছে না?",
+     "en": "Listen: why can't she come?"
+    },
+    "explain": {
+     "bn": "wenn ich nicht arbeiten müsste = তাকে কাজ করতে হবে।",
+     "en": "she has to work."
+    },
+    "tts": "Ich würde gern kommen, wenn ich am Samstag nicht arbeiten müsste.",
+    "options": [
+     "Sie hat keine Lust.",
+     "Sie ist krank.",
+     "Sie muss arbeiten."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b1-u08-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Wenn ich nicht so viel arbeiten müsste, würde ich öfter Sport machen.' — লোকটা অনেক খেলাধুলা করেন।",
+     "en": "Read: 'Wenn ich nicht so viel arbeiten müsste, würde ich öfter Sport machen.' — The person does a lot of sport."
+    },
+    "explain": {
+     "bn": "অবাস্তব: বাস্তবে তিনি অনেক কাজ করেন আর কম খেলাধুলা করেন।",
+     "en": "Unreal: in reality he works a lot and does little sport."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-b1-u08-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Nächstes Jahr werde ich meine Ausbildung beenden und dann eine Stelle in einem Krankenhaus suchen.' — আগামী বছর কী হবে?",
+     "en": "Read: 'Nächstes Jahr werde ich meine Ausbildung beenden und dann eine Stelle in einem Krankenhaus suchen.' — What will happen next year?"
+    },
+    "explain": {
+     "bn": "Ausbildung beenden = প্রশিক্ষণ শেষ করা।",
+     "en": "Ausbildung beenden = finish the training."
+    },
+    "options": [
+     "Sie beendet ihre Ausbildung.",
+     "Sie arbeitet schon im Krankenhaus.",
+     "Sie beginnt eine Ausbildung."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u08-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমি তুমি হলে …' (Wenn …)",
+     "en": "Write in German: 'If I were you …' (Wenn …)"
+    },
+    "explain": {
+     "bn": "Wenn ich du wäre …",
+     "en": "Wenn ich du wäre …"
+    },
+    "answer": [
+     "Wenn ich du wäre",
+     "Wenn ich du wäre,",
+     "Wenn ich du wäre …"
+    ]
+   },
+   {
+    "id": "de-b1-u08-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "hätte … würde: অবাস্তব শর্ত।",
+     "en": "hätte … würde: unreal condition."
+    },
+    "answer": [
+     "Wenn",
+     "ich",
+     "Zeit",
+     "hätte,",
+     "würde",
+     "ich",
+     "kommen."
+    ]
+   }
+  ]
+ }
+}

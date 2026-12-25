@@ -60,7 +60,7 @@ BOX_MAGIC = b"AVB1"
 SHARE_MAGIC = b"AVS1"
 MAX_BOX_B64 = 64 * 1024
 MAX_WRAP_B64 = 4096
-WRAP_KEYS = {"v", "alg", "salt", "iters", "nonce", "ct", "epk", "kid"}
+WRAP_KEYS = {"v", "alg", "salt", "iters", "nonce", "ct", "epk", "kid", "n", "r", "p"}
 WRAP_CT_BYTES = 48          # 32-byte DMK + 16-byte Poly1305 tag — never 32
 FORBIDDEN = ("pin", "new_pin", "vault_pin", "recovery_code", "code", "dmk",
              "key", "master_key", "private_key", "plaintext", "password")
@@ -113,6 +113,23 @@ def enabled(user):
         return False
 
 
+PHONE_FIRST_FLAG = "vault_phone_first"
+
+
+def phone_first(user):
+    try:
+        from . import feature_flags as FF
+        return bool(FF.is_on(PHONE_FIRST_FLAG, user))
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def sealed_upload_ok(user):
+    """A sealed (end-to-end) upload: the e2e lock OR the phone-first vault's
+    optional encrypted backup (owner 017)."""
+    return enabled(user) or phone_first(user)
+
+
 def _fail(reason, request, code=status.HTTP_400_BAD_REQUEST, **extra):
     bn, en = _MSG.get(reason, _MSG["not_found"])
     return Response({"ok": False, "reason": reason,
@@ -160,8 +177,21 @@ def valid_wrap(blob):
     nonce = _b64(j.get("nonce") or "")
     if ct is None or len(ct) != WRAP_CT_BYTES or nonce is None or len(nonce) != 12:
         return False
-    if j.get("alg") not in ("pbkdf2-c20p", "x25519-c20p"):
+    if j.get("alg") not in ("pbkdf2-c20p", "x25519-c20p", "scrypt-c20p"):
         return False
+    if j["alg"] == "scrypt-c20p":
+        # vault-phone-first backup passphrase (same scrypt model as the
+        # encrypted key backup, crypto/key_backup.dart)
+        salt = _b64(j.get("salt") or "")
+        try:
+            n, r, p = int(j.get("n") or 0), int(j.get("r") or 0), int(j.get("p") or 0)
+        except (TypeError, ValueError):
+            return False
+        if salt is None or len(salt) < 16:
+            return False
+        if n < (1 << 14) or n > (1 << 20) or n & (n - 1) or not 1 <= r <= 16 or not 1 <= p <= 4:
+            return False
+        return True
     if j["alg"] == "pbkdf2-c20p":
         salt = _b64(j.get("salt") or "")
         try:
@@ -280,6 +310,41 @@ class VaultRecoveryWrapView(APIView):
         from .models import VaultKeyWrap
         VaultKeyWrap.objects.filter(user=request.user, kind="recovery").delete()
         _log(request.user, "vault.e2e_recovery_delete")
+        return Response({"ok": True})
+
+
+class VaultBackupKeyView(APIView):
+    """vault-phone-first (owner 017): the document key sealed ON THE PHONE
+    under scrypt(backup passphrase) — kind=backup. The server never sees the
+    passphrase or the key; only the owner's own login can fetch the wrap."""
+
+    def get(self, request):
+        from .models import VaultKeyWrap
+        w = VaultKeyWrap.objects.filter(user=request.user, kind="backup").first()
+        if w is None:
+            return _fail("not_found", request, status.HTTP_404_NOT_FOUND)
+        return Response({"ok": True, "blob": w.blob, "created_at": w.created_at.isoformat()})
+
+    def put(self, request):
+        from .models import VaultKeyWrap
+        d = request.data or {}
+        if not sealed_upload_ok(request.user):
+            return _fail("off", request, status.HTTP_403_FORBIDDEN)
+        if _has_forbidden(d) or "passphrase" in d:
+            return _fail("never_send", request)
+        blob = d.get("blob")
+        if not valid_wrap(blob) or json.loads(_b64(blob)).get("alg") != "scrypt-c20p":
+            return _fail("not_sealed", request)
+        with transaction.atomic():
+            VaultKeyWrap.objects.filter(user=request.user, kind="backup").delete()
+            VaultKeyWrap.objects.create(user=request.user, kind="backup", blob=blob)
+        _log(request.user, "vault.backup_key_set")
+        return Response({"ok": True})
+
+    def delete(self, request):
+        from .models import VaultKeyWrap
+        VaultKeyWrap.objects.filter(user=request.user, kind="backup").delete()
+        _log(request.user, "vault.backup_key_delete")
         return Response({"ok": True})
 
 

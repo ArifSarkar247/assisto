@@ -1,0 +1,237 @@
+#U 9
+T শেখা, প্রশিক্ষণ আর পড়াশোনা | Learning, training and studying
+C জার্মানির শিক্ষা ও প্রশিক্ষণ ব্যবস্থা (Ausbildung, Studium, Weiterbildung) নিয়ে কথা বলতে পারবেন; নিজের শেখার কৌশল আর লক্ষ্য বলতে পারবেন; um … zu আর damit দিয়ে উদ্দেশ্য বোঝাতে পারবেন; কোর্সের তথ্য জানতে ইমেইল লিখতে পারবেন। | Talk about Germany's education and training system (Ausbildung, Studium, Weiterbildung); describe your learning strategies and goals; express purpose with um … zu and damit; write an email asking for course information.
+
+#L vocab
+T শব্দ: শিক্ষা ব্যবস্থা | Words: the education system
+I জার্মানিতে অনেক পেশার জন্য বিশ্ববিদ্যালয় নয়, বরং Ausbildung (হাতে-কলমে প্রশিক্ষণ) লাগে: সপ্তাহে কয়েক দিন কোম্পানিতে কাজ, কয়েক দিন স্কুলে। এর সাথে বেতনও পাওয়া যায়। এই ইউনিটে শিক্ষার শব্দ আর 'কেন/কী উদ্দেশ্যে' বলার নিয়ম শিখবেন। | In Germany many jobs need not university but an Ausbildung (vocational training): a few days a week in a company and a few days at school. You also get paid. In this unit you learn education words and how to say 'why/for what purpose'.
+n die Berufsschule | ডি বেরুফসশুলে | বৃত্তিমূলক স্কুল (প্রশিক্ষণের তত্ত্বীয় অংশ) | vocational school | f | die Berufsschulen
+= Zwei Tage pro Woche gehe ich in die Berufsschule. | সপ্তাহে দুই দিন আমি বৃত্তিমূলক স্কুলে যাই। | Two days a week I go to vocational school.
+n der Betrieb | ডের বেট্রীপ | প্রতিষ্ঠান, কারখানা, কোম্পানি | company, business | m | die Betriebe
+= Im Betrieb lerne ich die praktische Arbeit. | প্রতিষ্ঠানে আমি হাতে-কলমে কাজ শিখি। | In the company I learn the practical work.
+n der Azubi | ডের আৎসুবি | প্রশিক্ষণার্থী | trainee, apprentice | m | die Azubis
+= Unser Azubi kommt aus Bangladesch und lernt sehr schnell. | আমাদের প্রশিক্ষণার্থী বাংলাদেশ থেকে এসেছে আর খুব দ্রুত শেখে। | Our trainee comes from Bangladesh and learns very quickly.
+o Auszubildender শব্দের ছোট রূপ। নারী: die Azubi। | Short for Auszubildender. Female: die Azubi.
+n das Fach | ডাস ফাখ | বিষয় (পড়ার) | subject | n | die Fächer
+= Welches Fach magst du am liebsten? | তোমার কোন বিষয় সবচেয়ে প্রিয়? | Which subject do you like best?
+n der Unterricht | ডের উন্টাররিশট | ক্লাস, পাঠদান | lessons, teaching | m | -
+= Der Unterricht beginnt um acht und endet um eins. | ক্লাস আটটায় শুরু হয়ে একটায় শেষ হয়। | Lessons start at eight and finish at one.
+n der Student | ডের শটুডেন্ট | (বিশ্ববিদ্যালয়ের) ছাত্র | (university) student | m | die Studenten
+= Als Student habe ich in einem Supermarkt gearbeitet. | ছাত্র থাকার সময় আমি একটা সুপারমার্কেটে কাজ করেছি। | As a student I worked in a supermarket.
+o n-Deklination: den Studenten, dem Studenten। নারী: die Studentin। | n-declension: den Studenten, dem Studenten. Female: die Studentin.
+n das Stipendium | ডাস শটিপেন্ডিউম | বৃত্তি | scholarship | n | die Stipendien
+= Sie hat ein Stipendium für ihr Studium in Bonn bekommen. | বনে পড়ার জন্য তিনি একটা বৃত্তি পেয়েছেন। | She got a scholarship for her studies in Bonn.
+n der Integrationskurs | ডের ইন্টেগ্রাৎসিওন্সকুর্স | ইন্টিগ্রেশন কোর্স (ভাষা ও সমাজ পরিচিতি) | integration course | m | die Integrationskurse
+= Im Integrationskurs lernt man Deutsch und viel über Deutschland. | ইন্টিগ্রেশন কোর্সে জার্মান আর জার্মানি সম্পর্কে অনেক কিছু শেখা যায়। | In the integration course you learn German and a lot about Germany.
+n die Kursgebühr | ডি কুর্সগেব্যুর | কোর্সের ফি | course fee | f | die Kursgebühren
+= Die Kursgebühr beträgt 2,29 Euro pro Stunde. | কোর্সের ফি প্রতি ঘণ্টা ২,২৯ ইউরো। | The fee for the course is 2.29 euros per hour.
+n die Nachhilfe | ডি নাখহিল্ফে | প্রাইভেট পড়া, অতিরিক্ত সাহায্য | private tutoring | f | -
+= Mein Sohn bekommt Nachhilfe in Deutsch und Englisch. | আমার ছেলে জার্মান আর ইংরেজিতে প্রাইভেট পড়ে। | My son gets private tutoring in German and English.
+n der Fortschritt | ডের ফোর্টশ্রিট | অগ্রগতি | progress | m | die Fortschritte
+= Du hast in den letzten Monaten große Fortschritte gemacht. | গত কয়েক মাসে তুমি অনেক এগিয়েছ। | You have made great progress in the last few months.
+a fleißig | ফ্লাইসিশ | পরিশ্রমী | hard-working
+= Sie ist sehr fleißig und lernt jeden Abend zwei Stunden. | তিনি খুব পরিশ্রমী, প্রতি সন্ধ্যায় দুই ঘণ্টা পড়েন। | She is very hard-working and studies for two hours every evening.
+
+#L vocab
+T শব্দ: শেখার ক্রিয়া | Words: verbs for learning
+v sich einschreiben | জিশ আইনশ্রাইবেন | ভর্তি হওয়া (বিশ্ববিদ্যালয় বা কোর্সে) | to enrol | schreibe mich ein, schreibst dich ein, schreibt sich ein, schreiben uns ein, schreibt euch ein, schreiben sich ein | eingeschrieben
+= Ich habe mich an der Universität in Bonn eingeschrieben. | আমি বনের বিশ্ববিদ্যালয়ে ভর্তি হয়েছি। | I have enrolled at the university in Bonn.
+v wiederholen | ভীডারহোলেন | আবার করা, পুনরাবৃত্তি করা | to repeat, to revise | wiederhole, wiederholst, wiederholt, wiederholen, wiederholt, wiederholen | wiederholt
+= Vor der Prüfung wiederhole ich jeden Tag die Grammatik. | পরীক্ষার আগে আমি প্রতিদিন ব্যাকরণ আবার পড়ি। | Before the exam I revise the grammar every day.
+v sich konzentrieren | জিশ কোন্ৎসেন্ট্রীরেন | মনোযোগ দেওয়া | to concentrate | konzentriere mich, konzentrierst dich, konzentriert sich, konzentrieren uns, konzentriert euch, konzentrieren sich | konzentriert
+= Bei Lärm kann ich mich nicht konzentrieren. | শব্দ হলে আমি মনোযোগ দিতে পারি না। | I can't concentrate when it's noisy.
+v üben | ঊবেন | অনুশীলন করা | to practise | übe, übst, übt, üben, übt, üben | geübt
+= Ich übe das Sprechen jeden Tag mit einer App. | আমি প্রতিদিন একটা অ্যাপে কথা বলা অনুশীলন করি। | I practise speaking every day with an app.
+v nachschlagen | নাখশ্লাগেন | (অভিধানে) খুঁজে দেখা | to look up | schlage nach, schlägst nach, schlägt nach, schlagen nach, schlagt nach, schlagen nach | nachgeschlagen
+= Neue Wörter schlage ich sofort im Wörterbuch nach. | নতুন শব্দ আমি সাথে সাথে অভিধানে খুঁজে দেখি। | I look up new words in the dictionary right away.
+v sich merken | জিশ মের্কেন | মনে রাখা | to remember, to memorise | merke mir, merkst dir, merkt sich, merken uns, merkt euch, merken sich | gemerkt
+= Mit Bildern kann ich mir neue Wörter besser merken. | ছবি দিয়ে আমি নতুন শব্দ ভালো মনে রাখতে পারি। | I can remember new words better with pictures.
+v durchfallen | ডুর্শফালেন | (পরীক্ষায়) ফেল করা | to fail (an exam) | falle durch, fällst durch, fällt durch, fallen durch, fallt durch, fallen durch | durchgefallen fiel durch
+= Beim ersten Mal bin ich durch die Prüfung gefallen. | প্রথমবার আমি পরীক্ষায় ফেল করেছিলাম। | The first time I failed the exam.
+v sich vorbereiten auf | জিশ ফোরবেরাইটেন আউফ | (কিছুর জন্য) প্রস্তুতি নেওয়া | to prepare for | bereite mich vor, bereitest dich vor, bereitet sich vor, bereiten uns vor, bereitet euch vor, bereiten sich vor | vorbereitet
+= Ich bereite mich mit alten Prüfungen auf die Prüfung vor. | আমি পুরোনো পরীক্ষার প্রশ্ন দিয়ে পরীক্ষার প্রস্তুতি নিচ্ছি। | I am preparing for the exam with old exam papers.
+v teilnehmen | টাইলনেমেন | অংশ নেওয়া | to take part | nehme teil, nimmst teil, nimmt teil, nehmen teil, nehmt teil, nehmen teil | teilgenommen
+= Am Kurs nehmen Menschen aus zwölf Ländern teil. | কোর্সে বারোটা দেশের মানুষ অংশ নিচ্ছে। | People from twelve countries are taking part in the course.
+v verstehen | ফেয়ারশটেয়েন | বোঝা | to understand | verstehe, verstehst, versteht, verstehen, versteht, verstehen | verstanden verstand
+= Ich verstehe fast alles, wenn langsam gesprochen wird. | আস্তে বললে আমি প্রায় সব বুঝি। | I understand almost everything when people speak slowly.
+a fließend | ফ্লীসেন্ট | সাবলীল | fluent
+= Meine Kollegin spricht fließend Englisch und Deutsch. | আমার সহকর্মী সাবলীল ইংরেজি আর জার্মান বলেন। | My colleague speaks fluent English and German.
+a regelmäßig | রেগেলমেসিশ | নিয়মিত | regular(ly)
+= Wer regelmäßig lernt, vergisst weniger. | যে নিয়মিত শেখে, সে কম ভোলে। | People who study regularly forget less.
+
+#L vocab
+T শব্দ: পড়াশোনার আরও শব্দ | Words: more study words
+n die Grammatik | ডি গ্রামাটিক | ব্যাকরণ | grammar | f | -
+= Die deutsche Grammatik ist nicht leicht. | জার্মান ব্যাকরণ সহজ নয়। | German grammar isn't easy.
+n das Wörterbuch | ডাস ভ্যোর্টারবুখ | অভিধান | dictionary | n | die Wörterbücher
+= Ich habe ein Wörterbuch auf dem Handy. | আমার মোবাইলে একটা অভিধান আছে। | I have a dictionary on my phone.
+n der Anfänger | ডের আনফেঙার | নতুন শিক্ষার্থী | beginner | m | die Anfänger
+= Der Kurs ist nur für Anfänger. | কোর্সটা শুধু নতুনদের জন্য। | The course is only for beginners.
+n das Zertifikat | ডাস ৎসের্টিফিকাট | সনদপত্র (কোর্স শেষের) | certificate | n | die Zertifikate
+= Nach dem Kurs bekommen alle Teilnehmer ein Zertifikat. | কোর্স শেষে সব অংশগ্রহণকারী একটা সনদপত্র পায়। | After the course all participants get a certificate.
+n die Note | ডি নোটে | নম্বর, গ্রেড | grade, mark | f | die Noten
+= In Deutsch habe ich eine gute Note bekommen. | জার্মানে আমি ভালো নম্বর পেয়েছি। | I got a good grade in German.
+n der Lehrer | ডের লেরার | শিক্ষক | teacher | m | die Lehrer
+= Unser Lehrer erklärt die Grammatik sehr gut. | আমাদের শিক্ষক ব্যাকরণ খুব ভালো বুঝিয়ে বলেন। | Our teacher explains the grammar very well.
+n die Mathematik | ডি মাটেমাটীক | গণিত | mathematics | f | -
+= In Mathematik war ich in der Schule sehr gut. | স্কুলে গণিতে আমি খুব ভালো ছিলাম। | I was very good at maths at school.
+a praktisch | প্রাক্টিশ | ব্যবহারিক, কাজের | practical
+= Die Ausbildung ist sehr praktisch. | প্রশিক্ষণটা খুব হাতে-কলমে। | The training is very practical.
+
+#L phrases
+T বাক্যাংশ: কোর্স আর পড়াশোনা | Phrases: courses and studying
+p Ich möchte mich für den Kurs anmelden. | ইশ ম্যোশটে মিশ ফ্যুর ডেন কুর্স আনমেল্ডেন | আমি কোর্সটায় নাম লেখাতে চাই। | I would like to sign up for the course.
+= Ich möchte mich für den Kurs am Abend anmelden. | আমি সন্ধ্যার কোর্সটায় নাম লেখাতে চাই। | I would like to sign up for the evening course.
+p Wann beginnt der nächste Kurs? | ভান বেগিন্ট ডের নেখস্টে কুর্স | পরের কোর্স কবে শুরু হবে? | When does the next course start?
+= Wann beginnt der nächste Kurs für Anfänger? | নতুনদের পরের কোর্স কবে শুরু হবে? | When does the next course for beginners start?
+p Gibt es einen Einstufungstest? | গিপ্ট এস আইনেন আইনশটুফুংসটেস্ট | স্তর নির্ধারণী পরীক্ষা আছে কি? | Is there a placement test?
+= Gibt es einen Einstufungstest, bevor der Kurs beginnt? | কোর্স শুরুর আগে কি স্তর নির্ধারণী পরীক্ষা আছে? | Is there a placement test before the course starts?
+p Wie viele Teilnehmer sind in einer Gruppe? | ভী ফীলে টাইলনেমার জিন্ড ইন আইনার গ্রুপে | একটা দলে কতজন অংশগ্রহণকারী থাকে? | How many participants are there in a group?
+= Wie viele Teilnehmer sind in einer Gruppe, zehn oder zwölf? | একটা দলে কতজন থাকে, দশ না বারো? | How many participants are there in a group, ten or twelve?
+p Kann man das Kursgeld in Raten zahlen? | কান মান ডাস কুর্সগেল্ট ইন রাটেন ৎসালেন | কোর্সের টাকা কি কিস্তিতে দেওয়া যায়? | Can you pay the course fee in instalments?
+= Kann man das Kursgeld in Raten zahlen, zum Beispiel monatlich? | কোর্সের টাকা কি কিস্তিতে দেওয়া যায়, যেমন মাসে মাসে? | Can you pay the course fee in instalments, for example monthly?
+p Ich habe die Prüfung bestanden! | ইশ হাবে ডী প্র্যুফুং বেশটান্ডেন | আমি পরীক্ষায় পাস করেছি! | I passed the exam!
+= Endlich! Ich habe die Prüfung mit gut bestanden! | অবশেষে! আমি ভালো নম্বর নিয়ে পরীক্ষায় পাস করেছি! | Finally! I passed the exam with a good grade!
+p Wie lernst du am besten? | ভী লেয়ার্নস্ট ডু আম বেস্টেন | তুমি কীভাবে সবচেয়ে ভালো শেখো? | How do you learn best?
+= Wie lernst du am besten neue Wörter? | তুমি কীভাবে নতুন শব্দ সবচেয়ে ভালো শেখো? | How do you learn new words best?
+p Ich lerne Deutsch, um in Deutschland zu arbeiten. | ইশ লেয়ার্নে ডয়চ, উম ইন ডয়চলান্ট ৎসু আর্বাইটেন | আমি জার্মানিতে কাজ করার জন্য জার্মান শিখছি। | I am learning German in order to work in Germany.
+= Ich lerne Deutsch, um in Deutschland als Krankenpfleger zu arbeiten. | আমি জার্মানিতে নার্স হিসেবে কাজ করার জন্য জার্মান শিখছি। | I am learning German in order to work in Germany as a nurse.
+p Übung macht den Meister. | ঊবুং মাখট ডেন মাইস্টার | অনুশীলনেই দক্ষতা আসে। | Practice makes perfect.
+= Du sprichst schon viel besser. Übung macht den Meister! | তুমি এখনই অনেক ভালো বলছ। অনুশীলনেই দক্ষতা আসে! | You already speak much better. Practice makes perfect!
+p Könnten Sie das bitte langsamer sagen? | ক্যোন্টেন জি ডাস বিটে লাংজামার জাগেন | দয়া করে একটু আস্তে বলবেন? | Could you please say that more slowly?
+= Entschuldigung, könnten Sie das bitte langsamer sagen? | দুঃখিত, দয়া করে একটু আস্তে বলবেন? | Sorry, could you please say that more slowly?
+
+#L sentences
+T বাক্য: উদ্দেশ্য — কেন শিখছি | Sentences: purpose — why I am learning
+s Ich mache eine Ausbildung, um später einen sicheren Job zu haben. | ইশ মাখে আইনে আউসবিল্ডুং, উম শপেটার আইনেন জিশেরেন জব ৎসু হাবেন | পরে একটা নিরাপদ চাকরি পাওয়ার জন্য আমি প্রশিক্ষণ নিচ্ছি। | I am doing vocational training in order to have a secure job later.
+= Ich mache eine Ausbildung als Elektriker, um später einen sicheren Job zu haben. | পরে একটা নিরাপদ চাকরি পাওয়ার জন্য আমি ইলেকট্রিশিয়ানের প্রশিক্ষণ নিচ্ছি। | I am training as an electrician in order to have a secure job later.
+s Ich spreche langsam, damit mich alle verstehen. | ইশ শপ্রেখে লাংজাম, ডামিট মিশ আলে ফেয়ারশটেয়েন | আমি আস্তে বলি, যাতে সবাই আমাকে বোঝে। | I speak slowly so that everyone understands me.
+= Im Kurs spreche ich langsam, damit mich alle gut verstehen. | কোর্সে আমি আস্তে বলি, যাতে সবাই আমাকে ভালো বোঝে। | In the course I speak slowly so that everyone understands me well.
+s Meine Eltern haben viel gespart, damit ich an der Uni studieren kann. | মাইনে এল্টার্ন হাবেন ফীল গেশপার্ট, ডামিট ইশ আন ডের উনি শটুডীরেন কান | আমি যাতে বিশ্ববিদ্যালয়ে পড়তে পারি, সেজন্য মা-বাবা অনেক টাকা জমিয়েছেন। | My parents saved a lot so that I can study at university.
+= Meine Eltern haben lange gespart, damit ich in Deutschland studieren kann. | আমি যাতে জার্মানিতে পড়তে পারি, সেজন্য মা-বাবা অনেক দিন ধরে টাকা জমিয়েছেন। | My parents saved for a long time so that I can study in Germany.
+s Ich höre deutsche Podcasts, um mein Hörverstehen zu verbessern. | ইশ হ্যোরে ডয়চে পডকাস্টস, উম মাইন হ্যোরফেয়ারশটেয়েন ৎসু ফেয়ারবেসার্ন | শোনার দক্ষতা বাড়াতে আমি জার্মান পডকাস্ট শুনি। | I listen to German podcasts in order to improve my listening.
+= Im Bus höre ich deutsche Podcasts, um mein Hörverstehen zu verbessern. | বাসে আমি শোনার দক্ষতা বাড়াতে জার্মান পডকাস্ট শুনি। | On the bus I listen to German podcasts in order to improve my listening.
+s Ohne zu lernen, kann man die Prüfung nicht bestehen. | ওনে ৎসু লেয়ার্নেন, কান মান ডী প্র্যুফুং নিশট বেশটেয়েন | না পড়ে পরীক্ষায় পাস করা যায় না। | You can't pass the exam without studying.
+= Ohne regelmäßig zu lernen, kann man die Prüfung nicht bestehen. | নিয়মিত না পড়ে পরীক্ষায় পাস করা যায় না। | You can't pass the exam without studying regularly.
+s Statt fernzusehen, lese ich jeden Abend zehn Seiten. | শটাট ফের্নৎসুজেয়েন, লেজে ইশ ইয়েডেন আবেন্ট ৎসেন জাইটেন | টিভি দেখার বদলে আমি প্রতি সন্ধ্যায় দশ পাতা পড়ি। | Instead of watching TV, I read ten pages every evening.
+= Statt fernzusehen, lese ich jeden Abend zehn Seiten auf Deutsch. | টিভি দেখার বদলে আমি প্রতি সন্ধ্যায় জার্মানে দশ পাতা পড়ি। | Instead of watching TV, I read ten pages in German every evening.
+s Die Ausbildung dauert drei Jahre. | ডী আউসবিল্ডুং ডাউয়ার্ট ড্রাই ইয়ারে | প্রশিক্ষণ তিন বছর চলে। | The training lasts three years.
+= Die Ausbildung zur Pflegefachkraft dauert drei Jahre. | নার্সিং প্রশিক্ষণ তিন বছর চলে। | The training as a nurse lasts three years.
+s Während der Ausbildung bekommt man ein Gehalt. | ভেরেন্ট ডের আউসবিল্ডুং বেকম্ট মান আইন গেহাল্ট | প্রশিক্ষণের সময় বেতন পাওয়া যায়। | During the training you get paid.
+= Während der Ausbildung bekommt man jeden Monat ein kleines Gehalt. | প্রশিক্ষণের সময় প্রতি মাসে কিছু বেতন পাওয়া যায়। | During the training you get a small salary every month.
+
+#L grammar
+T ব্যাকরণ: উদ্দেশ্য — um … zu আর damit | Grammar: purpose — um … zu and damit
+EB ১) উদ্দেশ্য বোঝাতে (কী জন্য? Wozu?) দুটো উপায়: um … zu + Infinitiv, আর damit + পার্শ্ববাক্য।
+EB ২) um … zu: যখন দুই অংশের কর্তা একই। Ich lerne Deutsch. Ich will in Deutschland arbeiten. → Ich lerne Deutsch, um in Deutschland zu arbeiten। zu + Infinitiv একদম শেষে; আলাদা হওয়া ক্রিয়ায় zu মাঝখানে: um früh aufzustehen।
+EB ৩) damit: যখন কর্তা আলাদা: Ich spreche langsam, damit mich alle verstehen। (আমি বলি, কিন্তু বোঝে অন্যরা।) damit-বাক্যে ক্রিয়া শেষে। কর্তা একই হলেও damit চলে, কিন্তু um … zu বেশি স্বাভাবিক।
+EB ৪) সতর্কতা: um … zu বাক্যে মোডাল ক্রিয়া (wollen, möchten) বসে না: Ich lerne, um die Prüfung zu bestehen (ঠিক) — 'um … bestehen zu wollen' ভুল।
+EB ৫) একই ধাঁচে: ohne … zu (… না করে): Er ging, ohne Tschüss zu sagen। statt … zu (… না করে বরং): Statt zu warten, rief ich an।
+EE 1) To express purpose (what for? Wozu?) there are two ways: um … zu + infinitive, and damit + a subordinate clause.
+EE 2) um … zu: when both parts have the same subject. Ich lerne Deutsch. Ich will in Deutschland arbeiten. → Ich lerne Deutsch, um in Deutschland zu arbeiten. zu + infinitive goes at the very end; with separable verbs zu goes in the middle: um früh aufzustehen.
+EE 3) damit: when the subjects are different: Ich spreche langsam, damit mich alle verstehen. (I speak, but the others understand.) In the damit clause the verb goes to the end. damit also works with the same subject, but um … zu is more natural.
+EE 4) Careful: no modal verb (wollen, möchten) in an um … zu clause: Ich lerne, um die Prüfung zu bestehen (correct) — 'um … bestehen zu wollen' is wrong.
+EE 5) Same pattern: ohne … zu (without doing): Er ging, ohne Tschüss zu sagen. statt … zu (instead of doing): Statt zu warten, rief ich an.
+TB  ; একই কর্তা / same subject ; ভিন্ন কর্তা / different subject
+TB উদ্দেশ্য / purpose ; …, um Deutsch zu lernen. ; …, damit mein Sohn Deutsch lernt.
+TB শব্দক্রম / word order ; zu + Infinitiv শেষে ; ক্রিয়া শেষে
+p um … zu + Infinitiv | উম … ৎসু + ইনফিনিটিফ | একই কর্তা: um, আর শেষে zu + মূল ক্রিয়া | same subject: um, with zu + infinitive at the end
+= Ich stehe früh auf, um vor der Arbeit zu lernen. | কাজের আগে পড়ার জন্য আমি সকালে উঠি। | I get up early in order to study before work.
+p damit + Verb am Ende | ডামিট + ভের্প আম এন্ডে | ভিন্ন কর্তা: damit, ক্রিয়া শেষে | different subject: damit, verb at the end
+= Ich erkläre es noch einmal, damit du es verstehst. | তুমি যাতে বোঝো, সেজন্য আমি আবার বুঝিয়ে বলছি। | I'll explain it again so that you understand it.
+p um früh aufzustehen | উম ফ্র্যু আউফৎসুশটেয়েন | আলাদা হওয়া ক্রিয়া: zu মাঝখানে | separable verb: zu in the middle
+= Ich gehe früh ins Bett, um morgen früh aufzustehen. | কাল সকালে উঠতে আমি তাড়াতাড়ি শুতে যাই। | I go to bed early in order to get up early tomorrow.
+p ohne … zu | ওনে … ৎসু | কিছু না করে | without doing
+= Er hat das Formular unterschrieben, ohne es zu lesen. | তিনি না পড়েই ফর্মে সই করেছেন। | He signed the form without reading it.
+p statt … zu | শটাট … ৎসু | কিছু না করে বরং | instead of doing
+= Statt den Bus zu nehmen, fahre ich mit dem Fahrrad. | বাসে না গিয়ে বরং আমি সাইকেলে যাই। | Instead of taking the bus, I cycle.
+p Wozu? | ভোৎসু | কী জন্য? কোন উদ্দেশ্যে? | What for?
+= Wozu brauchst du das Zertifikat? – Um mich zu bewerben. | সনদটা তোমার কী জন্য লাগবে? – আবেদন করার জন্য। | What do you need the certificate for? – To apply for jobs.
+X gap grammar | সঠিক শব্দ লিখুন: um না damit? | Write the right word: um or damit? | কর্তা একই (ich … ich), আর শেষে zu + Infinitiv — তাই um। | Same subject (ich … ich) and zu + infinitive at the end — so um. | Ich spare Geld, ___ ein Auto zu kaufen. | um
+X gap grammar | সঠিক শব্দ লিখুন: um না damit? | Write the right word: um or damit? | কর্তা আলাদা (ich … meine Kinder) — তাই damit। | Different subjects (ich … meine Kinder) — so damit. | Ich arbeite viel, ___ meine Kinder studieren können. | damit
+X mcq grammar | সঠিক বাক্যটি বেছে নিন। | Choose the correct sentence. | আলাদা হওয়া ক্রিয়ায় zu মাঝখানে: anzurufen। | With a separable verb zu goes in the middle: anzurufen. |  | Ich gehe nach Hause, um meine Mutter zu anrufen. ;; Ich gehe nach Hause, um meine Mutter anzurufen. ;; Ich gehe nach Hause, um anzurufen meine Mutter. | 1
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | um … zu + Infinitiv (bestehen) একদম শেষে। | um … zu + infinitive (bestehen) at the very end. | Ich lerne viel, um die Prüfung zu bestehen.
+
+#L reading
+T পড়া: Ausbildung নাকি Studium? | Reading: vocational training or university?
+RT Ausbildung oder Studium? Zwei Wege zum Beruf
+RT In Deutschland gibt es zwei wichtige Wege zu einem Beruf: die Ausbildung und das Studium. Eine Ausbildung dauert meistens zwei bis dreieinhalb Jahre. Die Azubis arbeiten in einem Betrieb und gehen ein oder zwei Tage pro Woche in die Berufsschule. Der große Vorteil: Man verdient schon während der Ausbildung Geld. Viele Firmen übernehmen ihre Azubis nach der Prüfung. Für ein Studium an einer Universität braucht man normalerweise das Abitur oder einen gleichwertigen Abschluss. An staatlichen Universitäten zahlt man fast keine Studiengebühren, aber man muss Miete und Essen selbst finanzieren. Viele Studenten arbeiten deshalb neben dem Studium. Für Menschen aus dem Ausland ist die Ausbildung oft eine gute Chance, weil Fachkräfte zum Beispiel in der Pflege, im Handwerk und in der Gastronomie dringend gesucht werden. Wichtig ist aber: Um eine Ausbildung zu beginnen, braucht man meistens Deutschkenntnisse auf Niveau B1 oder B2.
+RB Ausbildung নাকি Studium? পেশায় যাওয়ার দুটো পথ
+RB জার্মানিতে পেশায় যাওয়ার দুটো গুরুত্বপূর্ণ পথ আছে: Ausbildung (হাতে-কলমে প্রশিক্ষণ) আর Studium (বিশ্ববিদ্যালয়ে পড়া)। Ausbildung সাধারণত দুই থেকে সাড়ে তিন বছর চলে। প্রশিক্ষণার্থীরা একটা প্রতিষ্ঠানে কাজ করে আর সপ্তাহে এক বা দুই দিন বৃত্তিমূলক স্কুলে যায়। বড় সুবিধা: প্রশিক্ষণের সময়ই টাকা আয় করা যায়। অনেক কোম্পানি পরীক্ষার পরে তাদের প্রশিক্ষণার্থীদের চাকরিতে রেখে দেয়। বিশ্ববিদ্যালয়ে পড়তে সাধারণত Abitur (উচ্চ মাধ্যমিকের সমমানের সনদ) বা সমমানের ডিগ্রি লাগে। সরকারি বিশ্ববিদ্যালয়ে প্রায় কোনো টিউশন ফি নেই, কিন্তু ভাড়া আর খাবারের খরচ নিজেকে চালাতে হয়। তাই অনেক ছাত্রছাত্রী পড়ার পাশাপাশি কাজ করে। বিদেশ থেকে আসা মানুষদের জন্য Ausbildung প্রায়ই ভালো সুযোগ, কারণ যেমন সেবা খাত, কারিগরি কাজ আর রেস্তোরাঁ খাতে জরুরিভাবে দক্ষ কর্মী খোঁজা হচ্ছে। তবে জরুরি কথা: Ausbildung শুরু করতে সাধারণত B1 বা B2 স্তরের জার্মান লাগে।
+RE Vocational training or university? Two paths to a profession
+RE In Germany there are two important paths to a profession: vocational training (Ausbildung) and university studies (Studium). Vocational training usually lasts two to three and a half years. Trainees work in a company and go to vocational school one or two days a week. The big advantage: you already earn money during the training. Many companies keep their trainees on after the exam. For university studies you normally need the Abitur or an equivalent qualification. At state universities you pay almost no tuition fees, but you have to pay for rent and food yourself. That is why many students work alongside their studies. For people from abroad, vocational training is often a good chance, because skilled workers are urgently needed, for example in care, the trades and the restaurant sector. But it is important: to start vocational training you usually need German at level B1 or B2.
+n das Handwerk | ডাস হান্টভের্ক | কারিগরি পেশা | trade, craft | n | -
+= Im Handwerk gibt es viele freie Stellen. | কারিগরি পেশায় অনেক খালি পদ আছে। | There are many vacancies in the trades.
+v finanzieren | ফিনান্ৎসীরেন | অর্থ জোগান দেওয়া | to finance | finanziere, finanzierst, finanziert, finanzieren, finanziert, finanzieren | finanziert
+= Ich finanziere mein Studium mit einem Job am Wochenende. | সপ্তাহান্তের একটা কাজ দিয়ে আমি পড়ার খরচ চালাই। | I finance my studies with a job at the weekend.
+a staatlich | শটাটলিশ | সরকারি, রাষ্ট্রীয় | state, public
+= An staatlichen Schulen ist der Unterricht kostenlos. | সরকারি স্কুলে পড়াশোনা বিনামূল্যে। | Lessons are free at state schools.
+d normalerweise | নরমালারভাইজে | সাধারণত | normally, usually
+= Normalerweise lerne ich am Abend, aber heute bin ich zu müde. | সাধারণত আমি সন্ধ্যায় পড়ি, কিন্তু আজ খুব ক্লান্ত। | Normally I study in the evening, but today I'm too tired.
+X tf reading | Ausbildung-এর সময় কোনো টাকা পাওয়া যায় না। | You don't get any money during vocational training. | Man verdient schon während der Ausbildung Geld — টাকা পাওয়া যায়। | You already earn money during the training. | false
+X mcq reading | সরকারি বিশ্ববিদ্যালয়ে কী নিজেকে দিতে হয়? | What do you have to pay yourself at a state university? | Miete und Essen selbst finanzieren। | You pay rent and food yourself. |  | hohe Studiengebühren ;; Miete und Essen ;; nichts | 1
+X mcq reading | Ausbildung শুরু করতে সাধারণত কী লাগে? | What do you usually need to start vocational training? | Deutschkenntnisse auf Niveau B1 oder B2। | German at level B1 or B2. |  | das Abitur ;; Deutsch auf B1 oder B2 ;; ein Stipendium | 1
+
+#L listening
+T শোনা: ভাষা স্কুলে ফোন | Listening: calling a language school
+SL A | Sprachschule Lingua, guten Tag. Was kann ich für Sie tun? | লিঙ্গুয়া ভাষা স্কুল, শুভ দিন। আপনার জন্য কী করতে পারি? | Lingua language school, hello. What can I do for you?
+SL B | Guten Tag. Ich interessiere mich für einen B1-Kurs. Ich arbeite tagsüber, deshalb suche ich einen Abendkurs. | শুভ দিন। আমি একটা B1 কোর্সে আগ্রহী। আমি দিনে কাজ করি, তাই সন্ধ্যার কোর্স খুঁজছি। | Hello. I'm interested in a B1 course. I work during the day, so I'm looking for an evening course.
+SL A | Da haben wir einen Kurs am Montag und Mittwoch von 18 bis 21 Uhr. Er beginnt am 4. März und dauert drei Monate. | সেক্ষেত্রে আমাদের সোম আর বুধবার ১৮টা থেকে ২১টা পর্যন্ত একটা কোর্স আছে। এটা ৪ মার্চ শুরু হয়ে তিন মাস চলবে। | We have a course on Monday and Wednesday from 18:00 to 21:00. It starts on 4 March and lasts three months.
+SL B | Was kostet der Kurs? | কোর্সটার খরচ কত? | What does the course cost?
+SL A | 480 Euro, das Buch kostet extra 30 Euro. Sie können auch in drei Raten zahlen. | ৪৮০ ইউরো, বইয়ের জন্য আলাদা ৩০ ইউরো। আপনি তিন কিস্তিতেও দিতে পারেন। | 480 euros; the book costs an extra 30 euros. You can also pay in three instalments.
+SL B | Gut. Muss ich vorher einen Test machen? | ঠিক আছে। আগে কি একটা পরীক্ষা দিতে হবে? | Good. Do I have to take a test beforehand?
+SL A | Ja, damit wir wissen, ob B1 das richtige Niveau für Sie ist, machen Sie bitte online einen kurzen Einstufungstest. | হ্যাঁ, B1 আপনার জন্য সঠিক স্তর কিনা জানার জন্য দয়া করে অনলাইনে একটা ছোট স্তর নির্ধারণী পরীক্ষা দিন। | Yes, so that we know whether B1 is the right level for you, please take a short placement test online.
+n der Abendkurs | ডের আবেন্টকুর্স | সন্ধ্যার কোর্স | evening course | m | die Abendkurse
+= Weil ich tagsüber arbeite, besuche ich einen Abendkurs. | দিনে কাজ করি বলে আমি সন্ধ্যার কোর্স করি। | Because I work during the day, I attend an evening course.
+n die Rate | ডি রাটে | কিস্তি | instalment | f | die Raten
+= Ich bezahle das Handy in zwölf Raten. | আমি মোবাইলটার দাম বারো কিস্তিতে দিচ্ছি। | I'm paying for the phone in twelve instalments.
+d tagsüber | টাগসঊবার | দিনের বেলায় | during the day
+= Tagsüber arbeite ich, abends lerne ich Deutsch. | দিনে আমি কাজ করি, সন্ধ্যায় জার্মান শিখি। | During the day I work; in the evening I learn German.
+X listen_mcq listening | শুনুন: সন্ধ্যার কোর্স কোন দিনগুলোতে? | Listen: on which days is the evening course? | am Montag und Mittwoch। | Monday and Wednesday. | Da haben wir einen Kurs am Montag und Mittwoch von 18 bis 21 Uhr. Er beginnt am 4. März und dauert drei Monate. | Montag und Mittwoch ;; Dienstag und Donnerstag ;; nur Samstag | 0
+X listen_mcq listening | শুনুন: কোর্সের খরচ কত (বই ছাড়া)? | Listen: how much is the course (without the book)? | 480 Euro। | 480 euros. | 480 Euro, das Buch kostet extra 30 Euro. Sie können auch in drei Raten zahlen. | 30 Euro ;; 480 Euro ;; 510 Euro | 1
+X listen_mcq listening | শুনুন: পরীক্ষাটা কেন দিতে হবে? | Listen: why does she have to take a test? | damit wir wissen, ob B1 das richtige Niveau ist। | to check whether B1 is the right level. | Ja, damit wir wissen, ob B1 das richtige Niveau für Sie ist, machen Sie bitte online einen kurzen Einstufungstest. | um einen Rabatt zu bekommen ;; um das richtige Niveau zu finden ;; um ein Zertifikat zu bekommen | 1
+
+#L writing
+T লেখা: কোর্সের তথ্য জানতে ইমেইল | Writing: an email asking about a course
+K আপনি একটা ভাষা স্কুলের বিজ্ঞাপন দেখেছেন। স্কুলকে ইমেইল লিখুন (৭০–৯০ শব্দ): আপনি কে আর কেন জার্মান শিখছেন (um … zu), কোন স্তরের কোর্স চান আর কখন সময় পান, আর অন্তত দুটো প্রশ্ন (খরচ, শুরুর তারিখ, পরীক্ষা …)। | You have seen an advert for a language school. Write an email to the school (70–90 words): who you are and why you are learning German (um … zu), which level you want and when you are free, and at least two questions (cost, start date, exam …).
+M 70
+CK sehr geehrte; guten tag | সম্মানসূচক সম্বোধন | Formal greeting
+CK um; damit | um … zu বা damit দিয়ে উদ্দেশ্য লিখেছেন | You gave a purpose with um … zu or damit
+CK kurs; niveau; b1; b2; a2 | কোন কোর্স চান লিখেছেন | You said which course you want
+CK abends; vormittags; wochenende; montag; dienstag; mittwoch; donnerstag; freitag; samstag; zeit | কখন সময় পান লিখেছেন | You said when you are free
+CK ? | প্রশ্ন করেছেন | You asked questions
+CK freundlichen grüßen | ভদ্র সমাপ্তি | Polite closing
+MO Sehr geehrte Damen und Herren, ich heiße Nusrat Jahan und komme aus Bangladesch. Ich lerne Deutsch, um eine Ausbildung als Pflegefachkraft zu machen. Im Moment habe ich das Niveau A2 und möchte jetzt einen B1-Kurs besuchen. Weil ich vormittags arbeite, suche ich einen Kurs am Nachmittag oder Abend. Wann beginnt der nächste Kurs, und wie viel kostet er? Kann man die Prüfung auch bei Ihnen machen? Über eine Antwort würde ich mich sehr freuen. Mit freundlichen Grüßen, Nusrat Jahan | সম্মানিত মহোদয়/মহোদয়া, আমার নাম নুসরাত জাহান, আমি বাংলাদেশ থেকে এসেছি। নার্সিং প্রশিক্ষণ নেওয়ার জন্য আমি জার্মান শিখছি। এখন আমার স্তর A2, আর এখন আমি একটা B1 কোর্স করতে চাই। সকালে কাজ করি বলে আমি বিকেল বা সন্ধ্যার কোর্স খুঁজছি। পরের কোর্স কবে শুরু হবে, আর খরচ কত? আপনাদের ওখানে কি পরীক্ষাও দেওয়া যায়? উত্তর পেলে খুব খুশি হব। শুভেচ্ছাসহ, নুসরাত জাহান | Dear Sir or Madam, my name is Nusrat Jahan and I come from Bangladesh. I am learning German in order to do vocational training as a nurse. At the moment I am at level A2 and would now like to attend a B1 course. Because I work in the mornings, I am looking for an afternoon or evening course. When does the next course start, and how much does it cost? Can you also take the exam with you? I would be very pleased to receive an answer. Kind regards, Nusrat Jahan
+s Über eine Antwort würde ich mich sehr freuen. | ঊবার আইনে আন্টভোর্ট ভ্যুর্ডে ইশ মিশ জের ফ্রয়েন | উত্তর পেলে খুব খুশি হব। | I would be very pleased to receive an answer.
+= Über eine schnelle Antwort würde ich mich sehr freuen. | দ্রুত উত্তর পেলে খুব খুশি হব। | I would be very pleased to receive a quick answer.
+s Ich lerne Deutsch, um eine Ausbildung zu machen. | ইশ লেয়ার্নে ডয়চ, উম আইনে আউসবিল্ডুং ৎসু মাখেন | প্রশিক্ষণ নেওয়ার জন্য আমি জার্মান শিখছি। | I am learning German in order to do vocational training.
+= Ich lerne Deutsch, um in Bonn eine Ausbildung zu machen. | বনে প্রশিক্ষণ নেওয়ার জন্য আমি জার্মান শিখছি। | I am learning German in order to do vocational training in Bonn.
+
+#L speaking
+T বলা: আমার শেখার কৌশল | Speaking: my learning strategies
+K মাইক চেপে বলুন আপনি কীভাবে জার্মান শেখেন: অন্তত তিনটা কৌশল, প্রতিটার উদ্দেশ্য (um … zu / damit), কী কঠিন লাগে, আর একজন নতুন শিক্ষার্থীকে একটা পরামর্শ। | Hold the mic and explain how you learn German: at least three strategies, the purpose of each (um … zu / damit), what you find difficult, and one tip for a new learner.
+CK um; damit | উদ্দেশ্য বলেছেন (um … zu / damit) | You gave a purpose (um … zu / damit)
+CK app; podcast; buch; film; serie; wörter; kurs | কোনো কৌশলের কথা বলেছেন | You named a strategy
+CK schwer; schwierig; problem | কী কঠিন লাগে বলেছেন | You said what is difficult
+CK du solltest; tipp; mein tipp; wichtig | পরামর্শ দিয়েছেন | You gave a tip
+MO Ich lerne jeden Tag zwanzig Minuten mit einer App, um neue Wörter zu üben. Im Bus höre ich deutsche Podcasts, damit mein Hörverstehen besser wird. Am Wochenende sehe ich Serien mit deutschen Untertiteln. Schwierig finde ich die Artikel – der, die, das. Mein Tipp für neue Lerner: Du solltest jeden Tag ein bisschen lernen, statt einmal pro Woche fünf Stunden. | আমি প্রতিদিন বিশ মিনিট একটা অ্যাপে শিখি, নতুন শব্দ অনুশীলনের জন্য। বাসে আমি জার্মান পডকাস্ট শুনি, যাতে আমার শোনার দক্ষতা ভালো হয়। সপ্তাহান্তে আমি জার্মান সাবটাইটেলসহ সিরিজ দেখি। আমার কাছে আর্টিকেল – der, die, das – কঠিন লাগে। নতুন শিক্ষার্থীদের জন্য আমার পরামর্শ: সপ্তাহে একবার পাঁচ ঘণ্টার বদলে প্রতিদিন একটু করে শেখা উচিত। | I study for twenty minutes every day with an app in order to practise new words. On the bus I listen to German podcasts so that my listening gets better. At the weekend I watch series with German subtitles. I find the articles difficult – der, die, das. My tip for new learners: you should learn a little every day instead of five hours once a week.
+s Ich lerne jeden Tag zwanzig Minuten mit einer App. | ইশ লেয়ার্নে ইয়েডেন টাগ ৎসভান্ৎসিশ মিনুটেন মিট আইনার এপ | আমি প্রতিদিন বিশ মিনিট একটা অ্যাপে শিখি। | I study for twenty minutes every day with an app.
+= Ich lerne jeden Tag zwanzig Minuten mit einer App, um neue Wörter zu üben. | নতুন শব্দ অনুশীলনের জন্য আমি প্রতিদিন বিশ মিনিট একটা অ্যাপে শিখি। | I study for twenty minutes every day with an app in order to practise new words.
+s Mein Tipp: lieber jeden Tag ein bisschen lernen. | মাইন টিপ: লীবার ইয়েডেন টাগ আইন বিসশেন লেয়ার্নেন | আমার পরামর্শ: বরং প্রতিদিন একটু করে শেখো। | My tip: better to learn a little every day.
+= Mein Tipp: lieber jeden Tag ein bisschen lernen als einmal pro Woche sehr lange. | আমার পরামর্শ: সপ্তাহে একবার অনেকক্ষণ না পড়ে বরং প্রতিদিন একটু করে শেখো। | My tip: better to learn a little every day than for a very long time once a week.
+
+#TEST
+X mcq vocab | 'der Azubi' কে? | Who is 'der Azubi'? | Azubi = প্রশিক্ষণার্থী (Auszubildender)। | Azubi = trainee (Auszubildender). |  | প্রশিক্ষণার্থী / trainee ;; শিক্ষক / teacher ;; বস / boss | 0
+X mcq vocab | 'sich merken' মানে কী? | What does 'sich merken' mean? | sich merken = মনে রাখা। | sich merken = to remember. |  | ভুলে যাওয়া / to forget ;; মনে রাখা / to remember ;; লিখে রাখা / to write down | 1
+X mcq vocab | 'durchfallen' মানে কী? | What does 'durchfallen' mean? | durchfallen = পরীক্ষায় ফেল করা। | durchfallen = to fail an exam. |  | পাস করা / to pass ;; ফেল করা / to fail ;; ভর্তি হওয়া / to register | 1
+X gap grammar | um না damit? লিখুন। | um or damit? Write it. | কর্তা একই, শেষে zu + Infinitiv — um। | Same subject, zu + infinitive at the end — um. | Ich fahre nach Berlin, ___ meine Tante zu besuchen. | um
+X gap grammar | um না damit? লিখুন। | um or damit? Write it. | কর্তা আলাদা (ich … du) — damit। | Different subjects (ich … du) — damit. | Ich gebe dir mein Buch, ___ du lernen kannst. | damit
+X mcq grammar | কোনটা ঠিক? | Which is correct? | আলাদা হওয়া ক্রিয়া: aufzustehen। | Separable verb: aufzustehen. |  | um früh zu aufstehen ;; um früh aufzustehen ;; um früh aufstehen zu | 1
+X mcq grammar | 'Er ging, ___ Tschüss zu sagen.' (বিদায় না বলে) | 'Er ging, ___ Tschüss zu sagen.' (without saying goodbye) | ohne … zu = কিছু না করে। | ohne … zu = without doing. |  | um ;; ohne ;; damit | 1
+X mcq writing | কোর্সে নাম লেখাতে চাইলে কী বলবেন? | What do you say if you want to sign up for a course? | sich anmelden = নাম লেখানো। | sich anmelden = to sign up. |  | Ich möchte mich für den Kurs anmelden. ;; Ich möchte den Kurs kündigen. ;; Ich habe den Kurs bestanden. | 0
+X listen_mcq listening | শুনুন: Ausbildung কত দিন চলে? | Listen: how long does the training last? | drei Jahre = তিন বছর। | drei Jahre = three years. | Die Ausbildung zum Mechatroniker dauert drei Jahre, davon ein Tag pro Woche in der Berufsschule. | zwei Jahre ;; drei Jahre ;; vier Jahre | 1
+X listen_mcq listening | শুনুন: মেয়েটা কেন জার্মান শিখছে? | Listen: why is she learning German? | um in Deutschland Medizin zu studieren। | to study medicine in Germany. | Ich lerne Deutsch, um in Deutschland Medizin zu studieren. | um zu arbeiten ;; um Medizin zu studieren ;; um zu reisen | 1
+X tf reading | পড়ুন: 'Anmeldung für den Integrationskurs: Bitte bringen Sie Ihren Pass und Ihre Meldebescheinigung mit.' — ভর্তি হতে পাসপোর্ট লাগবে। | Read: 'Anmeldung für den Integrationskurs: Bitte bringen Sie Ihren Pass und Ihre Meldebescheinigung mit.' — You need your passport to register. | Pass mitbringen = পাসপোর্ট আনতে হবে। | Pass mitbringen = bring your passport. | true
+X mcq reading | পড়ুন: 'Kurs B1 intensiv: Mo–Fr 9–13 Uhr, Beginn 2. Mai, Gebühr 590 €, Ratenzahlung möglich.' — কোনটা ঠিক? | Read: 'Kurs B1 intensiv: Mo–Fr 9–13 Uhr, Beginn 2. Mai, Gebühr 590 €, Ratenzahlung möglich.' — Which is correct? | Ratenzahlung möglich = কিস্তিতে দেওয়া যায়। | Ratenzahlung möglich = you can pay in instalments. |  | Der Kurs ist am Abend. ;; Man kann in Raten zahlen. ;; Der Kurs ist kostenlos. | 1
+X type writing | জার্মানে লিখুন: 'জার্মানিতে কাজ করার জন্য আমি জার্মান শিখছি।' | Write in German: 'I am learning German in order to work in Germany.' | um … zu + Infinitiv শেষে। | um … zu + infinitive at the end. | Ich lerne Deutsch, um in Deutschland zu arbeiten. ;; Ich lerne Deutsch, um in Deutschland zu arbeiten ;; Ich lerne Deutsch um in Deutschland zu arbeiten.
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | damit-বাক্যে ক্রিয়া (verstehen) শেষে। | In the damit clause the verb (verstehen) is last. | Ich spreche langsam, damit alle mich verstehen.

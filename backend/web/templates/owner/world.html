@@ -52,6 +52,29 @@
     <label>{{ T.rm_eid }} <input name="eid" type="date" value="{{ ramadan.eid }}"></label>
     <label>{{ T.rm_src }} <input name="note" value="{{ ramadan.note }}" maxlength="200"></label>
     <button class="btn primary">{{ T.save }}</button></form>
+  <h3 id="ramadan-table">{{ T.rt_title }}</h3>
+  <p class="small">{{ T.rt_note }}</p>
+  <p class="small">{{ T.rt_now }}
+    {% if rt.on %}<span class="pill ok">{{ T.rt_official }}</span> {{ rt.source }} · {{ rt.published }}{% else %}<span class="pill off">{{ T.rt_calculated }}</span>{% endif %}</p>
+  <p class="small">{{ T.rt_cov }}: <b>{{ rt.rows }}</b> · {{ rt.districts }}/{{ rt.total_districts }} {{ T.rt_districts }} ({{ rt.full }} {{ T.rt_full }})
+    {% if rt.first %} · {{ T.rt_range }} {{ rt.first }} – {{ rt.last }} · {{ T.rt_maxdiff }}: {{ rt.max_diff }}{% endif %}</p>
+  {% if rt.missing_names %}<p class="small mut">{{ T.rt_missing }} {{ rt.missing_names }}</p>{% endif %}
+  <div class="tbl"><table><caption class="small">{{ T.rt_check }}</caption>
+    <thead><tr><th>{{ T.rt_col_date }}</th><th>{{ T.rt_col_off }}</th><th>{{ T.rt_col_calc }}</th></tr></thead><tbody>
+    {% for c in rt.check %}<tr><td>{{ c.date }}</td><td class="num">{{ c.sehri }} / {{ c.iftar }}</td><td class="num">{{ c.calc_sehri }} / {{ c.calc_iftar }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% if rt_saved %}<p class="small">{{ rt_saved }} {{ T.rt_saved_n }}</p>{% endif %}
+  {% if rt_ignored %}<p class="small mut">{{ rt_ignored }} {{ T.rt_ignored_n }}</p>{% endif %}
+  <form method="post">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="ramadan_table">
+    <p class="cols"><label>{{ T.rt_source }} <input name="source" value="{% if rt_source %}{{ rt_source }}{% else %}{{ rt.source }}{% endif %}" maxlength="200"></label>
+    <label>{{ T.rt_published }} <input name="published" type="date" value="{% if rt_published %}{{ rt_published }}{% else %}{{ rt.published }}{% endif %}"></label></p>
+    <label>{{ T.rt_paste }}<br><textarea name="table" rows="8" cols="80" aria-label="{{ T.rt_paste }}">{{ rt_text }}</textarea></label>
+    <p><button class="btn primary">{{ T.rt_add }}</button></p></form>
+  <form method="post">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="ramadan_table_on">
+    {% if rt.on %}<input type="hidden" name="on" value="0"><button class="btn">{{ T.rt_off }}</button>
+    {% else %}<input type="hidden" name="on" value="1"><button class="btn primary"{% if not rt.rows %} disabled{% endif %}>{{ T.rt_on }}</button>{% endif %}</form>
+  {% if rt.rows %}<form method="post">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="ramadan_table_clear">
+    <label><input type="checkbox" name="confirm" value="1"> {{ T.rt_clear_confirm }}</label> <button class="btn">{{ T.rt_clear }}</button></form>{% endif %}
 </section>
 
 <section class="card" id="official-prices"><h2>{{ T.op_title }}</h2>

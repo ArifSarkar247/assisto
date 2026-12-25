@@ -1,14 +1,18 @@
 """vision-3: POST /contract/ai — the contract analyzer's real AI read
 (core.contract_ai). Flag `contract_analyzer`.
 
-    JSON      {text, lang?, continue_after?, dry_run?}
-    multipart file=<PDF> (+ lang, dry_run) — the PDF's text layer (no OCR)
+    JSON      {text, lang?, continue_after?, dry_run?, expected_credits?}
+    multipart file=<PDF> (+ lang, dry_run, expected_credits, continue_after) —
+              the PDF's text layer (no OCR)
     GET       the price table + what is supported (pdf yes, photo OCR later)
 
-Always 200 with an honest `ai_state` (used | cut | quote | no_key | credits |
-busy | cap | bad_reply | empty_text | too_short | too_many_pages | pdf_*),
-except 403 when the feature is off and 400 for a body that is not text.
-Nothing is stored: the contract text never leaves this request."""
+200 with an honest `ai_state` (used | cut | quote | no_key | busy | cap |
+bad_reply | empty_text | too_short | too_many_pages | pdf_*), except:
+402 `credits` (the balance cannot pay the price — told before any AI call),
+409 `price_changed` (the price is now above `expected_credits`, the price the
+app showed; nothing charged), 403 when the feature is off and 400 for a body
+that is not text. Nothing is stored and nothing is logged: the contract text
+never leaves this request."""
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -30,6 +34,29 @@ def _off(request):
     return Response({"error": "feature_off",
                      "detail": pick(req_lang(request), "এই ফিচারটি এখনো চালু হয়নি।",
                                     "This feature is not available yet.")}, status=403)
+
+
+# the states that are not a 200 (same codes as meetings / CV / call notes)
+STATUS = {"credits": 402, "price_changed": 409}
+
+
+def _out(body):
+    status = STATUS.get(body.get("ai_state"), 200)
+    if status != 200:
+        body.setdefault("reason", body["ai_state"])   # the app's shared 402 handling
+    return Response(body, status=status)
+
+
+def _expected(data):
+    """The price the app showed (int), None when not sent (an older app);
+    a broken value never lets a higher price through (-1 -> 409)."""
+    v = data.get("expected_credits")
+    if v is None or v == "":
+        return None
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return -1
 
 
 def _pdf_available():
@@ -70,8 +97,12 @@ class ContractAIView(APIView):
                                  "legal_notice": C.NOTICE[lang],
                                  "message": C.message(e.code, lang, **kw)})
             lang = C.reply_lang(text, asked, req_lang(request))
-            return Response(C.analyze(request.user, text, pages, lang, source="pdf",
-                                      dry_run=dry))
+            cont = data.get("continue_after") or ""
+            if not isinstance(cont, str):
+                return Response({"error": "bad_continue"}, status=400)
+            return _out(C.analyze(request.user, text, pages, lang, source="pdf",
+                                  cont=cont[:C.MAX_REPLY_CHARS * 2], dry_run=dry,
+                                  expected=_expected(data)))
         text = data.get("text")
         if text is not None and not isinstance(text, str):
             return Response({"error": "bad_text"}, status=400)
@@ -80,5 +111,6 @@ class ContractAIView(APIView):
             return Response({"error": "bad_continue"}, status=400)
         text = text or ""
         lang = C.reply_lang(text, asked, req_lang(request))
-        return Response(C.analyze(request.user, text, C.text_pages(text), lang,
-                                  source="text", cont=cont[:C.MAX_REPLY_CHARS * 2], dry_run=dry))
+        return _out(C.analyze(request.user, text, C.text_pages(text), lang,
+                              source="text", cont=cont[:C.MAX_REPLY_CHARS * 2], dry_run=dry,
+                              expected=_expected(data)))

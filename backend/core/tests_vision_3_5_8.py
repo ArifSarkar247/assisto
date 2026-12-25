@@ -108,10 +108,10 @@ class ContractPriceTests(TestCase):
         self.assertTrue(C.quote(21)["too_many_pages"])
 
     def test_forty_percent_rule_every_page_count(self):
-        """Worst case on the MEDIUM (Sonnet) price: Bangla ~2 chars a token,
-        the full 3,000 chars a page, a 2,500-token prompt, every output token
-        used. The credits' taka value must cover cost / 0.60 (net floor)
-        AND cost * 1.4 (the 40 % rule)."""
+        """The per-page RULE alone on a Sonnet price: Bangla ~2 chars a
+        token, the full 3,000 chars a page, a 2,500-token prompt, every
+        output token used. (The charged price is max(rule, Profit Guard on
+        the live router's dearest model) — tests_contract_ai.)"""
         from core import ai_config as AC
         d = pricing.DEFAULTS()
         price = AC.DEFAULT_PRICES["claude-sonnet-5-5"]
@@ -123,6 +123,22 @@ class ContractPriceTests(TestCase):
             value_bdt = C.credits_for(pages) * d["credit_bdt"]
             self.assertGreaterEqual(value_bdt, cost_bdt / pricing.MARGIN_NET_FLOOR, pages)
             self.assertGreaterEqual(value_bdt, cost_bdt * 1.4, pages)
+
+    def test_forty_percent_rule_on_the_routers_real_model(self):
+        """ai-price-audit: the 40 % check runs on the model the LIVE router
+        really uses for the medium tier (Opus by default) — the old version
+        of this test priced Sonnet and passed while the real worst case did
+        not. Below 40 % is allowed only while the row waits for the owner's
+        money decision (ai_price_audit.KNOWN_GAPS,
+        owner_actions/AI_PRICE_AUDIT_BN.md)."""
+        from core import ai_price_audit as A
+        from core import ai_router as R
+        conf = R.cfg()
+        row = next(r for r in A.own_priced_rows(conf) if r["id"] == "contract_ai")
+        self.assertEqual(row["worst_model"], max(
+            (C2 for C2 in row["models"]), key=lambda m: m["cost_usd"])["model"])
+        self.assertIn(conf["models"]["anthropic_medium"], [m["model"] for m in row["models"]])
+        self.assertTrue(row["ok"] or "contract_ai" in A.KNOWN_GAPS, row)
 
     def test_billed_here_never_twice(self):
         from core import ai_levels_service as ALS
@@ -140,12 +156,12 @@ class ContractAIApiTests(TestCase):
         self.u.refresh_from_db()
         return int(self.u.ai_credits or 0)
 
-    def post(self, gen=None, available=True, client=None, **body):
+    def post(self, gen=None, available=True, client=None, status=200, **body):
         body.setdefault("text", CONTRACT_EN)
         with mock.patch.object(ai, "available", return_value=available), \
                 mock.patch.object(ai, "generate", side_effect=gen or AssertionError("no AI")) as g:
             r = (client or self.c).post(V + "/contract/ai", body, format="json")
-        self.assertEqual(r.status_code, 200, r.content[:300])
+        self.assertEqual(r.status_code, status, r.content[:300])
         return r.json(), g
 
     def test_used_charges_once_notice_on_top_bangla(self):
@@ -164,8 +180,10 @@ class ContractAIApiTests(TestCase):
         d, g = self.post(gen)
         self.assertEqual(g.call_count, 1)
         self.assertEqual(d["ai_state"], "used")
-        self.assertEqual(d["charged"], 10)
-        self.assertEqual(self.bal(), start - 10)
+        need = d["credits_needed"]
+        self.assertGreaterEqual(need, 10)                       # never below the row's minimum
+        self.assertEqual(d["charged"], need)
+        self.assertEqual(self.bal(), start - need)
         self.assertTrue(d["text"].startswith(C.NOTICE["bn"]))   # never legal advice, on top
         self.assertIn("এটা আইনি পরামর্শ নয়", d["text"].split("\n")[0])
         self.assertIn("স্বয়ংক্রিয় নবায়ন", d["text"])
@@ -202,7 +220,7 @@ class ContractAIApiTests(TestCase):
         self.assertEqual(d["ai_state"], "cut")
         self.assertTrue(d["cut"])
         self.assertEqual(d["charged"], 0)
-        self.assertEqual(d["refunded"], 10)
+        self.assertEqual(d["refunded"], d["credits_needed"])
         self.assertEqual(self.bal(), start)                     # a cut answer is never charged
         self.assertTrue(d["text"].rstrip().endswith("।"))      # never mid-word
         self.assertNotIn("নবা", d["text"].split("।")[-1])
@@ -215,24 +233,26 @@ class ContractAIApiTests(TestCase):
             kw["out_meta"]["truncated"] = False
             return ("সারাংশ: এটি ভাড়ার চুক্তি।\n## বিলম্ব ফি\nপ্রতিদিন ৫০০ টাকা অনেক বেশি; "
                     "সর্বোচ্চ সীমা লিখিয়ে নিন।\nপরের ধাপ: সংশোধিত কপি চেয়ে নিন।"), 0.002
-        d2, _ = self.post(more, continue_after=shown)
+        d2, _ = self.post(more, continue_after=shown, expected_credits=d["continue_credits"])
         self.assertEqual(d2["ai_state"], "used")
-        self.assertEqual(self.bal(), start - 10)                # paid exactly once in all
+        self.assertEqual(d2["charged"], d["continue_credits"])
+        self.assertEqual(self.bal(), start - d2["charged"])     # paid exactly once in all
         self.assertNotIn("সারাংশ: এটি ভাড়ার চুক্তি।", d2["text"])   # never repeats
         self.assertIn("বিলম্ব ফি", d2["text"])
 
     def test_failures_refunded(self):
         start = self.bal()
         d, _ = self.post(ai.AIUnavailable("queued"))
-        self.assertEqual((d["ai_state"], d["refunded"]), ("busy", 10))
+        need = d["credits_needed"]
+        self.assertEqual((d["ai_state"], d["refunded"]), ("busy", need))
         d, _ = self.post(RuntimeError("boom"))
-        self.assertEqual((d["ai_state"], d["refunded"]), ("busy", 10))
+        self.assertEqual((d["ai_state"], d["refunded"]), ("busy", need))
 
         def empty(**kw):
             kw["out_meta"]["truncated"] = False
             return "  ", 0.0
         d, _ = self.post(empty)
-        self.assertEqual((d["ai_state"], d["refunded"]), ("bad_reply", 10))
+        self.assertEqual((d["ai_state"], d["refunded"]), ("bad_reply", need))
         self.assertEqual(self.bal(), start)
 
     def test_no_key_rule_scan_free(self):
@@ -245,12 +265,15 @@ class ContractAIApiTests(TestCase):
         self.assertTrue(d["rules"]["disclaimer"])
 
     def test_not_enough_credits_never_calls_ai(self):
+        # a race: the balance check passed, the atomic charge did not -> 402
         with mock.patch.object(billing, "charge", return_value={"ok": False, "reason": "insufficient",
                                                                "charged": 0, "balance": 3}):
-            d, g = self.post()
+            d, g = self.post(status=402)
         self.assertEqual(d["ai_state"], "credits")
-        self.assertEqual(d["credits_needed"], 10)
-        self.assertIn("১০", d["message"].translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")))
+        need = d["credits_needed"]
+        self.assertGreaterEqual(need, 10)
+        self.assertIn(str(need).translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")),
+                      d["message"].translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")))
         self.assertEqual(g.call_count, 0)
 
     def test_empty_short_and_too_long_cost_nothing(self):
@@ -267,7 +290,8 @@ class ContractAIApiTests(TestCase):
         d, g = self.post(dry_run=True, text=CONTRACT_EN * 20)
         self.assertEqual(d["ai_state"], "quote")
         self.assertEqual(d["pages"], C.text_pages(CONTRACT_EN * 20))
-        self.assertEqual(d["credits_needed"], C.credits_for(d["pages"]))
+        self.assertGreaterEqual(d["credits_needed"], C.credits_for(d["pages"]))
+        self.assertEqual(d["price"]["rule_credits"], C.credits_for(d["pages"]))
         self.assertEqual(g.call_count, 0)
         self.assertEqual(self.bal(), start)
 
@@ -297,6 +321,7 @@ class ContractAIApiTests(TestCase):
         self.assertEqual((d["source"], d["pages"], d["ai_state"]), ("pdf", 1, "quote"))
         self.assertIn("auto_renewal", d["rules"]["clause_kinds"])
         self.assertEqual(self.bal(), start)
+        need = d["credits_needed"]
 
         def gen(**kw):
             self.assertIn("renew automatically", kw["data"])
@@ -306,8 +331,8 @@ class ContractAIApiTests(TestCase):
                 mock.patch.object(ai, "generate", side_effect=gen):
             d = self.c.post(V + "/contract/ai", {"file": SimpleUploadedFile(
                 "lease.pdf", data, content_type="application/pdf")}, format="multipart").json()
-        self.assertEqual((d["ai_state"], d["charged"]), ("used", 10))
-        self.assertEqual(self.bal(), start - 10)
+        self.assertEqual((d["ai_state"], d["charged"]), ("used", need))
+        self.assertEqual(self.bal(), start - need)
 
     def test_scanned_pdf_and_bad_file_are_honest_and_free(self):
         start = self.bal()

@@ -1,0 +1,242 @@
+#U 1
+T কাজ ও ক্যারিয়ার: নতুন চাকরির পথে | Work and career: on the way to a new job
+C চাকরির ইন্টারভিউতে নিজের দক্ষতা, অভিজ্ঞতা আর লক্ষ্য গুছিয়ে বলতে পারবেন; চুক্তির মূল শর্ত (প্রবেশন, নোটিশ পিরিয়ড, বেতন) বুঝতে পারবেন; obwohl, trotzdem, deshalb দিয়ে কারণ আর বিপরীত কথা জুড়তে পারবেন। | Talk clearly about your skills, experience and goals in a job interview; understand the main terms of a contract (probation, notice period, pay); link reasons and contrasts with obwohl, trotzdem and deshalb.
+
+#L vocab
+T শব্দ: ক্যারিয়ার আর দক্ষতা | Words: career and skills
+I B1-এ আপনি শুধু 'আমি কাজ করি' বলবেন না — কেন এই কাজ চান, কী পারেন আর ভবিষ্যতে কী করতে চান, সেটাও বলবেন। এই শব্দগুলো ইন্টারভিউ আর আবেদনপত্রে বারবার লাগে। | At B1 you do not just say 'I work' — you explain why you want the job, what you can do and what you plan for the future. You need these words again and again in interviews and applications.
+n die Karriere | ডি কারিয়েরে | ক্যারিয়ার, পেশাজীবনে উন্নতি | career | f | die Karrieren
+= In Deutschland möchte ich als Pflegefachkraft Karriere machen. | জার্মানিতে আমি নার্স হিসেবে ক্যারিয়ার গড়তে চাই। | In Germany I want to build a career as a nurse.
+n die Fähigkeit | ডি ফেইগকাইট | দক্ষতা, সামর্থ্য | ability, skill | f | die Fähigkeiten
+= Welche Fähigkeiten sind für diese Stelle wichtig? | এই পদের জন্য কোন দক্ষতাগুলো জরুরি? | Which skills are important for this job?
+n die Kenntnisse | ডি কেন্টনিসে | জ্ঞান (কোনো বিষয়ে) | knowledge (of a subject) | f | die Kenntnisse | plural_only
+= Ich habe gute Kenntnisse in Buchhaltung und Englisch. | হিসাবরক্ষণ আর ইংরেজিতে আমার ভালো জ্ঞান আছে। | I have good knowledge of bookkeeping and English.
+o সাধারণত বহুবচনেই বলা হয়: Deutschkenntnisse, Computerkenntnisse। | Usually used in the plural: Deutschkenntnisse, Computerkenntnisse.
+n die Stärke | ডি শটেয়ার্কে | শক্তির দিক, ভালো গুণ | strength | f | die Stärken
+= Meine Stärke ist, dass ich ruhig bleibe, wenn es stressig wird. | আমার শক্তির দিক হলো, চাপ বাড়লেও আমি শান্ত থাকি। | My strength is that I stay calm when things get stressful.
+n die Schwäche | ডি শ্ভেশে | দুর্বলতা | weakness | f | die Schwächen
+= Eine Schwäche von mir ist, dass ich manchmal zu schnell arbeite. | আমার একটা দুর্বলতা হলো, মাঝে মাঝে আমি খুব তাড়াহুড়ো করে কাজ করি। | One weakness of mine is that I sometimes work too fast.
+n die Probezeit | ডি প্রোবেৎসাইট | প্রবেশনকাল (চাকরির শুরুর পরীক্ষামূলক সময়) | probation period | f | die Probezeiten
+= Die Probezeit dauert sechs Monate. | প্রবেশনকাল ছয় মাস চলে। | The probation period lasts six months.
+n die Kündigungsfrist | ডি কুন্ডিগুংসফ্রিস্ট | নোটিশ পিরিয়ড (চাকরি ছাড়ার আগে জানানোর সময়) | notice period | f | die Kündigungsfristen
+= In der Probezeit ist die Kündigungsfrist nur zwei Wochen. | প্রবেশনকালে নোটিশ পিরিয়ড মাত্র দুই সপ্তাহ। | During probation the notice period is only two weeks.
+n der Arbeitsvertrag | ডের আর্বাইটসফেয়ারট্রাগ | চাকরির চুক্তি | employment contract | m | die Arbeitsverträge
+= Lesen Sie den Arbeitsvertrag genau, bevor Sie unterschreiben. | সই করার আগে চাকরির চুক্তিটা ভালো করে পড়ুন। | Read the employment contract carefully before you sign.
+n die Weiterbildung | ডি ভাইটারবিল্ডুং | চাকরির পাশাপাশি প্রশিক্ষণ, আরও শেখা | further training | f | die Weiterbildungen
+= Die Firma bezahlt mir eine Weiterbildung zum Teamleiter. | কোম্পানি আমাকে টিম লিডার হওয়ার একটা প্রশিক্ষণের খরচ দিচ্ছে। | The company is paying for my training to become a team leader.
+n das Ziel | ডাস ৎসীল | লক্ষ্য | goal | n | die Ziele
+= Mein Ziel ist eine feste Stelle in einem Krankenhaus. | আমার লক্ষ্য একটা হাসপাতালে স্থায়ী চাকরি। | My goal is a permanent job in a hospital.
+n die Verantwortung | ডি ফেয়ারআন্টভোর্টুং | দায়িত্ব | responsibility | f | die Verantwortungen
+= In meiner letzten Stelle hatte ich Verantwortung für fünf Mitarbeiter. | আমার আগের চাকরিতে পাঁচজন কর্মীর দায়িত্ব আমার ছিল। | In my last job I was responsible for five employees.
+a selbstständig | জেল্বস্টশটেন্ডিগ | নিজে নিজে (কারও সাহায্য ছাড়া); স্বনির্ভর | independent(ly)
+= Ich kann gut selbstständig arbeiten, aber auch im Team. | আমি নিজে নিজে ভালো কাজ করতে পারি, দলেও পারি। | I can work well independently, but also in a team.
+
+#L vocab
+T শব্দ: ইন্টারভিউ ও আবেদন | Words: interview and application
+n die Voraussetzung | ডি ফোরআউসজেৎসুং | শর্ত, যোগ্যতা (যা লাগবেই) | requirement | f | die Voraussetzungen
+= Gute Kenntnisse in Deutsch sind eine Voraussetzung für die Stelle. | এই পদের জন্য ভালো জার্মান জানা একটা শর্ত। | Good knowledge of German is a requirement for the job.
+n die Anerkennung | ডি আনএয়ারকেনুং | স্বীকৃতি (বিদেশি সনদের) | recognition (of foreign qualifications) | f | die Anerkennungen
+= Für die Anerkennung meines Abschlusses brauche ich Kopien meiner Zeugnisse. | আমার ডিগ্রির স্বীকৃতির জন্য আমার সনদগুলোর কপি লাগবে। | For the recognition of my degree I need copies of my certificates.
+n der Lohn | ডের লোন | মজুরি, বেতন (সাধারণত ঘণ্টা বা মাস হিসেবে) | wage | m | die Löhne
+= Der Lohn kommt am Ende des Monats auf das Konto. | মজুরি মাসের শেষে অ্যাকাউন্টে আসে। | The wage arrives in the account at the end of the month.
+n der Mindestlohn | ডের মিন্ডেস্টলোন | ন্যূনতম মজুরি (আইনে ঠিক করা) | minimum wage | m | die Mindestlöhne
+= In Deutschland gibt es einen gesetzlichen Mindestlohn. | জার্মানিতে আইনে ঠিক করা ন্যূনতম মজুরি আছে। | In Germany there is a legal minimum wage.
+n die Gehaltsvorstellung | ডি গেহাল্টসফোরশটেলুং | প্রত্যাশিত বেতন | salary expectation | f | die Gehaltsvorstellungen
+= Was ist Ihre Gehaltsvorstellung? | আপনি কত বেতন আশা করেন? | What are your salary expectations?
+n die Branche | ডি ব্রাংশে | খাত, শিল্প (যেমন আইটি, পোশাক) | industry, sector | f | die Branchen
+= In dieser Branche werden viele Fachkräfte gesucht. | এই খাতে অনেক দক্ষ কর্মী খোঁজা হচ্ছে। | Many skilled workers are wanted in this sector.
+n die Fachkraft | ডি ফাখক্রাফ্ট | দক্ষ কর্মী (প্রশিক্ষণপ্রাপ্ত) | skilled worker | f | die Fachkräfte
+= Deutschland braucht mehr Fachkräfte aus dem Ausland. | জার্মানির বিদেশ থেকে আরও দক্ষ কর্মী দরকার। | Germany needs more skilled workers from abroad.
+n der Arbeitsplatz | ডের আর্বাইটসপ্লাৎস | কর্মস্থল; চাকরি | workplace; job | m | die Arbeitsplätze
+= Mein Arbeitsplatz ist nur zehn Minuten von meiner Wohnung entfernt. | আমার কর্মস্থল বাসা থেকে মাত্র দশ মিনিট দূরে। | My workplace is only ten minutes from my flat.
+v sich entscheiden | জিশ এন্টশাইডেন | সিদ্ধান্ত নেওয়া | to decide | entscheide mich, entscheidest dich, entscheidet sich, entscheiden uns, entscheidet euch, entscheiden sich | entschieden entschied
+= Ich habe mich für die Stelle in Hamburg entschieden. | আমি হামবুর্গের চাকরিটা নেওয়ার সিদ্ধান্ত নিয়েছি। | I have decided on the job in Hamburg.
+v sich kümmern | জিশ ক্যুমার্ন | দেখাশোনা করা, খেয়াল রাখা | to take care of | kümmere mich, kümmerst dich, kümmert sich, kümmern uns, kümmert euch, kümmern sich | gekümmert
+= In meinem Praktikum habe ich mich um ältere Patienten gekümmert. | ইন্টার্নশিপে আমি বয়স্ক রোগীদের দেখাশোনা করেছি। | During my internship I took care of elderly patients.
+o সাথে সবসময় um + Akkusativ: sich um die Kinder kümmern। | Always with um + accusative: sich um die Kinder kümmern.
+v verbessern | ফেয়ারবেসার্ন | উন্নত করা | to improve | verbessere verbesserst verbessert verbessern verbessert verbessern | verbessert
+= Ich möchte mein Deutsch im Beruf weiter verbessern. | আমি কাজের মাধ্যমে আমার জার্মান আরও উন্নত করতে চাই। | I want to keep improving my German at work.
+v erreichen | এয়াররাইশেন | অর্জন করা, পৌঁছানো | to reach, to achieve | erreiche erreichst erreicht erreichen erreicht erreichen | erreicht
+= In zwei Jahren will ich das Niveau B2 erreichen. | দুই বছরে আমি B2 স্তরে পৌঁছাতে চাই। | In two years I want to reach level B2.
+
+#L vocab
+T শব্দ: আরও কিছু কাজের শব্দ | Words: more useful work words
+n die Buchhaltung | ডি বুখহাল্টুং | হিসাবরক্ষণ | bookkeeping, accounts | f | -
+= In der Buchhaltung arbeiten drei Kolleginnen. | হিসাবরক্ষণে তিনজন সহকর্মী কাজ করেন। | Three colleagues work in accounts.
+n das Ausland | ডাস আউসলান্ট | বিদেশ | abroad, foreign countries | n | -
+= Viele Fachkräfte kommen aus dem Ausland. | অনেক দক্ষ কর্মী বিদেশ থেকে আসেন। | Many skilled workers come from abroad.
+n die Fabrik | ডি ফাব্রীক | কারখানা | factory | f | die Fabriken
+= Mein Vater hat lange in einer Fabrik gearbeitet. | আমার বাবা অনেক দিন একটা কারখানায় কাজ করেছেন। | My father worked in a factory for a long time.
+n das Niveau | ডাস নিভো | স্তর | level | n | die Niveaus
+= Für die Ausbildung brauche ich Deutsch auf dem Niveau B1. | প্রশিক্ষণের জন্য আমার B1 স্তরের জার্মান লাগবে। | For the training I need German at level B1.
+n die Kopie | ডি কোপী | কপি, প্রতিলিপি | copy | f | die Kopien
+= Bitte schicken Sie uns eine Kopie von Ihrem Zeugnis. | দয়া করে আপনার সনদের একটা কপি পাঠান। | Please send us a copy of your certificate.
+p ein paar | আইন পার | কয়েকটা | a few
+= Ich habe noch ein paar Fragen zum Vertrag. | চুক্তি নিয়ে আমার আরও কয়েকটা প্রশ্ন আছে। | I have a few more questions about the contract.
+p ältere Menschen | এল্টেরে মেন্শেন | বয়স্ক মানুষ | older people
+= In der Pflege kümmere ich mich um ältere Menschen. | সেবার কাজে আমি বয়স্ক মানুষদের দেখাশোনা করি। | In care work I look after older people.
+a stressig | শট্রেসিশ | চাপের, ক্লান্তিকর | stressful
+= Die Arbeit im Restaurant ist am Wochenende sehr stressig. | সপ্তাহান্তে রেস্তোরাঁর কাজ খুব চাপের। | Work in the restaurant is very stressful at the weekend.
+a niedrig | নীড্রিশ | কম, নিচু | low
+= Das Gehalt ist niedrig, aber die Arbeit gefällt mir. | বেতন কম, কিন্তু কাজটা আমার ভালো লাগে। | The pay is low, but I like the work.
+a gesetzlich | গেজেৎসলিশ | আইনগত, আইনে নির্ধারিত | legal, statutory
+= Die gesetzliche Krankenkasse bezahlt den Arzt. | সরকারি স্বাস্থ্যবিমা ডাক্তারের খরচ দেয়। | The statutory health insurance pays for the doctor.
+a entfernt | এন্টফের্ন্ট | দূরে | away, distant
+= Die Schule ist nur fünf Minuten entfernt. | স্কুলটা মাত্র পাঁচ মিনিট দূরে। | The school is only five minutes away.
+
+#L phrases
+T বাক্যাংশ: ইন্টারভিউতে কথা বলা | Phrases: speaking in an interview
+p Ich habe mich auf Ihre Stellenanzeige beworben. | ইশ হাবে মিশ আউফ ঈরে শটেলেনআনৎসাইগে বেভোর্বেন | আমি আপনাদের চাকরির বিজ্ঞাপনে আবেদন করেছি। | I applied for your job advertisement.
+= Guten Tag, ich habe mich auf Ihre Stellenanzeige als Verkäufer beworben. | শুভ দিন, আমি আপনাদের বিক্রয়কর্মীর বিজ্ঞাপনে আবেদন করেছি। | Hello, I applied for your advertisement for a sales assistant.
+p Ich interessiere mich für diese Stelle, weil … | ইশ ইন্টেরেসীরে মিশ ফ্যুর ডীজে শটেলে, ভাইল … | আমি এই পদে আগ্রহী, কারণ … | I am interested in this job because …
+= Ich interessiere mich für diese Stelle, weil ich gern mit Menschen arbeite. | আমি এই পদে আগ্রহী, কারণ আমি মানুষের সাথে কাজ করতে ভালোবাসি। | I am interested in this job because I like working with people.
+p Ich bringe viel Erfahrung mit. | ইশ ব্রিঙে ফীল এয়ারফারুং মিট | আমার অনেক অভিজ্ঞতা আছে (সাথে নিয়ে আসছি)। | I bring a lot of experience.
+= Ich bringe viel Erfahrung in der Pflege mit. | সেবার কাজে আমার অনেক অভিজ্ঞতা আছে। | I bring a lot of experience in care work.
+p Darf ich eine Frage zur Arbeitszeit stellen? | ডার্ফ ইশ আইনে ফ্রাগে ৎসুর আর্বাইটসৎসাইট শটেলেন | কাজের সময় নিয়ে একটা প্রশ্ন করতে পারি? | May I ask a question about the working hours?
+= Darf ich noch eine Frage zur Arbeitszeit stellen, bevor wir fertig sind? | শেষ হওয়ার আগে কাজের সময় নিয়ে আর একটা প্রশ্ন করতে পারি? | May I ask one more question about the working hours before we finish?
+p Wann könnte ich anfangen? | ভান ক্যোন্টে ইশ আনফাঙেন | আমি কবে থেকে শুরু করতে পারব? | When could I start?
+= Wann könnte ich anfangen, wenn Sie sich für mich entscheiden? | আপনারা আমাকে বেছে নিলে আমি কবে থেকে শুরু করতে পারব? | When could I start if you decide on me?
+p Ich kann gut im Team arbeiten. | ইশ কান গুট ইম টীম আর্বাইটেন | আমি দলে ভালো কাজ করতে পারি। | I can work well in a team.
+= Ich kann gut im Team arbeiten, aber ich kann auch allein Verantwortung übernehmen. | আমি দলে ভালো কাজ করতে পারি, কিন্তু একা দায়িত্বও নিতে পারি। | I can work well in a team, but I can also take responsibility alone.
+p Ich bin bereit, Neues zu lernen. | ইশ বিন বেরাইট, নয়েস ৎসু লেয়ার্নেন | আমি নতুন কিছু শিখতে প্রস্তুত। | I am ready to learn new things.
+= Ich bin bereit, Neues zu lernen und mehr Verantwortung zu übernehmen. | আমি নতুন কিছু শিখতে আর আরও দায়িত্ব নিতে প্রস্তুত। | I am ready to learn new things and take on more responsibility.
+p Das hängt davon ab, ob … | ডাস হেঙ্ট ডাফোন আপ, ওপ … | সেটা নির্ভর করে … কিনা তার ওপর। | That depends on whether …
+= Das hängt davon ab, ob ich ein Visum bekomme. | সেটা নির্ভর করে আমি ভিসা পাই কিনা তার ওপর। | That depends on whether I get a visa.
+p Könnten Sie das bitte genauer erklären? | ক্যোন্টেন জি ডাস বিটে গেনাওয়ার এয়ারক্লেরেন | দয়া করে কি এটা আরেকটু বিস্তারিত বুঝিয়ে বলবেন? | Could you please explain that in more detail?
+= Könnten Sie die Aufgaben in der Nachtschicht bitte genauer erklären? | দয়া করে রাতের শিফটের কাজগুলো আরেকটু বিস্তারিত বুঝিয়ে বলবেন? | Could you please explain the tasks on the night shift in more detail?
+p Vielen Dank für das nette Gespräch. | ফীলেন ডাঙ্ক ফ্যুর ডাস নেটে গেশপ্রেখ | সুন্দর আলাপের জন্য অনেক ধন্যবাদ। | Thank you very much for the pleasant conversation.
+= Vielen Dank für das nette Gespräch, ich freue mich auf Ihre Antwort. | সুন্দর আলাপের জন্য অনেক ধন্যবাদ, আপনার উত্তরের অপেক্ষায় থাকলাম। | Thank you very much for the pleasant conversation; I look forward to your answer.
+
+#L sentences
+T বাক্য: নিজের কথা গুছিয়ে বলা | Sentences: presenting yourself clearly
+s Obwohl ich noch keine Erfahrung in Deutschland habe, kenne ich die Arbeit sehr gut. | ওপভোল ইশ নখ কাইনে এয়ারফারুং ইন ডয়চলান্ট হাবে, কেনে ইশ ডী আর্বাইট জের গুট | জার্মানিতে আমার এখনো অভিজ্ঞতা না থাকলেও কাজটা আমি খুব ভালো জানি। | Although I have no experience in Germany yet, I know the work very well.
+= Obwohl ich noch keine Erfahrung in Deutschland habe, kenne ich die Pflege aus meiner Arbeit in Dhaka. | জার্মানিতে আমার এখনো অভিজ্ঞতা না থাকলেও ঢাকায় কাজের কারণে আমি সেবার কাজ জানি। | Although I have no experience in Germany yet, I know care work from my job in Dhaka.
+s Ich habe fünf Jahre als Buchhalterin gearbeitet. | ইশ হাবে ফ্যুন্ফ ইয়ারে আলস বুখহাল্টেরিন গেআর্বাইটেট | আমি পাঁচ বছর হিসাবরক্ষক হিসেবে কাজ করেছি। | I worked as a bookkeeper for five years.
+= Ich habe fünf Jahre als Buchhalterin in einer großen Firma in Dhaka gearbeitet. | আমি পাঁচ বছর ঢাকার একটা বড় কোম্পানিতে হিসাবরক্ষক হিসেবে কাজ করেছি। | I worked as a bookkeeper in a big company in Dhaka for five years.
+s Deshalb möchte ich mich beruflich weiterentwickeln. | ডেসহাল্প ম্যোশটে ইশ মিশ বেরুফলিশ ভাইটারএন্টভিকেল্ন | তাই আমি পেশাগতভাবে আরও এগোতে চাই। | That is why I want to develop further professionally.
+= Ich lerne jeden Tag, deshalb möchte ich mich beruflich weiterentwickeln. | আমি প্রতিদিন শিখি, তাই পেশাগতভাবে আরও এগোতে চাই। | I learn every day, so I want to develop further professionally.
+s Die Arbeit war hart, trotzdem hat sie mir Spaß gemacht. | ডী আর্বাইট ভার হার্ট, ট্রোৎসডেম হাট জি মীর শপাস গেমাখট | কাজটা কঠিন ছিল, তবুও আমার ভালো লেগেছে। | The work was hard; nevertheless I enjoyed it.
+= Die Arbeit in der Fabrik war hart, trotzdem hat sie mir Spaß gemacht. | কারখানার কাজটা কঠিন ছিল, তবুও আমার ভালো লেগেছে। | The work in the factory was hard; nevertheless I enjoyed it.
+s Ich suche eine Stelle mit festen Arbeitszeiten. | ইশ জুখে আইনে শটেলে মিট ফেস্টেন আর্বাইটসৎসাইটেন | আমি নির্দিষ্ট কাজের সময়ওয়ালা একটা চাকরি খুঁজছি। | I am looking for a job with fixed working hours.
+= Weil ich zwei Kinder habe, suche ich eine Stelle mit festen Arbeitszeiten. | আমার দুটো বাচ্চা আছে, তাই আমি নির্দিষ্ট কাজের সময়ওয়ালা চাকরি খুঁজছি। | Because I have two children, I am looking for a job with fixed working hours.
+s Mein Abschluss aus Bangladesch wird gerade anerkannt. | মাইন আপশ্লুস আউস বাংলাডেশ ভির্ট গেরাডে আনএয়ারকান্ট | বাংলাদেশের আমার ডিগ্রিটা এখন স্বীকৃতির প্রক্রিয়ায় আছে। | My degree from Bangladesh is being recognised right now.
+= Mein Abschluss aus Bangladesch wird gerade anerkannt, das dauert ein paar Monate. | বাংলাদেশের আমার ডিগ্রিটা এখন স্বীকৃতির প্রক্রিয়ায় আছে, এতে কয়েক মাস লাগে। | My degree from Bangladesh is being recognised right now; that takes a few months.
+s Ich habe gelernt, unter Zeitdruck ruhig zu bleiben. | ইশ হাবে গেলের্ন্ট, উন্টার ৎসাইটড্রুক রুইশ ৎসু ব্লাইবেন | আমি সময়ের চাপে শান্ত থাকতে শিখেছি। | I have learned to stay calm under time pressure.
+= Im Krankenhaus habe ich gelernt, unter Zeitdruck ruhig zu bleiben. | হাসপাতালে আমি সময়ের চাপে শান্ত থাকতে শিখেছি। | At the hospital I learned to stay calm under time pressure.
+s In fünf Jahren sehe ich mich als Teamleiter. | ইন ফ্যুন্ফ ইয়ারেন জেয়ে ইশ মিশ আলস টীমলাইটার | পাঁচ বছর পর আমি নিজেকে টিম লিডার হিসেবে দেখি। | In five years I see myself as a team leader.
+= In fünf Jahren sehe ich mich als Teamleiter in einer großen Firma. | পাঁচ বছর পর আমি নিজেকে একটা বড় কোম্পানির টিম লিডার হিসেবে দেখি। | In five years I see myself as a team leader in a big company.
+
+#L grammar
+T ব্যাকরণ: obwohl, trotzdem, deshalb — কারণ আর বিপরীত | Grammar: obwohl, trotzdem, deshalb — reasons and contrasts
+EB ১) weil = কারণ (যা আশা করা যায়): Ich lerne Deutsch, weil ich in Deutschland arbeiten will। obwohl = যদিও/সত্ত্বেও (যা আশা করা যায় না): Ich gehe zur Arbeit, obwohl ich müde bin।
+EB ২) weil, obwohl, dass, wenn — এগুলো পার্শ্ববাক্য (Nebensatz) শুরু করে। পার্শ্ববাক্যে ক্রিয়া (verb) একদম শেষে যায়: …, obwohl es heute regnet। দুটো ক্রিয়া থাকলে বদলানো রূপটা (finite verb) শেষে: …, obwohl ich heute arbeiten muss।
+EB ৩) পার্শ্ববাক্য আগে এলে মূলবাক্যের ক্রিয়া সাথে সাথে কমার পরে বসে: Obwohl ich müde bin, gehe ich zur Arbeit। (ক্রিয়া + ক্রিয়া, মাঝে কমা)
+EB ৪) deshalb (তাই) আর trotzdem (তবুও) পার্শ্ববাক্য নয় — এরা মূলবাক্যের প্রথম স্থানে বসে, তাই ক্রিয়া দ্বিতীয় স্থানে: Ich bin müde, trotzdem gehe ich zur Arbeit। Es regnet, deshalb nehme ich den Bus।
+EB ৫) মনে রাখার সহজ উপায়: weil ↔ deshalb (কারণ ↔ ফল), obwohl ↔ trotzdem (যদিও ↔ তবুও)। অর্থ এক, কিন্তু ক্রিয়ার স্থান আলাদা।
+EE 1) weil = because (an expected reason): Ich lerne Deutsch, weil ich in Deutschland arbeiten will. obwohl = although (something unexpected): Ich gehe zur Arbeit, obwohl ich müde bin.
+EE 2) weil, obwohl, dass, wenn start a subordinate clause (Nebensatz). In it the verb goes to the very end: …, obwohl es heute regnet. With two verbs the conjugated one is last: …, obwohl ich heute arbeiten muss.
+EE 3) If the subordinate clause comes first, the main clause starts with its verb right after the comma: Obwohl ich müde bin, gehe ich zur Arbeit. (verb, comma, verb)
+EE 4) deshalb (so, therefore) and trotzdem (nevertheless) do not start a subordinate clause — they take position 1 of a main clause, so the verb is in position 2: Ich bin müde, trotzdem gehe ich zur Arbeit. Es regnet, deshalb nehme ich den Bus.
+EE 5) Easy memory aid: weil ↔ deshalb (reason ↔ result), obwohl ↔ trotzdem (although ↔ nevertheless). Same meaning, different verb position.
+TB  ; পার্শ্ববাক্য (ক্রিয়া শেষে) ; মূলবাক্য (ক্রিয়া ২য় স্থানে)
+TB কারণ / reason ; …, weil ich müde bin. ; …, deshalb schlafe ich.
+TB বিপরীত / contrast ; …, obwohl ich müde bin. ; …, trotzdem arbeite ich.
+p obwohl + Verb am Ende | ওপভোল + ভের্প আম এন্ডে | obwohl (যদিও) — ক্রিয়া বাক্যের শেষে | obwohl (although) — verb at the end
+= Ich arbeite heute, obwohl ich krank bin. | আমি অসুস্থ হলেও আজ কাজ করছি। | I am working today although I am ill.
+p trotzdem + Verb auf Position 2 | ট্রোৎসডেম + ভের্প আউফ পোজিৎসিওন ৎসভাই | trotzdem (তবুও) — ক্রিয়া ২ নম্বর স্থানে | trotzdem (nevertheless) — verb in position 2
+= Ich bin krank, trotzdem arbeite ich heute. | আমি অসুস্থ, তবুও আজ কাজ করছি। | I am ill; nevertheless I am working today.
+p deshalb + Verb auf Position 2 | ডেসহাল্প + ভের্প আউফ পোজিৎসিওন ৎসভাই | deshalb (তাই) — ক্রিয়া ২ নম্বর স্থানে | deshalb (so) — verb in position 2
+= Der Bus ist ausgefallen, deshalb komme ich zu spät. | বাসটা বাতিল হয়েছে, তাই আমার দেরি হবে। | The bus was cancelled, so I will be late.
+p Obwohl …, + Verb + Subjekt | ওপভোল …, + ভের্প + জুবইয়েক্ট | Obwohl দিয়ে শুরু হলে মূলবাক্যে আগে ক্রিয়া | Starting with obwohl: the main clause begins with the verb
+= Obwohl das Gehalt niedrig ist, nehme ich die Stelle. | বেতন কম হলেও আমি চাকরিটা নিচ্ছি। | Although the pay is low, I am taking the job.
+p …, obwohl ich heute arbeiten muss. | …, ওপভোল ইশ হয়টে আর্বাইটেন মুস | দুই ক্রিয়ায়: বদলানো ক্রিয়া (muss) একদম শেষে | With two verbs: the conjugated verb (muss) comes last
+= Ich gehe heute zum Kurs, obwohl ich am Abend noch arbeiten muss. | সন্ধ্যায় আরও কাজ করতে হলেও আজ আমি কোর্সে যাচ্ছি। | I am going to the course today although I still have to work in the evening.
+p weil ↔ deshalb, obwohl ↔ trotzdem | ভাইল ↔ ডেসহাল্প, ওপভোল ↔ ট্রোৎসডেম | কারণ ↔ তাই, যদিও ↔ তবুও | because ↔ so, although ↔ nevertheless
+= Er spricht gut Deutsch, deshalb hat er die Stelle bekommen. | সে ভালো জার্মান বলে, তাই চাকরিটা পেয়েছে। | He speaks good German, so he got the job.
+X gap grammar | সঠিক শব্দ লিখুন: obwohl না deshalb? | Write the right word: obwohl or deshalb? | ক্রিয়া (hatte) শেষে, আর অর্থ বিপরীত — তাই obwohl। | The verb (hatte) is at the end and the meaning is a contrast — so obwohl. | Sie hat die Stelle bekommen, ___ sie wenig Erfahrung hatte. | obwohl
+X mcq grammar | সঠিক বাক্যটি বেছে নিন। | Choose the correct sentence. | trotzdem-এর পরে ক্রিয়া দ্বিতীয় স্থানে: trotzdem gehe ich। | After trotzdem the verb is in position 2: trotzdem gehe ich. |  | Ich bin müde, trotzdem ich gehe zur Arbeit. ;; Ich bin müde, trotzdem gehe ich zur Arbeit. ;; Ich bin müde, trotzdem zur Arbeit ich gehe. | 1
+X gap grammar | সঠিক শব্দ লিখুন (তাই)। | Write the right word (so / therefore). | ফল বোঝাতে deshalb, আর ক্রিয়া (lerne) সরাসরি পরে। | deshalb shows the result, and the verb (lerne) follows directly. | Ich möchte in Deutschland arbeiten, ___ lerne ich jeden Tag Deutsch. | deshalb
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | Obwohl দিয়ে শুরু, ক্রিয়া (regnet) শেষে, তারপর কমা আর মূলবাক্যের ক্রিয়া (fahre)। | Start with Obwohl, verb (regnet) at the end, then a comma and the main verb (fahre). | Obwohl es regnet, fahre ich mit dem Fahrrad.
+
+#L reading
+T পড়া: নাদিয়ার নতুন চাকরি | Reading: Nadia's new job
+RT Nadia Hossain kommt aus Rajshahi und lebt seit zwei Jahren in Stuttgart. In Bangladesch hat sie Informatik studiert und vier Jahre bei einer Softwarefirma gearbeitet. Obwohl sie viel Erfahrung hatte, war der Anfang in Deutschland schwer. Ihr Abschluss musste zuerst anerkannt werden, und ihr Deutsch war noch nicht gut genug für Gespräche mit Kunden. Deshalb hat sie zuerst ein Jahr lang einen Deutschkurs besucht und am Wochenende in einem Supermarkt gearbeitet. Im Herbst hat sie sich bei zwölf Firmen beworben. Sie hat viele Absagen bekommen, trotzdem hat sie nicht aufgegeben. Im Januar hatte sie endlich ein Vorstellungsgespräch bei einer kleinen IT-Firma. Der Chef hat nach ihren Stärken und Schwächen gefragt und wollte wissen, warum sie gerade bei dieser Firma arbeiten möchte. Nadia hat ehrlich geantwortet: „Ich kann gut Probleme lösen, aber mein Deutsch muss ich noch verbessern.“ Eine Woche später kam der Anruf: Sie hat die Stelle bekommen! Die Probezeit dauert sechs Monate, und die Firma bezahlt ihr einen Deutschkurs B2. Nadias Ziel ist klar: In drei Jahren möchte sie ein eigenes Team leiten.
+RB নাদিয়া হোসেন রাজশাহীর মানুষ, দুই বছর ধরে স্টুটগার্টে থাকেন। বাংলাদেশে তিনি কম্পিউটার বিজ্ঞান পড়েছেন আর চার বছর একটা সফটওয়্যার কোম্পানিতে কাজ করেছেন। অনেক অভিজ্ঞতা থাকা সত্ত্বেও জার্মানিতে শুরুটা কঠিন ছিল। আগে তাঁর ডিগ্রির স্বীকৃতি নিতে হয়েছে, আর তাঁর জার্মান তখনো গ্রাহকদের সাথে কথা বলার মতো যথেষ্ট ভালো ছিল না। তাই তিনি প্রথমে এক বছর জার্মান কোর্স করেছেন আর সপ্তাহান্তে একটা সুপারমার্কেটে কাজ করেছেন। শরৎকালে তিনি বারোটা কোম্পানিতে আবেদন করেছেন। অনেক না-সূচক উত্তর এসেছে, তবুও তিনি হাল ছাড়েননি। জানুয়ারিতে অবশেষে একটা ছোট আইটি কোম্পানিতে তাঁর ইন্টারভিউ হলো। বস তাঁর শক্তি আর দুর্বলতা জানতে চাইলেন, আর জিজ্ঞেস করলেন কেন তিনি ঠিক এই কোম্পানিতেই কাজ করতে চান। নাদিয়া সৎভাবে বললেন: „আমি ভালো সমস্যা সমাধান করতে পারি, কিন্তু আমার জার্মান আরও উন্নত করতে হবে।“ এক সপ্তাহ পরে ফোন এলো: চাকরিটা তিনি পেয়েছেন! প্রবেশনকাল ছয় মাস, আর কোম্পানি তাঁকে B2 জার্মান কোর্সের খরচ দিচ্ছে। নাদিয়ার লক্ষ্য পরিষ্কার: তিন বছরের মধ্যে তিনি নিজের একটা দল পরিচালনা করতে চান।
+RE Nadia Hossain is from Rajshahi and has been living in Stuttgart for two years. In Bangladesh she studied computer science and worked for a software company for four years. Although she had a lot of experience, the start in Germany was hard. Her degree first had to be recognised, and her German was not yet good enough for conversations with customers. So she first attended a German course for a year and worked in a supermarket at weekends. In the autumn she applied to twelve companies. She received many rejections; nevertheless she did not give up. In January she finally had an interview at a small IT company. The boss asked about her strengths and weaknesses and wanted to know why she wanted to work for this company in particular. Nadia answered honestly: "I am good at solving problems, but I still have to improve my German." A week later the call came: she got the job! The probation period lasts six months, and the company is paying for a B2 German course. Nadia's goal is clear: in three years she wants to lead her own team.
+n die Absage | ডি আপজাগে | না-সূচক উত্তর, প্রত্যাখ্যান | rejection, refusal | f | die Absagen
+= Nach dem Gespräch habe ich leider eine Absage bekommen. | ইন্টারভিউর পরে দুঃখজনকভাবে আমি না-সূচক উত্তর পেয়েছি। | After the interview I unfortunately got a rejection.
+v aufgeben | আউফগেবেন | হাল ছেড়ে দেওয়া | to give up | gebe auf, gibst auf, gibt auf, geben auf, gebt auf, geben auf | aufgegeben gib gab
+= Gib nicht auf, du findest bestimmt eine Stelle! | হাল ছেড়ো না, তুমি নিশ্চয়ই একটা চাকরি পাবে! | Don't give up, you will surely find a job!
+v lösen | ল্যোজেন | সমাধান করা | to solve | löse löst löst lösen löst lösen | gelöst
+= Wir haben das Problem zusammen gelöst. | আমরা একসাথে সমস্যাটার সমাধান করেছি। | We solved the problem together.
+v leiten | লাইটেন | পরিচালনা করা, নেতৃত্ব দেওয়া | to lead, to manage | leite leitest leitet leiten leitet leiten | geleitet
+= Frau Weber leitet die Abteilung seit drei Jahren. | ফ্রাউ ভেবার তিন বছর ধরে বিভাগটি পরিচালনা করছেন। | Ms Weber has been running the department for three years.
+X tf reading | নাদিয়ার জার্মানিতে আসার পরপরই চাকরি হয়েছে। | Nadia got a job right after coming to Germany. | লেখায় আছে: der Anfang in Deutschland war schwer — আগে কোর্স আর সুপারমার্কেটে কাজ, পরে চাকরি। | The text says the start was hard — first a course and supermarket work, the job came later. | false
+X mcq reading | ইন্টারভিউতে নাদিয়া নিজের দুর্বলতা হিসেবে কী বলেছেন? | What did Nadia name as her weakness in the interview? | „mein Deutsch muss ich noch verbessern“ — তাঁর জার্মান। | "mein Deutsch muss ich noch verbessern" — her German. |  | Sie kann keine Probleme lösen. ;; Ihr Deutsch ist noch nicht gut genug. ;; Sie hat keine Erfahrung. | 1
+X mcq reading | কোম্পানি নাদিয়ার জন্য কী করছে? | What is the company doing for Nadia? | die Firma bezahlt ihr einen Deutschkurs B2 = B2 কোর্সের খরচ দিচ্ছে। | die Firma bezahlt ihr einen Deutschkurs B2 = it pays for a B2 course. |  | Sie bezahlt einen Deutschkurs. ;; Sie bezahlt die Wohnung. ;; Sie gibt ihr ein Auto. | 0
+
+#L listening
+T শোনা: ফোনে ইন্টারভিউর দাওয়াত | Listening: an interview invitation by phone
+SL A | Guten Tag, hier spricht Sabine Klein von der Firma Becker Logistik. Spreche ich mit Herrn Rahim? | শুভ দিন, আমি বেকার লজিস্টিক কোম্পানির সাবিনে ক্লাইন বলছি। আমি কি জনাব রহিমের সাথে কথা বলছি? | Hello, this is Sabine Klein from Becker Logistik. Am I speaking with Mr Rahim?
+SL B | Ja, guten Tag, Frau Klein. Hier ist Rahim. | জি, শুভ দিন, ফ্রাউ ক্লাইন। আমি রহিম বলছি। | Yes, hello, Ms Klein. This is Rahim.
+SL A | Wir haben Ihre Bewerbung als Lagerarbeiter bekommen und möchten Sie gern zu einem Gespräch einladen. | আমরা গুদামকর্মী পদে আপনার আবেদন পেয়েছি আর আপনাকে একটা ইন্টারভিউতে ডাকতে চাই। | We have received your application as a warehouse worker and would like to invite you to an interview.
+SL B | Das freut mich sehr! Wann passt es Ihnen? | খুব খুশি হলাম! আপনার কখন সুবিধা? | I'm very pleased! When suits you?
+SL A | Ginge es am Donnerstag um zehn Uhr? Bitte bringen Sie Ihre Zeugnisse und Ihren Ausweis mit. | বৃহস্পতিবার দশটায় হলে চলবে? দয়া করে আপনার সনদ আর পরিচয়পত্র সাথে আনবেন। | Would Thursday at ten o'clock work? Please bring your certificates and your ID.
+SL B | Am Donnerstag habe ich leider noch Unterricht. Wäre auch Freitag möglich? | দুঃখিত, বৃহস্পতিবার আমার ক্লাস আছে। শুক্রবার কি সম্ভব? | Unfortunately I still have class on Thursday. Would Friday also be possible?
+SL A | Ja, dann Freitag um neun. Das Gespräch dauert etwa eine Stunde, und Sie lernen auch das Lager kennen. | হ্যাঁ, তাহলে শুক্রবার নয়টায়। ইন্টারভিউ প্রায় এক ঘণ্টা চলবে, আর আপনি গুদামটাও দেখে নেবেন। | Yes, then Friday at nine. The interview takes about an hour, and you will also get to know the warehouse.
+SL B | Vielen Dank, ich komme gern. | অনেক ধন্যবাদ, আমি আসব। | Thank you very much, I'll be glad to come.
+n das Lager | ডাস লাগার | গুদাম | warehouse | n | die Lager
+= Im Lager arbeiten zwanzig Mitarbeiter in zwei Schichten. | গুদামে দুই শিফটে বিশজন কর্মী কাজ করেন। | Twenty employees work in two shifts in the warehouse.
+p Wann passt es Ihnen? | ভান পাস্ট এস ঈনেন | আপনার কখন সুবিধা? | When suits you?
+= Ich möchte gern einen Termin machen. Wann passt es Ihnen? | আমি একটা সময় ঠিক করতে চাই। আপনার কখন সুবিধা? | I would like to make an appointment. When suits you?
+p Wäre auch … möglich? | ভেয়ারে আউখ … ম্যোগলিশ | … কি সম্ভব হবে? | Would … also be possible?
+= Wäre auch ein Termin am Nachmittag möglich? | বিকেলে একটা সময় কি সম্ভব হবে? | Would an appointment in the afternoon also be possible?
+X listen_mcq listening | শুনুন: রহিম কোন পদে আবেদন করেছেন? | Listen: what job did Rahim apply for? | Bewerbung als Lagerarbeiter = গুদামকর্মী। | Bewerbung als Lagerarbeiter = warehouse worker. | Wir haben Ihre Bewerbung als Lagerarbeiter bekommen und möchten Sie gern zu einem Gespräch einladen. | als Fahrer ;; als Lagerarbeiter ;; als Koch | 1
+X listen_mcq listening | শুনুন: বৃহস্পতিবার রহিম কেন পারবেন না? | Listen: why can't Rahim come on Thursday? | noch Unterricht = তাঁর ক্লাস আছে। | noch Unterricht = he has class. | Am Donnerstag habe ich leider noch Unterricht. Wäre auch Freitag möglich? | Er arbeitet. ;; Er hat Unterricht. ;; Er ist krank. | 1
+X listen_mcq listening | শুনুন: ইন্টারভিউ শেষ পর্যন্ত কবে? | Listen: when is the interview in the end? | Freitag um neun = শুক্রবার নয়টায়। | Freitag um neun = Friday at nine. | Ja, dann Freitag um neun. Das Gespräch dauert etwa eine Stunde, und Sie lernen auch das Lager kennen. | Donnerstag um zehn ;; Freitag um neun ;; Freitag um zehn | 1
+
+#L writing
+T লেখা: ইমেইলে আবেদন | Writing: an application by email
+K একটা বিজ্ঞাপনের উত্তরে ছোট আবেদন ইমেইল লিখুন (৬০–৮০ শব্দ): কোন পদে আবেদন, আপনার অভিজ্ঞতা আর দক্ষতা, কেন এই কাজ চান, আর কবে শুরু করতে পারেন। অন্তত একবার obwohl বা deshalb ব্যবহার করুন। | Write a short application email answering an advert (60–80 words): which job, your experience and skills, why you want it, and when you can start. Use obwohl or deshalb at least once.
+M 60
+CK sehr geehrte; guten tag | সম্মানসূচক সম্বোধন দিয়ে শুরু করেছেন | You opened with a formal greeting
+CK bewerbe; beworben; bewerbung | কোন পদে আবেদন করছেন লিখেছেন | You said which job you are applying for
+CK erfahrung; gearbeitet; jahre | অভিজ্ঞতার কথা লিখেছেন | You wrote about your experience
+CK obwohl; deshalb; trotzdem | obwohl / deshalb / trotzdem ব্যবহার করেছেন | You used obwohl / deshalb / trotzdem
+CK anfangen; beginnen; ab sofort; ab dem | কবে শুরু করতে পারেন লিখেছেন | You said when you can start
+CK freundlichen grüßen; viele grüße | ভদ্র সমাপ্তি দিয়েছেন | You closed politely
+MO Sehr geehrte Frau Klein, hiermit bewerbe ich mich als Lagerarbeiter bei Ihrer Firma. Ich habe drei Jahre in einem Lager in Dhaka gearbeitet und kenne die Arbeit mit Scannern und Listen. Obwohl mein Deutsch noch nicht perfekt ist, kann ich mich im Alltag gut verständigen. Ich arbeite gern im Team und bin zuverlässig, deshalb passe ich gut zu Ihrer Stelle. Ich könnte ab dem ersten März anfangen. Mit freundlichen Grüßen, Rahim Ahmed | সম্মানিত ফ্রাউ ক্লাইন, আমি আপনার কোম্পানিতে গুদামকর্মী পদে আবেদন করছি। আমি ঢাকায় তিন বছর একটা গুদামে কাজ করেছি, স্ক্যানার আর তালিকা নিয়ে কাজ জানি। আমার জার্মান এখনো নিখুঁত না হলেও দৈনন্দিন জীবনে আমি ভালোভাবে কথা বোঝাতে পারি। আমি দলে কাজ করতে ভালোবাসি আর নির্ভরযোগ্য, তাই আপনার পদের সাথে আমি ভালো মানাব। আমি পয়লা মার্চ থেকে শুরু করতে পারি। শুভেচ্ছাসহ, রহিম আহমেদ | Dear Ms Klein, I am hereby applying as a warehouse worker at your company. I worked in a warehouse in Dhaka for three years and know how to work with scanners and lists. Although my German is not perfect yet, I can communicate well in everyday life. I like working in a team and I am reliable, so I am a good fit for your job. I could start on the first of March. Kind regards, Rahim Ahmed
+s Hiermit bewerbe ich mich um die Stelle als Verkäuferin. | হীরমিট বেভের্বে ইশ মিশ উম ডী শটেলে আলস ফেয়ারকয়ফেরিন | এতদ্বারা আমি বিক্রয়কর্মী পদের জন্য আবেদন করছি। | I hereby apply for the position of sales assistant.
+= Hiermit bewerbe ich mich um die Stelle als Verkäuferin in Ihrem Geschäft. | এতদ্বারা আমি আপনার দোকানে বিক্রয়কর্মী পদের জন্য আবেদন করছি। | I hereby apply for the position of sales assistant in your shop.
+s Ich könnte ab sofort anfangen. | ইশ ক্যোন্টে আপ জোফোর্ট আনফাঙেন | আমি এখনই শুরু করতে পারি। | I could start immediately.
+= Ich habe keine Kündigungsfrist und könnte ab sofort anfangen. | আমার কোনো নোটিশ পিরিয়ড নেই, আমি এখনই শুরু করতে পারি। | I have no notice period and could start immediately.
+
+#L speaking
+T বলা: ইন্টারভিউর প্রশ্নের উত্তর | Speaking: answering interview questions
+K মাইক চেপে ইন্টারভিউর তিনটি প্রশ্নের উত্তর দিন: (১) নিজের সম্পর্কে বলুন আর অভিজ্ঞতা, (২) আপনার একটা শক্তি আর একটা দুর্বলতা, (৩) পাঁচ বছর পর নিজেকে কোথায় দেখেন। obwohl বা trotzdem ব্যবহার করুন। | Hold the mic and answer three interview questions: (1) tell us about yourself and your experience, (2) one strength and one weakness, (3) where you see yourself in five years. Use obwohl or trotzdem.
+CK gearbeitet; erfahrung; jahre | অভিজ্ঞতার কথা বলেছেন | You talked about your experience
+CK stärke; ich kann gut | একটা শক্তির কথা বলেছেন | You named a strength
+CK schwäche; muss ich noch | একটা দুর্বলতার কথা বলেছেন | You named a weakness
+CK in fünf jahren; mein ziel; möchte ich | ভবিষ্যতের লক্ষ্য বলেছেন | You talked about your future goal
+CK obwohl; trotzdem | obwohl বা trotzdem ব্যবহার করেছেন | You used obwohl or trotzdem
+MO Ich heiße Karim und komme aus Khulna. Ich habe sechs Jahre als Elektriker gearbeitet. Meine Stärke ist, dass ich sehr genau arbeite. Eine Schwäche ist mein Deutsch, obwohl ich jeden Tag lerne. Trotzdem kann ich die Arbeit gut erklären. In fünf Jahren möchte ich meinen Meister machen und ein Team leiten. | আমার নাম করিম, আমি খুলনা থেকে এসেছি। আমি ছয় বছর ইলেকট্রিশিয়ান হিসেবে কাজ করেছি। আমার শক্তির দিক হলো, আমি খুব নিখুঁতভাবে কাজ করি। একটা দুর্বলতা আমার জার্মান, যদিও আমি প্রতিদিন শিখি। তবুও আমি কাজটা ভালো বুঝিয়ে বলতে পারি। পাঁচ বছর পর আমি মাস্টার (উচ্চতর পেশাগত সনদ) করতে আর একটা দল পরিচালনা করতে চাই। | My name is Karim and I come from Khulna. I worked as an electrician for six years. My strength is that I work very precisely. One weakness is my German, although I learn every day. Nevertheless I can explain the work well. In five years I want to do my master craftsman qualification and lead a team.
+s Meine größte Stärke ist meine Geduld. | মাইনে গ্র্যোস্টে শটেয়ার্কে ইস্ট মাইনে গেডুল্ট | আমার সবচেয়ে বড় শক্তির দিক হলো ধৈর্য। | My greatest strength is my patience.
+= Meine größte Stärke ist meine Geduld mit Kindern und alten Menschen. | আমার সবচেয়ে বড় শক্তির দিক হলো শিশু আর বয়স্কদের সাথে ধৈর্য। | My greatest strength is my patience with children and old people.
+s Ich möchte mich in diesem Bereich weiterbilden. | ইশ ম্যোশটে মিশ ইন ডীজেম বেরাইশ ভাইটারবিল্ডেন | আমি এই ক্ষেত্রে আরও প্রশিক্ষণ নিতে চাই। | I would like to train further in this field.
+= Nach der Probezeit möchte ich mich in diesem Bereich weiterbilden. | প্রবেশনকালের পরে আমি এই ক্ষেত্রে আরও প্রশিক্ষণ নিতে চাই। | After the probation period I would like to train further in this field.
+
+#TEST
+X mcq vocab | 'die Probezeit' মানে কী? | What does 'die Probezeit' mean? | Probezeit = চাকরির শুরুর পরীক্ষামূলক সময়। | Probezeit = the trial period at the start of a job. |  | প্রবেশনকাল / probation period ;; নোটিশ পিরিয়ড / notice period ;; ছুটি / holiday | 0
+X mcq vocab | 'die Fähigkeit' মানে কী? | What does 'die Fähigkeit' mean? | Fähigkeit = দক্ষতা, যা আপনি পারেন। | Fähigkeit = something you are able to do. |  | দায়িত্ব / responsibility ;; দক্ষতা / ability ;; লক্ষ্য / goal | 1
+X mcq vocab | 'Ich habe eine Absage bekommen.' মানে কী? | What does 'Ich habe eine Absage bekommen.' mean? | Absage = না-সূচক উত্তর। | Absage = a rejection. |  | আমি চাকরিটা পেয়েছি। / I got the job. ;; আমি না-সূচক উত্তর পেয়েছি। / I got a rejection. ;; আমি দাওয়াত পেয়েছি। / I got an invitation. | 1
+X gap grammar | obwohl, deshalb না trotzdem? লিখুন। | obwohl, deshalb or trotzdem? Write it. | ক্রিয়া (ist) শেষে আর অর্থ বিপরীত: obwohl। | The verb (ist) is at the end and the meaning is a contrast: obwohl. | Ich nehme die Stelle, ___ der Weg weit ist. | obwohl
+X mcq grammar | কোন বাক্যটি ঠিক? | Which sentence is correct? | পার্শ্ববাক্য আগে এলে মূলবাক্যে ক্রিয়া আগে: …, gehe ich। | If the subordinate clause comes first, the main clause starts with the verb: …, gehe ich. |  | Obwohl ich krank bin, ich gehe zur Arbeit. ;; Obwohl ich krank bin, gehe ich zur Arbeit. ;; Obwohl bin ich krank, gehe ich zur Arbeit. | 1
+X gap grammar | সঠিক শব্দ লিখুন (তবুও)। | Write the right word (nevertheless). | বিপরীত ফল, ক্রিয়া (habe) সরাসরি পরে: trotzdem। | Unexpected result with the verb (habe) right after it: trotzdem. | Das Gespräch war schwer, ___ habe ich die Stelle bekommen. | trotzdem
+X mcq grammar | কোনটা ঠিক: '… weil ich heute …'? | Which is correct: '… weil ich heute …'? | weil-বাক্যে বদলানো ক্রিয়া (muss) একদম শেষে। | In a weil clause the conjugated verb (muss) is last. |  | …, weil ich heute arbeiten muss. ;; …, weil ich muss heute arbeiten. ;; …, weil muss ich heute arbeiten. | 0
+X mcq writing | ইন্টারভিউর শেষে ভদ্রভাবে কী বলবেন? | What do you say politely at the end of an interview? | Vielen Dank für das Gespräch = কথা বলার জন্য ধন্যবাদ। | Vielen Dank für das Gespräch = thank you for the interview. |  | Tschüss, bis bald! ;; Vielen Dank für das Gespräch. ;; Wann bekomme ich das Geld? | 1
+X listen_mcq listening | শুনুন: প্রবেশনকাল কত দিন? | Listen: how long is the probation period? | sechs Monate = ছয় মাস। | sechs Monate = six months. | Die Probezeit dauert sechs Monate, danach bekommen Sie einen unbefristeten Vertrag. | drei Monate ;; sechs Monate ;; ein Jahr | 1
+X listen_mcq listening | শুনুন: ইন্টারভিউতে কী আনতে হবে? | Listen: what must you bring to the interview? | Zeugnisse und Ausweis = সনদ আর পরিচয়পত্র। | Zeugnisse und Ausweis = certificates and ID. | Bitte bringen Sie Ihre Zeugnisse und Ihren Ausweis mit. | Zeugnisse und Ausweis ;; ein Foto ;; den Arbeitsvertrag | 0
+X tf reading | পড়ুন: 'Wir suchen eine Pflegefachkraft in Teilzeit. Voraussetzung: Deutsch B1.' — এটা পূর্ণকালীন (ফুলটাইম) চাকরি। | Read: 'Wir suchen eine Pflegefachkraft in Teilzeit. Voraussetzung: Deutsch B1.' — This is a full-time job. | in Teilzeit = খণ্ডকালীন, পূর্ণকালীন নয়। | in Teilzeit = part-time, not full-time. | false
+X mcq reading | পড়ুন: 'Kündigungsfrist in der Probezeit: zwei Wochen, danach: ein Monat.' — প্রবেশনকালের পরে নোটিশ পিরিয়ড কত? | Read: 'Kündigungsfrist in der Probezeit: zwei Wochen, danach: ein Monat.' — What is the notice period after probation? | danach: ein Monat = পরে এক মাস। | danach: ein Monat = one month after that. |  | zwei Wochen ;; ein Monat ;; drei Monate | 1
+X type writing | জার্মানে লিখুন: 'আমি এখনই শুরু করতে পারি।' | Write in German: 'I could start immediately.' | Ich könnte ab sofort anfangen. | Ich könnte ab sofort anfangen. | Ich könnte ab sofort anfangen. ;; Ich könnte ab sofort anfangen ;; Ich kann ab sofort anfangen. ;; Ich kann sofort anfangen.
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | Ich + ক্রিয়া, তারপর obwohl-বাক্যে ক্রিয়া (habe) শেষে। | Ich + verb, then in the obwohl clause the verb (habe) is last. | Ich bewerbe mich, obwohl ich wenig Erfahrung habe.

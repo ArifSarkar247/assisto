@@ -1,0 +1,1808 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B1",
+ "unit": 10,
+ "id": "de-b1-u10",
+ "version": 1,
+ "title": {
+  "bn": "পরিবেশ ও সমাজ",
+  "en": "Environment and society"
+ },
+ "can_do": {
+  "bn": "পরিবেশ, জলবায়ু আর শক্তি সাশ্রয় নিয়ে কথা বলতে পারবেন; স্বেচ্ছাসেবা আর সমাজে অংশ নেওয়া নিয়ে মত দিতে পারবেন; Genitiv (des/der) আর wegen, trotz, während, statt, innerhalb দিয়ে কারণ, সময় আর বিপরীত বলতে পারবেন।",
+  "en": "Talk about the environment, climate and saving energy; give opinions on volunteering and taking part in society; use the genitive (des/der) and wegen, trotz, während, statt, innerhalb for reasons, time and contrast."
+ },
+ "lessons": [
+  {
+   "id": "de-b1-u10-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: পরিবেশ আর জলবায়ু",
+    "en": "Words: environment and climate"
+   },
+   "intro": {
+    "bn": "বাংলাদেশ জলবায়ু পরিবর্তনে সবচেয়ে ক্ষতিগ্রস্ত দেশগুলোর একটা, আর জার্মানিতে পরিবেশ রক্ষা দৈনন্দিন জীবনের অংশ। খবর আর লেখায় এই বিষয়ে Genitiv খুব বেশি আসে: wegen des Klimawandels।",
+    "en": "Bangladesh is one of the countries most affected by climate change, and in Germany protecting the environment is part of daily life. News and texts on this topic use the genitive a lot: wegen des Klimawandels."
+   },
+   "items": [
+    {
+     "id": "de-b1-u10-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Umwelt",
+     "pron_bn": "ডি উমভেল্ট",
+     "bn": "পরিবেশ",
+     "en": "environment",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Wir müssen mehr für die Umwelt tun.",
+      "bn": "পরিবেশের জন্য আমাদের আরও বেশি করতে হবে।",
+      "en": "We have to do more for the environment."
+     }
+    },
+    {
+     "id": "de-b1-u10-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Umweltschutz",
+     "pron_bn": "ডের উমভেল্টশুৎস",
+     "bn": "পরিবেশ রক্ষা",
+     "en": "environmental protection",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Umweltschutz beginnt im Alltag, zum Beispiel beim Einkaufen.",
+      "bn": "পরিবেশ রক্ষা শুরু হয় দৈনন্দিন জীবনে, যেমন কেনাকাটায়।",
+      "en": "Environmental protection starts in everyday life, for example when shopping."
+     }
+    },
+    {
+     "id": "de-b1-u10-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Klima",
+     "pron_bn": "ডাস ক্লীমা",
+     "bn": "জলবায়ু",
+     "en": "climate",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Das Klima in Deutschland ist ganz anders als in Bangladesch.",
+      "bn": "জার্মানির জলবায়ু বাংলাদেশের চেয়ে একেবারে আলাদা।",
+      "en": "The climate in Germany is very different from Bangladesh."
+     }
+    },
+    {
+     "id": "de-b1-u10-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Klimawandel",
+     "pron_bn": "ডের ক্লীমাভান্ডেল",
+     "bn": "জলবায়ু পরিবর্তন",
+     "en": "climate change",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Wegen des Klimawandels gibt es mehr Überschwemmungen.",
+      "bn": "জলবায়ু পরিবর্তনের কারণে বন্যা বেড়েছে।",
+      "en": "Because of climate change there are more floods."
+     }
+    },
+    {
+     "id": "de-b1-u10-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Überschwemmung",
+     "pron_bn": "ডি ঊবারশ্ভেমুং",
+     "bn": "বন্যা",
+     "en": "flood",
+     "gender": "f",
+     "plural": "die Überschwemmungen",
+     "example": {
+      "target": "Nach der Überschwemmung haben viele Familien Hilfe gebraucht.",
+      "bn": "বন্যার পরে অনেক পরিবারের সাহায্য দরকার হয়েছে।",
+      "en": "After the flood many families needed help."
+     }
+    },
+    {
+     "id": "de-b1-u10-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Energie",
+     "pron_bn": "ডি এনের্গী",
+     "bn": "শক্তি, জ্বালানি",
+     "en": "energy",
+     "gender": "f",
+     "plural": "die Energien",
+     "example": {
+      "target": "Mit neuen Lampen kann man viel Energie sparen.",
+      "bn": "নতুন বাতি দিয়ে অনেক শক্তি বাঁচানো যায়।",
+      "en": "You can save a lot of energy with new lamps."
+     }
+    },
+    {
+     "id": "de-b1-u10-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Luft",
+     "pron_bn": "ডি লুফ্ট",
+     "bn": "বাতাস",
+     "en": "air",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "In der Stadt ist die Luft oft schlecht.",
+      "bn": "শহরে বাতাস প্রায়ই খারাপ থাকে।",
+      "en": "In the city the air is often bad."
+     }
+    },
+    {
+     "id": "de-b1-u10-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Plastik",
+     "pron_bn": "ডাস প্লাস্টিক",
+     "bn": "প্লাস্টিক",
+     "en": "plastic",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Ich nehme immer eine Tasche mit, um Plastik zu vermeiden.",
+      "bn": "প্লাস্টিক এড়াতে আমি সবসময় একটা ব্যাগ সাথে নিই।",
+      "en": "I always take a bag with me to avoid plastic."
+     }
+    },
+    {
+     "id": "de-b1-u10-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Verpackung",
+     "pron_bn": "ডি ফেয়ারপাকুং",
+     "bn": "মোড়ক, প্যাকেট",
+     "en": "packaging",
+     "gender": "f",
+     "plural": "die Verpackungen",
+     "example": {
+      "target": "Viele Produkte haben zu viel Verpackung.",
+      "bn": "অনেক পণ্যে খুব বেশি মোড়ক থাকে।",
+      "en": "Many products have too much packaging."
+     }
+    },
+    {
+     "id": "de-b1-u10-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Verkehr",
+     "pron_bn": "ডের ফেয়ারকের",
+     "bn": "যানবাহন চলাচল, ট্রাফিক",
+     "en": "traffic",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Der Verkehr ist eine große Ursache für Lärm.",
+      "bn": "যানবাহন শব্দ দূষণের একটা বড় কারণ।",
+      "en": "Traffic is a big cause of noise."
+     }
+    },
+    {
+     "id": "de-b1-u10-v11",
+     "type": "word",
+     "pos": "adj",
+     "target": "umweltfreundlich",
+     "pron_bn": "উমভেল্টফ্রয়েন্টলিশ",
+     "bn": "পরিবেশবান্ধব",
+     "en": "environmentally friendly",
+     "example": {
+      "target": "Das Fahrrad ist sehr umweltfreundlich.",
+      "bn": "সাইকেল খুব পরিবেশবান্ধব।",
+      "en": "The bicycle is very environmentally friendly."
+     }
+    },
+    {
+     "id": "de-b1-u10-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "nachhaltig",
+     "pron_bn": "নাখহাল্টিশ",
+     "bn": "টেকসই",
+     "en": "sustainable",
+     "example": {
+      "target": "Wir sollten nachhaltig leben, damit unsere Kinder eine Zukunft haben.",
+      "bn": "আমাদের টেকসইভাবে বাঁচা উচিত, যাতে আমাদের সন্তানদের ভবিষ্যৎ থাকে।",
+      "en": "We should live sustainably so that our children have a future."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u10-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সমাজ আর স্বেচ্ছাসেবা",
+    "en": "Words: society and volunteering"
+   },
+   "items": [
+    {
+     "id": "de-b1-u10-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Gesellschaft",
+     "pron_bn": "ডি গেজেলশাফ্ট",
+     "bn": "সমাজ",
+     "en": "society",
+     "gender": "f",
+     "plural": "die Gesellschaften",
+     "example": {
+      "target": "In unserer Gesellschaft leben Menschen aus vielen Kulturen.",
+      "bn": "আমাদের সমাজে অনেক সংস্কৃতির মানুষ বাস করে।",
+      "en": "People from many cultures live in our society."
+     }
+    },
+    {
+     "id": "de-b1-u10-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Hilfe",
+     "pron_bn": "ডি হিল্ফে",
+     "bn": "সাহায্য",
+     "en": "help",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Vielen Dank für Ihre Hilfe beim Umzug!",
+      "bn": "বাসা বদলে সাহায্যের জন্য অনেক ধন্যবাদ!",
+      "en": "Many thanks for your help with the move!"
+     }
+    },
+    {
+     "id": "de-b1-u10-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Organisation",
+     "pron_bn": "ডি অর্গানিজাৎসিওন",
+     "bn": "সংগঠন, সংস্থা",
+     "en": "organisation",
+     "gender": "f",
+     "plural": "die Organisationen",
+     "example": {
+      "target": "Die Organisation hilft Familien, die neu in der Stadt sind.",
+      "bn": "সংস্থাটা শহরে নতুন আসা পরিবারদের সাহায্য করে।",
+      "en": "The organisation helps families who are new in town."
+     }
+    },
+    {
+     "id": "de-b1-u10-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Freiwillige",
+     "pron_bn": "ডের ফ্রাইভিলিগে",
+     "bn": "স্বেচ্ছাসেবক",
+     "en": "volunteer",
+     "gender": "m",
+     "plural": "die Freiwilligen",
+     "example": {
+      "target": "Bei dem Fest haben zwanzig Freiwillige geholfen.",
+      "bn": "উৎসবে বিশজন স্বেচ্ছাসেবক সাহায্য করেছেন।",
+      "en": "Twenty volunteers helped at the festival."
+     },
+     "note": {
+      "bn": "বিশেষণ থেকে তৈরি: ein Freiwilliger। নারী: die Freiwillige।",
+      "en": "Made from an adjective: ein Freiwilliger. Female: die Freiwillige."
+     }
+    },
+    {
+     "id": "de-b1-u10-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Spende",
+     "pron_bn": "ডি শপেন্ডে",
+     "bn": "দান, অনুদান",
+     "en": "donation",
+     "gender": "f",
+     "plural": "die Spenden",
+     "example": {
+      "target": "Die Spenden gehen an Familien in Sylhet.",
+      "bn": "অনুদানগুলো সিলেটের পরিবারদের কাছে যাবে।",
+      "en": "The donations go to families in Sylhet."
+     }
+    },
+    {
+     "id": "de-b1-u10-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Armut",
+     "pron_bn": "ডি আর্মুট",
+     "bn": "দারিদ্র্য",
+     "en": "poverty",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Bildung hilft gegen Armut.",
+      "bn": "শিক্ষা দারিদ্র্যের বিরুদ্ধে সাহায্য করে।",
+      "en": "Education helps against poverty."
+     }
+    },
+    {
+     "id": "de-b1-u10-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Bildung",
+     "pron_bn": "ডি বিল্ডুং",
+     "bn": "শিক্ষা",
+     "en": "education",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Gute Bildung ist für alle Kinder wichtig.",
+      "bn": "সব শিশুর জন্য ভালো শিক্ষা জরুরি।",
+      "en": "Good education is important for all children."
+     }
+    },
+    {
+     "id": "de-b1-u10-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Gleichberechtigung",
+     "pron_bn": "ডি গ্লাইশবেরেশটিগুং",
+     "bn": "সমান অধিকার",
+     "en": "equal rights, equality",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Gleichberechtigung von Frauen und Männern ist ein wichtiges Recht.",
+      "bn": "নারী-পুরুষের সমান অধিকার একটা গুরুত্বপূর্ণ অধিকার।",
+      "en": "Equal rights for women and men are an important right."
+     }
+    },
+    {
+     "id": "de-b1-u10-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich engagieren",
+     "pron_bn": "জিশ আঁগাজীরেন",
+     "bn": "(সমাজের কাজে) যুক্ত হওয়া",
+     "en": "to get involved",
+     "conj": {
+      "ich": "engagiere mich",
+      "du": "engagierst dich",
+      "er": "engagiert sich",
+      "wir": "engagieren uns",
+      "ihr": "engagiert euch",
+      "sie_pl": "engagieren sich"
+     },
+     "forms": [
+      "engagiert"
+     ],
+     "example": {
+      "target": "Meine Schwester engagiert sich in einem Verein für Kinder.",
+      "bn": "আমার বোন শিশুদের একটা সংগঠনে যুক্ত।",
+      "en": "My sister is involved in an association for children."
+     }
+    },
+    {
+     "id": "de-b1-u10-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "unterstützen",
+     "pron_bn": "উন্টারশ্ট্যুৎসেন",
+     "bn": "সমর্থন করা, সাহায্য করা",
+     "en": "to support",
+     "conj": {
+      "ich": "unterstütze",
+      "du": "unterstützt",
+      "er": "unterstützt",
+      "wir": "unterstützen",
+      "ihr": "unterstützt",
+      "sie_pl": "unterstützen"
+     },
+     "forms": [
+      "unterstützt"
+     ],
+     "example": {
+      "target": "Die Stadt unterstützt Familien mit wenig Geld.",
+      "bn": "শহর কর্তৃপক্ষ কম আয়ের পরিবারদের সাহায্য করে।",
+      "en": "The city supports families with little money."
+     }
+    },
+    {
+     "id": "de-b1-u10-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "schützen",
+     "pron_bn": "শ্যুৎসেন",
+     "bn": "রক্ষা করা",
+     "en": "to protect",
+     "conj": {
+      "ich": "schütze",
+      "du": "schützt",
+      "er": "schützt",
+      "wir": "schützen",
+      "ihr": "schützt",
+      "sie_pl": "schützen"
+     },
+     "forms": [
+      "geschützt"
+     ],
+     "example": {
+      "target": "Wir müssen die Natur für unsere Kinder schützen.",
+      "bn": "আমাদের সন্তানদের জন্য প্রকৃতি রক্ষা করতে হবে।",
+      "en": "We have to protect nature for our children."
+     }
+    },
+    {
+     "id": "de-b1-u10-n12",
+     "type": "word",
+     "pos": "verb",
+     "target": "verschwenden",
+     "pron_bn": "ফেয়ারশ্ভেন্ডেন",
+     "bn": "অপচয় করা",
+     "en": "to waste",
+     "conj": {
+      "ich": "verschwende",
+      "du": "verschwendest",
+      "er": "verschwendet",
+      "wir": "verschwenden",
+      "ihr": "verschwendet",
+      "sie_pl": "verschwenden"
+     },
+     "forms": [
+      "verschwendet"
+     ],
+     "example": {
+      "target": "Wir verschwenden zu viel Wasser und Essen.",
+      "bn": "আমরা খুব বেশি পানি আর খাবার অপচয় করি।",
+      "en": "We waste too much water and food."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u10-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সমাজ আর প্রকৃতির আরও শব্দ",
+    "en": "Words: more words on society and nature"
+   },
+   "items": [
+    {
+     "id": "de-b1-u10-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Alltag",
+     "pron_bn": "ডের আলটাগ",
+     "bn": "দৈনন্দিন জীবন",
+     "en": "everyday life",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Im Alltag spreche ich viel Deutsch.",
+      "bn": "দৈনন্দিন জীবনে আমি অনেক জার্মান বলি।",
+      "en": "In everyday life I speak a lot of German."
+     }
+    },
+    {
+     "id": "de-b1-u10-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Produkt",
+     "pron_bn": "ডাস প্রোডুক্ট",
+     "bn": "পণ্য",
+     "en": "product",
+     "gender": "n",
+     "plural": "die Produkte",
+     "example": {
+      "target": "Dieses Produkt kommt aus Bangladesch.",
+      "bn": "এই পণ্যটা বাংলাদেশ থেকে এসেছে।",
+      "en": "This product comes from Bangladesh."
+     }
+    },
+    {
+     "id": "de-b1-u10-e03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Natur",
+     "pron_bn": "ডি নাটুর",
+     "bn": "প্রকৃতি",
+     "en": "nature",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Am Wochenende sind wir gern in der Natur.",
+      "bn": "সপ্তাহান্তে আমরা প্রকৃতির মাঝে থাকতে ভালোবাসি।",
+      "en": "At the weekend we like being out in nature."
+     }
+    },
+    {
+     "id": "de-b1-u10-e04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Projekt",
+     "pron_bn": "ডাস প্রোইয়েক্ট",
+     "bn": "প্রকল্প",
+     "en": "project",
+     "gender": "n",
+     "plural": "die Projekte",
+     "example": {
+      "target": "Das Projekt hilft Kindern beim Lernen.",
+      "bn": "প্রকল্পটা বাচ্চাদের পড়াশোনায় সাহায্য করে।",
+      "en": "The project helps children with their learning."
+     }
+    },
+    {
+     "id": "de-b1-u10-e05",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Markt",
+     "pron_bn": "ডের মার্ক্ট",
+     "bn": "বাজার",
+     "en": "market",
+     "gender": "m",
+     "plural": "die Märkte",
+     "example": {
+      "target": "Am Samstag kaufe ich Obst auf dem Markt.",
+      "bn": "শনিবার আমি বাজার থেকে ফল কিনি।",
+      "en": "On Saturday I buy fruit at the market."
+     }
+    },
+    {
+     "id": "de-b1-u10-e06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Sonnenuntergang",
+     "pron_bn": "ডের জোনেনউন্টারগাং",
+     "bn": "সূর্যাস্ত",
+     "en": "sunset",
+     "gender": "m",
+     "plural": "die Sonnenuntergänge",
+     "example": {
+      "target": "Am Strand haben wir den Sonnenuntergang gesehen.",
+      "bn": "সৈকতে আমরা সূর্যাস্ত দেখেছি।",
+      "en": "We watched the sunset on the beach."
+     }
+    },
+    {
+     "id": "de-b1-u10-e07",
+     "type": "word",
+     "pos": "adj",
+     "target": "aktiv",
+     "pron_bn": "আক্টীফ",
+     "bn": "সক্রিয়",
+     "en": "active",
+     "example": {
+      "target": "Meine Großmutter ist noch sehr aktiv.",
+      "bn": "আমার দাদি এখনো খুব সক্রিয়।",
+      "en": "My grandmother is still very active."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u10-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: পরিবেশ নিয়ে কথা",
+    "en": "Phrases: talking about the environment"
+   },
+   "items": [
+    {
+     "id": "de-b1-u10-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wegen des Wetters …",
+     "pron_bn": "ভেগেন ডেস ভেটার্স …",
+     "bn": "আবহাওয়ার কারণে …",
+     "en": "Because of the weather …",
+     "example": {
+      "target": "Wegen des Wetters fällt das Fest im Park aus.",
+      "bn": "আবহাওয়ার কারণে পার্কের উৎসব বাতিল।",
+      "en": "Because of the weather the festival in the park is cancelled."
+     }
+    },
+    {
+     "id": "de-b1-u10-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Trotz des Regens …",
+     "pron_bn": "ট্রোৎস ডেস রেগেন্স …",
+     "bn": "বৃষ্টি সত্ত্বেও …",
+     "en": "Despite the rain …",
+     "example": {
+      "target": "Trotz des Regens sind viele Leute zum Fest gekommen.",
+      "bn": "বৃষ্টি সত্ত্বেও অনেক মানুষ উৎসবে এসেছেন।",
+      "en": "Despite the rain many people came to the celebration."
+     }
+    },
+    {
+     "id": "de-b1-u10-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Während der Woche …",
+     "pron_bn": "ভেরেন্ট ডের ভোখে …",
+     "bn": "সপ্তাহের মধ্যে …",
+     "en": "During the week …",
+     "example": {
+      "target": "Während der Woche fahre ich mit dem Fahrrad zur Arbeit.",
+      "bn": "সপ্তাহের দিনগুলোতে আমি সাইকেলে কাজে যাই।",
+      "en": "During the week I cycle to work."
+     }
+    },
+    {
+     "id": "de-b1-u10-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Statt des Autos …",
+     "pron_bn": "শটাট ডেস আউটোস …",
+     "bn": "গাড়ির বদলে …",
+     "en": "Instead of the car …",
+     "example": {
+      "target": "Statt des Autos nehme ich lieber den Zug.",
+      "bn": "গাড়ির বদলে আমি বরং ট্রেন নিই।",
+      "en": "Instead of the car I'd rather take the train."
+     }
+    },
+    {
+     "id": "de-b1-u10-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Jeder kann etwas tun.",
+     "pron_bn": "ইয়েডার কান এটভাস টুন",
+     "bn": "সবাই কিছু না কিছু করতে পারে।",
+     "en": "Everyone can do something.",
+     "example": {
+      "target": "Für die Umwelt kann jeder etwas tun, auch zu Hause.",
+      "bn": "পরিবেশের জন্য সবাই কিছু না কিছু করতে পারে, বাসাতেও।",
+      "en": "Everyone can do something for the environment, even at home."
+     }
+    },
+    {
+     "id": "de-b1-u10-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das Licht ausmachen, wenn man rausgeht.",
+     "pron_bn": "ডাস লিশট আউসমাখেন, ভেন মান রাউসগেট",
+     "bn": "বের হওয়ার সময় বাতি নিভিয়ে দেওয়া।",
+     "en": "Turning off the light when you go out.",
+     "example": {
+      "target": "Mein Tipp: das Licht ausmachen, wenn man rausgeht.",
+      "bn": "আমার পরামর্শ: বের হওয়ার সময় বাতি নিভিয়ে দাও।",
+      "en": "My tip: turn off the light when you go out."
+     }
+    },
+    {
+     "id": "de-b1-u10-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist mir wichtig.",
+     "pron_bn": "ডাস ইস্ট মীর ভিশটিশ",
+     "bn": "এটা আমার কাছে জরুরি।",
+     "en": "That's important to me.",
+     "example": {
+      "target": "Gesundes Essen ohne viel Plastik, das ist mir wichtig.",
+      "bn": "কম প্লাস্টিকে স্বাস্থ্যকর খাবার, এটা আমার কাছে জরুরি।",
+      "en": "Healthy food without a lot of plastic, that's important to me."
+     }
+    },
+    {
+     "id": "de-b1-u10-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich mache bei … mit.",
+     "pron_bn": "ইশ মাখে বাই … মিট",
+     "bn": "আমি … -এ অংশ নিই।",
+     "en": "I take part in …",
+     "example": {
+      "target": "Ich mache bei einem Projekt für saubere Parks mit.",
+      "bn": "আমি পরিষ্কার পার্কের একটা প্রকল্পে অংশ নিই।",
+      "en": "I take part in a project for clean parks."
+     }
+    },
+    {
+     "id": "de-b1-u10-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das geht uns alle an.",
+     "pron_bn": "ডাস গেট উন্স আলে আন",
+     "bn": "এটা আমাদের সবার বিষয়।",
+     "en": "That concerns us all.",
+     "example": {
+      "target": "Der Klimawandel geht uns alle an, auch in Bangladesch.",
+      "bn": "জলবায়ু পরিবর্তন আমাদের সবার বিষয়, বাংলাদেশেও।",
+      "en": "Climate change concerns us all, in Bangladesh too."
+     }
+    },
+    {
+     "id": "de-b1-u10-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Innerhalb einer Woche …",
+     "pron_bn": "ইনারহাল্প আইনার ভোখে …",
+     "bn": "এক সপ্তাহের মধ্যে …",
+     "en": "Within a week …",
+     "example": {
+      "target": "Innerhalb einer Woche haben wir 500 Euro gesammelt.",
+      "bn": "এক সপ্তাহের মধ্যে আমরা ৫০০ ইউরো তুলেছি।",
+      "en": "Within a week we collected 500 euros."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u10-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: কারণ, সময়, বিপরীত — Genitiv",
+    "en": "Sentences: reason, time, contrast — the genitive"
+   },
+   "items": [
+    {
+     "id": "de-b1-u10-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wegen der Hitze bleiben viele Menschen zu Hause.",
+     "pron_bn": "ভেগেন ডের হিৎসে ব্লাইবেন ফীলে মেন্শেন ৎসু হাউজে",
+     "bn": "গরমের কারণে অনেক মানুষ বাসায় থাকে।",
+     "en": "Because of the heat many people stay at home.",
+     "example": {
+      "target": "Wegen der Hitze bleiben im Sommer viele Menschen tagsüber zu Hause.",
+      "bn": "গ্রীষ্মে গরমের কারণে অনেক মানুষ দিনে বাসায় থাকে।",
+      "en": "Because of the heat many people stay at home during the day in summer."
+     }
+    },
+    {
+     "id": "de-b1-u10-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Trotz der hohen Preise kaufe ich Bio-Gemüse.",
+     "pron_bn": "ট্রোৎস ডের হোয়েন প্রাইজে কাউফে ইশ বিও-গেম্যুজে",
+     "bn": "দাম বেশি হলেও আমি জৈব সবজি কিনি।",
+     "en": "Despite the high prices I buy organic vegetables.",
+     "example": {
+      "target": "Trotz der hohen Preise kaufe ich auf dem Markt Bio-Gemüse.",
+      "bn": "দাম বেশি হলেও আমি বাজার থেকে জৈব সবজি কিনি।",
+      "en": "Despite the high prices I buy organic vegetables at the market."
+     }
+    },
+    {
+     "id": "de-b1-u10-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Während des Ramadans essen wir erst am Abend.",
+     "pron_bn": "ভেরেন্ট ডেস রামাডান্স এসেন ভীর এয়ার্স্ট আম আবেন্ট",
+     "bn": "রমজানের সময় আমরা শুধু সন্ধ্যায় খাই।",
+     "en": "During Ramadan we only eat in the evening.",
+     "example": {
+      "target": "Während des Ramadans essen wir erst nach Sonnenuntergang.",
+      "bn": "রমজানের সময় আমরা সূর্যাস্তের পরে খাই।",
+      "en": "During Ramadan we only eat after sunset."
+     }
+    },
+    {
+     "id": "de-b1-u10-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das ist das Auto meines Bruders.",
+     "pron_bn": "ডাস ইস্ট ডাস আউটো মাইনেস ব্রুডার্স",
+     "bn": "এটা আমার ভাইয়ের গাড়ি।",
+     "en": "That is my brother's car.",
+     "example": {
+      "target": "Das ist das Auto meines Bruders, er fährt es nur am Wochenende.",
+      "bn": "এটা আমার ভাইয়ের গাড়ি, সে শুধু সপ্তাহান্তে চালায়।",
+      "en": "That is my brother's car; he only drives it at weekends."
+     }
+    },
+    {
+     "id": "de-b1-u10-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Zahl der Fahrradfahrer ist stark gestiegen.",
+     "pron_bn": "ডী ৎসাল ডের ফারাটফারার ইস্ট শটার্ক গেশটীগেন",
+     "bn": "সাইকেল আরোহীর সংখ্যা অনেক বেড়েছে।",
+     "en": "The number of cyclists has risen sharply.",
+     "example": {
+      "target": "In den letzten Jahren ist die Zahl der Fahrradfahrer stark gestiegen.",
+      "bn": "গত কয়েক বছরে সাইকেল আরোহীর সংখ্যা অনেক বেড়েছে।",
+      "en": "In recent years the number of cyclists has risen sharply."
+     }
+    },
+    {
+     "id": "de-b1-u10-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Viele Länder spüren die Folgen des Klimawandels.",
+     "pron_bn": "ফীলে লেন্ডার শপ্যুরেন ডী ফোল্গেন ডেস ক্লীমাভান্ডেল্স",
+     "bn": "অনেক দেশ জলবায়ু পরিবর্তনের ফল টের পাচ্ছে।",
+     "en": "Many countries feel the consequences of climate change.",
+     "example": {
+      "target": "Bangladesch gehört zu den Ländern, die die Folgen des Klimawandels stark spüren.",
+      "bn": "বাংলাদেশ সেই দেশগুলোর একটা, যারা জলবায়ু পরিবর্তনের ফল তীব্রভাবে টের পাচ্ছে।",
+      "en": "Bangladesh is one of the countries that strongly feel the consequences of climate change."
+     }
+    },
+    {
+     "id": "de-b1-u10-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich trenne den Müll, um die Umwelt zu schützen.",
+     "pron_bn": "ইশ ট্রেনে ডেন ম্যুল, উম ডী উমভেল্ট ৎসু শ্যুৎসেন",
+     "bn": "পরিবেশ রক্ষার জন্য আমি ময়লা আলাদা করি।",
+     "en": "I separate the rubbish in order to protect the environment.",
+     "example": {
+      "target": "Zu Hause trenne ich den Müll, um die Umwelt zu schützen.",
+      "bn": "পরিবেশ রক্ষার জন্য বাসায় আমি ময়লা আলাদা করি।",
+      "en": "At home I separate the rubbish in order to protect the environment."
+     }
+    },
+    {
+     "id": "de-b1-u10-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Außerhalb der Stadt ist die Luft viel besser.",
+     "pron_bn": "আউসারহাল্প ডের শটাট ইস্ট ডী লুফ্ট ফীল বেসার",
+     "bn": "শহরের বাইরে বাতাস অনেক ভালো।",
+     "en": "Outside the city the air is much better.",
+     "example": {
+      "target": "Außerhalb der Stadt ist die Luft viel besser, deshalb wandern wir dort gern.",
+      "bn": "শহরের বাইরে বাতাস অনেক ভালো, তাই আমরা সেখানে হাঁটতে ভালোবাসি।",
+      "en": "Outside the city the air is much better, so we like hiking there."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u10-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: Genitiv আর Genitiv-এর প্রিপোজিশন",
+    "en": "Grammar: the genitive and genitive prepositions"
+   },
+   "explain": {
+    "bn": "১) Genitiv মালিকানা বা সম্পর্ক বোঝায় — বাংলায় '-এর': das Auto meines Bruders (আমার ভাইয়ের গাড়ি), die Farbe der Tür (দরজার রং)। কথায় প্রায়ই von + Dativ বলা হয়: das Auto von meinem Bruder। কিন্তু লেখা আর খবরে Genitiv বেশি।\n২) আর্টিকেল: পুং ও ক্লীব des / eines / meines, আর বিশেষ্যে -s বা -es যোগ হয়: des Mannes, des Kindes, des Autos। স্ত্রী ও বহুবচনে der / einer / meiner, বিশেষ্য বদলায় না: der Frau, der Kinder।\n৩) নাম হলে শুধু -s, কোনো apostrophe নয়: Rafis Fahrrad, Annas Mutter।\n৪) কিছু প্রিপোজিশন Genitiv চায়: wegen (কারণে), trotz (সত্ত্বেও), während (সময়ে, চলাকালে), statt (বদলে), innerhalb (ভেতরে, মধ্যে), außerhalb (বাইরে)। Wegen des Regens bleiben wir zu Hause।\n৫) কথায় wegen আর trotz-এর পরে অনেকে Dativ বলে (wegen dem Regen), কিন্তু লেখায় আর পরীক্ষায় Genitiv ব্যবহার করুন।",
+    "en": "1) The genitive shows possession or relationship — in English 'of' or ''s': das Auto meines Bruders (my brother's car), die Farbe der Tür (the colour of the door). In speech people often say von + dative: das Auto von meinem Bruder. But writing and news use the genitive more.\n2) Articles: masculine and neuter des / eines / meines, and the noun adds -s or -es: des Mannes, des Kindes, des Autos. Feminine and plural der / einer / meiner, and the noun does not change: der Frau, der Kinder.\n3) With names just -s, no apostrophe: Rafis Fahrrad, Annas Mutter.\n4) Some prepositions take the genitive: wegen (because of), trotz (despite), während (during), statt (instead of), innerhalb (within, inside), außerhalb (outside). Wegen des Regens bleiben wir zu Hause.\n5) In speech many people use the dative after wegen and trotz (wegen dem Regen), but in writing and exams use the genitive."
+   },
+   "table": [
+    [
+     "; পুং / m",
+     "স্ত্রী / f",
+     "ক্লীব / n",
+     "বহু / pl"
+    ],
+    [
+     "Genitiv",
+     "des Mannes",
+     "der Frau",
+     "des Kindes",
+     "der Kinder"
+    ],
+    [
+     "ein/mein",
+     "eines/meines Mannes",
+     "einer/meiner Frau",
+     "eines/meines Kindes",
+     "meiner Kinder"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b1-u10-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "des + Nomen + -s",
+     "pron_bn": "ডেস + নোমেন + এস",
+     "bn": "পুং ও ক্লীব: des, বিশেষ্যে -s",
+     "en": "masculine and neuter: des, noun + -s",
+     "example": {
+      "target": "Die Wohnung des Lehrers liegt neben der Schule.",
+      "bn": "শিক্ষকের বাসাটা স্কুলের পাশে।",
+      "en": "The teacher's flat is next to the school."
+     }
+    },
+    {
+     "id": "de-b1-u10-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "die Meinung der Nachbarn",
+     "pron_bn": "ডী মাইনুং ডের নাখবার্ন",
+     "bn": "স্ত্রীলিঙ্গ ও বহুবচনে der: প্রতিবেশীদের মত",
+     "en": "feminine and plural take der: the neighbours' opinion",
+     "example": {
+      "target": "Die Meinung der Nachbarn ist mir wichtig.",
+      "bn": "প্রতিবেশীদের মত আমার কাছে জরুরি।",
+      "en": "The neighbours' opinion is important to me."
+     }
+    },
+    {
+     "id": "de-b1-u10-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wegen + Genitiv",
+     "pron_bn": "ভেগেন + গেনিটিফ",
+     "bn": "কারণ বোঝাতে wegen, পরে ষষ্ঠী কারক",
+     "en": "reason: wegen",
+     "example": {
+      "target": "Wegen eines Unfalls war die Straße geschlossen.",
+      "bn": "একটা দুর্ঘটনার কারণে রাস্তা বন্ধ ছিল।",
+      "en": "Because of an accident the road was closed."
+     }
+    },
+    {
+     "id": "de-b1-u10-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "trotz + Genitiv",
+     "pron_bn": "ট্রোৎস + গেনিটিফ",
+     "bn": "বিপরীত: trotz (সত্ত্বেও)",
+     "en": "contrast: trotz (despite)",
+     "example": {
+      "target": "Trotz des Regens spielen die Kinder jeden Tag draußen.",
+      "bn": "বৃষ্টি সত্ত্বেও বাচ্চারা প্রতিদিন বাইরে খেলে।",
+      "en": "Despite the rain the children play outside every day."
+     }
+    },
+    {
+     "id": "de-b1-u10-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "während + Genitiv",
+     "pron_bn": "ভেরেন্ট + গেনিটিফ",
+     "bn": "সময়: während (চলাকালে)",
+     "en": "time: während (during)",
+     "example": {
+      "target": "Während des Unterrichts sind Handys verboten.",
+      "bn": "ক্লাস চলাকালে মোবাইল নিষেধ।",
+      "en": "Phones are forbidden during lessons."
+     }
+    },
+    {
+     "id": "de-b1-u10-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "innerhalb / außerhalb + Genitiv",
+     "pron_bn": "ইনারহাল্প / আউসারহাল্প + গেনিটিফ",
+     "bn": "ভেতরে বা মধ্যে / বাইরে",
+     "en": "within / outside",
+     "example": {
+      "target": "Bitte zahlen Sie die Rechnung innerhalb einer Woche.",
+      "bn": "দয়া করে এক সপ্তাহের মধ্যে বিল দিন।",
+      "en": "Please pay the bill within one week."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u10-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Genitiv আর্টিকেল লিখুন।",
+      "en": "Write the genitive article."
+     },
+     "explain": {
+      "bn": "das Wetter (ক্লীব) → des Wetters।",
+      "en": "das Wetter (n) → des Wetters."
+     },
+     "target": "Wegen ___ Wetters bleiben wir heute zu Hause.",
+     "answer": "des"
+    },
+    {
+     "id": "de-b1-u10-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Genitiv আর্টিকেল লিখুন।",
+      "en": "Write the genitive article."
+     },
+     "explain": {
+      "bn": "die Pause (স্ত্রী) → der Pause।",
+      "en": "die Pause (f) → der Pause."
+     },
+     "target": "Während ___ Pause trinke ich einen Tee.",
+     "answer": "der"
+    },
+    {
+     "id": "de-b1-u10-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক রূপটি বেছে নিন।",
+      "en": "Choose the correct form."
+     },
+     "explain": {
+      "bn": "পুং Genitiv: des Mannes।",
+      "en": "Masculine genitive: des Mannes."
+     },
+     "options": [
+      "das Auto der Mannes",
+      "das Auto des Mann",
+      "das Auto des Mannes"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b1-u10-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "trotz + Genitiv (des Regens), তারপর ক্রিয়া (gehen)।",
+      "en": "trotz + genitive (des Regens), then the verb (gehen)."
+     },
+     "answer": [
+      "Trotz",
+      "des",
+      "Regens",
+      "gehen",
+      "wir",
+      "spazieren."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u10-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: একটা পরিবেশ প্রকল্প",
+    "en": "Reading: an environmental project"
+   },
+   "text": {
+    "target": "„Saubere Ufer“ – Nachbarn räumen den Rhein auf\nBonn. Jeden ersten Samstag des Monats treffen sich am Rheinufer Freiwillige der Initiative „Saubere Ufer“. Mit Handschuhen und Säcken sammeln sie Müll: Flaschen, Verpackungen, Zigaretten und sogar alte Fahrräder. Gegründet wurde die Initiative vor drei Jahren von Selim Chowdhury, einem Ingenieur aus Chittagong. „In meiner Heimat habe ich gesehen, was Plastik im Wasser anrichtet“, erzählt er. „Während der Monsunzeit kommt dort der ganze Müll aus den Flüssen ins Meer.“ Am Anfang waren sie nur fünf Leute, heute kommen oft mehr als fünfzig. Trotz des schlechten Wetters im November waren beim letzten Mal 38 Helfer dabei. Innerhalb von zwei Stunden sammelten sie über 200 Kilo Müll. Die Stadt unterstützt das Projekt: Sie stellt Säcke zur Verfügung und holt den Müll ab. Wer mitmachen möchte, braucht keine Anmeldung. Nach der Arbeit gibt es Tee und Kuchen – und viele Gespräche.",
+    "bn": "„পরিষ্কার নদীতীর“ – প্রতিবেশীরা রাইন পরিষ্কার করছেন\nবন। প্রতি মাসের প্রথম শনিবার „পরিষ্কার নদীতীর“ উদ্যোগের স্বেচ্ছাসেবকেরা রাইন নদীর তীরে জড়ো হন। হাতমোজা আর বস্তা নিয়ে তাঁরা ময়লা তোলেন: বোতল, মোড়ক, সিগারেট, এমনকি পুরোনো সাইকেলও। তিন বছর আগে চট্টগ্রামের প্রকৌশলী সেলিম চৌধুরী উদ্যোগটা শুরু করেন। „আমার দেশে আমি দেখেছি পানিতে প্লাস্টিক কী ক্ষতি করে“, বলেন তিনি। „বর্ষার সময় সেখানে নদী থেকে সব ময়লা সাগরে চলে যায়।“ শুরুতে তাঁরা মাত্র পাঁচজন ছিলেন, আজ প্রায়ই পঞ্চাশজনের বেশি আসেন। নভেম্বরের খারাপ আবহাওয়া সত্ত্বেও গতবার ৩৮ জন সাহায্যকারী ছিলেন। দুই ঘণ্টার মধ্যে তাঁরা ২০০ কেজির বেশি ময়লা তুলেছেন। শহর কর্তৃপক্ষ প্রকল্পটাকে সমর্থন করে: তারা বস্তা দেয় আর ময়লা নিয়ে যায়। যে অংশ নিতে চান, তাঁর নাম লেখানোর দরকার নেই। কাজের পরে চা আর কেক থাকে – আর অনেক গল্প।",
+    "en": "\"Clean Banks\" – neighbours clean up the Rhine\nBonn. Every first Saturday of the month, volunteers from the \"Clean Banks\" initiative meet on the bank of the Rhine. With gloves and sacks they collect rubbish: bottles, packaging, cigarettes and even old bicycles. The initiative was founded three years ago by Selim Chowdhury, an engineer from Chittagong. \"In my home country I saw what plastic does in the water,\" he says. \"During the monsoon all the rubbish from the rivers goes into the sea there.\" At the beginning there were only five of them; today often more than fifty come. Despite the bad weather in November, 38 helpers took part last time. Within two hours they collected over 200 kilos of rubbish. The city supports the project: it provides sacks and collects the rubbish. Anyone who wants to join doesn't need to register. After the work there is tea and cake – and lots of conversation."
+   },
+   "items": [
+    {
+     "id": "de-b1-u10-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Fluss",
+     "pron_bn": "ডের ফ্লুস",
+     "bn": "নদী",
+     "en": "river",
+     "gender": "m",
+     "plural": "die Flüsse",
+     "example": {
+      "target": "Bangladesch ist ein Land der Flüsse.",
+      "bn": "বাংলাদেশ নদীর দেশ।",
+      "en": "Bangladesh is a land of rivers."
+     }
+    },
+    {
+     "id": "de-b1-u10-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Heimat",
+     "pron_bn": "ডি হাইমাট",
+     "bn": "জন্মভূমি, নিজের দেশ",
+     "en": "homeland, home",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Ich vermisse meine Heimat, besonders im Winter.",
+      "bn": "আমি আমার জন্মভূমি মিস করি, বিশেষ করে শীতে।",
+      "en": "I miss my homeland, especially in winter."
+     }
+    },
+    {
+     "id": "de-b1-u10-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Initiative",
+     "pron_bn": "ডি ইনিৎসিয়াটীভে",
+     "bn": "উদ্যোগ",
+     "en": "initiative",
+     "gender": "f",
+     "plural": "die Initiativen",
+     "example": {
+      "target": "Die Initiative sammelt Kleidung für Familien mit wenig Geld.",
+      "bn": "উদ্যোগটা কম আয়ের পরিবারদের জন্য কাপড় সংগ্রহ করে।",
+      "en": "The initiative collects clothes for families with little money."
+     }
+    },
+    {
+     "id": "de-b1-u10-r04",
+     "type": "word",
+     "pos": "verb",
+     "target": "mitmachen",
+     "pron_bn": "মিটমাখেন",
+     "bn": "অংশ নেওয়া, সাথে করা",
+     "en": "to join in",
+     "conj": {
+      "ich": "mache mit",
+      "du": "machst mit",
+      "er": "macht mit",
+      "wir": "machen mit",
+      "ihr": "macht mit",
+      "sie_pl": "machen mit"
+     },
+     "forms": [
+      "mitgemacht"
+     ],
+     "example": {
+      "target": "Möchtest du beim Fest im Park mitmachen?",
+      "bn": "তুমি কি পার্কের উৎসবে অংশ নিতে চাও?",
+      "en": "Would you like to join in the festival in the park?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u10-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "উদ্যোগটা প্রতি শনিবার হয়।",
+      "en": "The initiative meets every Saturday."
+     },
+     "explain": {
+      "bn": "Jeden ersten Samstag des Monats — শুধু মাসের প্রথম শনিবার।",
+      "en": "Only on the first Saturday of the month."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-b1-u10-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সেলিম চৌধুরী কেন উদ্যোগটা শুরু করেছেন?",
+      "en": "Why did Selim Chowdhury start the initiative?"
+     },
+     "explain": {
+      "bn": "তিনি দেশে দেখেছেন পানিতে প্লাস্টিক কী ক্ষতি করে।",
+      "en": "He saw at home what plastic does in water."
+     },
+     "options": [
+      "Weil er in seiner Heimat Plastik im Wasser gesehen hat.",
+      "Weil die Stadt es wollte.",
+      "Weil er Geld verdienen wollte."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b1-u10-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "শহর কর্তৃপক্ষ কী করে?",
+      "en": "What does the city do?"
+     },
+     "explain": {
+      "bn": "Sie stellt Säcke zur Verfügung und holt den Müll ab।",
+      "en": "It provides sacks and collects the rubbish."
+     },
+     "options": [
+      "Sie macht nichts.",
+      "Sie bezahlt die Helfer.",
+      "Sie gibt Säcke und holt den Müll ab."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u10-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: রেডিও সাক্ষাৎকার — শক্তি সাশ্রয়",
+    "en": "Listening: radio interview — saving energy"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Frau Neumann, Sie beraten Familien beim Energiesparen. Was ist Ihr wichtigster Tipp?",
+     "bn": "ফ্রাউ নয়মান, আপনি পরিবারদের শক্তি সাশ্রয়ে পরামর্শ দেন। আপনার সবচেয়ে জরুরি পরামর্শ কী?",
+     "en": "Ms Neumann, you advise families on saving energy. What is your most important tip?"
+    },
+    {
+     "spk": "B",
+     "text": "Ganz einfach: Richtig heizen und lüften. Lieber dreimal am Tag fünf Minuten das Fenster ganz öffnen, statt es den ganzen Tag ein bisschen offen zu lassen.",
+     "bn": "খুব সহজ: ঠিকভাবে গরম করা আর বাতাস ঢোকানো। সারাদিন জানালা একটু খোলা রাখার বদলে দিনে তিনবার পাঁচ মিনিট করে পুরো খুলে দিন।",
+     "en": "Very simple: heat and air the rooms correctly. Better to open the window fully three times a day for five minutes instead of leaving it open a little all day."
+    },
+    {
+     "spk": "A",
+     "text": "Und in der Küche?",
+     "bn": "আর রান্নাঘরে?",
+     "en": "And in the kitchen?"
+    },
+    {
+     "spk": "B",
+     "text": "Beim Kochen immer einen Deckel benutzen. Das spart fast die Hälfte der Energie. Und den Kühlschrank nicht neben den Herd stellen.",
+     "bn": "রান্নার সময় সবসময় ঢাকনা ব্যবহার করুন। এতে প্রায় অর্ধেক শক্তি বাঁচে। আর ফ্রিজ চুলার পাশে রাখবেন না।",
+     "en": "Always use a lid when cooking. That saves almost half the energy. And don't put the fridge next to the cooker."
+    },
+    {
+     "spk": "A",
+     "text": "Lohnt sich das wirklich?",
+     "bn": "এতে কি সত্যিই লাভ হয়?",
+     "en": "Is it really worth it?"
+    },
+    {
+     "spk": "B",
+     "text": "Auf jeden Fall. Eine Familie mit vier Personen kann so im Jahr bis zu 300 Euro sparen – und gleichzeitig etwas für das Klima tun.",
+     "bn": "অবশ্যই। চারজনের একটা পরিবার এভাবে বছরে ৩০০ ইউরো পর্যন্ত বাঁচাতে পারে – আর একই সাথে জলবায়ুর জন্য কিছু করতে পারে।",
+     "en": "Definitely. A family of four can save up to 300 euros a year this way – and do something for the climate at the same time."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b1-u10-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Deckel",
+     "pron_bn": "ডের ডেকেল",
+     "bn": "ঢাকনা",
+     "en": "lid",
+     "gender": "m",
+     "plural": "die Deckel",
+     "example": {
+      "target": "Mit Deckel kocht das Wasser viel schneller.",
+      "bn": "ঢাকনা দিলে পানি অনেক দ্রুত ফোটে।",
+      "en": "With a lid the water boils much faster."
+     }
+    },
+    {
+     "id": "de-b1-u10-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Herd",
+     "pron_bn": "ডের হের্ট",
+     "bn": "চুলা",
+     "en": "cooker, stove",
+     "gender": "m",
+     "plural": "die Herde",
+     "example": {
+      "target": "Der Herd in unserer Wohnung ist neu.",
+      "bn": "আমাদের বাসার চুলাটা নতুন।",
+      "en": "The cooker in our flat is new."
+     }
+    },
+    {
+     "id": "de-b1-u10-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Hälfte",
+     "pron_bn": "ডি হেল্ফটে",
+     "bn": "অর্ধেক",
+     "en": "half",
+     "gender": "f",
+     "plural": "die Hälften",
+     "example": {
+      "target": "Die Hälfte der Teilnehmer kommt aus Asien.",
+      "bn": "অংশগ্রহণকারীদের অর্ধেক এশিয়া থেকে এসেছেন।",
+      "en": "Half of the participants come from Asia."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u10-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কীভাবে বাতাস ঢোকানো উচিত?",
+      "en": "Listen: how should you air a room?"
+     },
+     "explain": {
+      "bn": "dreimal am Tag fünf Minuten ganz öffnen।",
+      "en": "open fully three times a day for five minutes."
+     },
+     "tts": "Lieber dreimal am Tag fünf Minuten das Fenster ganz öffnen, statt es den ganzen Tag ein bisschen offen zu lassen.",
+     "options": [
+      "den ganzen Tag ein bisschen offen",
+      "dreimal am Tag fünf Minuten ganz offen",
+      "nie"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u10-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ঢাকনা দিলে কত শক্তি বাঁচে?",
+      "en": "Listen: how much energy does a lid save?"
+     },
+     "explain": {
+      "bn": "fast die Hälfte = প্রায় অর্ধেক।",
+      "en": "almost half."
+     },
+     "tts": "Beim Kochen immer einen Deckel benutzen. Das spart fast die Hälfte der Energie.",
+     "options": [
+      "fast die Hälfte",
+      "alles",
+      "ein Zehntel"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b1-u10-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: একটা পরিবার বছরে কত বাঁচাতে পারে?",
+      "en": "Listen: how much can a family save a year?"
+     },
+     "explain": {
+      "bn": "bis zu 300 Euro।",
+      "en": "up to 300 euros."
+     },
+     "tts": "Eine Familie mit vier Personen kann so im Jahr bis zu 300 Euro sparen.",
+     "options": [
+      "300 Euro",
+      "3000 Euro",
+      "30 Euro"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u10-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: পত্রিকায় পাঠকের মত",
+    "en": "Writing: a letter to the editor"
+   },
+   "task": {
+    "bn": "স্থানীয় পত্রিকা লিখেছে: „শহরের কেন্দ্রে কি গাড়ি নিষিদ্ধ করা উচিত?“ পাঠকের মত লিখুন (৮০–১০০ শব্দ): আপনার মত, অন্তত দুটো যুক্তি (একটা wegen বা trotz দিয়ে), একটা বিপরীত যুক্তি, আর একটা প্রস্তাব।",
+    "en": "The local newspaper asks: \"Should cars be banned from the city centre?\" Write a letter to the editor (80–100 words): your opinion, at least two arguments (one with wegen or trotz), one counter-argument, and a suggestion."
+   },
+   "min_words": 80,
+   "checks": [
+    {
+     "any": [
+      "meiner meinung nach",
+      "ich finde",
+      "ich bin dafür",
+      "ich bin dagegen"
+     ],
+     "bn": "নিজের মত",
+     "en": "Your opinion"
+    },
+    {
+     "any": [
+      "wegen",
+      "trotz",
+      "während",
+      "statt"
+     ],
+     "bn": "Genitiv-এর প্রিপোজিশন ব্যবহার করেছেন",
+     "en": "You used a genitive preposition"
+    },
+    {
+     "any": [
+      "luft",
+      "lärm",
+      "umwelt",
+      "klima",
+      "verkehr"
+     ],
+     "bn": "পরিবেশের যুক্তি দিয়েছেন",
+     "en": "You gave an environmental argument"
+    },
+    {
+     "any": [
+      "andererseits",
+      "aber",
+      "allerdings",
+      "zwar"
+     ],
+     "bn": "বিপরীত যুক্তি দিয়েছেন",
+     "en": "You gave a counter-argument"
+    },
+    {
+     "any": [
+      "sollte",
+      "könnte",
+      "vorschlag",
+      "schlage vor"
+     ],
+     "bn": "প্রস্তাব দিয়েছেন",
+     "en": "You made a suggestion"
+    }
+   ],
+   "model": {
+    "target": "Ich finde, Autos sollten im Zentrum verboten werden. Wegen des starken Verkehrs ist die Luft in der Innenstadt sehr schlecht, und der Lärm stört alle. Ohne Autos wäre das Zentrum ruhiger und schöner für Familien und Touristen. Andererseits brauchen ältere Menschen und Geschäfte einen Weg ins Zentrum. Deshalb schlage ich vor: Die Stadt sollte mehr Busse einsetzen, die Tickets billiger machen und Ausnahmen für Lieferwagen und Menschen mit Behinderung erlauben. Trotz der Kosten lohnt sich das für alle.",
+    "bn": "আমার মনে হয়, শহরের কেন্দ্রে গাড়ি নিষিদ্ধ করা উচিত। প্রচুর যানবাহনের কারণে কেন্দ্রে বাতাস খুব খারাপ, আর শব্দে সবাই বিরক্ত। গাড়ি ছাড়া কেন্দ্রটা পরিবার আর পর্যটকদের জন্য শান্ত আর সুন্দর হতো। অন্যদিকে বয়স্ক মানুষ আর দোকানগুলোর কেন্দ্রে আসার একটা পথ দরকার। তাই আমার প্রস্তাব: শহর কর্তৃপক্ষের আরও বাস চালানো, টিকিট সস্তা করা আর ডেলিভারি গাড়ি ও প্রতিবন্ধী মানুষদের জন্য ছাড় দেওয়া উচিত। খরচ সত্ত্বেও এটা সবার জন্য লাভজনক।",
+    "en": "I think cars should be banned from the centre. Because of the heavy traffic the air in the city centre is very bad, and the noise bothers everyone. Without cars the centre would be quieter and nicer for families and tourists. On the other hand, older people and shops need a way into the centre. So I suggest: the city should run more buses, make tickets cheaper and allow exceptions for delivery vans and people with disabilities. Despite the costs, it is worth it for everyone."
+   },
+   "items": [
+    {
+     "id": "de-b1-u10-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wegen des starken Verkehrs ist die Luft sehr schlecht.",
+     "pron_bn": "ভেগেন ডেস শটার্কেন ফেয়ারকের্স ইস্ট ডী লুফ্ট জের শ্লেশট",
+     "bn": "প্রচুর যানবাহনের কারণে বাতাস খুব খারাপ।",
+     "en": "Because of the heavy traffic the air is very bad.",
+     "example": {
+      "target": "Wegen des starken Verkehrs ist die Luft im Zentrum sehr schlecht.",
+      "bn": "প্রচুর যানবাহনের কারণে কেন্দ্রে বাতাস খুব খারাপ।",
+      "en": "Because of the heavy traffic the air in the centre is very bad."
+     }
+    },
+    {
+     "id": "de-b1-u10-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Deshalb schlage ich vor, mehr Busse einzusetzen.",
+     "pron_bn": "ডেসহাল্প শ্লাগে ইশ ফোর, মেয়ার বুসে আইনৎসুজেৎসেন",
+     "bn": "তাই আমি আরও বাস চালানোর প্রস্তাব দিচ্ছি।",
+     "en": "So I suggest running more buses.",
+     "example": {
+      "target": "Deshalb schlage ich vor, in der Stadt mehr Busse einzusetzen.",
+      "bn": "তাই আমি শহরে আরও বাস চালানোর প্রস্তাব দিচ্ছি।",
+      "en": "So I suggest running more buses in the city."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u10-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: আমি পরিবেশের জন্য কী করি",
+    "en": "Speaking: what I do for the environment"
+   },
+   "task": {
+    "bn": "মাইক চেপে বলুন: আপনি প্রতিদিন পরিবেশের জন্য কী করেন (অন্তত তিনটা জিনিস), কী করা আপনার জন্য কঠিন আর কেন, আর জলবায়ু পরিবর্তন বাংলাদেশ বা জার্মানিকে কীভাবে প্রভাবিত করে। wegen / trotz / während অন্তত একবার ব্যবহার করুন।",
+    "en": "Hold the mic and say what you do for the environment every day (at least three things), what is hard for you and why, and how climate change affects Bangladesh or Germany. Use wegen / trotz / während at least once."
+   },
+   "checks": [
+    {
+     "any": [
+      "müll",
+      "plastik",
+      "fahrrad",
+      "bus",
+      "bahn",
+      "strom",
+      "wasser",
+      "licht"
+     ],
+     "bn": "প্রতিদিনের কাজের কথা বলেছেন",
+     "en": "You named everyday actions"
+    },
+    {
+     "any": [
+      "schwer",
+      "schwierig",
+      "nicht leicht"
+     ],
+     "bn": "কী কঠিন বলেছেন",
+     "en": "You said what is difficult"
+    },
+    {
+     "any": [
+      "klimawandel",
+      "überschwemmung",
+      "hitze",
+      "bangladesch",
+      "deutschland"
+     ],
+     "bn": "জলবায়ু পরিবর্তনের প্রভাব বলেছেন",
+     "en": "You talked about the effects of climate change"
+    },
+    {
+     "any": [
+      "wegen",
+      "trotz",
+      "während"
+     ],
+     "bn": "Genitiv-এর প্রিপোজিশন ব্যবহার করেছেন",
+     "en": "You used a genitive preposition"
+    }
+   ],
+   "model": {
+    "target": "Ich trenne den Müll, fahre meistens mit dem Fahrrad und kaufe Gemüse ohne Plastik. Schwierig finde ich es im Winter, weil es dann kalt und dunkel ist und ich lieber den Bus nehme. Wegen des Klimawandels gibt es in Bangladesch immer mehr Überschwemmungen, und viele Familien verlieren ihre Häuser. Trotz der Probleme bin ich optimistisch, weil viele junge Leute etwas tun.",
+    "bn": "আমি ময়লা আলাদা করি, বেশির ভাগ সময় সাইকেলে চলি আর প্লাস্টিক ছাড়া সবজি কিনি। শীতে আমার কাছে কঠিন লাগে, কারণ তখন ঠান্ডা আর অন্ধকার, আর আমি বরং বাস নিই। জলবায়ু পরিবর্তনের কারণে বাংলাদেশে বন্যা বাড়ছে, আর অনেক পরিবার ঘরবাড়ি হারাচ্ছে। সমস্যা সত্ত্বেও আমি আশাবাদী, কারণ অনেক তরুণ কিছু করছে।",
+    "en": "I separate the rubbish, cycle most of the time and buy vegetables without plastic. I find it difficult in winter because it is cold and dark then and I'd rather take the bus. Because of climate change there are more and more floods in Bangladesh, and many families lose their homes. Despite the problems I am optimistic because many young people are doing something."
+   },
+   "items": [
+    {
+     "id": "de-b1-u10-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich kaufe Gemüse am liebsten ohne Plastik.",
+     "pron_bn": "ইশ কাউফে গেম্যুজে আম লীবস্টেন ওনে প্লাস্টিক",
+     "bn": "আমি সবজি প্লাস্টিক ছাড়া কিনতেই সবচেয়ে বেশি পছন্দ করি।",
+     "en": "I prefer to buy vegetables without plastic.",
+     "example": {
+      "target": "Ich kaufe Gemüse am liebsten ohne Plastik auf dem Markt.",
+      "bn": "আমি বাজার থেকে প্লাস্টিক ছাড়া সবজি কিনতেই সবচেয়ে বেশি পছন্দ করি।",
+      "en": "I prefer to buy vegetables without plastic at the market."
+     }
+    },
+    {
+     "id": "de-b1-u10-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Trotz der Probleme bin ich optimistisch.",
+     "pron_bn": "ট্রোৎস ডের প্রোব্লেমে বিন ইশ অপটিমিস্টিশ",
+     "bn": "সমস্যা সত্ত্বেও আমি আশাবাদী।",
+     "en": "Despite the problems I am optimistic.",
+     "example": {
+      "target": "Trotz der Probleme bin ich optimistisch, weil viele junge Leute aktiv sind.",
+      "bn": "সমস্যা সত্ত্বেও আমি আশাবাদী, কারণ অনেক তরুণ সক্রিয়।",
+      "en": "Despite the problems I am optimistic because many young people are active."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b1-u10-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Überschwemmung' মানে কী?",
+     "en": "What does 'die Überschwemmung' mean?"
+    },
+    "explain": {
+     "bn": "Überschwemmung = বন্যা।",
+     "en": "Überschwemmung = flood."
+    },
+    "options": [
+     "খরা / drought",
+     "ঝড় / storm",
+     "বন্যা / flood"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b1-u10-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'nachhaltig' মানে কী?",
+     "en": "What does 'nachhaltig' mean?"
+    },
+    "explain": {
+     "bn": "nachhaltig = টেকসই।",
+     "en": "nachhaltig = sustainable."
+    },
+    "options": [
+     "দামি / expensive",
+     "টেকসই / sustainable",
+     "দ্রুত / fast"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u10-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'sich engagieren' মানে কী?",
+     "en": "What does 'sich engagieren' mean?"
+    },
+    "explain": {
+     "bn": "sich engagieren = সমাজের কাজে যুক্ত হওয়া।",
+     "en": "sich engagieren = to get involved."
+    },
+    "options": [
+     "যুক্ত হওয়া / to get involved",
+     "বিয়ে করা / to get engaged",
+     "চাকরি পাওয়া / to get a job"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u10-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Genitiv আর্টিকেল লিখুন।",
+     "en": "Write the genitive article."
+    },
+    "explain": {
+     "bn": "der Regen (পুং) → des Regens।",
+     "en": "der Regen (m) → des Regens."
+    },
+    "target": "Trotz ___ Regens fahren wir zum See.",
+    "answer": "des"
+   },
+   {
+    "id": "de-b1-u10-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Genitiv আর্টিকেল লিখুন।",
+     "en": "Write the genitive article."
+    },
+    "explain": {
+     "bn": "die Arbeit (স্ত্রী) → der Arbeit।",
+     "en": "die Arbeit (f) → der Arbeit."
+    },
+    "target": "Während ___ Arbeit darf man nicht rauchen.",
+    "answer": "der"
+   },
+   {
+    "id": "de-b1-u10-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'আমার বোনের বাসা' — কোনটা ঠিক?",
+     "en": "'my sister's flat' — which is correct?"
+    },
+    "explain": {
+     "bn": "স্ত্রী Genitiv: meiner Schwester।",
+     "en": "Feminine genitive: meiner Schwester."
+    },
+    "options": [
+     "die Wohnung meines Schwester",
+     "die Wohnung meiner Schwester",
+     "die Wohnung meine Schwester"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u10-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন প্রিপোজিশন Genitiv চায়?",
+     "en": "Which preposition takes the genitive?"
+    },
+    "explain": {
+     "bn": "wegen + Genitiv।",
+     "en": "wegen + genitive."
+    },
+    "options": [
+     "für",
+     "mit",
+     "wegen"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b1-u10-q08",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "পরিবেশ নিয়ে মত দিতে কোন বাক্যটা মানানসই?",
+     "en": "Which sentence fits when giving an opinion on the environment?"
+    },
+    "explain": {
+     "bn": "মত + কারণ।",
+     "en": "Opinion + reason."
+    },
+    "options": [
+     "Ich finde, wir sollten weniger Plastik benutzen, weil es die Meere verschmutzt.",
+     "Plastik ist rot.",
+     "Ich habe Plastik gekauft."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u10-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: উৎসব কেন বাতিল?",
+     "en": "Listen: why is the festival cancelled?"
+    },
+    "explain": {
+     "bn": "wegen des Sturms = ঝড়ের কারণে।",
+     "en": "because of the storm."
+    },
+    "tts": "Das Stadtfest am Samstag fällt wegen des Sturms leider aus.",
+    "options": [
+     "wegen des Regens",
+     "wegen des Sturms",
+     "wegen der Hitze"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u10-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কোথায় স্বেচ্ছাসেবক লাগবে?",
+     "en": "Listen: where are volunteers needed?"
+    },
+    "explain": {
+     "bn": "in der Kleiderkammer = কাপড়ের ঘরে।",
+     "en": "in the clothing store."
+    },
+    "tts": "Wir suchen Freiwillige für unsere Kleiderkammer, jeden Dienstag von drei bis sechs.",
+    "options": [
+     "im Krankenhaus",
+     "in der Kleiderkammer",
+     "im Park"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u10-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Während der Bauarbeiten ist der Spielplatz bis Ende Juni geschlossen.' — জুন শেষ পর্যন্ত খেলার মাঠ খোলা।",
+     "en": "Read: 'Während der Bauarbeiten ist der Spielplatz bis Ende Juni geschlossen.' — The playground is open until the end of June."
+    },
+    "explain": {
+     "bn": "geschlossen = বন্ধ।",
+     "en": "geschlossen = closed."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-b1-u10-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Glas bitte nur werktags von 8 bis 20 Uhr einwerfen – wegen des Lärms.' — কখন কাচ ফেলা যাবে না?",
+     "en": "Read: 'Glas bitte nur werktags von 8 bis 20 Uhr einwerfen – wegen des Lärms.' — When may you not throw in glass?"
+    },
+    "explain": {
+     "bn": "werktags 8–20 Uhr শুধু; রবিবার বা রাতে নয়।",
+     "en": "Only weekdays 8–20; not on Sunday or at night."
+    },
+    "options": [
+     "am Freitag um 15 Uhr",
+     "am Montag um 10 Uhr",
+     "am Sonntag"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b1-u10-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'বৃষ্টি সত্ত্বেও' (trotz)",
+     "en": "Write in German: 'despite the rain' (trotz)"
+    },
+    "explain": {
+     "bn": "trotz + Genitiv: trotz des Regens।",
+     "en": "trotz + genitive: trotz des Regens."
+    },
+    "answer": [
+     "trotz des Regens",
+     "Trotz des Regens",
+     "trotz des Regens."
+    ]
+   },
+   {
+    "id": "de-b1-u10-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "wegen + Genitiv, তারপর ক্রিয়া ২ নম্বর স্থানে।",
+     "en": "wegen + genitive, then the verb in position 2."
+    },
+    "answer": [
+     "Wegen",
+     "des",
+     "Wetters",
+     "bleiben",
+     "wir",
+     "zu",
+     "Hause."
+    ]
+   }
+  ]
+ }
+}

@@ -162,12 +162,12 @@
       "en": "Which tajweed rule is here? ⁨رَبَّ⁩"
      },
      "options": [
-      "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
-      "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
       "ইকলাব — ⁨ب⁩-এর আগে নূন হয় মীম / Iqlab — before ⁨ب⁩ the nun becomes mim",
-      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose"
+      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
+      "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
+      "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩"
      ],
-     "answer": 0,
+     "answer": 2,
      "explain": {
       "bn": "⁨رَبَّ⁩: মোটা র (তাফখীম)।",
       "en": "⁨رَبَّ⁩: Heavy ra (tafkhim)."
@@ -182,12 +182,12 @@
       "en": "Which tajweed rule is here? ⁨طَيْرًا⁩"
      },
      "options": [
+      "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts",
       "চিকন র (তারকীক) / Light ra (tarqiq)",
       "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
-      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
-      "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts"
+      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts"
      ],
-     "answer": 1,
+     "answer": 2,
      "explain": {
       "bn": "⁨طَيْرًا⁩: মোটা র (তাফখীম)।",
       "en": "⁨طَيْرًا⁩: Heavy ra (tafkhim)."
@@ -202,12 +202,12 @@
       "en": "How is it read? ⁨قُرَيْشٍ⁩"
      },
      "options": [
-      "ক্বুরাই-শ্‌",
       "রব্‌",
       "ত্বাইরা-",
-      "লিরব্বিক্‌"
+      "লিরব্বিক্‌",
+      "ক্বুরাই-শ্‌"
      ],
-     "answer": 0,
+     "answer": 3,
      "explain": {
       "bn": "⁨قُرَيْشٍ⁩ = ক্বুরাই-শ্‌",
       "en": "⁨قُرَيْشٍ⁩ = ক্বুরাই-শ্‌"
@@ -383,12 +383,12 @@
       "en": "Which tajweed rule is here? ⁨شَرِّ مَا⁩"
      },
      "options": [
-      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
-      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
       "চিকন র (তারকীক) / Light ra (tarqiq)",
-      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza",
+      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha"
      ],
-     "answer": 2,
+     "answer": 0,
      "explain": {
       "bn": "⁨شَرِّ مَا⁩: চিকন র (তারকীক)।",
       "en": "⁨شَرِّ مَا⁩: Light ra (tarqiq)."
@@ -403,12 +403,12 @@
       "en": "How is it read? ⁨شَرِّ غَاسِقٍ⁩"
      },
      "options": [
-      "ওয়াস্‌তাগ্‌ফির্‌হ্‌",
       "শার্‌রি গা-সিক্ব্‌",
       "ক্বুরি’",
-      "রব্‌"
+      "রব্‌",
+      "ওয়াস্‌তাগ্‌ফির্‌হ্‌"
      ],
-     "answer": 1,
+     "answer": 0,
      "explain": {
       "bn": "⁨شَرِّ غَاسِقٍ⁩ = শার্‌রি গা-সিক্ব্‌",
       "en": "⁨شَرِّ غَاسِقٍ⁩ = শার্‌রি গা-সিক্ব্‌"
@@ -564,12 +564,12 @@
       "en": "Which tajweed rule is here? ⁨خَوْفٍۭ⁩"
      },
      "options": [
+      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza",
       "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
       "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
-      "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay",
-      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+      "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay"
      ],
-     "answer": 2,
+     "answer": 3,
      "explain": {
       "bn": "⁨خَوْفٍۭ⁩: মাদ্দে লীন — নরম আও/আই।",
       "en": "⁨خَوْفٍۭ⁩: Madd leen — the soft aw/ay."
@@ -584,12 +584,12 @@
       "en": "Which tajweed rule is here? ⁨هَـٰذَا ٱلْبَيْتِ⁩"
      },
      "options": [
-      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
-      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
       "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
-      "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay"
+      "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay",
+      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween"
      ],
-     "answer": 3,
+     "answer": 1,
      "explain": {
       "bn": "⁨هَـٰذَا ٱلْبَيْتِ⁩: মাদ্দে লীন — নরম আও/আই।",
       "en": "⁨هَـٰذَا ٱلْبَيْتِ⁩: Madd leen — the soft aw/ay."
@@ -809,12 +809,12 @@
      "en": "Which tajweed rule is here? ⁨شَرِّ مَا⁩"
     },
     "options": [
+     "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
      "চিকন র (তারকীক) / Light ra (tarqiq)",
      "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩",
-     "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
-     "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping"
+     "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": {
      "bn": "⁨شَرِّ مَا⁩: চিকন র (তারকীক)।",
      "en": "⁨شَرِّ مَا⁩: Light ra (tarqiq)."
@@ -829,12 +829,12 @@
      "en": "Which tajweed rule is here? ⁨هَـٰذَا ٱلْبَيْتِ⁩"
     },
     "options": [
+     "মাদ্দে বাদাল — হামযার পরে মাদ্দ, ২ মাত্রা / Madd badal — madd after a hamza, 2 counts",
      "মাদ্দে লাযিম — ৬ মাত্রা / Madd lazim — 6 counts",
      "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay",
-     "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
-     "মাদ্দে বাদাল — হামযার পরে মাদ্দ, ২ মাত্রা / Madd badal — madd after a hamza, 2 counts"
+     "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts"
     ],
-    "answer": 1,
+    "answer": 2,
     "explain": {
      "bn": "⁨هَـٰذَا ٱلْبَيْتِ⁩: মাদ্দে লীন — নরম আও/আই।",
      "en": "⁨هَـٰذَا ٱلْبَيْتِ⁩: Madd leen — the soft aw/ay."
@@ -849,12 +849,12 @@
      "en": "Which tajweed rule is here? ⁨قُرَيْشٍ⁩"
     },
     "options": [
+     "আল্লাহ শব্দের লাম চিকন / Light lam in the word Allah",
      "সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ⁨ل⁩ is silent, the next letter doubles",
      "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah",
-     "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
-     "আল্লাহ শব্দের লাম চিকন / Light lam in the word Allah"
+     "মোটা র (তাফখীম) / Heavy ra (tafkhim)"
     ],
-    "answer": 2,
+    "answer": 3,
     "explain": {
      "bn": "⁨قُرَيْشٍ⁩: মোটা র (তাফখীম)।",
      "en": "⁨قُرَيْشٍ⁩: Heavy ra (tafkhim)."
@@ -869,12 +869,12 @@
      "en": "Which tajweed rule is here? ⁨شَرِّ غَاسِقٍ⁩"
     },
     "options": [
+     "চিকন র (তারকীক) / Light ra (tarqiq)",
      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
      "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
-     "ইদগাম শাফাবি — মীমে মীম মিশে / Idgham shafawi — mim merges into mim",
-     "চিকন র (তারকীক) / Light ra (tarqiq)"
+     "ইদগাম শাফাবি — মীমে মীম মিশে / Idgham shafawi — mim merges into mim"
     ],
-    "answer": 3,
+    "answer": 0,
     "explain": {
      "bn": "⁨شَرِّ غَاسِقٍ⁩: চিকন র (তারকীক)।",
      "en": "⁨شَرِّ غَاسِقٍ⁩: Light ra (tarqiq)."
@@ -889,12 +889,12 @@
      "en": "How is it read? ⁨عَيْنَيْنِ⁩"
     },
     "options": [
-     "‘আইনাই-ন্‌",
-     "রব্‌",
      "ত্বাইরা-",
-     "ক্বুরাই-শ্‌"
+     "ক্বুরাই-শ্‌",
+     "‘আইনাই-ন্‌",
+     "রব্‌"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": {
      "bn": "⁨عَيْنَيْنِ⁩ = ‘আইনাই-ন্‌",
      "en": "⁨عَيْنَيْنِ⁩ = ‘আইনাই-ন্‌"
@@ -909,12 +909,12 @@
      "en": "How is it read? ⁨لِرَبِّكَ⁩"
     },
     "options": [
-     "ওয়াস্‌তাগ্‌ফির্‌হ্‌",
-     "লিরব্বিক্‌",
      "ক্বুরি’",
-     "খাও-ফ্‌"
+     "খাও-ফ্‌",
+     "ওয়াস্‌তাগ্‌ফির্‌হ্‌",
+     "লিরব্বিক্‌"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": {
      "bn": "⁨لِرَبِّكَ⁩ = লিরব্বিক্‌",
      "en": "⁨لِرَبِّكَ⁩ = লিরব্বিক্‌"

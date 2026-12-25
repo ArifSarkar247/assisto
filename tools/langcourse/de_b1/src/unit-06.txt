@@ -1,0 +1,238 @@
+#U 6
+T মিডিয়া, ইন্টারনেট আর খবর | Media, the internet and the news
+C সংবাদ, সোশ্যাল মিডিয়া আর ইন্টারনেটের ভালো-মন্দ নিয়ে কথা বলতে পারবেন; ভুয়া খবর চিনতে আর নিজের তথ্য সুরক্ষার সহজ নিয়ম বলতে পারবেন; Passiv-এর অতীত (wurde gebaut, ist gestohlen worden) দিয়ে খবরের ঘটনা বুঝতে ও বলতে পারবেন। | Talk about the news, social media and the pros and cons of the internet; recognise fake news and name simple rules for protecting your data; understand and report events from the news with the past passive (wurde gebaut, ist gestohlen worden).
+
+#L vocab
+T শব্দ: সংবাদ আর মিডিয়া | Words: news and media
+I জার্মান খবরের শিরোনাম আর প্রতিবেদনে Passiv-এর অতীত খুব বেশি থাকে: 'Ein Mann wurde verletzt.' এই ইউনিট পড়ার পরে আপনি সহজ খবর নিজে পড়ে বুঝতে পারবেন। | German headlines and news reports use the past passive a lot: 'Ein Mann wurde verletzt.' After this unit you will be able to read and understand simple news by yourself.
+n die Nachrichten | ডি নাখরিশটেন | খবর, সংবাদ (রেডিও/টিভি) | the news | f | die Nachrichten | plural_only
+= Ich höre jeden Morgen die Nachrichten im Radio. | আমি প্রতিদিন সকালে রেডিওতে খবর শুনি। | I listen to the news on the radio every morning.
+n der Artikel | ডের আর্টিকেল | প্রবন্ধ, প্রতিবেদন | article | m | die Artikel
+= Hast du den Artikel über die neuen Mieten gelesen? | নতুন ভাড়া নিয়ে প্রতিবেদনটা পড়েছ? | Have you read the article about the new rents?
+n die Schlagzeile | ডি শ্লাগৎসাইলে | শিরোনাম | headline | f | die Schlagzeilen
+= Die Schlagzeile klingt spannend, aber der Artikel ist langweilig. | শিরোনামটা আকর্ষণীয় শোনায়, কিন্তু প্রতিবেদনটা একঘেয়ে। | The headline sounds exciting, but the article is boring.
+n die Quelle | ডি ক্ভেলে | উৎস | source | f | die Quellen
+= Prüfen Sie immer die Quelle einer Nachricht. | সবসময় খবরের উৎস যাচাই করুন। | Always check the source of a piece of news.
+n die Werbung | ডি ভের্বুং | বিজ্ঞাপন | advertising, advert | f | die Werbungen
+= Vor dem Video kommt immer Werbung. | ভিডিওর আগে সবসময় বিজ্ঞাপন আসে। | There is always an advert before the video.
+n der Bildschirm | ডের বিল্টশির্ম | পর্দা, স্ক্রিন | screen | m | die Bildschirme
+= Kinder sollten nicht zu lange vor dem Bildschirm sitzen. | শিশুদের বেশিক্ষণ স্ক্রিনের সামনে বসে থাকা উচিত নয়। | Children shouldn't sit in front of a screen for too long.
+n das Netzwerk | ডাস নেৎসভের্ক | নেটওয়ার্ক | network | n | die Netzwerke
+= In sozialen Netzwerken teilen viele Menschen private Fotos. | সামাজিক নেটওয়ার্কে অনেক মানুষ ব্যক্তিগত ছবি শেয়ার করে। | Many people share private photos on social networks.
+n der Datenschutz | ডের ডাটেনশুৎস | তথ্য সুরক্ষা | data protection, privacy | m | -
+= Datenschutz ist in Deutschland ein wichtiges Thema. | জার্মানিতে তথ্য সুরক্ষা একটা গুরুত্বপূর্ণ বিষয়। | Data protection is an important issue in Germany.
+n die Daten | ডি ডাটেন | তথ্য, ডেটা | data | f | die Daten | plural_only
+= Die App sammelt viele persönliche Daten. | অ্যাপটা অনেক ব্যক্তিগত তথ্য জমা করে। | The app collects a lot of personal data.
+n die Meinung | ডি মাইনুং | মতামত | opinion | f | die Meinungen
+= Im Internet schreibt jeder seine Meinung. | ইন্টারনেটে সবাই নিজের মতামত লেখে। | On the internet everyone writes their opinion.
+n der Zuschauer | ডের ৎসুশাওয়ার | দর্শক | viewer, spectator | m | die Zuschauer
+= Die Sendung hatte gestern sehr viele Zuschauer. | গতকাল অনুষ্ঠানটার অনেক দর্শক ছিল। | The programme had a lot of viewers yesterday.
+n die Sendung | ডি জেন্ডুং | (টিভি/রেডিও) অনুষ্ঠান | programme, broadcast | f | die Sendungen
+= Diese Sendung läuft jeden Sonntag um acht. | এই অনুষ্ঠানটা প্রতি রবিবার আটটায় চলে। | This programme is on every Sunday at eight.
+
+#L vocab
+T শব্দ: ইন্টারনেটে কাজ | Words: online actions
+v teilen | টাইলেন | ভাগ করা, শেয়ার করা | to share | teile, teilst, teilt, teilen, teilt, teilen | geteilt
+= Teile keine Nachricht, wenn du die Quelle nicht kennst! | উৎস না জানলে কোনো খবর শেয়ার কোরো না! | Don't share a piece of news if you don't know the source!
+v posten | পোস্টেন | পোস্ট করা | to post | poste, postest, postet, posten, postet, posten | gepostet
+= Er postet jeden Tag Fotos von seinem Essen. | সে প্রতিদিন তার খাবারের ছবি পোস্ট করে। | He posts photos of his food every day.
+v löschen | ল্যোশেন | মুছে ফেলা | to delete | lösche, löschst, löscht, löschen, löscht, löschen | gelöscht
+= Ich habe das Foto sofort wieder gelöscht. | আমি ছবিটা সাথে সাথে আবার মুছে ফেলেছি। | I deleted the photo again immediately.
+v speichern | শপাইশার্ন | সংরক্ষণ করা, সেভ করা | to save | speichere, speicherst, speichert, speichern, speichert, speichern | gespeichert
+= Vergiss nicht, die Datei zu speichern! | ফাইলটা সেভ করতে ভুলো না! | Don't forget to save the file!
+v informieren | ইনফোর্মীরেন | জানানো, তথ্য দেওয়া | to inform | informiere, informierst, informiert, informieren, informiert, informieren | informiert
+= Ich informiere mich jeden Tag über die Nachrichten aus Bangladesch. | আমি প্রতিদিন বাংলাদেশের খবর জেনে নিই। | I keep myself informed about the news from Bangladesh every day.
+v berichten | বেরিশটেন | রিপোর্ট করা, জানানো (খবরে) | to report | berichte, berichtest, berichtet, berichten, berichtet, berichten | berichtet
+= Die Zeitung berichtet über den Unfall auf der Autobahn. | পত্রিকাটা মহাসড়কের দুর্ঘটনার খবর দিচ্ছে। | The newspaper is reporting on the accident on the motorway.
+v klicken | ক্লিকেন | ক্লিক করা | to click | klicke, klickst, klickt, klicken, klickt, klicken | geklickt
+= Klicken Sie nie auf Links in E-Mails von unbekannten Personen. | অচেনা মানুষের ইমেইলের লিংকে কখনো ক্লিক করবেন না। | Never click on links in emails from unknown people.
+v stehlen | শটেলেন | চুরি করা | to steal | stehle, stiehlst, stiehlt, stehlen, stehlt, stehlen | gestohlen stahl
+= Mein Passwort wurde gestohlen. | আমার পাসওয়ার্ড চুরি হয়েছে। | My password was stolen.
+n die Sicherheit | ডি জিশারহাইট | নিরাপত্তা | security, safety | f | -
+= Für mehr Sicherheit benutze ich zwei Passwörter. | বেশি নিরাপত্তার জন্য আমি দুটো পাসওয়ার্ড ব্যবহার করি। | For more security I use two passwords.
+n der Betrug | ডের বেট্রুগ | প্রতারণা | fraud, scam | m | -
+= Diese E-Mail ist Betrug, löschen Sie sie sofort. | এই ইমেইলটা প্রতারণা, সাথে সাথে মুছে ফেলুন। | This email is a scam; delete it immediately.
+a falsch | ফাল্শ | ভুল, মিথ্যা | wrong, false
+= In der Nachricht gab es viele falsche Informationen. | খবরটায় অনেক ভুল তথ্য ছিল। | There was a lot of false information in the news item.
+a süchtig | জ্যুশটিশ | আসক্ত | addicted
+= Viele Kinder sind fast süchtig nach ihrem Handy. | অনেক শিশু মোবাইলে প্রায় আসক্ত। | Many children are almost addicted to their phones.
+
+#L vocab
+T শব্দ: মিডিয়ার আরও শব্দ | Words: more media words
+n das Radio | ডাস রাডিও | রেডিও | radio | n | die Radios
+= Im Auto höre ich immer Radio. | গাড়িতে আমি সবসময় রেডিও শুনি। | In the car I always listen to the radio.
+n das Telefon | ডাস টেলেফোন | টেলিফোন, ফোন | telephone | n | die Telefone
+= Am Telefon spreche ich lieber Englisch. | ফোনে আমি বরং ইংরেজি বলি। | On the phone I prefer to speak English.
+n die Datei | ডি ডা-টাই | ফাইল (কম্পিউটারের) | file (computer) | f | die Dateien
+= Ich schicke dir die Datei per E-Mail. | আমি তোমাকে ফাইলটা ইমেইলে পাঠাচ্ছি। | I'll send you the file by email.
+n die Information | ডি ইনফোর্মাৎসিওন | তথ্য | information | f | die Informationen
+= Mehr Informationen finden Sie im Internet. | আরও তথ্য ইন্টারনেটে পাবেন। | You can find more information on the internet.
+n die Autobahn | ডি আউটোবান | মহাসড়ক | motorway | f | die Autobahnen
+= Auf der Autobahn gibt es heute viel Verkehr. | আজ মহাসড়কে অনেক যানবাহন। | There is a lot of traffic on the motorway today.
+n der Fahrer | ডের ফারার | চালক | driver | m | die Fahrer
+= Der Fahrer hat uns bis zum Hotel gebracht. | চালক আমাদের হোটেল পর্যন্ত পৌঁছে দিয়েছেন। | The driver took us all the way to the hotel.
+v klingen | ক্লিঙেন | শোনানো, (কিছু) মনে হওয়া | to sound | klinge, klingst, klingt, klingen, klingt, klingen | geklungen
+= Das klingt gut, ich komme gern mit. | শুনে ভালো লাগছে, আমি সাথে যাব। | That sounds good, I'd love to come along.
+v prüfen | প্র্যুফেন | পরীক্ষা করা, যাচাই করা | to check | prüfe, prüfst, prüft, prüfen, prüft, prüfen | geprüft
+= Bitte prüfen Sie Ihre Daten noch einmal. | দয়া করে আপনার তথ্য আরেকবার যাচাই করুন। | Please check your details once more.
+v sammeln | জামেল্ন | সংগ্রহ করা, জমানো | to collect | sammle, sammelst, sammelt, sammeln, sammelt, sammeln | gesammelt
+= Mein Sohn sammelt Briefmarken. | আমার ছেলে ডাকটিকিট জমায়। | My son collects stamps.
+a langweilig | লাংভাইলিশ | একঘেয়ে | boring
+= Der Film war leider sehr langweilig. | দুঃখজনকভাবে সিনেমাটা খুব একঘেয়ে ছিল। | Unfortunately the film was very boring.
+a privat | প্রিভাট | ব্যক্তিগত | private
+= Das ist eine private Nachricht, bitte nicht teilen. | এটা একটা ব্যক্তিগত বার্তা, দয়া করে শেয়ার কোরো না। | This is a private message; please don't share it.
+a sozial | জোৎসিয়াল | সামাজিক | social
+= Sie arbeitet in einem sozialen Beruf. | তিনি একটা সামাজিক পেশায় কাজ করেন। | She works in a social profession.
+
+#L phrases
+T বাক্যাংশ: মিডিয়া নিয়ে মত | Phrases: views on media
+p Ich habe gelesen, dass … | ইশ হাবে গেলেজেন, ডাস … | আমি পড়েছি যে … | I read that …
+= Ich habe gelesen, dass die Mieten in Berlin wieder steigen. | আমি পড়েছি যে বার্লিনে ভাড়া আবার বাড়ছে। | I read that rents in Berlin are rising again.
+p Laut der Zeitung … | লাউট ডের ৎসাইটুং … | পত্রিকা অনুযায়ী … | According to the newspaper …
+= Laut der Zeitung wurde die Brücke gestern geschlossen. | পত্রিকা অনুযায়ী গতকাল সেতুটা বন্ধ করা হয়েছে। | According to the newspaper the bridge was closed yesterday.
+p Das ist eine Falschmeldung. | ডাস ইস্ট আইনে ফাল্শমেল্ডুং | এটা একটা ভুয়া খবর। | That is a fake news item.
+= Pass auf, das ist eine Falschmeldung, die schon oft geteilt wurde. | সাবধান, এটা একটা ভুয়া খবর, যা অনেকবার শেয়ার হয়েছে। | Careful, that is a fake news item that has been shared many times.
+p Ich bin mir nicht sicher, ob das stimmt. | ইশ বিন মীর নিশট জিশার, ওপ ডাস শটিম্ট | আমি নিশ্চিত নই এটা সত্যি কিনা। | I'm not sure whether that's true.
+= Ich bin mir nicht sicher, ob das stimmt. Woher hast du das? | আমি নিশ্চিত নই এটা সত্যি কিনা। তুমি এটা কোথা থেকে পেলে? | I'm not sure whether that's true. Where did you get it from?
+p Ich verbringe zu viel Zeit am Handy. | ইশ ফেয়ারব্রিঙে ৎসু ফীল ৎসাইট আম হেন্ডি | আমি মোবাইলে বেশি সময় কাটাই। | I spend too much time on my phone.
+= Ich verbringe zu viel Zeit am Handy, deshalb lege ich es abends weg. | আমি মোবাইলে বেশি সময় কাটাই, তাই সন্ধ্যায় এটা সরিয়ে রাখি। | I spend too much time on my phone, so I put it away in the evenings.
+p Das hat Vor- und Nachteile. | ডাস হাট ফোর- উন্ট নাখটাইলে | এর ভালো-মন্দ দুটোই আছে। | That has advantages and disadvantages.
+= Soziale Netzwerke haben Vor- und Nachteile. | সামাজিক নেটওয়ার্কের ভালো-মন্দ দুটোই আছে। | Social networks have advantages and disadvantages.
+p Einerseits …, andererseits … | আইনারজাইটস …, আন্ডেরারজাইটস … | একদিকে …, অন্যদিকে … | On the one hand …, on the other hand …
+= Einerseits ist das Internet praktisch, andererseits kostet es viel Zeit. | একদিকে ইন্টারনেট কাজের, অন্যদিকে এতে অনেক সময় যায়। | On the one hand the internet is practical; on the other hand it takes a lot of time.
+p Woher weißt du das? | ভোহের ভাইস্ট ডু ডাস | তুমি এটা কীভাবে জানলে? | How do you know that?
+= Woher weißt du das? Hast du das in der Zeitung gelesen? | তুমি এটা কীভাবে জানলে? পত্রিকায় পড়েছ? | How do you know that? Did you read it in the newspaper?
+p Ich bin nicht auf Social Media. | ইশ বিন নিশট আউফ সোশাল মিডিয়া | আমি সোশ্যাল মিডিয়ায় নেই। | I'm not on social media.
+= Ich bin nicht auf Social Media, ich lese lieber Zeitung. | আমি সোশ্যাল মিডিয়ায় নেই, আমি বরং পত্রিকা পড়ি। | I'm not on social media; I prefer reading the newspaper.
+p Mein Konto wurde gehackt. | মাইন কোন্টো ভুর্ডে গেহেক্ট | আমার অ্যাকাউন্ট হ্যাক হয়েছে। | My account was hacked.
+= Mein Konto wurde gehackt, ich ändere sofort das Passwort. | আমার অ্যাকাউন্ট হ্যাক হয়েছে, আমি সাথে সাথে পাসওয়ার্ড বদলাচ্ছি। | My account was hacked; I'm changing the password immediately.
+
+#L sentences
+T বাক্য: খবরের ভাষা | Sentences: the language of the news
+s Bei dem Unfall wurden drei Personen verletzt. | বাই ডেম উনফাল ভুর্ডেন ড্রাই পের্জোনেন ফেয়ারলেৎস্ট | দুর্ঘটনায় তিনজন আহত হয়েছেন। | Three people were injured in the accident.
+= Bei dem Unfall auf der Autobahn wurden drei Personen verletzt. | মহাসড়কের দুর্ঘটনায় তিনজন আহত হয়েছেন। | Three people were injured in the accident on the motorway.
+s Die neue Brücke wurde im März eröffnet. | ডী নয়ে ব্র্যুকে ভুর্ডে ইম মের্ৎস এয়ারঅফনেট | নতুন সেতুটা মার্চে উদ্বোধন করা হয়েছে। | The new bridge was opened in March.
+= Die neue Brücke wurde im März vom Bürgermeister eröffnet. | মার্চে মেয়র নতুন সেতুটা উদ্বোধন করেছেন। | The new bridge was opened by the mayor in March.
+s Das Gesetz ist letzte Woche geändert worden. | ডাস গেজেৎস ইস্ট লেৎসটে ভোখে গেএন্ডার্ট ভোর্ডেন | আইনটা গত সপ্তাহে বদলানো হয়েছে। | The law was changed last week.
+= Das Gesetz ist letzte Woche geändert worden, es ist ab Januar gültig. | আইনটা গত সপ্তাহে বদলানো হয়েছে, জানুয়ারি থেকে কার্যকর। | The law was changed last week; it is valid from January.
+s Viele Daten werden im Internet gesammelt. | ফীলে ডাটেন ভের্ডেন ইম ইন্টারনেট গেজামেল্ট | ইন্টারনেটে অনেক তথ্য জমা করা হয়। | A lot of data is collected on the internet.
+= Viele Daten werden im Internet gesammelt, ohne dass wir es merken. | ইন্টারনেটে অনেক তথ্য জমা করা হয়, আমরা টেরও পাই না। | A lot of data is collected on the internet without us noticing.
+s Ich lese die Nachrichten meistens online. | ইশ লেজে ডী নাখরিশটেন মাইস্টেন্স অনলাইন | আমি খবর বেশির ভাগ সময় অনলাইনে পড়ি। | I mostly read the news online.
+= Ich lese die Nachrichten meistens online, weil das kostenlos ist. | আমি খবর বেশির ভাগ সময় অনলাইনে পড়ি, কারণ সেটা বিনামূল্যে। | I mostly read the news online because it's free.
+s Ohne Internet könnte ich nicht arbeiten. | ওনে ইন্টারনেট ক্যোন্টে ইশ নিশট আর্বাইটেন | ইন্টারনেট ছাড়া আমি কাজ করতে পারতাম না। | I couldn't work without the internet.
+= Ohne Internet könnte ich nicht arbeiten und meine Familie nicht sehen. | ইন্টারনেট ছাড়া আমি কাজ করতে পারতাম না, পরিবারকেও দেখতে পারতাম না। | Without the internet I couldn't work or see my family.
+s Benutzen Sie für jedes Konto ein anderes Passwort. | বেনুৎসেন জি ফ্যুর ইয়েডেস কোন্টো আইন আন্ডেরেস পাসভোর্ট | প্রতিটা অ্যাকাউন্টের জন্য আলাদা পাসওয়ার্ড ব্যবহার করুন। | Use a different password for every account.
+= Benutzen Sie für jedes Konto ein anderes Passwort, das niemand kennt. | প্রতিটা অ্যাকাউন্টের জন্য এমন আলাদা পাসওয়ার্ড ব্যবহার করুন, যা কেউ জানে না। | Use a different password for every account, one that nobody knows.
+s Meine Kinder dürfen nur eine Stunde am Tag fernsehen. | মাইনে কিন্ডার ড্যুর্ফেন নুর আইনে শটুন্ডে আম টাগ ফের্নজেয়েন | আমার বাচ্চারা দিনে মাত্র এক ঘণ্টা টিভি দেখতে পারে। | My children may only watch TV for one hour a day.
+= Meine Kinder dürfen nur eine Stunde am Tag fernsehen oder mit dem Handy spielen. | আমার বাচ্চারা দিনে মাত্র এক ঘণ্টা টিভি দেখতে বা মোবাইলে খেলতে পারে। | My children may only watch TV or play on the phone for one hour a day.
+
+#L grammar
+T ব্যাকরণ: Passiv-এর অতীত — wurde / ist … worden | Grammar: the past passive — wurde / ist … worden
+EB ১) Passiv Präteritum: wurde (২ নম্বর স্থানে) + Partizip (শেষে): Die Brücke wurde gebaut। (সেতুটা তৈরি করা হয়েছিল।) রূপ: ich wurde, du wurdest, er/sie/es wurde, wir wurden, ihr wurdet, sie wurden।
+EB ২) খবর আর প্রতিবেদনে এই রূপটাই সবচেয়ে বেশি: Zwei Personen wurden verletzt. Der Dieb wurde gefasst।
+EB ৩) Passiv Perfekt: sein + Partizip + worden (শেষে): Die Brücke ist gebaut worden। খেয়াল করুন: এখানে 'geworden' নয়, শুধু 'worden'!
+EB ৪) কথায় দুটোই চলে; Präteritum (wurde) ছোট আর সহজ, তাই বেশি ব্যবহার হয়।
+EB ৫) Passiv বাক্যে কর্তা না বললেও চলে — কে করেছে জানা না থাকলে বা জরুরি না হলে: Mein Fahrrad wurde gestohlen। (কে চুরি করেছে, জানি না।)
+EE 1) Past passive (Präteritum): wurde (position 2) + participle (at the end): Die Brücke wurde gebaut. (The bridge was built.) Forms: ich wurde, du wurdest, er/sie/es wurde, wir wurden, ihr wurdet, sie wurden.
+EE 2) News and reports use this form most: Zwei Personen wurden verletzt. Der Dieb wurde gefasst.
+EE 3) Perfekt passive: sein + participle + worden (at the end): Die Brücke ist gebaut worden. Note: here it is not 'geworden', only 'worden'!
+EE 4) Both are used in speech; the Präteritum (wurde) is shorter and simpler, so it is more common.
+EE 5) A passive sentence does not need to name who did it — when it is unknown or unimportant: Mein Fahrrad wurde gestohlen. (I don't know who stole it.)
+TB  ; Präsens ; Präteritum ; Perfekt
+TB er/sie/es ; wird gebaut ; wurde gebaut ; ist gebaut worden
+TB sie (Plural) ; werden gebaut ; wurden gebaut ; sind gebaut worden
+p wurde + Partizip | ভুর্ডে + পার্টিৎসিপ | কাজের বাক্যের অতীত, একবচনে wurde | past passive (singular)
+= Das Rathaus wurde vor hundert Jahren gebaut. | পৌরভবনটা একশো বছর আগে তৈরি করা হয়েছিল। | The town hall was built a hundred years ago.
+p wurden + Partizip | ভুর্ডেন + পার্টিৎসিপ | কাজের বাক্যের অতীত, বহুবচনে wurden | past passive (plural)
+= Gestern wurden in der Stadt zwei neue Schulen eröffnet. | গতকাল শহরে দুটো নতুন স্কুল উদ্বোধন করা হয়েছে। | Yesterday two new schools were opened in the town.
+p ist … worden | ইস্ট … ভোর্ডেন | কাজের বাক্যের Perfekt: শেষে worden বসে | Perfekt passive: worden at the end
+= Mein Handy ist im Bus gestohlen worden. | আমার মোবাইল বাসে চুরি হয়েছে। | My phone was stolen on the bus.
+p sind … worden | জিন্ড … ভোর্ডেন | বহুবচনে কাজের বাক্যের Perfekt: sind আর শেষে worden | Perfekt passive plural
+= Alle Fotos sind gelöscht worden. | সব ছবি মুছে ফেলা হয়েছে। | All the photos have been deleted.
+p worden, nicht geworden | ভোর্ডেন, নিশট গেভোর্ডেন | কাজের বাক্যে শুধু worden, geworden নয় | in the passive: worden, not geworden
+= Er ist Arzt geworden, aber das Haus ist verkauft worden. | তিনি ডাক্তার হয়েছেন, আর বাড়িটা বিক্রি করা হয়েছে। | He became a doctor, and the house has been sold.
+p von + Dativ | ফোন + ডাটিফ | কে কাজটা করেছে, তা বলতে von আর Dativ | who did it: von + dative
+= Der Artikel wurde von einem Kollegen aus Berlin geschrieben. | প্রতিবেদনটা বার্লিনের একজন সহকর্মী লিখেছেন। | The article was written by a colleague from Berlin.
+X gap grammar | werden-এর Präteritum রূপ লিখুন। | Write the Präteritum form of werden. | die Brücke (একবচন) → wurde। | die Brücke (singular) → wurde. | Die Brücke ___ 1990 gebaut. | wurde
+X gap grammar | Passiv Perfekt সম্পূর্ণ করুন। | Complete the Perfekt passive. | Passiv Perfekt-এ শেষে worden। | In the Perfekt passive, worden comes at the end. | Mein Fahrrad ist gestern gestohlen ___. | worden
+X mcq grammar | সঠিক বাক্যটি বেছে নিন। | Choose the correct sentence. | বহুবচন (zwei Personen) → wurden। | Plural (zwei Personen) → wurden. |  | Zwei Personen wurde verletzt. ;; Zwei Personen wurden verletzt. ;; Zwei Personen werden verletzt worden. | 1
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | wurde (২ নম্বর স্থানে) + eröffnet (শেষে)। | wurde (position 2) + eröffnet (at the end). | Das Museum wurde im Mai eröffnet.
+
+#L reading
+T পড়া: স্থানীয় পত্রিকার খবর | Reading: local newspaper report
+RT Betrug am Telefon: Rentnerin verliert 5000 Euro
+RT Bonn – Eine 78-jährige Frau aus Bonn ist am Dienstag am Telefon betrogen worden. Ein Mann rief sie an und sagte, er sei Polizist. Er erzählte, dass in ihrer Straße eingebrochen wurde und dass ihr Geld zu Hause nicht sicher sei. Ein „Kollege“ sollte das Geld abholen. Am Nachmittag wurden ihm an der Haustür 5000 Euro übergeben. Erst am Abend merkte die Frau, dass sie betrogen worden war, und rief die echte Polizei. Der Täter wurde bis jetzt nicht gefunden. Die Polizei warnt: „Die Polizei ruft niemals an und fragt nach Geld oder Wertsachen. Legen Sie sofort auf und rufen Sie selbst die 110 an.“ Besonders ältere Menschen werden immer wieder Opfer solcher Anrufe. Die Polizei bittet deshalb alle, mit ihren Eltern und Großeltern über diese Tricks zu sprechen.
+RB টেলিফোনে প্রতারণা: অবসরপ্রাপ্ত নারী হারালেন ৫০০০ ইউরো
+RB বন – মঙ্গলবার বনের ৭৮ বছর বয়সী এক নারী টেলিফোনে প্রতারণার শিকার হয়েছেন। একজন লোক তাঁকে ফোন করে বলে, সে পুলিশ। সে বলে, তাঁর রাস্তায় চুরি হয়েছে আর বাসায় তাঁর টাকা নিরাপদ নয়। একজন „সহকর্মী“ টাকা নিতে আসবে। বিকেলে দরজায় তাকে ৫০০০ ইউরো দেওয়া হয়। শুধু সন্ধ্যায় নারীটি বুঝতে পারেন যে তিনি প্রতারিত হয়েছেন, আর আসল পুলিশকে ফোন করেন। অপরাধীকে এখনো খুঁজে পাওয়া যায়নি। পুলিশ সতর্ক করছে: „পুলিশ কখনো ফোন করে টাকা বা দামি জিনিস চায় না। সাথে সাথে ফোন রেখে দিন আর নিজে ১১০-এ ফোন করুন।“ বিশেষ করে বয়স্ক মানুষরা বারবার এমন ফোনের শিকার হন। তাই পুলিশ সবাইকে অনুরোধ করছে, নিজের মা-বাবা আর দাদা-দাদি, নানা-নানির সাথে এই কৌশলগুলো নিয়ে কথা বলতে।
+RE Phone scam: pensioner loses 5000 euros
+RE Bonn – A 78-year-old woman from Bonn was cheated on the phone on Tuesday. A man called her and said he was a police officer. He said that there had been a break-in in her street and that her money at home was not safe. A "colleague" would come to collect the money. In the afternoon 5000 euros were handed over to him at the front door. Only in the evening did the woman realise that she had been cheated, and she called the real police. The criminal has not been found so far. The police warn: "The police never call and ask for money or valuables. Hang up immediately and call 110 yourself." Older people in particular become victims of such calls again and again. The police therefore ask everyone to talk to their parents and grandparents about these tricks.
+v betrügen | বেট্র্যুগেন | প্রতারণা করা | to cheat, to defraud | betrüge, betrügst, betrügt, betrügen, betrügt, betrügen | betrogen
+= Viele Menschen werden im Internet betrogen. | অনেক মানুষ ইন্টারনেটে প্রতারিত হন। | Many people are cheated on the internet.
+v warnen | ভার্নেন | সতর্ক করা | to warn | warne, warnst, warnt, warnen, warnt, warnen | gewarnt
+= Die Bank warnt vor falschen E-Mails. | ব্যাংক ভুয়া ইমেইল নিয়ে সতর্ক করছে। | The bank is warning about fake emails.
+v auflegen | আউফলেগেন | ফোন রেখে দেওয়া | to hang up | lege auf, legst auf, legt auf, legen auf, legt auf, legen auf | aufgelegt
+= Wenn jemand nach Ihrem Passwort fragt, legen Sie sofort auf. | কেউ আপনার পাসওয়ার্ড চাইলে সাথে সাথে ফোন রেখে দিন। | If someone asks for your password, hang up immediately.
+n das Opfer | ডাস অপ্ফার | শিকার, ক্ষতিগ্রস্ত ব্যক্তি | victim | n | die Opfer
+= Er wurde Opfer eines Betrugs im Internet. | তিনি ইন্টারনেটে প্রতারণার শিকার হয়েছেন। | He became the victim of an internet scam.
+X tf reading | অপরাধীকে পুলিশ ধরে ফেলেছে। | The police have caught the criminal. | Der Täter wurde bis jetzt nicht gefunden — এখনো পাওয়া যায়নি। | Der Täter wurde bis jetzt nicht gefunden — not found yet. | false
+X mcq reading | লোকটা ফোনে নিজেকে কী বলে পরিচয় দিয়েছিল? | Who did the man claim to be on the phone? | er sei Polizist = সে পুলিশ। | er sei Polizist = a police officer. |  | ein Arzt ;; ein Polizist ;; ein Nachbar | 1
+X mcq reading | পুলিশের পরামর্শ কী? | What does the police advise? | Legen Sie sofort auf und rufen Sie selbst die 110 an। | Hang up immediately and call 110 yourself. |  | Das Geld zur Bank bringen. ;; Sofort auflegen und selbst die 110 anrufen. ;; Dem Anrufer Fragen stellen. | 1
+
+#L listening
+T শোনা: রেডিওর খবর | Listening: radio news
+SL A | Und hier die Nachrichten. In Köln ist gestern ein neuer Radweg eröffnet worden. Er ist zwölf Kilometer lang und führt vom Zentrum bis zum Flughafen. | এবার খবর। গতকাল কোলনে একটা নতুন সাইকেল পথ উদ্বোধন করা হয়েছে। এটা বারো কিলোমিটার লম্বা, শহরের কেন্দ্র থেকে বিমানবন্দর পর্যন্ত। | And now the news. A new cycle path was opened in Cologne yesterday. It is twelve kilometres long and runs from the centre to the airport.
+SL A | In Hamburg wurden heute Morgen bei einem Brand in einem Wohnhaus zwei Personen leicht verletzt. Die Feuerwehr war nach wenigen Minuten vor Ort. | আজ সকালে হামবুর্গে একটা আবাসিক ভবনে আগুনে দুজন সামান্য আহত হয়েছেন। দমকল কয়েক মিনিটের মধ্যেই ঘটনাস্থলে পৌঁছায়। | In Hamburg two people were slightly injured this morning in a fire in a residential building. The fire brigade was on the scene within a few minutes.
+SL A | Und nun das Wetter: Morgen bleibt es im Norden bewölkt, im Süden scheint die Sonne bei bis zu 25 Grad. | এবার আবহাওয়া: কাল উত্তরে মেঘলা থাকবে, দক্ষিণে রোদ, ২৫ ডিগ্রি পর্যন্ত। | And now the weather: tomorrow it stays cloudy in the north; in the south the sun shines with up to 25 degrees.
+n der Brand | ডের ব্রান্ট | অগ্নিকাণ্ড | fire (accident) | m | die Brände
+= Bei dem Brand wurde zum Glück niemand verletzt. | অগ্নিকাণ্ডে ভাগ্য ভালো কেউ আহত হয়নি। | Fortunately nobody was injured in the fire.
+n die Feuerwehr | ডি ফয়ারভের | দমকল বাহিনী | fire brigade | f | die Feuerwehren
+= Rufen Sie bei einem Brand sofort die Feuerwehr unter 112 an. | আগুন লাগলে সাথে সাথে ১১২ নম্বরে দমকলকে ফোন করুন। | In case of fire call the fire brigade on 112 immediately.
+a verletzt | ফেয়ারলেৎস্ট | আহত | injured
+= Der Fahrer wurde bei dem Unfall schwer verletzt. | চালক দুর্ঘটনায় গুরুতর আহত হয়েছেন। | The driver was seriously injured in the accident.
+X listen_mcq listening | শুনুন: কোলনে কী উদ্বোধন করা হয়েছে? | Listen: what was opened in Cologne? | ein neuer Radweg = নতুন সাইকেল পথ। | ein neuer Radweg = a new cycle path. | In Köln ist gestern ein neuer Radweg eröffnet worden. Er ist zwölf Kilometer lang und führt vom Zentrum bis zum Flughafen. | ein Flughafen ;; ein Radweg ;; eine Brücke | 1
+X listen_mcq listening | শুনুন: হামবুর্গে কতজন আহত হয়েছেন? | Listen: how many people were injured in Hamburg? | zwei Personen leicht verletzt। | zwei Personen leicht verletzt. | In Hamburg wurden heute Morgen bei einem Brand in einem Wohnhaus zwei Personen leicht verletzt. | niemand ;; zwei Personen ;; zwölf Personen | 1
+X listen_mcq listening | শুনুন: কাল দক্ষিণে আবহাওয়া কেমন? | Listen: what will the weather be like in the south tomorrow? | im Süden scheint die Sonne। | im Süden scheint die Sonne. | Morgen bleibt es im Norden bewölkt, im Süden scheint die Sonne bei bis zu 25 Grad. | bewölkt ;; sonnig ;; Regen | 1
+
+#L writing
+T লেখা: ফোরামে মতামত | Writing: an opinion in a forum
+K একটা অনলাইন ফোরামে প্রশ্ন: „বাচ্চাদের কি নিজের স্মার্টফোন থাকা উচিত?“ আপনার মতামত লিখুন (৮০–১০০ শব্দ): একদিকে ভালো দিক, অন্যদিকে খারাপ দিক, আপনার নিজের অভিজ্ঞতা, আর আপনার উপসংহার। | An online forum asks: "Should children have their own smartphone?" Write your opinion (80–100 words): advantages on the one hand, disadvantages on the other, your own experience, and your conclusion.
+M 80
+CK einerseits; auf der einen seite; vorteil | ভালো দিক লিখেছেন | You named an advantage
+CK andererseits; auf der anderen seite; nachteil | খারাপ দিক লিখেছেন | You named a disadvantage
+CK meiner meinung nach; ich finde; ich denke; ich glaube | নিজের মত বলেছেন | You gave your opinion
+CK mein sohn; meine tochter; meine kinder; ich habe; als kind | নিজের অভিজ্ঞতা লিখেছেন | You wrote about your own experience
+CK deshalb; deswegen; zum schluss; insgesamt | উপসংহার টেনেছেন | You drew a conclusion
+MO Meiner Meinung nach sollten Kinder erst mit zwölf Jahren ein eigenes Smartphone bekommen. Einerseits ist ein Handy praktisch: Die Kinder können ihre Eltern anrufen, wenn es ein Problem gibt. Andererseits verbringen viele Kinder zu viel Zeit am Bildschirm und schlafen schlecht. Außerdem werden im Internet viele Daten gesammelt, und Kinder erkennen Betrug nicht so schnell. Mein Sohn ist zehn. Er hat ein einfaches Handy ohne Internet, das reicht im Moment. Deshalb finde ich: Ein Smartphone ja, aber nicht zu früh und mit klaren Regeln. | আমার মতে, শিশুদের বারো বছর বয়সের আগে নিজের স্মার্টফোন পাওয়া উচিত নয়। একদিকে মোবাইল কাজের জিনিস: কোনো সমস্যা হলে বাচ্চারা মা-বাবাকে ফোন করতে পারে। অন্যদিকে অনেক বাচ্চা স্ক্রিনের সামনে বেশি সময় কাটায় আর ভালো ঘুমায় না। তাছাড়া ইন্টারনেটে অনেক তথ্য জমা করা হয়, আর বাচ্চারা প্রতারণা অত তাড়াতাড়ি চিনতে পারে না। আমার ছেলের বয়স দশ। তার ইন্টারনেট ছাড়া একটা সাধারণ মোবাইল আছে, এখনকার জন্য সেটাই যথেষ্ট। তাই আমার মত: স্মার্টফোন হ্যাঁ, তবে খুব আগে নয় আর পরিষ্কার নিয়মসহ। | In my opinion children should only get their own smartphone at the age of twelve. On the one hand a phone is practical: children can call their parents if there is a problem. On the other hand many children spend too much time in front of a screen and sleep badly. In addition, a lot of data is collected on the internet, and children don't recognise scams so quickly. My son is ten. He has a simple phone without internet; that is enough for now. So I think: a smartphone yes, but not too early and with clear rules.
+s Meiner Meinung nach sollten Kinder nicht zu früh ein Handy haben. | মাইনার মাইনুং নাখ জোল্টেন কিন্ডার নিশট ৎসু ফ্র্যু আইন হেন্ডি হাবেন | আমার মতে, শিশুদের খুব আগে মোবাইল থাকা উচিত নয়। | In my opinion children shouldn't have a phone too early.
+= Meiner Meinung nach sollten Kinder nicht zu früh ein Handy haben, weil sie dann weniger spielen. | আমার মতে, শিশুদের খুব আগে মোবাইল থাকা উচিত নয়, কারণ তখন তারা কম খেলে। | In my opinion children shouldn't have a phone too early because they then play less.
+s Ein Handy ist praktisch, wenn es ein Problem gibt. | আইন হেন্ডি ইস্ট প্রাক্টিশ, ভেন এস আইন প্রোব্লেম গিপ্ট | কোনো সমস্যা হলে মোবাইল কাজে লাগে। | A phone is useful if there is a problem.
+= Ein Handy ist praktisch, wenn es auf dem Weg zur Schule ein Problem gibt. | স্কুলে যাওয়ার পথে কোনো সমস্যা হলে মোবাইল কাজে লাগে। | A phone is useful if there is a problem on the way to school.
+
+#L speaking
+T বলা: একটা খবর বলুন | Speaking: report a news story
+K মাইক চেপে সম্প্রতি পড়া বা শোনা একটা খবর বলুন (বাংলাদেশ বা জার্মানি থেকে): কী হয়েছে, কোথায়, কখন, আর এ নিয়ে আপনার মত। অন্তত দুবার Passiv-এর অতীত (wurde/wurden … বা ist … worden) ব্যবহার করুন। | Hold the mic and report a news story you read or heard recently (from Bangladesh or Germany): what happened, where, when, and your opinion. Use the past passive (wurde/wurden … or ist … worden) at least twice.
+CK wurde; wurden; worden | Passiv-এর অতীত ব্যবহার করেছেন | You used the past passive
+CK gestern; letzte woche; am montag; am dienstag; am mittwoch; am donnerstag; am freitag; am samstag; am sonntag; vor | কখন বলেছেন | You said when
+CK in; aus | কোথায় বলেছেন | You said where
+CK ich finde; meiner meinung nach; ich denke; ich glaube | নিজের মত বলেছেন | You gave your opinion
+MO Letzte Woche habe ich in der Zeitung gelesen, dass in Dhaka eine neue Metro-Linie eröffnet wurde. Die Linie ist schon seit Jahren geplant worden. Jetzt fahren die Züge alle zehn Minuten, und viele Menschen sparen jeden Tag eine Stunde Zeit. Ich finde das sehr gut, weil der Verkehr in Dhaka sehr schlimm ist. | গত সপ্তাহে আমি পত্রিকায় পড়েছি যে ঢাকায় একটা নতুন মেট্রো লাইন উদ্বোধন করা হয়েছে। লাইনটার পরিকল্পনা বহু বছর ধরে চলছিল। এখন প্রতি দশ মিনিটে ট্রেন চলে, আর অনেক মানুষ প্রতিদিন এক ঘণ্টা সময় বাঁচায়। আমার মনে হয় এটা খুব ভালো, কারণ ঢাকার যানজট খুব খারাপ। | Last week I read in the newspaper that a new metro line was opened in Dhaka. The line had been planned for years. Now the trains run every ten minutes, and many people save an hour every day. I think that's very good because the traffic in Dhaka is very bad.
+s Ich habe in der Zeitung gelesen, dass eine neue Linie eröffnet wurde. | ইশ হাবে ইন ডের ৎসাইটুং গেলেজেন, ডাস আইনে নয়ে লীনিয়ে এয়ারঅফনেট ভুর্ডে | আমি পত্রিকায় পড়েছি যে একটা নতুন লাইন উদ্বোধন করা হয়েছে। | I read in the newspaper that a new line was opened.
+= Ich habe in der Zeitung gelesen, dass in Dhaka eine neue Linie eröffnet wurde. | আমি পত্রিকায় পড়েছি যে ঢাকায় একটা নতুন লাইন উদ্বোধন করা হয়েছে। | I read in the newspaper that a new line was opened in Dhaka.
+s Das finde ich eine sehr gute Nachricht. | ডাস ফিন্ডে ইশ আইনে জের গুটে নাখরিশট | আমার মতে এটা খুব ভালো খবর। | I think that's very good news.
+= Das finde ich eine sehr gute Nachricht für alle, die jeden Tag zur Arbeit fahren. | আমার মতে যাঁরা প্রতিদিন কাজে যান, তাঁদের সবার জন্য এটা খুব ভালো খবর। | I think that's very good news for everyone who travels to work every day.
+
+#TEST
+X mcq vocab | 'die Quelle' মানে কী? | What does 'die Quelle' mean? | Quelle = যেখান থেকে খবর বা তথ্য এসেছে। | Quelle = where news or information comes from. |  | উৎস / source ;; শিরোনাম / headline ;; বিজ্ঞাপন / advert | 0
+X mcq vocab | 'löschen' মানে কী? | What does 'löschen' mean? | löschen = মুছে ফেলা। | löschen = to delete. |  | সেভ করা / to save ;; মুছে ফেলা / to delete ;; শেয়ার করা / to share | 1
+X mcq vocab | 'Das ist eine Falschmeldung.' মানে কী? | What does 'Das ist eine Falschmeldung.' mean? | Falschmeldung = ভুয়া খবর। | Falschmeldung = fake news item. |  | এটা ভুয়া খবর। / That is fake news. ;; এটা পুরোনো খবর। / That is old news. ;; এটা ভালো খবর। / That is good news. | 0
+X gap grammar | werden-এর Präteritum লিখুন। | Write the Präteritum of werden. | die Schulen (বহুবচন) → wurden। | die Schulen (plural) → wurden. | Letztes Jahr ___ zwei neue Schulen gebaut. | wurden
+X gap grammar | Passiv Perfekt সম্পূর্ণ করুন। | Complete the Perfekt passive. | sein + Partizip + worden। | sein + participle + worden. | Das Paket ist heute geliefert ___. | worden
+X mcq grammar | 'Man hat mein Auto gestohlen.' — Passiv-এ? | 'Man hat mein Auto gestohlen.' — in the passive? | Perfekt Passiv: ist … gestohlen worden। | Perfekt passive: ist … gestohlen worden. |  | Mein Auto ist gestohlen worden. ;; Mein Auto ist gestohlen geworden. ;; Mein Auto hat gestohlen worden. | 0
+X mcq grammar | কোন বাক্যটি ঠিক? | Which sentence is correct? | wurde (২ নম্বর স্থানে) + Partizip (শেষে)। | wurde (position 2) + participle (at the end). |  | Der Artikel wurde gestern geschrieben. ;; Der Artikel wurde geschrieben gestern. ;; Der Artikel gestern wurde geschrieben. | 0
+X mcq writing | মত দেওয়ার সময় কীভাবে শুরু করবেন? | How do you start when giving your opinion? | Meiner Meinung nach … = আমার মতে …। | Meiner Meinung nach … = in my opinion …. |  | Meiner Meinung nach … ;; Laut der Zeitung … ;; Gute Besserung … | 0
+X listen_mcq listening | শুনুন: কী চুরি হয়েছে? | Listen: what was stolen? | mein Fahrrad = আমার সাইকেল। | mein Fahrrad = my bicycle. | Stell dir vor, gestern ist vor dem Supermarkt mein Fahrrad gestohlen worden! | mein Handy ;; mein Fahrrad ;; mein Auto | 1
+X listen_mcq listening | শুনুন: অনুষ্ঠানটা কখন? | Listen: when is the programme on? | jeden Donnerstag um 20 Uhr। | jeden Donnerstag um 20 Uhr. | Die Sendung über Bangladesch läuft jeden Donnerstag um 20 Uhr im dritten Programm. | Dienstag um 20 Uhr ;; Donnerstag um 20 Uhr ;; Donnerstag um 22 Uhr | 1
+X tf reading | পড়ুন: 'Ihre Bank fragt Sie nie per E-Mail nach Ihrer Geheimzahl.' — ব্যাংক কখনো ইমেইলে পিন চায় না। | Read: 'Ihre Bank fragt Sie nie per E-Mail nach Ihrer Geheimzahl.' — The bank never asks for your PIN by email. | nie = কখনো না। | nie = never. | true
+X mcq reading | পড়ুন: 'Nach einem Stromausfall wurde der Bahnverkehr in Bonn für zwei Stunden unterbrochen.' — কী হয়েছে? | Read: 'Nach einem Stromausfall wurde der Bahnverkehr in Bonn für zwei Stunden unterbrochen.' — What happened? | Bahnverkehr unterbrochen = ট্রেন চলাচল বন্ধ ছিল। | Bahnverkehr unterbrochen = trains were stopped. |  | Die Züge fuhren zwei Stunden nicht. ;; Ein neuer Bahnhof wurde gebaut. ;; Die Tickets wurden billiger. | 0
+X type writing | জার্মানে লিখুন: 'আমার অ্যাকাউন্ট হ্যাক হয়েছে।' | Write in German: 'My account was hacked.' | Passiv Präteritum: wurde gehackt। | Past passive: wurde gehackt. | Mein Konto wurde gehackt. ;; Mein Konto wurde gehackt ;; Mein Konto ist gehackt worden.
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | Passiv Perfekt: ist … gestohlen worden। | Perfekt passive: ist … gestohlen worden. | Mein Handy ist gestohlen worden.

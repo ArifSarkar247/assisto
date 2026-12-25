@@ -900,11 +900,11 @@
       "en": "After wo comes the subject (die Bank), the verb (ist) goes to the end."
      },
      "options": [
-      "Können Sie mir sagen, wo ist die Bank?",
       "Können Sie mir sagen, wo die Bank ist?",
-      "Können Sie mir sagen, die Bank wo ist?"
+      "Können Sie mir sagen, die Bank wo ist?",
+      "Können Sie mir sagen, wo ist die Bank?"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a2-u10-g-x3",
@@ -1057,11 +1057,11 @@
       "en": "die Bankkarte kommt … mit der Post = by post."
      },
      "options": [
-      "mit der Post",
       "am Schalter",
-      "per E-Mail"
+      "per E-Mail",
+      "mit der Post"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "de-a2-u10-r-x3",
@@ -1464,11 +1464,11 @@
      "en": "Geldautomat = cash machine (ATM)."
     },
     "options": [
-     "এটিএম / cash machine",
      "ডাকটিকিট / stamp",
-     "কাউন্টার / counter"
+     "কাউন্টার / counter",
+     "এটিএম / cash machine"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u10-q02",
@@ -1483,11 +1483,11 @@
      "en": "Parcels are sent at the post office: zur Post."
     },
     "options": [
-     "zur Post",
      "zum Bürgeramt",
-     "zum Geldautomaten"
+     "zum Geldautomaten",
+     "zur Post"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u10-q03",
@@ -1538,11 +1538,11 @@
      "en": "In an indirect question the verb goes to the end: … wann die Post öffnet?"
     },
     "options": [
+     "Wissen Sie, die Post wann öffnet?",
      "Wissen Sie, wann die Post öffnet?",
-     "Wissen Sie, wann öffnet die Post?",
-     "Wissen Sie, die Post wann öffnet?"
+     "Wissen Sie, wann öffnet die Post?"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a2-u10-q06",
@@ -1605,11 +1605,11 @@
      "en": "kostet 5 Euro Gebühr = a fee of 5 euros."
     },
     "options": [
+     "15 Euro",
      "3 Euro",
-     "5 Euro",
-     "15 Euro"
+     "5 Euro"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u10-q10",
@@ -1706,11 +1706,11 @@
      "en": "To cancel a contract = den Vertrag kündigen."
     },
     "options": [
-     "Ich möchte meinen Vertrag kündigen.",
      "Ich möchte meinen Vertrag abheben.",
-     "Ich möchte meinen Vertrag überweisen."
+     "Ich möchte meinen Vertrag überweisen.",
+     "Ich möchte meinen Vertrag kündigen."
     ],
-    "answer": 0
+    "answer": 2
    }
   ]
  }

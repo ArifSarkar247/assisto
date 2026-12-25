@@ -123,6 +123,12 @@ class RamadanCache {
           ...?last,
           'date': iso,
           'method': 'ifb',
+          // new-5: an official row keeps its source line; anything else is
+          // the calculation (labelled)
+          'table': (d['kind'] == 'official')
+              ? (m == null ? null : m['table'])
+              : ((m == null ? null : m['calculated_label']) ??
+                  {'kind': 'calculated'}),
           'sehri_end': d['sehri_end'],
           'iftar': d['iftar'],
           'fajr': d['fajr'],
@@ -265,6 +271,25 @@ class RamadanDistrictPrompt extends StatelessWidget {
   }
 }
 
+/// new-5 (Ramadan 2027): true when these times come from the OFFICIAL
+/// Islamic Foundation table the owner switched on. Old servers send no
+/// `table` key -> calculated (the safe reading).
+bool ramadanTableOfficial(Map? m) {
+  final t = m?['table'];
+  return t is Map && t['kind'] == 'official' && t['official'] == true;
+}
+
+/// The line under the times: the official table's source + publication
+/// date, else the calculation method (labelled "calculated").
+String ramadanSourceLine(BuildContext c, Map? m) {
+  final t = AppLocalizations.of(c);
+  if (!ramadanTableOfficial(m)) return t.rmd2MethodIfb;
+  final tb = m!['table'] as Map;
+  final pub = '${tb['published'] ?? ''}';
+  return t.rmd2TableOfficial(
+      '${tb['source'] ?? ''}', pub.isEmpty ? '-' : _fmtDate(c, pub));
+}
+
 String _fmtDate(BuildContext c, String iso, {bool withYear = true}) {
   final d = DateTime.tryParse(iso);
   if (d == null) return ld(c, iso);
@@ -333,6 +358,10 @@ Future<void> showRamadanMonth(
       .whereType<Map>()
       .toList();
   final name = _bn(context) ? '${month['name_bn'] ?? ''}' : '${month['name_en'] ?? ''}';
+  // new-5: an official table may lack a day (the committee moved the start):
+  // that day is calculated and marked with the approx sign
+  final official = ramadanTableOfficial(month);
+  final someCalc = official && days.any((d) => d['kind'] == 'calculated');
   final today = DateFormat('yyyy-MM-dd').format(ramadanDhakaToday()); // h1-nightly: the server's Dhaka day
   return showAppSheet<void>(
     context: context,
@@ -373,7 +402,9 @@ Future<void> showRamadanMonth(
                           '${t.rmd2DayN(ld(c, i + 1))} · '
                           '${_fmtDate(c, '${d['date']}', withYear: false)}',
                           style: const TextStyle(fontWeight: FontWeight.w600)),
-                      Text('${t.ramadanSehri} ${ld(c, d['sehri_end'] ?? '--:--')}'
+                      Text(
+                          '${official && d['kind'] == 'calculated' ? '\u2248 ' : ''}'
+                          '${t.ramadanSehri} ${ld(c, d['sehri_end'] ?? '--:--')}'
                           ' · ${t.ramadanIftar} ${ld(c, d['iftar'] ?? '--:--')}'),
                     ],
                   ),
@@ -383,9 +414,23 @@ Future<void> showRamadanMonth(
           ),
           Padding(
             padding: withNavBarInset(ctx, const EdgeInsets.all(Gap.md)),
-            child: Text(t.rmd2MethodIfb,
-                style:
-                    AType.bodySmall.copyWith(color: scheme.onSurfaceVariant)),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(ramadanSourceLine(ctx, month),
+                    key: Key(official
+                        ? 'ramadan-month-official-note'
+                        : 'ramadan-month-calc-note'),
+                    style: AType.bodySmall
+                        .copyWith(color: scheme.onSurfaceVariant)),
+                if (someCalc)
+                  Text(t.rmd2TableSomeCalc,
+                      key: const Key('ramadan-month-some-calc'),
+                      style: AType.bodySmall
+                          .copyWith(color: scheme.onSurfaceVariant)),
+              ],
+            ),
           ),
         ]),
       );

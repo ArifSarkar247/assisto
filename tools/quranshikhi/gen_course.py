@@ -27,8 +27,10 @@ re-checks on every load and in core.tests_quranshikhi):
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -1348,6 +1350,51 @@ def course_json():
     }
 
 
+# Right-answer position balance (owner rule, validator answer_skew <= 45 %):
+# the engine does not shuffle options, so each level's multiple-choice
+# questions are rotated to spread the right answer over all positions. Only
+# the ORDER of the options changes; the right option moves with its index and
+# every string stays byte-identical. A question whose explanation names a
+# position ("the second one") is left as it is.
+_POSITIONAL = re.compile(
+    r"(প্রথমটা|দ্বিতীয়টা|তৃতীয়টা|চতুর্থটা|শেষটা|প্রথম বিকল্প|দ্বিতীয় বিকল্প|তৃতীয় বিকল্প|চতুর্থ বিকল্প"
+    r"|the (first|second|third|fourth|last) (one|option|answer)|(first|second|third|fourth) option)", re.I)
+
+
+def _mc_qs(o):
+    if isinstance(o, dict):
+        if o.get("type") in ("mcq", "listen_mcq") and isinstance(o.get("answer"), int) \
+                and isinstance(o.get("options"), list):
+            yield o
+        for v in o.values():
+            yield from _mc_qs(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _mc_qs(v)
+
+
+def balance_answers(docs):
+    qs = list(_mc_qs(docs))
+    frozen = [bool(_POSITIONAL.search(json.dumps(q.get("explain"), ensure_ascii=False))) for q in qs]
+    count = {}
+    for q, fz in zip(qs, frozen):
+        if fz:
+            count[q["answer"]] = count.get(q["answer"], 0) + 1
+    for q, fz in zip(qs, frozen):
+        if fz:
+            continue
+        n = len(q["options"])
+        salt = int(hashlib.sha256(str(q.get("id")).encode()).hexdigest(), 16)
+        want = min(range(n), key=lambda i: (count.get(i, 0), (i + salt) % n))
+        shift = (want - q["answer"]) % n
+        right = q["options"][q["answer"]]
+        if shift:
+            q["options"] = q["options"][-shift:] + q["options"][:-shift]
+        q["answer"] = want
+        assert q["options"][want] is right
+        count[want] = count.get(want, 0) + 1
+
+
 def build():
     files = {"course.json": course_json(), "reviewed.json": {
         "reviewed": {},
@@ -1356,6 +1403,7 @@ def build():
                 "tag (owner action: arrange the teacher)."}}
     for lvl, fn in (("Q1", q1), ("Q2", q2), ("Q3", q3), ("Q4", q4)):
         units, exams = fn()
+        balance_answers(list(units) + list(exams))
         for u in units:
             files[f"{lvl}/unit-{u['unit']:02d}.json"] = u
         for e in exams:

@@ -886,11 +886,11 @@
       "en": "Use am before a day."
      },
      "options": [
-      "Am",
       "Um",
-      "Im"
+      "Im",
+      "Am"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "de-a1-u06-g-x3",
@@ -905,11 +905,11 @@
       "en": "halb neun = half an hour before nine = 8:30."
      },
      "options": [
+      "9:00",
       "8:30",
-      "9:30",
-      "9:00"
+      "9:30"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "de-a1-u06-g-x4",
@@ -1043,11 +1043,11 @@
       "en": "Am Dienstag und am Donnerstag = on Tuesday and Thursday."
      },
      "options": [
+      "Samstag und Sonntag",
       "Montag und Mittwoch",
-      "Dienstag und Donnerstag",
-      "Samstag und Sonntag"
+      "Dienstag und Donnerstag"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a1-u06-r-x3",
@@ -1181,11 +1181,11 @@
      },
      "tts": "Ja, am Freitag um Viertel nach zehn. Freitag um Viertel nach zehn. Das passt gut.",
      "options": [
-      "Donnerstag",
       "Freitag",
-      "Samstag"
+      "Samstag",
+      "Donnerstag"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a1-u06-h-x2",
@@ -1201,11 +1201,11 @@
      },
      "tts": "Ja, am Freitag um Viertel nach zehn.",
      "options": [
-      "10:15",
       "10:45",
-      "9:00"
+      "9:00",
+      "10:15"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "de-a1-u06-h-x3",
@@ -1459,11 +1459,11 @@
      "en": "Freitag → Samstag → Sonntag."
     },
     "options": [
+     "Sonntag",
      "Donnerstag",
-     "Samstag",
-     "Sonntag"
+     "Samstag"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u06-q03",
@@ -1478,11 +1478,11 @@
      "en": "aufstehen = to get up."
     },
     "options": [
-     "ঘুমানো / to sleep",
      "ঘুম থেকে ওঠা / to get up",
-     "ফোন করা / to call"
+     "ফোন করা / to call",
+     "ঘুমানো / to sleep"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a1-u06-q04",
@@ -1497,11 +1497,11 @@
      "en": "halb sieben = half an hour before seven = 6:30."
     },
     "options": [
+     "7:00",
      "6:30",
-     "7:30",
-     "7:00"
+     "7:30"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a1-u06-q05",
@@ -1584,11 +1584,11 @@
     },
     "tts": "Der Deutschkurs beginnt um Viertel nach neun.",
     "options": [
+     "9:30",
      "8:45",
-     "9:15",
-     "9:30"
+     "9:15"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u06-q10",
@@ -1604,11 +1604,11 @@
     },
     "tts": "Am Dienstag habe ich keine Zeit. Am Mittwoch habe ich Zeit.",
     "options": [
-     "Dienstag",
      "Mittwoch",
-     "Donnerstag"
+     "Donnerstag",
+     "Dienstag"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a1-u06-q11",

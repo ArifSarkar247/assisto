@@ -893,11 +893,11 @@
       "en": "müssen is a modal verb — no zu after it."
      },
      "options": [
-      "Ich muss den Müll zu trennen.",
       "Ich muss den Müll trennen.",
-      "Ich muss zu den Müll trennen."
+      "Ich muss zu den Müll trennen.",
+      "Ich muss den Müll zu trennen."
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a2-u12-g-x3",
@@ -1202,11 +1202,11 @@
      },
      "tts": "Oh, das ist nett von Ihnen. Danke! Sie sind der neue Nachbar, oder?",
      "options": [
-      "der neue Nachbar",
       "der Hausmeister",
-      "der Lehrer"
+      "der Lehrer",
+      "der neue Nachbar"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "de-a2-u12-h-x2",
@@ -1463,11 +1463,11 @@
      "en": "Kita = daycare centre, nursery."
     },
     "options": [
-     "শিশু দিবাযত্ন কেন্দ্র / daycare centre",
      "স্কুলের পরীক্ষা / school exam",
-     "বাড়ির তত্ত্বাবধায়ক / caretaker"
+     "বাড়ির তত্ত্বাবধায়ক / caretaker",
+     "শিশু দিবাযত্ন কেন্দ্র / daycare centre"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u12-q02",
@@ -1482,11 +1482,11 @@
      "en": "Food scraps = Biomüll."
     },
     "options": [
+     "zum Supermarkt",
      "in den Biomüll",
-     "in die blaue Tonne",
-     "zum Supermarkt"
+     "in die blaue Tonne"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a2-u12-q03",
@@ -1501,11 +1501,11 @@
      "en": "The Hausmeister looks after the building."
     },
     "options": [
-     "den Hausmeister",
      "die Erzieherin",
-     "den Elternabend"
+     "den Elternabend",
+     "den Hausmeister"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u12-q04",
@@ -1535,11 +1535,11 @@
      "en": "Es ist wichtig, … zu + infinitive (at the end)."
     },
     "options": [
-     "Ich muss den Müll zu trennen.",
      "Es ist wichtig, den Müll zu trennen.",
-     "Es ist wichtig, zu den Müll trennen."
+     "Es ist wichtig, zu den Müll trennen.",
+     "Ich muss den Müll zu trennen."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a2-u12-q06",
@@ -1569,11 +1569,11 @@
      "en": "von + dative: von meinem Nachbarn."
     },
     "options": [
-     "das Fahrrad von meinem Nachbarn",
      "das Fahrrad von mein Nachbar",
-     "das Fahrrad zu meinem Nachbarn"
+     "das Fahrrad zu meinem Nachbarn",
+     "das Fahrrad von meinem Nachbarn"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u12-q08",
@@ -1617,11 +1617,11 @@
      "en": "heute bis 15 Uhr = today by 3 pm."
     },
     "options": [
-     "bis 12 Uhr",
      "bis 15 Uhr",
-     "bis 17 Uhr"
+     "bis 17 Uhr",
+     "bis 12 Uhr"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a2-u12-q11",
@@ -1637,11 +1637,11 @@
     },
     "tts": "Guten Morgen, Frau Wagner. Mein Sohn ist krank, er kommt heute nicht in die Kita.",
     "options": [
+     "Er ist im Zoo.",
      "Er ist krank.",
-     "Er hat keine Zeit.",
-     "Er ist im Zoo."
+     "Er hat keine Zeit."
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a2-u12-q12",
@@ -1657,11 +1657,11 @@
     },
     "tts": "Am Samstag ist das Sommerfest. Haben Sie Lust, einen Kuchen zu backen?",
     "options": [
-     "einen Kuchen backen",
      "Flaschen mitbringen",
-     "den Müll trennen"
+     "den Müll trennen",
+     "einen Kuchen backen"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u12-q13",

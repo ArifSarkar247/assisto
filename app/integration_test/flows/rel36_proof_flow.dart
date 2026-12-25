@@ -21,11 +21,22 @@
 //          Save tapped twice fast -> exactly ONE saved estimate on the server
 //          (bug: two); the planner shows the seeded urgent task with no
 //          server error; Bangla at 200 % text: estimator + planner, no overflow
+//   r36_4  nai-3 contract analyzer AI read (seed: flag + test credits for A;
+//          the CI fake AI answers): a Bangla contract -> the free rule scan ->
+//          the AI card quotes FIRST (the dialog shows the server's price in
+//          Bangla digits) -> confirm -> the answer starts with the "not legal
+//          advice" line + a summary, charged EXACTLY the shown price; a CUT
+//          answer -> whole sentences only, "no credits were used", balance
+//          unchanged -> Continue at the price the message named -> the rest,
+//          charged exactly that once. (The card is behind the key-seam gate
+//          until the owner's yes; the flow opens the gate in-process.)
 import 'dart:io';
 
 import 'package:assisto/api.dart';
 import 'package:assisto/config.dart';
 import 'package:assisto/l10n/app_localizations.dart';
+import 'package:assisto/feature_gates.dart' show debugShowKeySeams;
+import 'package:assisto/screens/contract_analyzer_screen.dart';
 import 'package:assisto/screens/cost_estimator_screen.dart';
 import 'package:assisto/screens/day_planner_screen.dart';
 import 'package:assisto/screens/task_manager_screen.dart';
@@ -409,4 +420,104 @@ void registerRel36ProofFlows() {
     _noServerError(f, mark, 'r36_3');
     await f.step('back to English', () => _english(f));
   }, timeout: const Duration(minutes: 6));
+
+  // ------------------------------------------------------------ r36_4
+  realityFlow('r36_4_contract_ai_price_first_cut_free_bn', 'Contract analyzer',
+      'Bangla contract -> free rule scan -> AI read priced FIRST (server quote in Bangla digits) -> confirm -> not-legal-advice line + summary, charged exactly the shown price; a cut answer -> whole sentences, not charged; Continue at the named price -> charged once',
+      (f) async {
+    await f.home();
+    await _online(f);
+    await _bangla(f);
+    final api = _apiA(f);
+    final mark = f.httpMark;
+    final contract = 'ভাড়ার চুক্তি $_tag: বাড়িওয়ালা জনাব করিম ও ভাড়াটিয়া রিনা, মিরপুর, ঢাকা। '
+        'মাসিক ভাড়া ১৮,০০০ টাকা, অগ্রিম ৫৪,০০০ টাকা। প্রতি বছর চুক্তি স্বয়ংক্রিয়ভাবে নবায়ন হবে। '
+        'দেরিতে ভাড়া দিলে প্রতিদিন ৫০০ টাকা জরিমানা। বাড়িওয়ালা যেকোনো সময় নোটিশ ছাড়া চুক্তি বাতিল করতে পারবেন।';
+    final cutContract = '$contract CUT-CI';
+    Future<int> balance() async =>
+        ((await f.net(() => api.getJson('/credits/state')))['balance'] as num).toInt();
+    Future<int> quote(String text) async {
+      final q = await f.net(() => api.postJson('/contract/ai', {'text': text, 'dry_run': true}));
+      if (q['ai_state'] != 'quote') throw TestFailure('no quote: ${q['ai_state']}');
+      return (q['credits_needed'] as num).toInt();
+    }
+
+    Future<void> openAndAnalyze(String text) async {
+      await f.backToHome();
+      await f.pushScreen(const ContractAnalyzerScreen(), settleSeconds: 3);
+      await f.enter(text, label: _bn.caTextLabel);
+      await f.tap(find.text(_bn.caAnalyze), settleSeconds: 2);
+      final card = find.byKey(const Key('ca-deeper-ai'));
+      await f.scrollToBuilt(card, seconds: 15, what: 'the AI read card');
+    }
+
+    Future<void> confirmPrice(int need) async {
+      await f.tap(find.byKey(const Key('ca-deeper-ai')), settleSeconds: 3);
+      await f.waitFor(find.byType(AlertDialog), seconds: 20, what: 'the price dialog');
+      f.expectVisible(_sees(_bnNum('$need')), 'the server price $need in Bangla digits');
+      await f.tap(find.descendant(of: find.byType(AlertDialog),
+          matching: find.text(_bn.continueLabel)), settleSeconds: 2);
+    }
+
+    debugShowKeySeams = true;
+    try {
+      await f.step('price shown first -> confirm -> notice + summary, charged exactly that', () async {
+        final need = await quote(contract);
+        if (need < 10) throw TestFailure('price $need is below the 10-credit minimum');
+        final before = await balance();
+        await openAndAnalyze(contract);
+        await confirmPrice(need);
+        final ans = find.byKey(const Key('ca-deeper-answer'));
+        await f.waitFor(ans, seconds: 45, what: 'the AI answer');
+        final text = f.tester.widget<SelectableText>(ans).data ?? '';
+        if (!text.startsWith('⚖️ এটা আইনি পরামর্শ নয়')) {
+          throw TestFailure('the answer does not start with the not-legal-advice line');
+        }
+        if (!text.contains('সংক্ষেপে') || !text.contains('পরের ধাপ')) {
+          throw TestFailure('no summary first / next step in the answer');
+        }
+        await f.eventually('charged exactly the shown price ($need)',
+            () async => (await api.getJson('/credits/state'))['balance'] == before - need);
+        await f.shot('r36-4-contract-answer');
+      });
+      await f.step('a CUT answer: whole sentences, not charged; Continue at the named price, charged once',
+          () async {
+        final need = await quote(cutContract);
+        final before = await balance();
+        await openAndAnalyze(cutContract);
+        await confirmPrice(need);
+        final note = find.byKey(const Key('ca-deeper-note'));
+        await f.waitFor(note, seconds: 45, what: 'the cut message');
+        final msg = f.tester.widget<Text>(note).data ?? '';
+        if (!msg.contains('কোনো ক্রেডিট কাটা হয়নি') || !msg.contains('চালিয়ে যান')) {
+          throw TestFailure('the cut message does not say "no credits" + Continue: $msg');
+        }
+        final shown = f.tester.widget<SelectableText>(find.byKey(const Key('ca-deeper-answer'))).data ?? '';
+        if (!shown.trimRight().endsWith('।')) throw TestFailure('the cut answer ends mid-sentence');
+        if (await balance() != before) throw TestFailure('a cut answer was charged');
+        await f.shot('r36-4-contract-cut');
+        final more = find.byKey(const Key('ca-deeper-continue'));
+        await f.scrollToBuilt(more, seconds: 10, what: 'Continue');
+        await f.tap(more, settleSeconds: 3);
+        await f.eventually('the rest arrived', () async {
+          final d = find.byKey(const Key('ca-deeper-answer'));
+          return d.evaluate().isNotEmpty &&
+              (f.tester.widget<SelectableText>(d).data ?? '').contains('পরের ধাপ');
+        }, seconds: 45);
+        if (find.byKey(const Key('ca-deeper-continue')).evaluate().isNotEmpty) {
+          throw TestFailure('Continue still offered after the complete rest');
+        }
+        final spent = before - await balance();
+        if (spent <= 0) throw TestFailure('the complete Continue answer was not charged');
+        if (!msg.contains(_bnNum('$spent'))) {
+          throw TestFailure('charged $spent, but the cut message named another price: $msg');
+        }
+        await f.shot('r36-4-contract-continue');
+      });
+    } finally {
+      debugShowKeySeams = null;
+    }
+    _noServerError(f, mark, 'r36_4');
+    await f.step('back to English', () => _english(f));
+  }, timeout: const Duration(minutes: 5));
 }

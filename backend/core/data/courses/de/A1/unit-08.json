@@ -870,11 +870,11 @@
       "en": "In the Sie-imperative the verb comes first, then Sie."
      },
      "options": [
-      "Gehen Sie geradeaus!",
       "Sie geradeaus gehen!",
-      "Geradeaus Sie gehen!"
+      "Geradeaus Sie gehen!",
+      "Gehen Sie geradeaus!"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "de-a1-u08-g-x3",
@@ -889,11 +889,11 @@
       "en": "die Bank is a die word, so zu + der = zur."
      },
      "options": [
-      "zum",
       "zur",
-      "mit"
+      "mit",
+      "zum"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a1-u08-g-x4",
@@ -1029,11 +1029,11 @@
       "en": "Am Bahnhof steigt er um = he changes at the train station."
      },
      "options": [
+      "Im Zentrum",
       "Am Rathaus",
-      "Am Bahnhof",
-      "Im Zentrum"
+      "Am Bahnhof"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a1-u08-r-x3",
@@ -1167,11 +1167,11 @@
      },
      "tts": "Entschuldigung, wie komme ich zum Rathaus?",
      "options": [
-      "zum Bahnhof",
       "zur Bank",
-      "zum Rathaus"
+      "zum Rathaus",
+      "zum Bahnhof"
      ],
-     "answer": 2
+     "answer": 1
     },
     {
      "id": "de-a1-u08-h-x2",
@@ -1207,11 +1207,11 @@
      },
      "tts": "Nein, nur fünf Minuten zu Fuß.",
      "options": [
+      "fünf Minuten mit dem Bus",
       "fünfzehn Minuten zu Fuß",
-      "fünf Minuten zu Fuß",
-      "fünf Minuten mit dem Bus"
+      "fünf Minuten zu Fuß"
      ],
-     "answer": 1
+     "answer": 2
     }
    ]
   },
@@ -1417,11 +1417,11 @@
      "en": "Haltestelle = where a bus or tram stops."
     },
     "options": [
-     "রেলস্টেশন / train station",
      "স্টপ / stop",
-     "ব্যাংক / bank"
+     "ব্যাংক / bank",
+     "রেলস্টেশন / train station"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a1-u08-q02",
@@ -1436,11 +1436,11 @@
      "en": "geradeaus = straight ahead."
     },
     "options": [
-     "বাঁ দিকে / left",
      "ডান দিকে / right",
-     "সোজা / straight on"
+     "সোজা / straight on",
+     "বাঁ দিকে / left"
     ],
-    "answer": 2
+    "answer": 1
    },
    {
     "id": "de-a1-u08-q03",
@@ -1504,11 +1504,11 @@
      "en": "Sie-imperative: Nehmen Sie …!"
     },
     "options": [
-     "Nehmen Sie den Bus!",
      "Den Bus Sie nehmen!",
-     "Nimmst du den Bus!"
+     "Nimmst du den Bus!",
+     "Nehmen Sie den Bus!"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a1-u08-q07",
@@ -1523,11 +1523,11 @@
      "en": "On foot = zu Fuß."
     },
     "options": [
-     "mit dem Fuß",
      "zu Fuß",
-     "mit Fuß"
+     "mit Fuß",
+     "mit dem Fuß"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a1-u08-q08",
@@ -1543,11 +1543,11 @@
     },
     "tts": "Ich fahre jeden Tag mit der Straßenbahn zur Arbeit.",
     "options": [
-     "mit dem Bus",
      "mit der U-Bahn",
-     "mit der Straßenbahn"
+     "mit der Straßenbahn",
+     "mit dem Bus"
     ],
-    "answer": 2
+    "answer": 1
    },
    {
     "id": "de-a1-u08-q09",
@@ -1563,11 +1563,11 @@
     },
     "tts": "Gehen Sie an der Kreuzung rechts und dann geradeaus.",
     "options": [
+     "am Park",
      "an der Ampel",
-     "an der Kreuzung",
-     "am Park"
+     "an der Kreuzung"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u08-q10",
@@ -1616,11 +1616,11 @@
      "en": "By bike only to the station; to Bonn by train."
     },
     "options": [
+     "mit dem Auto",
      "mit dem Fahrrad",
-     "mit dem Zug",
-     "mit dem Auto"
+     "mit dem Zug"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u08-q13",

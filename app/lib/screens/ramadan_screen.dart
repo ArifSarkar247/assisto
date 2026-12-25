@@ -93,6 +93,9 @@ class _RamadanScreenState extends State<RamadanScreen> {
     await RamadanAlarms.sync(
       sehriEnd: '${tm['sehri_end'] ?? ''}',
       iftar: '${tm['iftar'] ?? ''}',
+      // new-5: the saved month table gives each coming day its own time, so
+      // the alarms keep ringing for a week even if the app is not opened
+      days: (_month?['days'] as List?)?.whereType<Map>().toList(),
       prefs: prefs,
       sehriTitle: t.ramadanSehriWake,
       iftarTitle: t.ramadanIftarAlert,
@@ -190,6 +193,7 @@ class _RamadanScreenState extends State<RamadanScreen> {
           .getJson('/ramadan/month?district=$code');
       await RamadanCache.saveMonth(m);
       if (mounted) setState(() => _month = m);
+      _syncAlarms(save: false); // new-5: a week of per-day alarm times
     } catch (_) {/* keep the saved table */}
   }
 
@@ -356,9 +360,12 @@ class _RamadanScreenState extends State<RamadanScreen> {
         ),
       ]),
       const SizedBox(height: Gap.sm),
+      // new-5: official IFB table (source + date) or "calculated" (method)
       if ('${tm['method']}' == 'ifb')
-        Text(t.rmd2MethodIfb,
-            key: const Key('ramadan-ifb-note'),
+        Text(ramadanSourceLine(context, tm),
+            key: Key(ramadanTableOfficial(tm)
+                ? 'ramadan-official-note'
+                : 'ramadan-ifb-note'),
             style: AType.labelSmall.copyWith(color: Theme.of(context).colorScheme.ds.muted))
       else
         Text(t.ramadanMethodNote(_methodName(t, '${tm['method'] ?? 'karachi'}')),

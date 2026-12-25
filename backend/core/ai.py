@@ -105,6 +105,26 @@ def _opts():
     return _CALL_OPTS.get() or {}
 
 
+# nai-3 (contract AI): a caller whose input is sensitive (a contract) runs
+# its call inside `with ai.private_logs():` — provider error details (a 400
+# can quote the request) never reach the server log then; only the error
+# code is kept. (Health rows keep the provider's own reason: auth / billing /
+# model errors never quote the request.)
+_PRIVATE_LOGS = contextvars.ContextVar("ai_private_logs", default=False)
+
+
+class private_logs:
+    """with ai.private_logs(): ... — no provider error text in the server log."""
+
+    def __enter__(self):
+        self._t = _PRIVATE_LOGS.set(True)
+        return self
+
+    def __exit__(self, *exc):
+        _PRIVATE_LOGS.reset(self._t)
+        return False
+
+
 # AF-6: the live agent eval pins ONE provider at a time (model comparison);
 # empty = the normal failover order. Only manage.py agent_eval sets it.
 _ONLY_PROVIDER = contextvars.ContextVar("ai_only_provider", default="")
@@ -263,6 +283,8 @@ def quiet_sdk_loggers():
 def _safe_detail(detail):
     """AF-13: an error detail for the server log with any PII masked (a
     provider 400 message can quote the request)."""
+    if _PRIVATE_LOGS.get():
+        return str(detail or "").partition(":")[0][:40] or "-"
     try:
         from .agentcore import trust as _T
         return _T.Vault().mask(str(detail or ""))[:200]
