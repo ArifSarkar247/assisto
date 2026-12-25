@@ -196,6 +196,25 @@ class CityMapStyle {
     return total > tiles ? total : tiles;
   }
 
+  /// city-blood-gaps (mockup 79, waiting for the owner's yes): free space
+  /// the phone must KEEP after the pack is saved, so the phone itself stays
+  /// usable (same idea as the phone-camera storage guard).
+  static const int packSpaceReserveBytes = 200 * 1024 * 1024;
+
+  /// Does the pack fit? true / false, or null when the free space is unknown
+  /// (older build, not Android, the platform call failed) — then the sheet
+  /// never blocks and behaves exactly as before.
+  static bool? packFits(int? freeBytes, int packBytes) {
+    if (freeBytes == null || freeBytes < 0) return null;
+    return freeBytes >= packBytes + packSpaceReserveBytes;
+  }
+
+  /// Whole MB, rounded UP (never promise less than is needed).
+  static int mbUp(int bytes) => bytes <= 0 ? 0 : (bytes + 1024 * 1024 - 1) ~/ (1024 * 1024);
+
+  /// Whole MB, rounded DOWN (never promise more free space than there is).
+  static int mbDown(int bytes) => bytes <= 0 ? 0 : bytes ~/ (1024 * 1024);
+
   /// Download every file (resumes with HTTP Range), verify sha256, then mark
   /// the pack ready. [progress] gets 0..1. Returns true when ready.
   Future<bool> downloadPack(ApiClient api, Map<String, dynamic> m, {void Function(double)? progress}) async {

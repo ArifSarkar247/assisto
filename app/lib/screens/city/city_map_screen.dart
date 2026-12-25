@@ -14,6 +14,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:provider/provider.dart';
 
 import '../../api.dart';
@@ -514,6 +515,23 @@ class _OptionScreen extends StatelessWidget {
   }
 }
 
+/// city-blood-gaps — mockup 79 (offline Dhaka pack: check the phone's free
+/// space BEFORE the download). OFF until the owner says yes; with it off the
+/// sheet is exactly as before.
+const bool kCityPackSpaceCheck = false;
+
+/// Free bytes on the app's own storage (Android StatFs over the existing
+/// com.assisto/shopbox channel). null = unknown (older build, other OS) —
+/// then nothing is blocked. Test seam.
+@visibleForTesting
+Future<int?> Function() cityFreeBytes = () async {
+  try {
+    return await const MethodChannel('com.assisto/shopbox').invokeMethod<int>('freeBytes');
+  } catch (_) {
+    return null;
+  }
+};
+
 class _OfflineSheet extends StatefulWidget {
   final ApiClient api;
   final AppLocalizations t;
@@ -526,6 +544,7 @@ class _OfflineSheetState extends State<_OfflineSheet> {
   Map<String, dynamic>? _m;
   bool _loading = true, _ready = false, _failed = false;
   double? _p;
+  int? _free; // mockup 79: free bytes on the phone (null = unknown / check off)
 
   @override
   void initState() {
@@ -538,12 +557,19 @@ class _OfflineSheetState extends State<_OfflineSheet> {
     final m = have == null ? await CityMapStyle.I.offlineManifest(widget.api) : null;
     // gap-city: an older pack without fonts/sprites gets them now (names offline)
     if (have != null && have.assets.isEmpty) unawaited(CityMapStyle.I.ensureAssets(widget.api));
+    final free = kCityPackSpaceCheck && m != null ? await cityFreeBytes() : null;
     if (!mounted) return;
     setState(() {
       _ready = have != null;
       _m = m;
+      _free = free;
       _loading = false;
     });
+  }
+
+  Future<void> _recheck() async {
+    final free = await cityFreeBytes();
+    if (mounted) setState(() => _free = free);
   }
 
   Future<void> _go() async {
@@ -569,6 +595,8 @@ class _OfflineSheetState extends State<_OfflineSheet> {
     final t = widget.t;
     final s = Theme.of(context).colorScheme;
     final mb = _m == null ? 0 : (CityMapStyle.packBytesShown(_m!) / (1024 * 1024)).ceil();
+    final fits = _m == null ? null : CityMapStyle.packFits(_free, CityMapStyle.packBytesShown(_m!));
+    final low = kCityPackSpaceCheck && fits == false;
     return Padding(
       key: const ValueKey('city_map_offline_sheet'),
       padding: withNavBarInset(context, const EdgeInsets.all(Gap.lg)),
@@ -601,20 +629,56 @@ class _OfflineSheetState extends State<_OfflineSheet> {
           Text(t.cityMapOfflineNotYet, key: const ValueKey('city_map_offline_none'))
         else ...[
           Text(cityD(context, t.cityMapOfflineSize('$mb')), style: AType.titleMedium),
+          if (kCityPackSpaceCheck && fits == true)
+            Text(cityD(context, t.cityMapOfflineFree('${CityMapStyle.mbDown(_free!)}')),
+                key: const ValueKey('city_map_offline_free'),
+                style: AType.bodySmall.copyWith(color: s.onSurfaceVariant)),
           Text(t.cityMapOfflineWifi, style: AType.bodySmall.copyWith(color: s.onSurfaceVariant)),
           const SizedBox(height: Gap.sm),
+          if (low)
+            Container(
+              key: const ValueKey('city_map_offline_low'),
+              width: double.infinity,
+              padding: const EdgeInsets.all(Gap.md),
+              decoration: BoxDecoration(
+                color: s.errorContainer,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(Icons.sd_storage_rounded, color: s.onErrorContainer),
+                const SizedBox(width: Gap.sm),
+                Expanded(
+                  child: Text(
+                      cityD(
+                          context,
+                          t.cityMapOfflineLowSpace(
+                              '$mb',
+                              '${CityMapStyle.mbUp(CityMapStyle.packSpaceReserveBytes)}',
+                              '${CityMapStyle.mbDown(_free!)}')),
+                      style: AType.bodyMedium.copyWith(color: s.onErrorContainer)),
+                ),
+              ]),
+            ),
           if (_p != null) LinearProgressIndicator(value: _p),
           if (_failed) Text(t.cityMapOfflineFailed, style: AType.bodyMedium.copyWith(color: s.error)),
           const SizedBox(height: Gap.sm),
           SizedBox(
             width: double.infinity,
-            child: FilledButton.icon(
-              key: const ValueKey('city_map_offline_go'),
-              style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
-              onPressed: _p != null ? null : _go,
-              icon: const Icon(Icons.download_rounded),
-              label: Text(t.cityMapOfflineDownload),
-            ),
+            child: low
+                ? OutlinedButton.icon(
+                    key: const ValueKey('city_map_offline_recheck'),
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(48, 52)),
+                    onPressed: _recheck,
+                    icon: const Icon(Icons.refresh_rounded),
+                    label: Text(t.cityMapOfflineRecheck),
+                  )
+                : FilledButton.icon(
+                    key: const ValueKey('city_map_offline_go'),
+                    style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
+                    onPressed: _p != null ? null : _go,
+                    icon: const Icon(Icons.download_rounded),
+                    label: Text(t.cityMapOfflineDownload),
+                  ),
           ),
         ],
       ]),
