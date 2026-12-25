@@ -16,6 +16,10 @@
 //                  with no person in it gets one more model run on its own
 //                  crop (zoomed to the model input) — a far person is too
 //                  small on the full picture.
+//   * never moves  cctv-d: a box found by that second look whose track has
+//                  never moved (a fire hydrant scored as a person, again and
+//                  again in the same place) makes no alert — the port of
+//                  edge/shopbox/shopbox/stillspot.py ([StillFilter]).
 //
 // Pure Dart (no Flutter, no plugins): phone_camera_screen.dart feeds it the
 // person boxes of each model run; tools/cctvacc/behave/phone_replay.dart
@@ -36,6 +40,81 @@ const kRestrictedZoomMaxArea = 0.35;
 const kRestrictedZoomPad = 0.15;
 const kPhoneRestrictedConfirm = 2; // model runs in a row with a person in the zone
 const kDetZoneIntrusion = 'zone_intrusion';
+// cctv-d: stillspot.py (Shop Box) = cctv_thresholds.json["restricted"]
+const kRestrictedStill = 'zoom'; // off | zoom | all
+const kStillMoveFrac = 0.5;
+const kStillMatchFrac = 1.5;
+const kStillGapS = 5.0;
+
+class _Track {
+  final double ax, ay, w, h;
+  double x, y, last;
+  bool moved = false;
+  _Track(this.ax, this.ay, double w, double h, this.last)
+      : w = w < 1e-4 ? 1e-4 : w,
+        h = h < 1e-4 ? 1e-4 : h,
+        x = ax,
+        y = ay;
+}
+
+/// cctv-d: per zone, tiny tracks of the boxes it sees; a track is "moved"
+/// once its foot point went [moveFrac] of its first box width (x) / height
+/// (y) away from where it was first seen (the Shop Box StillFilter).
+class StillFilter {
+  final double moveFrac, matchFrac, gapS;
+  final List<_Track> tracks = [];
+  StillFilter({this.moveFrac = kStillMoveFrac, this.matchFrac = kStillMatchFrac, this.gapS = kStillGapS});
+
+  List<bool> update(List<List<double>> boxes, double now) {
+    tracks.removeWhere((t) => now - t.last > gapS);
+    final feet = [
+      for (final b in boxes)
+        [(b[0] + b[2]) / 2.0, b[3], (b[2] - b[0]) < 1e-4 ? 1e-4 : b[2] - b[0], (b[3] - b[1]) < 1e-4 ? 1e-4 : b[3] - b[1]]
+    ];
+    final pairs = <List<num>>[];
+    for (var i = 0; i < feet.length; i++) {
+      for (var j = 0; j < tracks.length; j++) {
+        final t = tracks[j], f = feet[i];
+        final dx = (f[0] - t.x).abs() / (t.w > f[2] ? t.w : f[2]);
+        final dy = (f[1] - t.y).abs() / (t.h > f[3] ? t.h : f[3]);
+        final d = dx > dy ? dx : dy;
+        if (d <= matchFrac) pairs.add([d, i, j]);
+      }
+    }
+    pairs.sort((a, b) {
+      final c = a[0].compareTo(b[0]);
+      if (c != 0) return c;
+      final c2 = a[1].compareTo(b[1]);
+      return c2 != 0 ? c2 : a[2].compareTo(b[2]);
+    });
+    final got = <int, int>{};
+    final used = <int>{};
+    for (final p in pairs) {
+      final i = p[1].toInt(), j = p[2].toInt();
+      if (got.containsKey(i) || used.contains(j)) continue;
+      got[i] = j;
+      used.add(j);
+    }
+    final out = <bool>[];
+    for (var i = 0; i < feet.length; i++) {
+      final f = feet[i];
+      final j = got[i];
+      _Track t;
+      if (j == null) {
+        t = _Track(f[0], f[1], f[2], f[3], now);
+        tracks.add(t);
+      } else {
+        t = tracks[j];
+        t.x = f[0];
+        t.y = f[1];
+        t.last = now;
+        if ((f[0] - t.ax).abs() >= moveFrac * t.w || (f[1] - t.ay).abs() >= moveFrac * t.h) t.moved = true;
+      }
+      out.add(t.moved);
+    }
+    return out;
+  }
+}
 
 /// One restricted zone of the camera (0..1 on the alert photo).
 class RestrictedZone {
@@ -94,7 +173,9 @@ class PhoneIntrusion {
   double checkS;
   bool zoom;
   int confirm;
+  String still;
   final Map<String, int> hits = {};
+  final Map<String, StillFilter> _still = {};
   double? lastCheck;
   // cost counters (the bench and the screen's stats)
   int checks = 0, zoomRuns = 0;
@@ -104,6 +185,7 @@ class PhoneIntrusion {
     this.checkS = kPhoneRestrictedCheckS,
     this.zoom = kRestrictedZoom,
     this.confirm = kPhoneRestrictedConfirm,
+    this.still = kRestrictedStill,
   });
 
   bool get active => enabled && zones.isNotEmpty;
@@ -125,6 +207,7 @@ class PhoneIntrusion {
     }
     zones = out;
     hits.removeWhere((k, _) => !zones.any((z) => z.id == k));
+    _still.removeWhere((k, _) => !zones.any((z) => z.id == k));
     if (tuning != null) enabled = tuning['phone_intrusion'] == true;
   }
 
@@ -141,7 +224,10 @@ class PhoneIntrusion {
     checks++;
     final out = <String>[];
     for (final z in zones) {
-      var inside = boxes.any((b) => boxInRestricted(b, z.points, mode: zonePoint));
+      final full = [for (final b in boxes) if (boxInRestricted(b, z.points, mode: zonePoint)) b];
+      var inside = full.isNotEmpty;
+      var src = full;
+      var zoomed = false;
       if (!inside && zoom && zoomRun != null) {
         final crop = restrictedCrop(z.points);
         if (crop != null) {
@@ -152,8 +238,16 @@ class PhoneIntrusion {
           } catch (_) {
             zb = null;
           }
-          inside = (zb ?? const []).any((b) => boxInRestricted(b, z.points, mode: zonePoint));
+          src = [for (final b in zb ?? const <List<double>>[]) if (boxInRestricted(b, z.points, mode: zonePoint)) b];
+          inside = src.isNotEmpty;
+          zoomed = inside;
         }
+      }
+      if (still != 'off') {
+        // cctv-d: only a box whose track has moved may alert
+        final flt = _still.putIfAbsent(z.id, () => StillFilter());
+        final moved = flt.update(inside ? src : const [], t);
+        if (still == 'all' || zoomed) inside = moved.any((m) => m);
       }
       final h = inside ? (hits[z.id] ?? 0) + 1 : 0;
       hits[z.id] = h;

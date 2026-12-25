@@ -63,6 +63,42 @@ void main() {
     expect(kRestrictedZoomMaxArea, r['zoom_max_area']);
     expect(kRestrictedZoomPad, r['zoom_pad']);
     expect(kPhoneRestrictedConfirm, r['phone_confirm']);
+    // cctv-d: the never-moves check = stillspot.py
+    expect(kRestrictedStill, r['still_mode']);
+    expect(kStillMoveFrac, r['still_move_frac']);
+    expect(kStillMatchFrac, r['still_match_frac']);
+    expect(kStillGapS, r['still_gap_s']);
+  });
+
+  test('cctv-d: a still box on the zoomed look never alerts; a walking one does', () async {
+    Future<List<String>> go(bool walk, {String still = kRestrictedStill}) async {
+      final p = PhoneIntrusion(still: still)
+        ..enabled = true
+        ..zones = [RestrictedZone('z', door)];
+      final out = <String>[];
+      for (var i = 0; i < 8; i++) {
+        final dx = walk ? 0.03 * (i % 2) : 0.0;
+        out.addAll(await p.onCheck(i * 1.0, const [],
+            zoomRun: (crop) async => [
+                  [0.45 + dx, 0.5, 0.50 + dx, 0.7, 0.9]
+                ]));
+      }
+      return out;
+    }
+
+    expect(await go(false), isEmpty);
+    expect(await go(true), isNotEmpty);
+    expect(await go(false, still: 'off'), isNotEmpty); // the old rule alerted
+  });
+
+  test('cctv-d: StillFilter = the Shop Box tracks (jitter, moved, forgotten)', () {
+    final f = StillFilter();
+    expect(f.update([[0.40, 0.40, 0.45, 0.55]], 0.0), [false]);
+    expect(f.update([[0.401, 0.401, 0.451, 0.551]], 0.3), [false]);
+    expect(f.update([[0.43, 0.40, 0.48, 0.55]], 0.6), [true]);
+    expect(f.update([[0.43, 0.40, 0.48, 0.55]], 5.0), [true]);
+    expect(f.update(const [], 11.0), isEmpty);
+    expect(f.update([[0.40, 0.40, 0.45, 0.55]], 11.3), [false]);
   });
 
   test('inside answers equal the Shop Box on the shared cases', () {

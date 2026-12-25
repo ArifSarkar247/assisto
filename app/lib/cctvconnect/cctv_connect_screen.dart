@@ -18,6 +18,7 @@ import 'cctv_connect_source.dart';
 import 'link_devices_screen.dart';
 import '../phonecam/phonecam_pair_sheet.dart' show GuardBoxLinuxSteps; // gap-cctv
 import 'remove_first_sheet.dart';
+import 'setup_guide.dart';
 
 /// cctvconnect (CCTV Guard V3 A1) — "Connect your DVR / camera brand":
 /// the brand clouds the owner switched on (EZVIZ, Imou, Hik-Connect,
@@ -38,6 +39,11 @@ class CctvConnectScreen extends StatefulWidget {
   /// Opens the vendor's own consent page (tests inject a fake).
   final Future<bool> Function(Uri url)? openUrl;
 
+  /// cctv-d (mockup 79): the step-by-step "how to add your camera" guides.
+  /// null = the build flag [kCctvSetupGuides] (off until the owner's yes);
+  /// tests and the gallery pass true.
+  final bool? showGuides;
+
   /// camflows: the emulator E2E stands in for the phone's browser here (the
   /// screen is opened from the CCTV screen, so no [openUrl] can be passed).
   /// Never set in the app.
@@ -50,7 +56,8 @@ class CctvConnectScreen extends StatefulWidget {
       this.source,
       this.onFindOnWifi,
       this.lanGateway = true,
-      this.openUrl});
+      this.openUrl,
+      this.showGuides});
 
   @override
   State<CctvConnectScreen> createState() => _CctvConnectScreenState();
@@ -126,9 +133,30 @@ class _CctvConnectScreenState extends State<CctvConnectScreen> with WidgetsBindi
     await _load();
   }
 
-  Future<void> _connect(Map<String, dynamic> p) async {
+  bool get _guides => widget.showGuides ?? kCctvSetupGuides;
+
+  /// cctv-d: one brand's guide; "Start adding" opens that brand's link sheet
+  /// (the guide already covered "remove it from the app first") or, for a
+  /// brand without a cloud link here, the same-Wi-Fi search.
+  Future<void> _openGuide(String brand) async {
+    final p = wmList(_d['providers']).cast<Map<String, dynamic>?>().firstWhere(
+        (x) => setupGuideFor((x?['id'] ?? '').toString()) == brand,
+        orElse: () => null);
+    final start = p != null ? () => _connect(p, guided: true) : widget.onFindOnWifi;
+    await Navigator.of(context).push(MaterialPageRoute(
+        builder: (ctx) => CctvSetupGuideScreen(
+            brand: brand,
+            onStart: start == null
+                ? null
+                : () {
+                    Navigator.of(ctx).pop();
+                    start();
+                  })));
+  }
+
+  Future<void> _connect(Map<String, dynamic> p, {bool guided = false}) async {
     // imou-real: remove it from the vendor's own app FIRST (one account per camera)
-    if (!await showRemoveFirstSheet(context, (p['before'] ?? '').toString())) return;
+    if (!guided && !await showRemoveFirstSheet(context, (p['before'] ?? '').toString())) return;
     if (!mounted) return;
     final res = await showAppSheet<Map<String, dynamic>>(
       context: context,
@@ -246,6 +274,26 @@ class _CctvConnectScreenState extends State<CctvConnectScreen> with WidgetsBindi
               )),
         ],
         const SizedBox(height: Gap.lg),
+        if (_guides)
+          Padding(
+            padding: const EdgeInsets.only(bottom: Gap.md),
+            child: DsCard(
+              padding: EdgeInsets.zero,
+              child: ListTile(
+                key: const Key('csgEntry'),
+                minVerticalPadding: Gap.md,
+                leading: const Icon(Icons.menu_book_rounded),
+                title: Text(t.csgEntryTitle),
+                subtitle: Text(t.csgEntrySub),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                    builder: (ctx) => CctvSetupGuideListScreen(onOpen: (b) {
+                          Navigator.of(ctx).pop();
+                          _openGuide(b);
+                        }))),
+              ),
+            ),
+          ),
         if (providers.isNotEmpty) ...[
           Text(t.ccnAddBrandTitle, style: th.titleMedium),
           for (final p in providers)
@@ -278,6 +326,20 @@ class _CctvConnectScreenState extends State<CctvConnectScreen> with WidgetsBindi
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => _connect(p),
                 ),
+                if (_guides && setupGuideFor((p['id'] ?? '').toString()) != null)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(Gap.sm, 0, Gap.sm, Gap.xs),
+                      child: TextButton.icon(
+                        key: ValueKey('csgCard-${p['id']}'),
+                        style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                        icon: const Icon(Icons.menu_book_rounded),
+                        label: Text(t.csgCardGuide),
+                        onPressed: () => _openGuide(setupGuideFor((p['id'] ?? '').toString())!),
+                      ),
+                    ),
+                  ),
               ]),
               )),
           if (widget.onFindOnWifi != null)

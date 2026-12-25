@@ -253,6 +253,15 @@ class VendorLiveStartView(_OwnerBase):
             RT.record(cam.site, "live", False, str(getattr(e, "code", "") or "vendor_error"),
                       vendor=cam.vendor, camera_id=cam.id, hd=hd,
                       ms=int((_time.monotonic() - t0) * 1000))
+            # cctv-d: keep the vendor's normalised cause (offline / relink /
+            # their cloud down ...) so the app can say what to do next
+            hint = str(getattr(e, "hint", "") or "")
+            if hint and hint != "vendor":
+                from .logic.cctv_connect.base import HINT_TEXT
+                if hint in HINT_TEXT:
+                    bn, en = HINT_TEXT[hint]
+                    return _err(lang, bn, en, status=502, code="vendor_error",
+                                vendor_code=str(getattr(e, "code", ""))[:24], hint=hint)
             return _err(lang, "ক্যামেরা কোম্পানির ক্লাউড এখন লাইভ দিচ্ছে না — ক্যামেরা অনলাইনে আছে কিনা দেখুন, একটু পরে আবার চেষ্টা করুন।",
                         "The camera maker's cloud did not give a live view — check the "
                         "camera is online and try again shortly.", status=502,

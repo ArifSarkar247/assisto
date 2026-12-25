@@ -41,6 +41,7 @@ Future<Map<String, Object?>> replay(Map clip, Map st) async {
     checkS: ((st['check_s'] ?? kPhoneRestrictedCheckS) as num).toDouble(),
     zoom: st['zoom'] != false,
     confirm: ((st['confirm'] ?? kPhoneRestrictedConfirm) as num).toInt(),
+    still: '${st['still'] ?? kRestrictedStill}',
   )
     ..enabled = intrusion
     ..zones = [RestrictedZone('z', zone)];

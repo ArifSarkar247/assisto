@@ -28,7 +28,7 @@ from __future__ import annotations
 
 from typing import List, Optional, Sequence
 
-STILL_MODE = "off"
+STILL_MODE = "zoom"
 MOVE_FRAC = 0.5        # of the track's first box width (x) / height (y)
 MATCH_FRAC = 1.5       # a box this many box sizes from a track's last box = the same thing
 TRACK_GAP_S = 5.0      # a track not seen this long is forgotten

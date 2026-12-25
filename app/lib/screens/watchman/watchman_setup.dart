@@ -9,6 +9,7 @@ import 'watchman_source.dart';
 import 'watchman_widgets.dart';
 import 'package:assisto/widgets/app_sheet.dart';
 import '../../widgets/local_counter.dart';
+import '../../cctv/camera_problem.dart';
 
 /// cctv1 first-time wizard: 1) home or shop → 2) gateway (old Android phone /
 /// Shop Box PC / existing PC) → 3) name → the place is created and the
@@ -66,7 +67,7 @@ class _WatchmanSetupScreenState extends State<WatchmanSetupScreen> {
       return;
     } catch (e) {
       _error = wmError(e) ?? t.wmGenericError;
-      _planNeeded = e is ApiException && e.reason == 'plan_required';
+      _planNeeded = e is ApiException && cameraErrorCode(e) == 'plan_required'; // cctv-d: "error" key
     }
     if (mounted) setState(() => _busy = false);
   }

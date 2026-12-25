@@ -13,6 +13,7 @@ on:
       - "tools/cctvacc/behave/**"
       - "edge/shopbox/shopbox/analyzer.py"
       - "edge/shopbox/shopbox/stillspot.py"
+      - "app/lib/cctv/phone_intrusion.dart"
       - ".github/workflows/cctv-behave-rescore.yml"
   workflow_dispatch:
     inputs:
@@ -35,7 +36,7 @@ concurrency:
 
 env:
   FEATS_RUN: ${{ github.event.inputs.feats_run || '51791506223' }}
-  THUMBS: ${{ github.event.inputs.thumbs || 'main,after,still_zoom_m05,still_all_m05,k3of4,k3of5,k2of3,zoom_m05_k3of4,zoom_m05_k3of5,all_m05_k3of5' }}
+  THUMBS: ${{ github.event.inputs.thumbs || 'main,after' }}
 
 jobs:
   score:
@@ -50,6 +51,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r edge/shopbox/requirements.txt
+      # the phone replay (app/lib/cctv/phone_intrusion.dart) needs Dart
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'  # tools/ci/flutter_version.txt
+          channel: stable
+          cache: true
       - uses: actions/download-artifact@v4
         with:
           pattern: behave-feats-meva_*
@@ -60,8 +67,9 @@ jobs:
         run: |
           set -o pipefail
           ls -R feats | head -30
-          python tools/cctvacc/behave/evaluate.py --feats feats --out behave.json | tee behave.txt
+          python tools/cctvacc/behave/evaluate.py --feats feats --out behave.json --dart "$(command -v dart)" | tee behave.txt
           python tools/cctvacc/behave/compare.py --result behave.json --base main | tee compare.txt
+          python tools/cctvacc/behave/compare.py --result behave.json --type phone_intrusion --base after_no_still | tee -a compare.txt
           { echo '## Rescore (MEVA features of run ${{ env.FEATS_RUN }})'; echo; sed -n '/^| type/,$p' behave.txt; echo; echo '```'; cat compare.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:

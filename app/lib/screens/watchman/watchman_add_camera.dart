@@ -15,6 +15,7 @@ import 'watchman_widgets.dart';
 import 'watchman_zones.dart';
 import 'package:assisto/widgets/app_sheet.dart';
 import '../../widgets/local_counter.dart';
+import '../../cctv/camera_problem.dart';
 import '../../widgets/num_input.dart'; // savesweep
 import '../../cctvdirect/direct_screens.dart'; // cctvdirect
 
@@ -237,7 +238,8 @@ class _WatchmanAddCameraScreenState extends State<WatchmanAddCameraScreen> {
         _error = wmError(e) ?? t.wmGenericError;
         _capHit = e is ApiException &&
             e.status == 402 &&
-            (e.reason == 'camera_cap' || e.reason == 'cctv_plan_full');
+            // cctv-d: shop_views._err sends the code in "error"
+            (cameraErrorCode(e) == 'camera_cap' || cameraErrorCode(e) == 'cctv_plan_full');
       });
     }
   }
