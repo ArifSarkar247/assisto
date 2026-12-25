@@ -227,7 +227,8 @@ async function runSize(n) {
     for (let k = 1; k <= n; k++) {
       log(`mesh ${n}: launching phone ${k}`);
       const wrap = path.join(OUT, `chrome${k}.sh`);
-      fs.writeFileSync(wrap, `#!/bin/bash\n` +
+      const pidFile = path.join(OUT, `pid${k}`);
+      fs.writeFileSync(wrap, `#!/bin/bash\necho $$ > ${pidFile}\n` +
         `exec ip netns exec s${n}p${k} "${CHROME}" "$@"\n`, { mode: 0o755 });
       // starting a browser inside a fresh namespace sometimes stalls at
       // random (launch, new page, goto): each phone gets 45 s, up to 3
@@ -258,7 +259,7 @@ async function runSize(n) {
       }
       if (!got) throw new Error(`phone ${k}: browser would not start (3 tries)`);
       browsers.push(got.br);
-      PIDS[k] = got.br.process()?.pid || 0;
+      try { PIDS[k] = Number(fs.readFileSync(pidFile, 'utf8').trim()) || 0; } catch { PIDS[k] = 0; }
       pages.push(got.pg);
       log(`mesh ${n}: phone ${k} ready`);
     }
