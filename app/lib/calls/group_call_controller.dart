@@ -202,9 +202,20 @@ class _Leg {
   bool remoteSet = false;
   bool connected = false;
   bool reportedConnected = false;
+
+  /// netswitch: the server was told this leg is reconnecting (its silent
+  /// side then gets the 35 s reconnect grace instead of the 15 s heartbeat).
+  bool reportedReconnect = false;
   bool closed = false;
   int restarts = 0;
   Timer? offerWait;
+
+  /// netswitch: the answerer asked for an offer and none came yet -> ask
+  /// again (a restart_request / offer lost on a dying network).
+  Timer? askWait;
+
+  /// netswitch: when this phone (offerer) last sent an offer.
+  DateTime? lastOfferAt;
 
   /// disconnected (ICE) for [GroupCallController.recoverAfter] -> recover
   /// at once instead of waiting ~30 s for "failed".
@@ -301,6 +312,7 @@ class GroupCallController extends ChangeNotifier {
     this.repairAfter = const Duration(seconds: 10),
     this.quickRepairAfter = const Duration(seconds: 2),
     this.recoverAfter = const Duration(seconds: 4),
+    this.netSettle = const Duration(milliseconds: 1500),
     this.maxRestarts = 3,
   }) : now = now ?? DateTime.now;
 
@@ -342,6 +354,19 @@ class GroupCallController extends ChangeNotifier {
   /// A leg stuck in "disconnected" this long is re-negotiated (ICE restart
   /// with a fresh peer) — poor network / Wi-Fi <-> data, not a dead call.
   final Duration recoverAfter;
+
+  /// h1-nightly (calls2emu run 51623788349, gc3_netdrop 45.8 s > 30 s): when
+  /// a phone comes back from a total drop its radios come up one by one and
+  /// the OS reports cellular -> Wi-Fi -> cellular -> Wi-Fi within seconds.
+  /// Each report re-negotiated EVERY leg at once, so every fresh offer /
+  /// answer was thrown away by the next report before ICE could finish
+  /// (answers g=1, g=2, g=3 all stuck "connecting") and only the 10 s full
+  /// repair got the call back. Now the legs are re-negotiated ONCE, when the
+  /// network has stopped changing for this long (a single switch costs at
+  /// most this much extra).
+  final Duration netSettle;
+  Timer? _netTimer;
+  bool _netBackPending = false;
   final int maxRestarts;
 
   GroupCallPhase phase = GroupCallPhase.joining;
@@ -358,6 +383,20 @@ class GroupCallController extends ChangeNotifier {
   bool speakerOn = false;
   DateTime? connectedAt;
   final List<String> log = [];
+
+  /// netswitch: the same entries as [log], each with the phone's clock
+  /// (HH:MM:SS.mmm) so a slow recovery can be read step by step next to the
+  /// other phones' logs and logcat. Ids and states only — no names, numbers
+  /// or addresses.
+  final List<String> timeline = [];
+
+  void _log(String s) {
+    log.add(s);
+    final t = now();
+    String two(int v) => v.toString().padLeft(2, '0');
+    timeline.add('${two(t.hour)}:${two(t.minute)}:${two(t.second)}.'
+        '${t.millisecond.toString().padLeft(3, '0')} $s');
+  }
 
   final Map<int, GroupTile> _tiles = {};
   final Map<int, _Leg> _legs = {};
@@ -398,7 +437,7 @@ class GroupCallController extends ChangeNotifier {
     _applying = true;
     try {
       if (ticket < _appliedTicket) {
-        log.add('stale snapshot $ticket<$_appliedTicket');
+        _log('stale snapshot $ticket<$_appliedTicket');
         return;
       }
       _appliedTicket = ticket;
@@ -476,7 +515,7 @@ class GroupCallController extends ChangeNotifier {
   // ------------------------------------------------------------- lifecycle
   /// [initial]: the snapshot the start / invite call returned (else join).
   Future<void> start({Map<String, dynamic>? initial}) async {
-    log.add('start room=$roomId');
+    _log('start room=$roomId');
     signaling.setFast(true);
     _evSub = signaling.events.listen((e) {
       _chain = _chain.then((_) => _onEvent(e)).catchError((Object err) {
@@ -685,7 +724,7 @@ class GroupCallController extends ChangeNotifier {
     final last = _lastRepair;
     if (need && (last == null || t.difference(last) >= repairAfter)) {
       _lastRepair = t;
-      log.add('repair');
+      _log('repair');
       final tk = _ticket();
       unawaited(signaling
           .join(roomId)
@@ -708,7 +747,7 @@ class GroupCallController extends ChangeNotifier {
           .any((t) => !t.isMe && t.inCall && t.legId == null);
       if (!missing) return;
       _lastRepair = now();
-      log.add('repair quick');
+      _log('repair quick');
       final tk = _ticket();
       unawaited(signaling
           .join(roomId)
@@ -723,7 +762,7 @@ class GroupCallController extends ChangeNotifier {
   Future<void> _openLeg(int id, int peer, bool offerer) async {
     final leg = _Leg(id, peer, offerer, id == adoptCallId);
     _legs[id] = leg;
-    log.add('leg+$id peer=$peer ${offerer ? 'offer' : 'answer'}');
+    _log('leg+$id peer=$peer ${offerer ? 'offer' : 'answer'}');
     try {
       await media.addPeer(id, _ice, video: isVideo);
       leg.peerReady = true;
@@ -756,11 +795,29 @@ class GroupCallController extends ChangeNotifier {
     }
   }
 
-  void _askOffer(_Leg leg) {
-    log.add('ask-offer ${leg.callId}');
+  /// netswitch: how many times the answerer asks for one offer before it
+  /// leaves the leg to the recover / repair paths.
+  static const _maxAsks = 3;
+
+  void _askOffer(_Leg leg, {int tries = 0}) {
+    _log('ask-offer ${leg.callId}${tries > 0 ? ' again' : ''}');
     unawaited(signaling
         .signal(leg.callId, 'restart_request', {'g': leg.gen})
         .catchError((_) {}));
+    // netswitch (gc3_netdrop): an ask sent the moment the network came back
+    // can die with the old network's socket — and nothing asked again, so
+    // the leg sat dead until the server ended it. No offer within
+    // [offerWait] -> ask again (bounded).
+    leg.askWait?.cancel();
+    final g0 = leg.gen;
+    leg.askWait = Timer(offerWait, () {
+      leg.askWait = null;
+      if (leg.closed || leg.connected || isEnded || _disposed || _netLost) {
+        return;
+      }
+      if (leg.gen != g0 || tries + 1 >= _maxAsks) return; // an offer came
+      _askOffer(leg, tries: tries + 1);
+    });
   }
 
   /// Run [fn] after every earlier negotiation step of [leg] (never two at
@@ -786,7 +843,8 @@ class GroupCallController extends ChangeNotifier {
     try {
       final offer = await media.createOffer(leg.callId);
       await signaling.signal(leg.callId, 'offer', {...offer, 'g': leg.gen});
-      log.add('offer ${leg.callId} g=${leg.gen}');
+      leg.lastOfferAt = now(); // sent (a failed send never blocks an ask)
+      _log('offer ${leg.callId} g=${leg.gen}');
     } catch (e) {
       callLog('group_call#8', e);
     }
@@ -816,8 +874,9 @@ class GroupCallController extends ChangeNotifier {
     if (leg == null) return;
     leg.closed = true;
     leg.offerWait?.cancel();
+    leg.askWait?.cancel();
     leg.recover?.cancel();
-    log.add('leg-$id');
+    _log('leg-$id');
     try {
       await media.closePeer(id);
     } catch (e) {
@@ -896,14 +955,18 @@ class GroupCallController extends ChangeNotifier {
       case 'restart_offer':
         if (leg.offerer) return; // roles come from the server: never glare
         if (g != 0 && g < leg.gen) return; // an older offer
+        // netswitch: the SAME offer again (a signal resent after a network
+        // switch) must not tear down the peer that is answering it
+        if (g != 0 && g == leg.gen && leg.remoteSet) return;
         leg.offerWait?.cancel();
+        leg.askWait?.cancel();
         if (leg.remoteSet) await _rebuildPeer(leg);
         leg.gen = g;
         try {
           final ans = await media.acceptOffer(leg.callId, _sdp(data));
           leg.remoteSet = true;
           await signaling.signal(leg.callId, 'answer', {...ans, 'g': g});
-          log.add('answer ${leg.callId} g=$g');
+          _log('answer ${leg.callId} g=$g');
           await _flush(leg);
         } catch (e) {
           callLog('group_call#11', e);
@@ -933,7 +996,19 @@ class GroupCallController extends ChangeNotifier {
         }
         return;
       case 'restart_request':
-        if (leg.offerer) await _sendOfferNow(leg);
+        if (!leg.offerer) return;
+        // netswitch: the asker had not seen my newest offer yet (its g is
+        // older) and that offer is only moments old: it is on its way —
+        // a second fresh peer now would only kill it (the asker asks again
+        // after [offerWait] if it really got lost).
+        final last = leg.lastOfferAt;
+        if (g < leg.gen &&
+            last != null &&
+            now().difference(last) < const Duration(seconds: 2)) {
+          _log('ask-offer ${leg.callId} g=$g skipped (offer g=${leg.gen} just sent)');
+          return;
+        }
+        await _sendOfferNow(leg);
         return;
       default:
         return;
@@ -974,13 +1049,16 @@ class GroupCallController extends ChangeNotifier {
   void _onLink(LegLink l) {
     final leg = _legs[l.legId];
     if (leg == null || isEnded) return;
-    log.add('link ${l.legId} ${l.state.name}');
+    _log('link ${l.legId} ${l.state.name}');
     switch (l.state) {
       case MediaLinkState.connected:
         leg.recover?.cancel();
         leg.recover = null;
+        leg.askWait?.cancel();
+        leg.askWait = null;
         leg.connected = true;
         leg.restarts = 0;
+        leg.reportedReconnect = false;
         connectedAt ??= now();
         if (!leg.reportedConnected) {
           leg.reportedConnected = true;
@@ -992,6 +1070,7 @@ class GroupCallController extends ChangeNotifier {
         leg.recover?.cancel();
         leg.recover = null;
         leg.connected = false;
+        _reportReconnect(leg);
         if (leg.restarts >= maxRestarts) {
           // give this pair up; the server ends the leg and the repair path
           // opens a fresh one if both are still in the call
@@ -1004,10 +1083,11 @@ class GroupCallController extends ChangeNotifier {
         break;
       case MediaLinkState.disconnected:
         leg.connected = false;
+        _reportReconnect(leg);
         leg.recover ??= Timer(recoverAfter, () {
           leg.recover = null;
           if (leg.closed || leg.connected || isEnded) return;
-          log.add('recover ${leg.callId}');
+          _log('recover ${leg.callId}');
           _renegotiate(leg);
         });
         break;
@@ -1017,6 +1097,23 @@ class GroupCallController extends ChangeNotifier {
     final t = _tiles[leg.peerId];
     if (t != null) t.connected = leg.connected;
     _notify();
+  }
+
+  /// netswitch (nightly-h6c gc3_netdrop, run 51717257380): a CONNECTED leg
+  /// lost its media path. Tell the server ONCE, like the 1:1 call does
+  /// ('reconnect' -> state reconnecting): the side that went silent (a phone
+  /// whose network dropped) then gets the 35 s reconnect grace. Before, the
+  /// server ended every leg of that phone at the 15 s heartbeat — B came
+  /// back to no legs at all, and the fresh legs (repair, new offers, a 20 s
+  /// connect deadline) took 37-46 s instead of one ICE restart.
+  void _reportReconnect(_Leg leg) {
+    if (!leg.reportedConnected || leg.reportedReconnect) return;
+    leg.reportedReconnect = true;
+    // connected again -> report it again (the server's state goes active)
+    leg.reportedConnected = false;
+    _log('reconnect ${leg.callId}');
+    unawaited(signaling.event(leg.callId, 'reconnect').then((_) {},
+        onError: (Object e) => callLog('group_call#23', e)));
   }
 
   /// One side re-negotiates a leg: the offerer sends a fresh offer (new
@@ -1042,7 +1139,7 @@ class GroupCallController extends ChangeNotifier {
       // network comes back — also the SAME kind (Wi-Fi off -> Wi-Fi on), which
       // before this was "no change" and left the legs dead.
       _netLost = true;
-      log.add('net lost');
+      _log('net lost');
       return;
     }
     final back = _netLost;
@@ -1066,17 +1163,26 @@ class GroupCallController extends ChangeNotifier {
             .catchError((_) {}));
       }
     }
-    log.add('net $kind');
+    _log('net $kind');
     // world-class 14 Dec: Wi-Fi <-> mobile data — every leg's old network
     // path is gone; re-negotiate them all NOW (the 1:1 call does the same)
     // instead of a 10-30 s silent freeze until ICE gives up.
     if (changed && isLive) {
-      for (final leg in _legs.values.toList()) {
-        // a fresh network = a fresh budget: restarts spent while offline
-        // (every attempt failed to even leave the phone) do not count
-        if (back) leg.restarts = 0;
-        _renegotiate(leg);
-      }
+      _netBackPending = _netBackPending || back;
+      _netTimer?.cancel();
+      _netTimer = Timer(netSettle, () {
+        _netTimer = null;
+        final wasBack = _netBackPending;
+        _netBackPending = false;
+        if (_netLost || !isLive || isEnded || _disposed) return;
+        _log('net settled ${_netKind ?? ''}');
+        for (final leg in _legs.values.toList()) {
+          // a fresh network = a fresh budget: restarts spent while offline
+          // (every attempt failed to even leave the phone) do not count
+          if (wasBack) leg.restarts = 0;
+          _renegotiate(leg);
+        }
+      });
     }
     _notify();
   }
@@ -1171,8 +1277,9 @@ class GroupCallController extends ChangeNotifier {
     if (isEnded) return;
     phase = GroupCallPhase.ended;
     endReason = reason;
-    log.add('end ${reason.name}');
+    _log('end ${reason.name}');
     _quickRepair?.cancel();
+    _netTimer?.cancel();
     _poll?.cancel();
     _statsTimer?.cancel();
     await _evSub?.cancel();
@@ -1208,6 +1315,7 @@ class GroupCallController extends ChangeNotifier {
     if (!isEnded) unawaited(leave());
     _disposed = true;
     _quickRepair?.cancel();
+    _netTimer?.cancel();
     _poll?.cancel();
     _statsTimer?.cancel();
     super.dispose();

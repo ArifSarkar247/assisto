@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart' show IOClient;
 
 /// offline1st — ONE honest answer to "can this phone reach Assisto right
 /// now?", fed by every real API call (no extra traffic while online).
@@ -172,10 +173,36 @@ class NetTimeoutException extends http.ClientException {
 ///   * once the answer started, it may not stall longer than [idleTimeout]
 ///     between two chunks.
 class NetWatchClient extends http.BaseClient {
-  NetWatchClient(this._inner, {NetStatus? status})
+  /// [fresh] (optional) makes a new inner client for [resetConnections];
+  /// without it (tests' fixed clients) a reset does nothing.
+  NetWatchClient(this._inner, {NetStatus? status, this.fresh})
       : _status = status ?? NetStatus.instance;
-  final http.Client _inner;
+  http.Client _inner;
   final NetStatus _status;
+  final http.Client Function()? fresh;
+
+  /// netswitch: how many times the connection pool was dropped (tests).
+  int resets = 0;
+
+  /// netswitch (nightly-h6c gc3_netdrop run 51717257380, e2e9b run
+  /// 51688951212): the phone's default network changed (mobile data <->
+  /// Wi-Fi, or back from no network). Keep-alive sockets opened on the old
+  /// network look idle-and-fine to Dart, but a request written on one gets
+  /// no answer until the 30 s / 75 s bound. New requests now go through a
+  /// fresh pool; the old pool closes its IDLE sockets at once and lets the
+  /// requests still running finish (an AI answer on the still-lingering old
+  /// network is never cut — and never sent twice).
+  bool resetConnections() {
+    final f = fresh;
+    if (f == null) return false;
+    final old = _inner;
+    _inner = f();
+    resets++;
+    try {
+      old.close();
+    } catch (_) {}
+    return true;
+  }
 
   static const readHeadTimeout = Duration(seconds: 30);
   static const writeHeadTimeout = Duration(seconds: 75);
@@ -201,6 +228,9 @@ class NetWatchClient extends http.BaseClient {
           ? await f
           : await f.timeout(head,
               onTimeout: () => throw NetTimeoutException('answer', request.url));
+      // netswitch: back from an offline spell = most likely a NEW network;
+      // sockets pooled before / during it are not trusted any more
+      if (!_status.online.value) resetConnections();
       _status.reportAnswer();
       // linkchan (row 50): a 401 on a signed-in request -> AppState checks
       // /me and signs out at once when the server revoked this session
@@ -273,4 +303,24 @@ class NetWatchClient extends http.BaseClient {
 
   @override
   void close() => _inner.close();
+}
+
+/// netswitch: the app's real HTTP pool — dart:io's HttpClient with a
+/// bounded CONNECT (a SYN into a dead route fails in [connectTimeout], not
+/// after the 30 s / 75 s answer bound), and a GRACEFUL [close]: idle sockets
+/// go at once, running requests finish ([IOClient.close] would abort them).
+class PooledHttpClient extends http.BaseClient {
+  PooledHttpClient({Duration connectTimeout = const Duration(seconds: 15)})
+      : _io = HttpClient()..connectionTimeout = connectTimeout {
+    _c = IOClient(_io);
+  }
+  final HttpClient _io;
+  late final IOClient _c;
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) =>
+      _c.send(request);
+
+  @override
+  void close() => _io.close();
 }

@@ -35,7 +35,13 @@ class ApiClient {
   String? lang; // 'bn'|'en' -> Accept-Language (follows selected locale)
   // offline1st: every answer / network failure feeds NetStatus (the Offline
   // strip, the outbox flush on reconnect, the quiet session refresh).
-  final http.Client _c = NetWatchClient(http.Client());
+  final NetWatchClient _c =
+      NetWatchClient(PooledHttpClient(), fresh: PooledHttpClient.new);
+
+  /// netswitch: the phone's network changed — drop the keep-alive sockets of
+  /// the old network (see [NetWatchClient.resetConnections]). Called by the
+  /// call screens' network watcher and when the app is back online.
+  bool resetConnections() => _c.resetConnections();
 
   ApiClient({String? token}) {
     this.token = token;

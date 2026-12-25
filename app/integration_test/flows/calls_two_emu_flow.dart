@@ -1601,6 +1601,10 @@ void registerGroupCallsTwoEmuFlows() {
             final t = tap.stop();
             f.note('gnet setup timeline: $t');
             try {
+              final sb = await e.b('groupState', const {}, 10);
+              f.note('gnet setup B timeline: ${sb['timeline']}');
+            } catch (_) {} // B may be in no group call yet
+            try {
               await f.net(() => _req('POST', '/sample', {'case': 'gnet_setup_timeline', 'line': t}));
             } catch (_) {}
           }
@@ -1655,7 +1659,8 @@ void registerGroupCallsTwoEmuFlows() {
           final ms = sw.elapsedMilliseconds;
           final st = await e.b('groupState', const {}, 20);
           final line = 'reconnect after a 10 s total drop on B: all 3 pairs connected again in $ms ms '
-              '(${h['steps']}); B log tail ${st['log']}';
+              '(${h['steps']}); B log tail ${st['log']}; B timeline ${st['timeline']}; '
+              'A timeline ${e.aGroup.timeline.length > 60 ? e.aGroup.timeline.sublist(e.aGroup.timeline.length - 60) : e.aGroup.timeline}';
           f.note(line);
           try {
             await f.net(() => _req('POST', '/sample', {'case': 'gnet_reconnect', 'line': line}));

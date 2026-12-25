@@ -362,6 +362,11 @@ class Peer extends ChangeNotifier {
           ],
           // gcall-net: B's own controller log (net lost / re-offers) as evidence
           'log': g.log.length > 40 ? g.log.sublist(g.log.length - 40) : g.log,
+          // netswitch: the same with B's clock (HH:MM:SS.mmm) for the
+          // step-by-step reading next to logcat / A's timeline
+          'timeline': g.timeline.length > 60
+              ? g.timeline.sublist(g.timeline.length - 60)
+              : g.timeline,
         };
       }
       case 'groupStats': { // per leg: what B RECEIVES from each person + evidence
