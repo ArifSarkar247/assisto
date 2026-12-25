@@ -129,7 +129,11 @@ class EnglishCourseTests(SimpleTestCase):
                 self.assertIn(k, kinds, (u["id"], k))
             for les in u["lessons"]:
                 if les["kind"] == "grammar":
-                    self.assertGreater(CK.bn_ratio(les["explain"]["bn"]), 0.5, les["id"])
+                    # explained in Bangla (English examples quoted inside): Bangla first, a real share of Bangla
+                    bn = les["explain"]["bn"]
+                    first = next(ch for ch in bn if ch.isalpha() or CK._BN_RE.match(ch))
+                    self.assertTrue(CK._BN_RE.match(first), les["id"])
+                    self.assertGreater(CK.bn_ratio(bn), 0.3, les["id"])
                 for it in les["items"]:
                     n += 1
                     for k in ("target", "pron_bn", "bn", "en"):
