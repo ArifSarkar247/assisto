@@ -96,15 +96,13 @@ class Brand {
     colors: [cyan, blue, green],
   );
 
-  // design-1-6-55: the start-up screen (AppLoadingScreen) continues the
-  // native splash (assets/branding/splash_bg.png, blue -> green), one step
-  // deeper so the white name passes WCAG AA (>= 4:1 behind it).
-  static const splashMid = Color(0xFF0889B0);
-  static const splash = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [Color(0xFF0466D6), splashMid, Color(0xFF0C9E68)],
-  );
+  // design-1-6-55 / 28b (owner, inbox 024): the start-up screen
+  // (AppLoadingScreen) is ONE flat colour, exactly the Android 12+ native
+  // splash colour (pubspec.yaml flutter_native_splash android_12.color) — no
+  // colour jump from the system splash. A full-screen gradient cost ~230 ms
+  // on the first frame of a 2 GB phone. White "Assisto" (28 sp bold, large
+  // text) is 3.2:1 on it (WCAG AA large >= 3:1).
+  static const splashMid = Color(0xFF0A9BD0);
   static const splashTrack = Color(0x40FFFFFF); // white @ 25 %: the bar's track
   static const splashScrim = Color(0x8C03122E); // navy @ 55 %: white text >= 4.5:1
 

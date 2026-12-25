@@ -9,7 +9,7 @@ import '../theme.dart' show Brand;
 
 /// design-1-6-55 (row 55): what the app shows while the saved sign-in is read
 /// (main.dart `_Root`, `app.loading`). It continues the native splash (the
-/// same blue → green brand gradient and the same white logo), so opening
+/// same brand blue and the same white logo), so opening
 /// Assisto is one calm screen instead of splash → blank page with a spinner →
 /// first screen.
 ///
@@ -35,9 +35,6 @@ class AppLoadingScreen extends StatefulWidget {
   /// The progress bar shows only when opening takes longer than this
   /// (Duration.zero = at once; the gallery).
   final Duration barAfter;
-
-  /// The native splash's blue -> green ([Brand.splash]).
-  static const gradient = Brand.splash;
 
   @override
   State<AppLoadingScreen> createState() => _AppLoadingScreenState();
@@ -78,8 +75,12 @@ class _AppLoadingScreenState extends State<AppLoadingScreen> {
       child: Scaffold(
         key: const ValueKey('app_loading'),
         backgroundColor: Brand.splashMid,
-        body: DecoratedBox(
-          decoration: const BoxDecoration(gradient: AppLoadingScreen.gradient),
+        // perf (startspeed 2 GB): ONE flat colour — the Android 12+ native
+        // splash is flat too. A full-screen gradient made this first frame
+        // ~230 ms slower to draw on a 2 GB phone (dart_main -> first_frame
+        // 510 vs 280 ms on main), i.e. a slower start.
+        body: ColoredBox(
+          color: Brand.splashMid,
           child: SizedBox.expand(
             child: SafeArea(
               child: Column(
