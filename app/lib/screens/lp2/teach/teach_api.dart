@@ -11,6 +11,42 @@ import '../../../l10n/app_localizations.dart';
 import '../../../voice/va_native.dart';
 import '../../../widgets/voice_input.dart';
 
+/// The course language of an id ("en-a1-u01-l04", "en-a1-exam-1") or a phone
+/// locale ("en-GB"): "de", "en", "qur", … or "" when it cannot be told.
+String ltLangOf(String idOrLocale) {
+  final p = idOrLocale.split(RegExp('[-_]')).first;
+  return RegExp(r'^[a-z]{2,3}$').hasMatch(p) ? p : '';
+}
+
+/// The course language's name for the lesson texts ("German", "English",
+/// "this language").
+String ltLangName(AppLocalizations tr, String lang) => switch (lang) {
+  'de' => tr.ltLangDe,
+  'en' => tr.ltLangEn,
+  _ => tr.ltLangOther,
+};
+
+/// "in German" / "in English" / "in this language".
+String ltInLang(AppLocalizations tr, String lang) => switch (lang) {
+  'de' => tr.ltInLangDe,
+  'en' => tr.ltInLangEn,
+  _ => tr.ltInLangOther,
+};
+
+/// Phone voice / speech-to-text locale of a course when the server did not
+/// send one (same values as the course files).
+String ltTtsLocale(String lang) => switch (lang) {
+  'en' => 'en-GB',
+  'qur' => 'ar-SA',
+  _ => 'de-DE',
+};
+
+String ltSttLocale(String lang) => switch (lang) {
+  'en' => 'en-IN',
+  'qur' => 'ar-SA',
+  _ => 'de-DE',
+};
+
 /// Every endpoint of the engine, relative to /api/v1.
 class TeachApi {
   final ApiClient api;
@@ -117,7 +153,7 @@ Future<String?> teachSpeak(BuildContext context, String text, String locale, {bo
   if (r == 'no_voice') {
     m.showSnackBar(
       SnackBar(
-        content: Text(tr.ltNoVoice),
+        content: Text(tr.ltNoVoice(ltLangName(tr, ltLangOf(locale)))),
         action: SnackBarAction(label: tr.uwTtsSettings, onPressed: () => VaNative.openTtsSettings()),
       ),
     );

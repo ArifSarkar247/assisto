@@ -666,7 +666,7 @@ class _TeachCardState extends State<TeachCard> {
             key: ValueKey('lt-nospeech-$_id'),
             onPressed: _busy ? null : _noGermanSpeech,
             icon: const Icon(Icons.mic_off_rounded),
-            label: Text(tr.ltNoGermanSpeech),
+            label: Text(tr.ltNoGermanSpeech(ltLangName(tr, ltLangOf(widget.locale)))),
           ),
         ],
         if (_speakSkipped)
@@ -687,7 +687,7 @@ class _TeachCardState extends State<TeachCard> {
                   controller: _typed,
                   autocorrect: false,
                   enableSuggestions: false,
-                  decoration: InputDecoration(hintText: tr.ltTypeHint),
+                  decoration: InputDecoration(hintText: tr.ltTypeHint(ltInLang(tr, ltLangOf(widget.locale)))),
                   onSubmitted: (_) => _checkWrite(),
                 ),
                 const SizedBox(height: Gap.sm),
@@ -753,7 +753,14 @@ class _TeachCardState extends State<TeachCard> {
         if (_choiceOk == false)
           Text(tr.ltTryAgain, style: AType.bodyMedium.copyWith(color: Brand.onTint(context, Brand.danger))),
         const SizedBox(height: Gap.md),
-        if (!_review) _Checklist(check: _checkOk, write: _writeOk, speak: _speakOk, speakSkipped: _speakSkipped),
+        if (!_review)
+          _Checklist(
+            check: _checkOk,
+            write: _writeOk,
+            speak: _speakOk,
+            speakSkipped: _speakSkipped,
+            lang: ltLangOf(widget.locale),
+          ),
         const SizedBox(height: Gap.md),
         DsButton(
           key: ValueKey('lt-next-$_id'),
@@ -1001,7 +1008,14 @@ class _CheckOption extends StatelessWidget {
 
 class _Checklist extends StatelessWidget {
   final bool check, write, speak, speakSkipped;
-  const _Checklist({required this.check, required this.write, required this.speak, required this.speakSkipped});
+  final String lang;
+  const _Checklist({
+    required this.check,
+    required this.write,
+    required this.speak,
+    required this.speakSkipped,
+    required this.lang,
+  });
   @override
   Widget build(BuildContext context) {
     final tr = AppLocalizations.of(context);
@@ -1021,7 +1035,7 @@ class _Checklist extends StatelessWidget {
       children: [
         row(check, tr.ltStepMeaning),
         row(write, tr.ltStepWrite),
-        row(speak || speakSkipped, speakSkipped ? tr.ltStepSpeakSkipped : tr.ltStepSpeak),
+        row(speak || speakSkipped, speakSkipped ? tr.ltStepSpeakSkipped(ltLangName(tr, lang)) : tr.ltStepSpeak),
       ],
     );
   }
@@ -1215,7 +1229,9 @@ class _TaskStepState extends State<_TaskStep> {
           controller: _text,
           minLines: 4,
           maxLines: 8,
-          decoration: InputDecoration(hintText: _speaking ? tr.ltSpokenHere : tr.ltWriteHere),
+          decoration: InputDecoration(
+            hintText: _speaking ? tr.ltSpokenHere : tr.ltWriteHere(ltInLang(tr, ltLangOf(widget.locale))),
+          ),
           onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: Gap.sm),
