@@ -281,6 +281,11 @@ REGISTRY = (
 
     # ps-suggest (mockup 82, owner yes inbox 031): OFF EVERYWHERE (internal + closed too, previews never enable it) until the owner submits the Play notification-access declaration
     ('ps_notif_suggest', 'work', 'PS: reminder suggestions from chat notifications', 'পিএস: চ্যাট নোটিফিকেশন থেকে রিমাইন্ডারের প্রস্তাব', False, ()),
+
+    # farm-listing (REMAINING_WORK new-6, 26 Dec): farmers list a crop /
+    # animal / produce; buyers send a contact request; phones shared only
+    # after the farmer accepts. OFF until the owner's yes on mockup 83.
+    ('farmer_listing', 'upcoming', 'Farmer listings (contact by request)', 'কৃষকের বিজ্ঞাপন (অনুরোধে যোগাযোগ)', False, ()),
     ('assisto_market', 'upcoming', 'Assisto Market (post a need, verified sellers offer)', 'Assisto Market (চাহিদা দিন, যাচাই করা বিক্রেতারা অফার দেন)', False, ('market',)),
     # The REAL Unseen World (owner 27 Oct): travel discovery — Bangladesh
     # divisions/districts/spots first, then countries. Not built yet; plan:

@@ -178,6 +178,9 @@ const Map<String, bool> kFeatureDefaults = {
 
   // sales-setup (26 Dec): AI sales 5-minute shop setup interview.
   'sales_setup_interview': false,
+
+  // farm-listing (26 Dec): farmer listings, contact by request.
+  'farmer_listing': false,
   // The REAL Unseen World travel feature (owner 27 Oct) - not built yet.
   'unseen_world': false,
   'home_v2': true,

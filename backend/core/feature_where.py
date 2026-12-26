@@ -153,6 +153,10 @@ WHERE = {
     "ps_notif_suggest": (
         "PS → Today → bell icon (only when really switched on)",
         "পিএস → আজ → ঘণ্টার আইকন (সত্যিই চালু থাকলে তবেই)"),
+
+    "farmer_listing": (
+        "Menu ☰ → Farmer mode → shop icon (Farmers' market: prices, list, mine)",
+        "মেনু ☰ → কৃষক মোড → দোকানের আইকন (কৃষকের বাজার: বাজারদর, তালিকা, আমার)"),
     "assisto_market": (
         "Menu ☰ → Shopping → Assisto Market",
         "মেনু ☰ → কেনাকাটা → Assisto মার্কেট"),
