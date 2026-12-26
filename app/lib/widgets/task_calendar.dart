@@ -272,7 +272,7 @@ class _TaskCalendarViewState extends State<TaskCalendarView> {
       title: Text(t.title,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: done ? const TextStyle(decoration: TextDecoration.lineThrough) : null),
+          style: done ? AType.bodyLarge.copyWith(decoration: TextDecoration.lineThrough) : null),
       subtitle: Text(t.assignee.trim().isEmpty ? statusLabel(context, t.status)
           : '${statusLabel(context, t.status)} · ${t.assignee}'),
     );
