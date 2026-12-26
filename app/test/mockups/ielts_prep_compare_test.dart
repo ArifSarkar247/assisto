@@ -1,10 +1,10 @@
-// IELTS-style preparation mockup 79 (owner rule: a visible UI change needs a mockup +
+// IELTS-style preparation mockup 85 (owner rule: a visible UI change needs a mockup +
 // the owner's "yes" before it reaches users). BEFORE | AFTER from gallery runs of
 // test/screenshots_test.dart on the IELTS prep branch (the switch off | on), so both
 // halves are real app code with sample data.
-//   79_ielts_prep_entry — Language Partner start: a third button "IELTS-style prep course"
+//   85_ielts_prep_entry — Language Partner start: a third button "IELTS-style prep course"
 //                         on the existing IELTS card (opens the teaching-engine course "iel")
-//   79_ielts_prep_ai    — an IELTS-style writing task: a "Get AI feedback on this answer (uses
+//   85_ielts_prep_ai    — an IELTS-style writing task: a "Get AI feedback on this answer (uses
 //                         credits)" button that opens the existing paid AI writing/speaking feedback
 // Runs only in .github/workflows/lt-design-shots.yml (dispatch with
 // compare=test/mockups/ielts_prep_compare_test.dart), which sets
@@ -37,14 +37,14 @@ class Cmp {
 
 const cmps = <Cmp>[
   Cmp(
-    '79_ielts_prep_entry',
+    '85_ielts_prep_entry',
     'lp2_start',
     'lp2_start_ieltsprep',
     'ভাষা সঙ্গী — IELTS কার্ডে প্রস্তুতি কোর্সের বোতাম',
     'Language Partner — the prep course button on the IELTS card',
   ),
   Cmp(
-    '79_ielts_prep_ai',
+    '85_ielts_prep_ai',
     'lt_task_iel',
     'lt_task_iel_ai',
     'IELTS-ধাঁচের লেখার কাজ — AI মতামতের বোতাম',

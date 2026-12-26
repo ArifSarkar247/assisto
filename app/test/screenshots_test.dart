@@ -763,7 +763,7 @@ Map<String, GallerySpec> gallerySpecs() {
     'lp2_start': (build: (_) => const LanguagePartnerScreen(), mode: FakeMode.data, full: true),
     // mockup 78 (waiting for the owner's yes): the English course button on the Life English card
     'lp2_start_encourse': (build: (_) => const LanguagePartnerScreen(showEnglishCourse: true), mode: FakeMode.data, full: true),
-    // mockup 79 (waiting for the owner's yes): the IELTS-style prep course entry on the IELTS card
+    // mockup 85 (waiting for the owner's yes): the IELTS-style prep course entry on the IELTS card
     'lp2_start_ieltsprep': (build: (_) => const LanguagePartnerScreen(showIeltsPrep: true), mode: FakeMode.data, full: true),
     'lp2_result': (build: (l) => LpMockResultScreen(
         title: l == 'bn' ? 'অ্যাকাডেমিক মক ১' : 'Academic mock 1',

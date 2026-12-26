@@ -193,7 +193,7 @@ void main() {
       expect(find.text('French · A1'), findsOneWidget); // lpfinish: one course = one chip
     });
 
-    testWidgets('IELTS-style prep course entry is hidden until mockup 79 is approved', (t) async {
+    testWidgets('IELTS-style prep course entry is hidden until mockup 85 is approved', (t) async {
       for (final on in [false, true]) {
         await t.pumpWidget(_app(LanguagePartnerScreen(showIeltsPrep: on), _api()));
         await t.pumpAndSettle();

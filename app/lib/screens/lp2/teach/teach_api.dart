@@ -20,7 +20,7 @@ String ltLangOf(String idOrLocale) {
 
 /// IELTS-style preparation course (course "iel", owner order 029): its entry on
 /// the Language Partner IELTS card and the "AI feedback" link in its writing and
-/// speaking tasks wait for the owner's yes on mockup 79. OFF until then; a test
+/// speaking tasks wait for the owner's yes on mockup 85. OFF until then; a test
 /// build can switch it on with --dart-define=LP_IELTS_PREP=true.
 const bool kLpIeltsPrep = bool.fromEnvironment('LP_IELTS_PREP', defaultValue: false);
 

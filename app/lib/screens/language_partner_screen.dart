@@ -46,7 +46,7 @@ String lpCourseLevelBadge(List<String> levels) {
 class LanguagePartnerScreen extends StatefulWidget {
   /// null = [kLpEnglishCourseEntry]; tests and the gallery can force it.
   final bool? showEnglishCourse;
-  /// null = [kLpIeltsPrep] (OFF until mockup 79 is approved); tests and the gallery can force it.
+  /// null = [kLpIeltsPrep] (OFF until mockup 85 is approved); tests and the gallery can force it.
   final bool? showIeltsPrep;
 
   /// The English course's live levels; null = from the server (/lp/teach/catalog). Tests and the gallery can force it.
@@ -161,7 +161,7 @@ class _LanguagePartnerScreenState extends State<LanguagePartnerScreen> {
               actions: [
                 (tr.lp2MockTests, Icons.timer_rounded, () => _open(const LpIeltsHub())),
                 (tr.lp2BookCompanion, Icons.menu_book_rounded, () => _open(const LpCompanionScreen())),
-                // IELTS-style preparation course (teaching engine, course "iel") — mockup 79, hidden until the owner's yes
+                // IELTS-style preparation course (teaching engine, course "iel") — mockup 85, hidden until the owner's yes
                 if (widget.showIeltsPrep ?? kLpIeltsPrep)
                   (
                     tr.lp2IeltsPrepCourse,

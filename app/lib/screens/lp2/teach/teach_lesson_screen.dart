@@ -56,7 +56,7 @@ class TeachLessonScreen extends StatefulWidget {
   final bool debugAtTask;
 
   /// The "AI feedback" link of an IELTS-style task: null = [kLpIeltsPrep]
-  /// (OFF until mockup 79 is approved); tests and the gallery can force it.
+  /// (OFF until mockup 85 is approved); tests and the gallery can force it.
   final bool? showAiFeedback;
   const TeachLessonScreen({
     super.key,
@@ -1326,7 +1326,7 @@ class _TaskStepState extends State<_TaskStep> {
           onPressed: _text.text.trim().isEmpty ? null : _check,
         ),
         // exam-preparation course (IELTS-style, course "iel"): a link to the existing paid
-        // AI writing/speaking feedback instead of scoring here — mockup 79, hidden until the owner's yes
+        // AI writing/speaking feedback instead of scoring here — mockup 85, hidden until the owner's yes
         if (widget.showAiFeedback && tMap(l['ai_feedback']).isNotEmpty) ...[
           const SizedBox(height: Gap.sm),
           DsButton(
