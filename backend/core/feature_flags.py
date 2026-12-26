@@ -264,6 +264,8 @@ REGISTRY = (
     # copies (deleted only after the user's own confirm). Internal + closed
     # first (MIN_BUILD in views_features.py).
     ('vault_phone_first', 'daily_life', 'Documents on this phone (encrypted) + optional E2E backup', 'ডকুমেন্টস এই ফোনে (এনক্রিপ্টেড) + ঐচ্ছিক এন্ড-টু-এন্ড ব্যাকআপ', False, ()),
+    # ps-suggest (mockup 82, owner yes inbox 031): OFF EVERYWHERE (internal + closed too, previews never enable it) until the owner submits the Play notification-access declaration
+    ('ps_notif_suggest', 'work', 'PS: reminder suggestions from chat notifications', 'পিএস: চ্যাট নোটিফিকেশন থেকে রিমাইন্ডারের প্রস্তাব', False, ()),
     ('assisto_market', 'upcoming', 'Assisto Market (post a need, verified sellers offer)', 'Assisto Market (চাহিদা দিন, যাচাই করা বিক্রেতারা অফার দেন)', False, ('market',)),
     # The REAL Unseen World (owner 27 Oct): travel discovery — Bangladesh
     # divisions/districts/spots first, then countries. Not built yet; plan:

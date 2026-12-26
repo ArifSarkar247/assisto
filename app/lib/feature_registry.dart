@@ -167,6 +167,8 @@ const Map<String, bool> kFeatureDefaults = {
   // fcbrain (9 Nov): background arrival watch - OFF until the owner approves Play.
   'family_auto_arrival': false,
   // amarket (3 Nov): Assisto Market v1 - hidden until a real pilot.
+  // ps-suggest (mockup 82, owner yes inbox 031)
+  'ps_notif_suggest': false,
   'assisto_market': false,
   // The REAL Unseen World travel feature (owner 27 Oct) - not built yet.
   'unseen_world': false,

@@ -10,6 +10,8 @@ import '../../widgets/app_sheet.dart' show withNavBarInset;
 import 'liaison_screen.dart';
 import 'pa_schedule_screen.dart';
 import 'ps_pickup_sheet.dart';
+import '../../ps/ps_suggest_service.dart'; // ps-suggest
+import '../../ps/ps_suggest_screens.dart'; // ps-suggest (mockup 82)
 
 /// pssec: Personal Secretary "Today" — one page for today's meetings (with
 /// clash warnings), follow-ups that are late / due, today's reminders and
@@ -153,6 +155,14 @@ class _PsTodayScreenState extends State<PsTodayScreen> {
     }
     return Scaffold(
       appBar: AppBar(title: Text(t.psecTodayTitle), actions: [
+        // ps-suggest (mockup 82): only when really switched on (never a preview)
+        if (PsSuggestService.allowed())
+          IconButton(
+              key: const ValueKey('ps-suggest-settings'),
+              tooltip: psgStr(context, 'psgTitle'),
+              onPressed: () => Navigator.push(
+                  context, MaterialPageRoute(builder: (_) => const PsSuggestSettingsScreen())),
+              icon: const Icon(Icons.notifications_active_outlined)),
         IconButton(
             tooltip: t.retry,
             onPressed: _load,

@@ -80,6 +80,7 @@ object NotifListenChannel {
     }
 
     fun register(activity: Activity, messenger: BinaryMessenger) {
+        try { PsSuggestBridge.attach(messenger) } catch (_: Throwable) {} // ps-suggest
         MethodChannel(messenger, NAME).setMethodCallHandler { call, result ->
             try {
                 val ctx = activity.applicationContext
@@ -105,7 +106,7 @@ object NotifListenChannel {
                         e.apply()
                         if (!mo) NotifListenCore.clearQueue(ctx)
                         // ai-reply-notif: callmoney OFF must not stop AI reply (and the reverse)
-                        try { setComponentOn(ctx, cn || mo || AiReplyCore.masterOn(ctx)) } catch (_: Throwable) {}
+                        try { setComponentOn(ctx, cn || mo || AiReplyCore.masterOn(ctx) || PsSuggestBridge.on(ctx)) } catch (_: Throwable) {}
                         result.success(true)
                     }
                     "takeMoneyQueue" -> {
@@ -164,7 +165,8 @@ object NotifListenChannel {
                         val live = AiReplyCore.masterOn(ctx)
                         if (!live) AiReplyCore.cancelAll(ctx)
                         try {
-                            setComponentOn(ctx, live || NotifListenCore.callNoteOn(ctx) || NotifListenCore.moneyOn(ctx))
+                            setComponentOn(ctx, live || NotifListenCore.callNoteOn(ctx) || NotifListenCore.moneyOn(ctx) ||
+                                PsSuggestBridge.on(ctx))
                         } catch (_: Throwable) {}
                         result.success(true)
                     }
@@ -173,6 +175,18 @@ object NotifListenChannel {
                         result.success(true)
                     }
                     // ---- /ai-reply-notif ----
+                    // ---- ps-suggest ----
+                    "setPsSuggest" -> {
+                        val on = call.argument<Boolean>("on") == true
+                        val consent = call.argument<String>("consent") ?: ""
+                        val apps = (call.argument<List<Any?>>("apps") ?: emptyList()).mapNotNull { it as? String }
+                        PsSuggestBridge.configure(ctx, on, consent, apps)
+                        try {
+                            setComponentOn(ctx, PsSuggestBridge.on(ctx) || AiReplyCore.masterOn(ctx) ||
+                                NotifListenCore.callNoteOn(ctx) || NotifListenCore.moneyOn(ctx))
+                        } catch (_: Throwable) {}
+                        result.success(mapOf("on" to PsSuggestBridge.on(ctx), "granted" to granted(ctx)))
+                    }
                     else -> result.notImplemented()
                 }
             } catch (t: Throwable) {
