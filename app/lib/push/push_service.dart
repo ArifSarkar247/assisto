@@ -67,6 +67,7 @@ import '../messaging/ai_reply/ai_reply.dart' show AiReplyHttp; // ai-reply-core
 import '../screens/watchman/watchman_alerts.dart'; // flag-cctv-e2e
 import '../screens/watchman/watchman_source.dart'; // flag-cctv-e2e
 import '../ps/ps_suggest_service.dart'; // ps-suggest (mockup 82)
+import '../widgets/app_sheet.dart' show showAppSheet; // ps-suggest
 import '../ps/ps_suggest_screens.dart' show PsSuggestConfirmSheet, psgConfirmTitleFor; // ps-suggest
 
 /// App-wide navigator, so a tapped push can open a screen from anywhere.
@@ -628,7 +629,7 @@ class PushService {
       final nav = (_nav ?? appNavigatorKey).currentState;
       final app = _app;
       if (nav != null && app != null && app.loggedIn && PsSuggestService.allowed()) {
-        unawaited(showModalBottomSheet<bool>(
+        unawaited(showAppSheet<bool>(
             context: nav.context,
             builder: (_) => PsSuggestConfirmSheet(
                 proposal: psp,
