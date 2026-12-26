@@ -10,9 +10,10 @@ from pathlib import Path
 from unittest import mock
 
 from django.core.management import call_command
-from django.test import SimpleTestCase, TestCase, override_settings
+from django.test import SimpleTestCase, TestCase
 
 from core import ops_health as H
+from core.minutejobs_isolation import isolate
 from core.management.commands import antitheft_escalate, journey_sweep, minute_jobs
 from core.models import AntiTheftEvent, JobHeartbeat
 
@@ -21,25 +22,9 @@ class _Base(TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        # private lock files: parallel test processes never share /tmp locks
-        p = mock.patch("core.ops_health.lock_path",
-                       lambda name: os.path.join(self.tmp.name, name + ".lock"))
-        p.start()
-        self.addCleanup(p.stop)
-        # livemon rides minute_jobs: its report goes to a private dir, never
-        # into backend/logs (shared by every test process)
-        s = override_settings(LIVE_MONITOR_DIR=os.path.join(self.tmp.name, "livemon"))
-        s.enable()
-        self.addCleanup(s.disable)
-        # minfold: turn_monitor rides minute_jobs — no real ss / STUN probe /
-        # coturn log / state file from a test run
-        for target, kw in (("core.turn_monitor.run_once",
-                            {"return_value": (mock.Mock(), [], {})}),
-                           ("core.turn_monitor.load_state", {"return_value": {}}),
-                           ("core.turn_monitor.save_state", {})):
-            q = mock.patch(target, **kw)
-            q.start()
-            self.addCleanup(q.stop)
+        # private lock files, livemon report, reminder markers; turn_monitor
+        # mocked: parallel test processes never share a file (26 Dec flake)
+        isolate(self, self.tmp.name)
 
     def hb(self, name):
         return JobHeartbeat.objects.filter(name=name).first()
@@ -86,6 +71,22 @@ class MinuteJobsTests(_Base):
             self.assertIsNotNone(hb.last_ok)
             self.assertFalse(hb.running)
         self.assertIsNone(self.hb("minute_jobs"))   # no extra job in ops_watch
+
+    def test_files_go_to_the_private_dir_only(self):
+        # 26 Dec: the live_monitor report (and every other per-job file) of a
+        # test run lands in the private dir, never in backend/logs
+        with mock.patch("core.journey_watch.sweep", return_value={}), \
+                mock.patch("core.nearby_list._fetch", side_effect=OSError("offline")), \
+                mock.patch("core.live_monitor.is_due", return_value=True), \
+                mock.patch("core.live_monitor.atomic_write",
+                           wraps=__import__("core.atomic_file", fromlist=["x"]).atomic_write) as aw:
+            self.run_all_ok()
+        self.assertTrue(aw.called)
+        for c in aw.call_args_list:
+            self.assertTrue(os.path.realpath(c.args[0]).startswith(
+                os.path.realpath(self.tmp.name) + os.sep), c.args[0])
+        self.assertTrue(Path(self.tmp.name, "livemon", "live_monitor_latest.json").exists())
+        self.assertTrue(Path(self.tmp.name, "calls_sweep.lock").exists())
 
     def test_journey_failure_never_skips_antitheft(self):
         with mock.patch("core.journey_watch.sweep", side_effect=RuntimeError("boom")):
