@@ -14,6 +14,7 @@ import 'package:assisto/ads/ad_rules.dart' show AdConfig;
 import 'package:assisto/api.dart';
 import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/screens/language_partner_screen.dart';
+import 'package:assisto/screens/lp2/teach/teach_api.dart' show kLpIeltsPrep;
 import 'package:assisto/screens/lp2/lp_companion.dart';
 import 'package:assisto/screens/lp2/lp_data.dart';
 import 'package:assisto/screens/lp2/lp_engine.dart';
@@ -190,6 +191,18 @@ void main() {
       expect(find.text('Japan · JLPT / JFT'), findsOneWidget);
       expect(find.text('Other languages'), findsOneWidget);
       expect(find.text('French · A1'), findsOneWidget); // lpfinish: one course = one chip
+    });
+
+    testWidgets('IELTS-style prep course entry is hidden until mockup 79 is approved', (t) async {
+      for (final on in [false, true]) {
+        await t.pumpWidget(_app(LanguagePartnerScreen(showIeltsPrep: on), _api()));
+        await t.pumpAndSettle();
+        final sc = find.byType(Scrollable).first;
+        await t.scrollUntilVisible(find.byKey(const Key('lp2-ielts')), 200, scrollable: sc);
+        expect(find.descendant(of: find.byKey(const Key('lp2-ielts')), matching: find.text('IELTS-style prep course')),
+            on ? findsOneWidget : findsNothing);
+      }
+      expect(kLpIeltsPrep, isFalse);
     });
 
     testWidgets('English course badge follows the live levels: A1, then A1–A2', (t) async {
