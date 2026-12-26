@@ -69,7 +69,7 @@ HINT_TEXT = {
                        "This brand's cloud link is not switched on yet — you can still add the camera on the same Wi-Fi (Guard Box)."),
     "no_stream": ("কোম্পানির ক্লাউড এখন ভিডিও দিচ্ছে না — ক্যামেরা অনলাইনে আছে কিনা দেখুন।",
                   "The maker's cloud is not giving video right now — check the camera is online."),
-    "offline": ("ক্যামেরা / DVR এখন অফলাইন — বিদ্যুৎ আছে কিনা আর Wi-Fi / রাউটার চালু কিনা দেখুন; চালু হলে ১–২ মিনিটে নিজেই ফিরে আসবে।",
+    "offline": ("ক্যামেরা / DVR এখন অফলাইন — বিদ্যুৎ আছে কিনা আর ওয়াই-ফাই / রাউটার চালু কিনা দেখুন; চালু হলে ১–২ মিনিটে নিজেই ফিরে আসবে।",
                 "The camera / DVR is offline — check it has power and that the Wi-Fi / router is on; it comes back by itself 1–2 minutes after that."),
     "reauth": ("এই ব্র্যান্ড অ্যাকাউন্টের অনুমতির মেয়াদ শেষ — “DVR-এর ব্র্যান্ড অ্যাপ যুক্ত করুন” পাতায় “আবার যুক্ত করুন” চাপুন (ক্যামেরা মুছতে হবে না)।",
                "The permission for this brand account has expired — open “Connect DVR brand app” and tap “Connect again” (nothing needs deleting)."),

@@ -68,10 +68,12 @@ void main() {
     expect(kStillMoveFrac, r['still_move_frac']);
     expect(kStillMatchFrac, r['still_match_frac']);
     expect(kStillGapS, r['still_gap_s']);
+    expect(kPhoneRestrictedStill, r['phone_still_mode']);
+    expect(PhoneIntrusion().still, 'off'); // measured: no gain on the phone
   });
 
   test('cctv-d: a still box on the zoomed look never alerts; a walking one does', () async {
-    Future<List<String>> go(bool walk, {String still = kRestrictedStill}) async {
+    Future<List<String>> go(bool walk, {String still = 'zoom'}) async {
       final p = PhoneIntrusion(still: still)
         ..enabled = true
         ..zones = [RestrictedZone('z', door)];

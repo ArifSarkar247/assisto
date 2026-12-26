@@ -231,7 +231,7 @@
       }
     }
   },
-  "_doc_restricted": "cctv-b / cctv-c: restricted-zone intrusion, the SAME rule on the Shop Box (analyzer.py ZONE_POINT, RESTRICTED_CHECK_S, RESTRICTED_ZOOM, ZOOM_MAX_AREA, zoomtile.zone_crop pad) and the phone used as a camera (app/lib/cctv/phone_intrusion.dart): the person's FOOT point inside the zone, a model run every check_s without motion (phone: phone_check_s), no confirm-count reset on frames without a model run, a zoomed second look on a zone <= zoom_max_area. cctv-d: still_* = the never-moves check (stillspot.py = phone_intrusion.dart StillFilter): a box from the zoomed second look whose track never moved makes no alert. Measured by tools/cctvacc/behave (CI); both test suites assert these values.",
+  "_doc_restricted": "cctv-b / cctv-c: restricted-zone intrusion, the SAME rule on the Shop Box (analyzer.py ZONE_POINT, RESTRICTED_CHECK_S, RESTRICTED_ZOOM, ZOOM_MAX_AREA, zoomtile.zone_crop pad) and the phone used as a camera (app/lib/cctv/phone_intrusion.dart): the person's FOOT point inside the zone, a model run every check_s without motion (phone: phone_check_s), no confirm-count reset on frames without a model run, a zoomed second look on a zone <= zoom_max_area. cctv-d: still_* = the never-moves check (stillspot.py = phone_intrusion.dart StillFilter): a box from the zoomed second look whose track never moved makes no alert (phone_still_mode: the phone keeps it OFF - on the phone replay it lowered recall on both halves). Measured by tools/cctvacc/behave (CI); both test suites assert these values.",
   "restricted": {
     "zone_point": "foot",
     "check_s": 1.0,
@@ -243,6 +243,7 @@
     "still_mode": "zoom",
     "still_move_frac": 0.5,
     "still_match_frac": 1.5,
-    "still_gap_s": 5.0
+    "still_gap_s": 5.0,
+    "phone_still_mode": "off"
   }
 }

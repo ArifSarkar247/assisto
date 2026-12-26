@@ -19,7 +19,8 @@
 //   * never moves  cctv-d: a box found by that second look whose track has
 //                  never moved (a fire hydrant scored as a person, again and
 //                  again in the same place) makes no alert — the port of
-//                  edge/shopbox/shopbox/stillspot.py ([StillFilter]).
+//                  edge/shopbox/shopbox/stillspot.py ([StillFilter]); OFF on
+//                  the phone ([kPhoneRestrictedStill], measured).
 //
 // Pure Dart (no Flutter, no plugins): phone_camera_screen.dart feeds it the
 // person boxes of each model run; tools/cctvacc/behave/phone_replay.dart
@@ -41,7 +42,11 @@ const kRestrictedZoomPad = 0.15;
 const kPhoneRestrictedConfirm = 2; // model runs in a row with a person in the zone
 const kDetZoneIntrusion = 'zone_intrusion';
 // cctv-d: stillspot.py (Shop Box) = cctv_thresholds.json["restricted"]
-const kRestrictedStill = 'zoom'; // off | zoom | all
+const kRestrictedStill = 'zoom'; // off | zoom | all (the Shop Box)
+// the phone: measured on the phone replay (tools/cctvacc/behave, cctv-d) the
+// check LOWERED recall on both halves (the phone looks once a second and
+// needs 2 checks in a row), so the phone keeps it off - an option only.
+const kPhoneRestrictedStill = 'off';
 const kStillMoveFrac = 0.5;
 const kStillMatchFrac = 1.5;
 const kStillGapS = 5.0;
@@ -185,7 +190,7 @@ class PhoneIntrusion {
     this.checkS = kPhoneRestrictedCheckS,
     this.zoom = kRestrictedZoom,
     this.confirm = kPhoneRestrictedConfirm,
-    this.still = kRestrictedStill,
+    this.still = kPhoneRestrictedStill,
   });
 
   bool get active => enabled && zones.isNotEmpty;

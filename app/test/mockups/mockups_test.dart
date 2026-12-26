@@ -1676,14 +1676,16 @@ Widget _cctvGuide(BuildContext c, bool bn, String brand) => Row(children: [
       _beforeAfterPane(
           c,
           s(bn, 'আগে', 'Before'),
-          Padding(
+          Material(
+            color: Theme.of(c).scaffoldBackgroundColor,
+            child: Padding(
             padding: const EdgeInsets.all(Gap.lg),
             child: Column(children: [
               _note(c, Icons.info_outline_rounded,
                   s(bn, 'এই পাতা ছিল না: ব্র্যান্ডে চাপলেই সরাসরি সিরিয়াল নম্বর + কোডের ঘর আসত, কোথা থেকে শুরু করবেন তা বলা ছিল না।',
                       'This screen did not exist: tapping a brand went straight to the serial number + code boxes, with no "where do I start".')),
             ]),
-          )),
+          ))),
       VerticalDivider(width: 1, color: DsTokens.of(c).border),
       _beforeAfterPane(c, s(bn, 'পরে', 'After'), CctvSetupGuideScreen(brand: brand, onStart: () {})),
     ]);

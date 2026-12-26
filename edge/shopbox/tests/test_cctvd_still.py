@@ -23,6 +23,7 @@ def test_defaults_are_the_measured_ones_and_equal_the_shared_file():
     assert SS.MOVE_FRAC == r["still_move_frac"] == 0.5
     assert SS.MATCH_FRAC == r["still_match_frac"]
     assert SS.TRACK_GAP_S == r["still_gap_s"]
+    assert r["phone_still_mode"] == "off"     # the phone: measured, no gain
     assert A.RESTRICTED_CONFIRM_N == 0          # k-of-N: measured, no gain - off
 
 

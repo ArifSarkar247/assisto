@@ -110,8 +110,10 @@ void main() {
           for (var i = 0; i < steps.length; i++) {
             expect(find.byKey(Key('csgStep$i')), findsOneWidget);
           }
+          await tester.scrollUntilVisible(find.byKey(const Key('csgStart')), 300);
           expect(find.byKey(const Key('csgTrouble')), findsOneWidget);
           expect(find.byKey(const Key('csgStart')), findsOneWidget);
+          expect(tester.takeException(), isNull);
         });
       }
     }

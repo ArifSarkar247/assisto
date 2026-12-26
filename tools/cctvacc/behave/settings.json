@@ -182,19 +182,19 @@
    "zoom": true,
    "confirm": 1
   },
-  "after_no_still": {
-   "intrusion": true,
-   "zone_point": "foot",
-   "check_s": 1.0,
-   "zoom": true,
-   "still": "off"
-  },
   "after_still_all": {
    "intrusion": true,
    "zone_point": "foot",
    "check_s": 1.0,
    "zoom": true,
    "still": "all"
+  },
+  "after_still_zoom": {
+   "intrusion": true,
+   "zone_point": "foot",
+   "check_s": 1.0,
+   "zoom": true,
+   "still": "zoom"
   }
  },
  "_doc_d": "cctv-d: intrusion 'still_*' = stillspot.StillFilter (a box whose track never moved makes no zone alert; zoom = only boxes of the zoomed second look, all = every box; m = MOVE_FRAC), 'k3ofN' = analyzer RESTRICTED_CONFIRM_N (confirm_frames of the last N observed checks instead of in a row). Picked on the development half only."
