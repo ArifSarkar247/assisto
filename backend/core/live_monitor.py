@@ -35,6 +35,8 @@ from datetime import datetime, timedelta
 from django.conf import settings
 from django.utils import timezone
 
+from .atomic_file import atomic_write
+
 FROM_HOUR = 6                      # Dhaka local
 CRASH_P0 = 0.01                    # owner: crash rate > 1 % is P0
 ANR_P0 = 0.0047                    # Google's bad-behaviour bar
@@ -425,10 +427,11 @@ def write(rep, directory=None):
     for name, body in (("live_monitor_latest.json",
                         json.dumps(rep, ensure_ascii=False, indent=1, default=str)),
                        ("live_monitor_bn.txt", rep["bn_line"] + "\n")):
-        tmp = os.path.join(directory, name + ".tmp")
-        with open(tmp, "w", encoding="utf-8") as f:
-            f.write(body)
-        os.replace(tmp, os.path.join(directory, name))
+        # core.atomic_file: a UNIQUE temp file per writer. With one shared
+        # "<name>.tmp" two writers at once (a manual run during the minute_jobs
+        # one, parallel test processes) raced — the first os.replace moved the
+        # second's temp away -> FileNotFoundError (26 Dec CI flake)
+        atomic_write(os.path.join(directory, name), body, mode=0o644)
     return directory
 
 
