@@ -196,7 +196,7 @@ class CityMapStyle {
     return total > tiles ? total : tiles;
   }
 
-  /// city-blood-gaps (mockup 85, waiting for the owner's yes): free space
+  /// city-blood-gaps (mockup 86, waiting for the owner's yes): free space
   /// the phone must KEEP after the pack is saved, so the phone itself stays
   /// usable (same idea as the phone-camera storage guard).
   static const int packSpaceReserveBytes = 200 * 1024 * 1024;

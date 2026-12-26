@@ -1630,8 +1630,8 @@ final mocks = <Mock>[
   const Mock('77_vault_move_prompt', vaultMovePrompt, size: Size(720, 800)),
   const Mock('77_vault_move_confirm', vaultMoveConfirm),
   const Mock('77_vault_move_done', vaultMoveDone),
-  const Mock('85_city_pack_space', cityPackSpace, size: Size(720, 800)),
-  const Mock('85_city_pack_space_ok', cityPackSpaceOk),
+  const Mock('86_city_pack_space', cityPackSpace, size: Size(720, 800)),
+  const Mock('86_city_pack_space_ok', cityPackSpaceOk),
 ];
 
 // ---------------------------------------------------------- 19 family ledger
@@ -2334,7 +2334,7 @@ Widget vaultMoveDone(BuildContext c, bool bn) => Stack(children: [
     ]);
 
 
-// ---------------------------------------------------------- 85 offline Dhaka: free space first
+// ---------------------------------------------------------- 86 offline Dhaka: free space first
 
 String _bnD(bool bn, String x) {
   if (!bn) return x;
@@ -2353,7 +2353,7 @@ Widget _cityMapBehind(BuildContext c) {
 }
 
 /// The "Save the Dhaka map" sheet, drawn like app/lib/screens/city/city_map_screen.dart
-/// (_OfflineSheet). [state]: 'before' (today), 'low' or 'ok' (mockup 85).
+/// (_OfflineSheet). [state]: 'before' (today), 'low' or 'ok' (mockup 86).
 Widget _cityPackSheet(BuildContext c, bool bn, String state) {
   final cs = Theme.of(c).colorScheme;
   final tx = Theme.of(c).textTheme;
@@ -2418,7 +2418,7 @@ Widget _cityPackSheet(BuildContext c, bool bn, String state) {
   );
 }
 
-/// 85 (before | after): today the download starts even when the phone is
+/// 86 (before | after): today the download starts even when the phone is
 /// nearly full (and stops half way); after, the sheet says so first.
 Widget cityPackSpace(BuildContext c, bool bn) => Row(children: [
       _beforeAfterPane(
@@ -2438,7 +2438,7 @@ Widget cityPackSpace(BuildContext c, bool bn) => Row(children: [
           ])),
     ]);
 
-/// 85: enough space — one quiet line, the Download button as today.
+/// 86: enough space — one quiet line, the Download button as today.
 Widget cityPackSpaceOk(BuildContext c, bool bn) => Stack(children: [
       _cityMapBehind(c),
       Align(alignment: Alignment.bottomCenter, child: _cityPackSheet(c, bn, 'ok')),

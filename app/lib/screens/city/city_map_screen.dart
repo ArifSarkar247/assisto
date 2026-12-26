@@ -515,7 +515,7 @@ class _OptionScreen extends StatelessWidget {
   }
 }
 
-/// city-blood-gaps — mockup 85 (offline Dhaka pack: check the phone's free
+/// city-blood-gaps — mockup 86 (offline Dhaka pack: check the phone's free
 /// space BEFORE the download). OFF until the owner says yes; with it off the
 /// sheet is exactly as before.
 const bool kCityPackSpaceCheck = false;
@@ -544,7 +544,7 @@ class _OfflineSheetState extends State<_OfflineSheet> {
   Map<String, dynamic>? _m;
   bool _loading = true, _ready = false, _failed = false;
   double? _p;
-  int? _free; // mockup 85: free bytes on the phone (null = unknown / check off)
+  int? _free; // mockup 86: free bytes on the phone (null = unknown / check off)
 
   @override
   void initState() {
