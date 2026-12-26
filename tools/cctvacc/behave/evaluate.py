@@ -236,7 +236,9 @@ def score_events(alerts: List[float], truth: List[Tuple[float, float]], cool: fl
         if any(a - pre <= t <= b + post for t in tp) or any(a - cool <= t < a for t in tp):
             found += 1
     return {"alerts": len(alerts), "tp": len(tp), "fp": len(fp), "events": len(truth),
-            "found": found, "fp_times": [round(t, 1) for t in fp]}
+            "found": found, "fp_times": [round(t, 1) for t in fp],
+            "tp_times": [round(t, 1) for t in tp],
+            "truth": [[round(a, 1), round(b, 1)] for a, b in truth]}
 
 
 # ------------------------------------------------------------------ intrusion

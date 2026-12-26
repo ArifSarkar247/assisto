@@ -14,6 +14,7 @@ import '../theme.dart';
 import '../ds/ds.dart';
 import '../widgets/ladder_common.dart' show fmtInt;
 import 'shop_live_rtc.dart' deferred as rtc;
+import '../cctv/camera_problem.dart';
 
 /// SHOP BOX LIVE VIEW (owner side). Opens a WebRTC session to the shop device:
 /// peer-to-peer when possible (free), through our TURN relay otherwise (uses
@@ -119,7 +120,9 @@ class _ShopLiveScreenState extends State<ShopLiveScreen> {
     try {
       s = await _api.shopLiveStart(widget.cameraId);
     } on ApiException catch (e) {
-      _fail(e.message);
+      // cctv-d: a clear cause (camera offline, live limit …), never the raw
+      // "Something went wrong (502)"
+      _fail(cameraFailText(t, e, otherwise: t.shopLiveStartFailed));
       return;
     } catch (_) {
       _fail(t.shopLiveStartFailed);

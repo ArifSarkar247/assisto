@@ -2,15 +2,77 @@
  "_doc": "cctv-b: settings the bench replays. 'before' (evaluate.py) = main before 25 Dec (centroid, model only on motion, no zoom, no crowd tiles); 'after' = this branch's defaults. Tuned on the development half only; evaluate.py reports both halves. cfg = DetectionConfig fields, mod = module constants patched for the replay.",
  "intrusion": {
   "after": {},
-  "foot_only": {
+  "main": {
    "cfg": {
-    "restricted_check_s": 0.0,
-    "restricted_zoom": false
+    "restricted_still": "off",
+    "restricted_confirm_n": 0
    }
   },
-  "foot_check1": {
+  "still_zoom_m05": {
    "cfg": {
-    "restricted_zoom": false
+    "restricted_still": "zoom",
+    "restricted_move_frac": 0.5
+   }
+  },
+  "still_zoom_m03": {
+   "cfg": {
+    "restricted_still": "zoom",
+    "restricted_move_frac": 0.3
+   }
+  },
+  "still_zoom_m10": {
+   "cfg": {
+    "restricted_still": "zoom",
+    "restricted_move_frac": 1.0
+   }
+  },
+  "still_all_m05": {
+   "cfg": {
+    "restricted_still": "all",
+    "restricted_move_frac": 0.5
+   }
+  },
+  "still_all_m03": {
+   "cfg": {
+    "restricted_still": "all",
+    "restricted_move_frac": 0.3
+   }
+  },
+  "k3of4": {
+   "cfg": {
+    "restricted_confirm_n": 4
+   }
+  },
+  "k3of5": {
+   "cfg": {
+    "restricted_confirm_n": 5
+   }
+  },
+  "k2of3": {
+   "cfg": {
+    "restricted_confirm_n": 3,
+    "confirm_frames": 2
+   }
+  },
+  "zoom_m05_k3of4": {
+   "cfg": {
+    "restricted_still": "zoom",
+    "restricted_move_frac": 0.5,
+    "restricted_confirm_n": 4
+   }
+  },
+  "zoom_m05_k3of5": {
+   "cfg": {
+    "restricted_still": "zoom",
+    "restricted_move_frac": 0.5,
+    "restricted_confirm_n": 5
+   }
+  },
+  "all_m05_k3of5": {
+   "cfg": {
+    "restricted_still": "all",
+    "restricted_move_frac": 0.5,
+    "restricted_confirm_n": 5
    }
   }
  },
@@ -119,6 +181,21 @@
    "check_s": 2.0,
    "zoom": true,
    "confirm": 1
+  },
+  "after_still_all": {
+   "intrusion": true,
+   "zone_point": "foot",
+   "check_s": 1.0,
+   "zoom": true,
+   "still": "all"
+  },
+  "after_still_zoom": {
+   "intrusion": true,
+   "zone_point": "foot",
+   "check_s": 1.0,
+   "zoom": true,
+   "still": "zoom"
   }
- }
+ },
+ "_doc_d": "cctv-d: intrusion 'still_*' = stillspot.StillFilter (a box whose track never moved makes no zone alert; zoom = only boxes of the zoomed second look, all = every box; m = MOVE_FRAC), 'k3ofN' = analyzer RESTRICTED_CONFIRM_N (confirm_frames of the last N observed checks instead of in a row). Picked on the development half only."
 }

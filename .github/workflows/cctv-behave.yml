@@ -8,7 +8,7 @@ name: CCTV behaviour alerts accuracy (intrusion / crowd / fight / theft / night)
 # cached per code version; the scoring job is light.
 on:
   push:
-    branches: ["ci/cctv-b", "ci/cctv-b-*", "ci/cctv-c", "ci/cctv-c-*"]
+    branches: ["ci/cctv-b", "ci/cctv-b-*", "ci/cctv-c", "ci/cctv-c-*", "ci/cctv-d", "ci/cctv-d-*"]
     paths:
       - "tools/cctvacc/behave/**"
       - "app/lib/cctv/phone_intrusion.dart"
@@ -17,6 +17,7 @@ on:
       - ".github/workflows/cctv-behave.yml"
       - "edge/shopbox/shopbox/behave.py"
       - "edge/shopbox/shopbox/analyzer.py"
+      - "edge/shopbox/shopbox/stillspot.py"
       - "edge/shopbox/shopbox/detect_rules.py"
       - "edge/shopbox/shopbox/night.py"
       - "edge/shopbox/shopbox/cctv_thresholds.json"

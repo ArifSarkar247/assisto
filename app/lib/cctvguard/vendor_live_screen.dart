@@ -13,6 +13,7 @@ import '../state.dart';
 import '../theme.dart';
 import '../ds/ds.dart';
 import 'live_cost.dart';
+import '../cctv/camera_problem.dart';
 
 /// The three server calls of a vendor live view (tests pass a fake).
 abstract class VendorLiveApi {
@@ -94,8 +95,10 @@ class _VendorLiveScreenState extends State<VendorLiveScreen> {
     try {
       r = await _api.start(widget.cameraId, hd: _hd);
     } on ApiException catch (e) {
-      _relayCap = e.status == 402 && e.reason == 'relay_cap';
-      _failed(e.message.isNotEmpty ? e.message : t.cgVendorFailed);
+      // cctv-d: the code is in "error" (shop_views._err) — the buy-more
+      // button never showed while this read only `reason`
+      _relayCap = e.status == 402 && cameraErrorCode(e) == 'relay_cap';
+      _failed(cameraFailText(t, e, otherwise: t.cgVendorFailed));
       return;
     } catch (_) {
       _failed(t.cgVendorFailed);

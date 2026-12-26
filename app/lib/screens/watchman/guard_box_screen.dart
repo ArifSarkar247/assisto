@@ -192,7 +192,8 @@ class _GuardBoxScreenState extends State<GuardBoxScreen> {
       }
       await _save();
     } else {
-      _msg = r.unauthorized ? t.gbPairWrong : t.gbOffline;
+      // cctv-d: a server 5xx is not "no internet" on this phone
+      _msg = r.unauthorized ? t.gbPairWrong : (r.status >= 500 ? t.cprServer : t.gbOffline);
     }
     setState(() => _busy = false);
   }

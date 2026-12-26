@@ -94,7 +94,9 @@ class ApiWatchmanSource implements WatchmanSource {
 
 /// A server error's `detail` (already in the user's language), else null.
 String? wmError(Object e) {
-  if (e is ApiException && e.message.isNotEmpty && !e.message.startsWith('Error ')) {
+  // cctv-d: never the client's own English fallback "Something went wrong (502)"
+  if (e is ApiException && e.message.isNotEmpty && !e.message.startsWith('Error ') &&
+      !e.message.startsWith('Something went wrong (')) {
     return e.message;
   }
   return null;

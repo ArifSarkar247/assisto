@@ -88,6 +88,10 @@ PbProblem pbProblemOf(Object e) {
     if (r == 'vendor_not_configured') return PbProblem.notConfigured;
     if (r == 'vendor_revoked') return PbProblem.revoked;
     if (r == 'relay_cap') return PbProblem.cap; // imou-rt: monthly data limit
+    // cctv-d: the camera is offline / the brand account needs relinking —
+    // say so instead of "check the internet"
+    if (r == 'vendor_offline' || r == 'device_offline') return PbProblem.offline;
+    if (r == 'vendor_reauth' || r == 'vendor_token_expired') return PbProblem.revoked;
   }
   return PbProblem.network;
 }

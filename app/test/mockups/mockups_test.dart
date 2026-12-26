@@ -14,6 +14,8 @@ import 'dart:ui' as ui;
 
 import 'package:assisto/assisto_share/share_card.dart';
 import 'package:assisto/assisto_share/share_card_view.dart';
+import 'package:assisto/cctvconnect/cctv_connect_screen.dart';
+import 'package:assisto/cctvconnect/setup_guide.dart';
 import 'package:assisto/ds/ds.dart';
 import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/theme.dart';
@@ -24,6 +26,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../app_fonts.dart';
+import '../cctvconnect_fakes.dart';
 
 final _outDir = Platform.environment['ASSISTO_MOCKUP_DIR'];
 
@@ -1632,7 +1635,68 @@ final mocks = <Mock>[
   const Mock('77_vault_move_done', vaultMoveDone),
   const Mock('86_city_pack_space', cityPackSpace, size: Size(720, 800)),
   const Mock('86_city_pack_space_ok', cityPackSpaceOk),
+
+  // 87: cctv-d (owner order 029) — step-by-step "how to add your camera"
+  // guides. The REAL screens (lib/cctvconnect/setup_guide.dart), hidden in
+  // the app behind CCTV_SETUP_GUIDES until the owner's yes.
+  const Mock('87_cctv_guide_entry', cctvGuideEntry, size: Size(720, 1000)),
+  const Mock('87_cctv_guide_list', cctvGuideList),
+  const Mock('87_cctv_guide_imou', cctvGuideImou, size: Size(720, 1250)),
+  const Mock('87_cctv_guide_ezviz', cctvGuideEzviz, size: Size(720, 1350)),
+  const Mock('87_cctv_guide_dahua', cctvGuideDahua, size: Size(720, 1400)),
+  const Mock('87_cctv_guide_hikvision', cctvGuideHik, size: Size(720, 1250)),
 ];
+
+// ---------------------------------------------------------- 87 CCTV setup guides
+
+/// 87 (before | after): the brand list today vs with the guide entry + a
+/// "Step-by-step guide" link on each brand card.
+Widget cctvGuideEntry(BuildContext c, bool bn) => Row(children: [
+      _beforeAfterPane(
+          c,
+          s(bn, 'আগে', 'Before'),
+          CctvConnectScreen(
+              siteId: 1,
+              source: FakeCctvConnect(lang: bn ? 'bn' : 'en', noLinks: true, guides: true),
+              onFindOnWifi: () {},
+              showGuides: false)),
+      VerticalDivider(width: 1, color: DsTokens.of(c).border),
+      _beforeAfterPane(
+          c,
+          s(bn, 'পরে', 'After'),
+          CctvConnectScreen(
+              siteId: 1,
+              source: FakeCctvConnect(lang: bn ? 'bn' : 'en', noLinks: true, guides: true),
+              onFindOnWifi: () {},
+              showGuides: true)),
+    ]);
+
+Widget cctvGuideList(BuildContext c, bool bn) => CctvSetupGuideListScreen(onOpen: (_) {});
+
+/// A guide (before = the screen did not exist: the app went straight to
+/// the serial + code sheet).
+Widget _cctvGuide(BuildContext c, bool bn, String brand) => Row(children: [
+      _beforeAfterPane(
+          c,
+          s(bn, 'আগে', 'Before'),
+          Material(
+            color: Theme.of(c).scaffoldBackgroundColor,
+            child: Padding(
+            padding: const EdgeInsets.all(Gap.lg),
+            child: Column(children: [
+              _note(c, Icons.info_outline_rounded,
+                  s(bn, 'এই পাতা ছিল না: ব্র্যান্ডে চাপলেই সরাসরি সিরিয়াল নম্বর + কোডের ঘর আসত, কোথা থেকে শুরু করবেন তা বলা ছিল না।',
+                      'This screen did not exist: tapping a brand went straight to the serial number + code boxes, with no "where do I start".')),
+            ]),
+          ))),
+      VerticalDivider(width: 1, color: DsTokens.of(c).border),
+      _beforeAfterPane(c, s(bn, 'পরে', 'After'), CctvSetupGuideScreen(brand: brand, onStart: () {})),
+    ]);
+
+Widget cctvGuideImou(BuildContext c, bool bn) => _cctvGuide(c, bn, 'imou');
+Widget cctvGuideEzviz(BuildContext c, bool bn) => _cctvGuide(c, bn, 'ezviz');
+Widget cctvGuideDahua(BuildContext c, bool bn) => _cctvGuide(c, bn, 'dahua');
+Widget cctvGuideHik(BuildContext c, bool bn) => _cctvGuide(c, bn, 'hikvision');
 
 // ---------------------------------------------------------- 19 family ledger
 

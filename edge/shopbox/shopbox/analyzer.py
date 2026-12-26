@@ -53,6 +53,7 @@ from .config import CameraConfig, DetectionConfig
 from .hours import Hours, Schedule, get_tz
 from .motion import MotionDetector, MotionResult
 from .night import NIGHT_SPREAD_MAX, NightConfirm, frame_stats, model_input
+from . import stillspot as SS
 from .zoomtile import TILE_FRAC, far_boxes, tile_boxes, zone_crop  # noqa: F401 (re-exported)
 from .zone import (SENSITIVITY_MULT, box_centroid, box_zone_overlap,
                    normalize_polygon, point_in_polygon, segments_cross, zone_mask)
@@ -71,6 +72,12 @@ ZONE_POINT = "foot"
 RESTRICTED_CHECK_S = 1.0
 RESTRICTED_ZOOM = True
 ZOOM_MAX_AREA = 0.35
+# cctv-d: a restricted zone confirms on RESTRICTED_CONFIRM_N > 0 = "confirm_frames
+# of the last N observed checks" (a far person's box flickers between checks)
+# instead of confirm_frames checks IN A ROW (0, before cctv-d); and a box whose
+# track never moved (stillspot.STILL_MODE: a hydrant scored as a person) makes
+# no alert. Both measured on MEVA by tools/cctvacc/behave (CI).
+RESTRICTED_CONFIRM_N = 0
 # cctv-b: a camera with a crowd zone also runs the person model every
 # CROWD_TILES_S seconds on 4 overlapping tiles (2 x 2) of the picture, so far,
 # small people are counted too (0 = off). Measured on MEVA (CI): more crowds
@@ -236,6 +243,8 @@ class CameraAnalyzer:
         self._zone_since: Optional[float] = None
         self._zmask_cache = None
         self._restricted_hits: Dict[str, int] = {}
+        self._restricted_seen: Dict[str, List[bool]] = {}
+        self._still: Dict[str, SS.StillFilter] = {}
         self._last_rcheck: Optional[float] = None
         self._last_tiles: Optional[float] = None
         self._person_hits = 0
@@ -294,6 +303,11 @@ class CameraAnalyzer:
         self.cooldown_s = tuning.get("cooldown_s")
         self._restricted_hits = {zid: self._restricted_hits.get(zid, 0)
                                  for zid, _ in self.restricted}
+        self._restricted_seen = {zid: self._restricted_seen.get(zid, [])
+                                 for zid, _ in self.restricted}
+        self._still = {zid: self._still.get(zid) or SS.StillFilter(
+            move_frac=getattr(self.cfg, "restricted_move_frac", SS.MOVE_FRAC))
+            for zid, _ in self.restricted}
         # cctvdet: the zone detections keep their per-zone state across edits
         self.zrules.configure([z for z in zones
                                if z.get("type") in ("gate", "post", "parking", "no_parking")
@@ -390,6 +404,7 @@ class CameraAnalyzer:
         self._zone_hits, self._zone_since = 0, None
         self._person_hits = 0
         self._restricted_hits = {k: 0 for k in self._restricted_hits}
+        self._restricted_seen = {k: [] for k in self._restricted_seen}
         self._prev_pts, self._prev_age = [], 0
 
     def take_extra(self) -> List[Trigger]:
@@ -714,15 +729,35 @@ class CameraAnalyzer:
         observed = dets is not None or not self.has_model
         keep_unobserved = float(getattr(self.cfg, "restricted_check_s",
                                         RESTRICTED_CHECK_S) or 0.0) > 0
+        still_mode = getattr(self.cfg, "restricted_still", SS.STILL_MODE) if self.has_model else "off"
+        conf_n = int(getattr(self.cfg, "restricted_confirm_n", RESTRICTED_CONFIRM_N) or 0)
         for zid, poly in self.restricted:
             if not observed and keep_unobserved:
                 continue                 # the model did not look this frame
             inside = self._inside_restricted(poly, zmode, dets, zpts)
+            zoomed, zd = False, None
             if (not inside and dets is not None and self.has_model
                     and getattr(self.cfg, "restricted_zoom", RESTRICTED_ZOOM)):
                 zd = self._zoom_restricted(frame, poly)
                 inside = self._inside_restricted(poly, zmode, zd, None)
-            hits = self._restricted_hits.get(zid, 0) + 1 if inside else 0
+                zoomed = inside
+            if still_mode != "off" and dets is not None:
+                # cctv-d: only boxes whose track has moved may alert
+                src = zd if zoomed else [d for d in dets
+                                         if self._inside_restricted(poly, zmode, [d], None)]
+                flt = self._still.get(zid)
+                if flt is None:
+                    flt = self._still[zid] = SS.StillFilter(
+                        move_frac=getattr(self.cfg, "restricted_move_frac", SS.MOVE_FRAC))
+                inside = bool(SS.live_boxes(flt, still_mode, src if inside else [],
+                                            zoomed, now))
+            if conf_n > 0:
+                seen = (self._restricted_seen.get(zid) or []) + [inside]
+                seen = seen[-conf_n:]
+                self._restricted_seen[zid] = seen
+                hits = sum(seen) if inside else 0
+            else:
+                hits = self._restricted_hits.get(zid, 0) + 1 if inside else 0
             self._restricted_hits[zid] = hits
             if inside and hits >= confirm and not out:
                 sig = payload.build_signals(payload.ZONE_INTRUSION,

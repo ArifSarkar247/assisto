@@ -34,18 +34,22 @@ class Fixed:
 
 class CropOnly:
     """Sees a person only on a zoomed crop (an image smaller than the frame),
-    like a far person too small for the full picture."""
+    like a far person too small for the full picture. cctv-d: the person
+    WALKS across the crop (a box that never moves is a hydrant, not a person
+    - stillspot.STILL_MODE); still=True keeps the box in one place."""
     name = "yolox_nano"
     available = True
 
-    def __init__(self):
+    def __init__(self, still=False):
         self.calls = 0
+        self.still = still
 
     def detect(self, frame, score_thr=None):
         self.calls += 1
         if frame.shape[1] >= 640:
             return []
-        return [Detection(0.35, 0.3, 0.65, 0.8, score=0.9)]
+        dx = 0.0 if self.still else 0.25 * ((self.calls // 2) % 2)
+        return [Detection(0.2 + dx, 0.3, 0.5 + dx, 0.8, score=0.9)]
 
 
 def an_for(zones, det, **cfg):

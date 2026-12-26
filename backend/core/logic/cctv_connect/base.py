@@ -58,8 +58,9 @@ HINTS = {"network": "network", "wrong_code": "wrong_code", "taken": "taken",
          "offline": "offline", "token_expired": "reauth", "revoked": "reauth"}
 
 HINT_TEXT = {
-    "network": ("ক্যামেরা কোম্পানির সার্ভারে পৌঁছানো যায়নি — একটু পরে আবার চেষ্টা করুন।",
-                "Could not reach the camera maker's server — please try again shortly."),
+    # cctv-d: cause + next step (owner order 029: clear offline messages)
+    "network": ("ক্যামেরা কোম্পানির ক্লাউড এখন সাড়া দিচ্ছে না (তাদের দিকের সমস্যা) — আপনার ক্যামেরা সম্ভবত ঠিক আছে; কয়েক মিনিট পরে আবার চেষ্টা করুন।",
+                "The camera maker's cloud is not answering right now (a problem on their side) — your camera is probably fine; try again in a few minutes."),
     "wrong_code": ("সিরিয়াল নম্বর বা লেবেলের কোড মেলেনি — ক্যামেরা / DVR-এর নিচের স্টিকার আবার দেখে লিখুন।",
                    "The serial number or label code did not match — check the sticker under the camera / DVR."),
     "taken": ("এই ডিভাইসটি অন্য একটি অ্যাকাউন্টে যুক্ত আছে — আগে কোম্পানির অ্যাপ থেকে সরান, তারপর আবার চেষ্টা করুন।",
@@ -68,10 +69,10 @@ HINT_TEXT = {
                        "This brand's cloud link is not switched on yet — you can still add the camera on the same Wi-Fi (Guard Box)."),
     "no_stream": ("কোম্পানির ক্লাউড এখন ভিডিও দিচ্ছে না — ক্যামেরা অনলাইনে আছে কিনা দেখুন।",
                   "The maker's cloud is not giving video right now — check the camera is online."),
-    "offline": ("ক্যামেরা / DVR এখন অফলাইন — বিদ্যুৎ ও ইন্টারনেট দেখুন।",
-                "The camera / DVR is offline — check its power and internet."),
-    "reauth": ("অনুমতির মেয়াদ শেষ — একবার আবার যুক্ত করুন।",
-               "The permission expired — please connect once more."),
+    "offline": ("ক্যামেরা / DVR এখন অফলাইন — বিদ্যুৎ আছে কিনা আর ওয়াই-ফাই / রাউটার চালু কিনা দেখুন; চালু হলে ১–২ মিনিটে নিজেই ফিরে আসবে।",
+                "The camera / DVR is offline — check it has power and that the Wi-Fi / router is on; it comes back by itself 1–2 minutes after that."),
+    "reauth": ("এই ব্র্যান্ড অ্যাকাউন্টের অনুমতির মেয়াদ শেষ — “DVR-এর ব্র্যান্ড অ্যাপ যুক্ত করুন” পাতায় “আবার যুক্ত করুন” চাপুন (ক্যামেরা মুছতে হবে না)।",
+               "The permission for this brand account has expired — open “Connect DVR brand app” and tap “Connect again” (nothing needs deleting)."),
     # dolynkreal (Dahua DoLynk error codes IDV0011 / IDV0022)
     "locked": ("অনেকবার ভুল পাসওয়ার্ড দেওয়ায় ডিভাইসটি কিছুক্ষণ লক থাকবে — ৩০ মিনিট পরে সঠিক পাসওয়ার্ড দিয়ে আবার চেষ্টা করুন।",
                "Too many wrong passwords — the device is locked for a while. Try again in 30 minutes with the right password."),
