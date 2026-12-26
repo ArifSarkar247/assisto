@@ -76,14 +76,14 @@ class PsSuggestChannel implements PsSuggestBridgeApi {
   Future<void> configure({required bool on, required String consent, required List<String> apps}) async {
     try {
       await _listen.invokeMethod('setPsSuggest', {'on': on, 'consent': consent, 'apps': apps});
-    } catch (_) {}
+    } catch (_) {} // best-effort: optional platform channel (absent on tests / non-Android); never blocks the page
   }
 
   @override
   Future<void> openAccessSettings() async {
     try {
       await _listen.invokeMethod('openAccessSettings');
-    } catch (_) {}
+    } catch (_) {} // best-effort: optional platform channel (absent on tests / non-Android); never blocks the page
   }
 
   @override
@@ -181,7 +181,7 @@ class PsSuggestService {
     bridge.onNotification((n) async {
       try {
         await handle(n);
-      } catch (_) {}
+      } catch (_) {} // best-effort: optional platform channel (absent on tests / non-Android); never blocks the page
     });
   }
 
