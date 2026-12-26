@@ -73,6 +73,16 @@ class SummaryTest(unittest.TestCase):
         self.assertIn("| Device | Android | Robo outcome | Crash (top frame) | Screenshots | Result |", self.md)
         self.assertIn("2/4 devices passed.", self.md)
 
+    def test_per_axis_results_dir_wins_for_the_screenshot_link(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "a10-29-en-portrait"))
+            with open(os.path.join(d, "a10-29-en-portrait", "gcs.txt"), "w") as f:
+                f.write("https://console.developers.google.com/storage/browser/b/tl-9-1-physical-2/a10-29-en-portrait/\n")
+            _, rows = summarize.summarize(load("outcome_sample.json"), "", load("catalog_sample.json"), d, "physical")
+            by = {r["model"]: r for r in rows}
+            self.assertIn("tl-9-1-physical-2/a10-29-en-portrait/", by["a10"]["shots"])
+
     def test_empty_outcome_is_fail(self):
         md, rows = summarize.summarize([], "", [], None, "virtual")
         self.assertEqual(rows, [])
@@ -156,6 +166,34 @@ class RoboLintTest(unittest.TestCase):
             self.assertIn(ph, text)
         self.assertTrue(robo_lint.lint(doc, ids, filled=True))
 
+    def test_first_run_prompts_are_dismissed_before_their_targets(self):
+        # Run 51854908684 (25 Dec): ring checklist -> bubbles install-day
+        # screen -> (My Circle) full-screen-calls ask / bubbles card, and on
+        # EEA phones Google's ad-consent form, each covered the next target.
+        acts = json.load(open(os.path.join(HERE, "robo_mycircle.json")))[0]["actions"]
+
+        def first(pred):
+            return next(i for i, a in enumerate(acts) if pred(a))
+
+        def desc(a, key):
+            return "".join(d.get(key, "") for d in a.get("elementDescriptors", []))
+
+        menu = first(lambda a: "Open menu" in desc(a, "contentDescriptionRegex"))
+        row = first(lambda a: desc(a, "resourceId") == "tl_chat_row")
+        later = [i for i, a in enumerate(acts) if a["eventType"] == "VIEW_CLICKED"
+                 and "Later" in desc(a, "contentDescriptionRegex")]
+        consent = [i for i, a in enumerate(acts) if "Accept all" in desc(a, "textRegex")]
+        self.assertGreaterEqual(len([i for i in later if i < menu]), 2)  # checklist + bubbles
+        self.assertTrue(any(menu < i < row for i in later))  # My Circle modal
+        self.assertTrue(any("Not now" in desc(acts[i], "contentDescriptionRegex")
+                            for i in later if menu < i < row))
+        self.assertTrue(consent and consent[0] < menu)
+        # dismissals are optional; the real path never is
+        for i in later + consent:
+            self.assertTrue(acts[i].get("optional"))
+        for i in (menu, row):
+            self.assertFalse(acts[i].get("optional", False))
+
     def test_lint_catches_mistakes(self):
         bad = [{"actions": [
             {"eventType": "VIEW_CLIKED", "elementDescriptors": [{"resourceId": "x"}]},
@@ -192,6 +230,45 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("google-github-actions/auth@v2.", raw)  # pinned by version
         self.assertIn("testlab-summary.md", raw)
         self.assertIn("assisto-247", raw)
+
+    def test_callee_b_is_kept_reachable_during_robo(self):
+        # run 51854908684: B offline -> server ended the call as "offline",
+        # tl_call_hangup never appeared. The Robo step keeps B present.
+        raw = open(os.path.join(ROOT, ".github", "workflows", "testlab.yml")).read()
+        robo = raw[raw.index("- name: Run Robo on the matrix"):]
+        robo = robo[:robo.index("- name: Fetch per-device logcats")]
+        self.assertIn("tools/testlab/callee_keeper.py", robo)
+        for s in ("CALL_PROOF_B_PHONE", "CALL_PROOF_B_PASSWORD"):
+            self.assertIn("secrets." + s, robo)
+        self.assertLess(robo.index("callee_keeper.py"), robo.index("run_matrix \"physical-"))
+
+    def test_physical_phones_run_one_matrix_each(self):
+        # run 51860877868: two phones as account A in ONE matrix called B at
+        # the same moment; houji's hang-up ended a35x's (deduped) call.
+        raw = open(os.path.join(ROOT, ".github", "workflows", "testlab.yml")).read()
+        robo = raw[raw.index("- name: Run Robo on the matrix"):]
+        robo = robo[:robo.index("- name: Fetch per-device logcats")]
+        self.assertIn('run_matrix "physical-$i" "phys_$i.txt"', robo)
+        self.assertNotIn("run_matrix physical phys.txt", robo)
+        self.assertIn("out_physical.json", robo)
+        fetch = raw[raw.index("- name: Fetch per-device logcats"):]
+        fetch = fetch[:fetch.index("- name: Summary table")]
+        self.assertNotIn("head -1", fetch)  # every matrix's results, not the first
+        self.assertIn("gcs.txt", fetch)
+
+    def test_callee_keeper_without_credentials_is_a_quiet_no_op(self):
+        import callee_keeper
+        old = {k: os.environ.pop(k, None) for k in ("CALL_PROOF_B_PHONE", "CALL_PROOF_B_PASSWORD")}
+        try:
+            self.assertEqual(callee_keeper.main(["--max-seconds", "0"]), 0)
+        finally:
+            for k, v in old.items():
+                if v is not None:
+                    os.environ[k] = v
+        with open(os.path.join(HERE, "callee_keeper.py")) as f:
+            src = f.read()
+        self.assertNotIn("/accept", src)   # never answers
+        self.assertNotIn("decline", src.split('"""', 2)[2])
 
 
 class GapG5CoverTest(unittest.TestCase):
