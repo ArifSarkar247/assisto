@@ -221,7 +221,7 @@ class _VehicleSellScreenState extends State<VehicleSellScreen> {
       if (!mounted) return;
       setState(() => _sale = {..._sale!, ...s});
       if (!{'open', 'buyer_ok'}.contains(s['state'])) _poll?.cancel();
-    } catch (_) {}
+    } catch (_) {} // best-effort: background poll; the next tick tries again
   }
 
   Future<void> _confirm() async {
@@ -259,7 +259,10 @@ class _VehicleSellScreenState extends State<VehicleSellScreen> {
     if (id is! int) return;
     try {
       await widget.source.cancel(id);
-    } catch (_) {}
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(vsErr(context, e))));
+      return;
+    }
     if (mounted) Navigator.of(context).maybePop();
   }
 
@@ -405,7 +408,7 @@ class _VehicleReceiveScreenState extends State<VehicleReceiveScreen> {
       if (!mounted) return;
       setState(() => _sale = {..._sale!, ...s});
       if (!{'open', 'buyer_ok'}.contains(s['state'])) _poll?.cancel();
-    } catch (_) {}
+    } catch (_) {} // best-effort: background poll; the next tick tries again
   }
 
   Future<void> _verify() async {
