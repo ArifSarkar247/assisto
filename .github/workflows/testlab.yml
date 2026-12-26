@@ -354,8 +354,18 @@ jobs:
           TIMEOUT: ${{ inputs.robo_timeout }}
           BUCKET_IN: ${{ inputs.results_bucket }}
           BUCKET_VAR: ${{ vars.TESTLAB_BUCKET }}
+          CALL_PROOF_B_PHONE: ${{ secrets.CALL_PROOF_B_PHONE }}
+          CALL_PROOF_B_PASSWORD: ${{ secrets.CALL_PROOF_B_PASSWORD }}
         run: |
           set -uo pipefail
+          echo "::add-mask::$CALL_PROOF_B_PHONE"
+          echo "::add-mask::$CALL_PROOF_B_PASSWORD"
+          # The script calls test account B and waits for the live call
+          # screen: keep B "app open" (presence poll, never answers), else
+          # the server ends the call at once as "offline" (run 51854908684).
+          python3 tools/testlab/callee_keeper.py --every 8 --max-seconds 5400 &
+          KEEPER=$!
+          trap 'kill $KEEPER 2>/dev/null || true' EXIT
           # G3: input, else repo variable, else Test Lab's default bucket
           BUCKET="${BUCKET_IN:-$BUCKET_VAR}"; [ "$BUCKET" = "default" ] && BUCKET=""
           echo "results bucket: ${BUCKET:-Test Lab default}"
@@ -385,7 +395,31 @@ jobs:
             [ -s "out_$label.json" ] || echo "[]" > "out_$label.json"
             return 0
           }
-          run_matrix physical phys.txt apk/app.apk
+          # Physical phones run ONE AT A TIME (one matrix per phone; same
+          # quota: one test per device). In one matrix they run in parallel,
+          # and every phone logs in as test account A and calls B: run
+          # 51860877868 - houji hung up the shared call (the server dedupes
+          # A->B calls placed seconds apart) while a35x still waited on it,
+          # so a35x saw the ended screen and failed. Sequential = no overlap.
+          : > log_physical.txt
+          i=0
+          while read -r d; do
+            [ -n "$d" ] || continue
+            i=$((i + 1))
+            echo "$d" > "phys_$i.txt"
+            run_matrix "physical-$i" "phys_$i.txt" apk/app.apk
+            cat "log_physical-$i.txt" >> log_physical.txt
+          done < phys.txt
+          python3 - "$i" <<'PY'
+          import json, sys
+          out = []
+          for k in range(1, int(sys.argv[1]) + 1):
+              try:
+                  out += json.load(open("out_physical-%d.json" % k)) or []
+              except Exception:
+                  pass
+          json.dump(out, open("out_physical.json", "w"))
+          PY
           VAPK=apk/app.apk; [ -f apk/app-x64.apk ] && VAPK=apk/app-x64.apk
           run_matrix virtual virt.txt "$VAPK"
 
@@ -395,13 +429,15 @@ jobs:
           set -uo pipefail
           for label in physical virtual; do
             [ -f "log_$label.txt" ] || continue
-            URL=$(grep -oE 'https://console\.(developers|cloud)\.google\.com/storage/browser/[^] ]+' "log_$label.txt" | head -1 || true)
-            [ -n "$URL" ] || continue
-            GS="gs://${URL#*storage/browser/}"; GS="${GS%/}"
-            for d in $(gcloud storage ls "$GS/" 2>/dev/null); do
-              axis=$(basename "$d")
-              mkdir -p "res_$label/$axis"
-              gcloud storage cp "${d%/}/logcat" "res_$label/$axis/logcat" 2>/dev/null || true
+            # one URL per matrix (physical phones run one matrix each)
+            for URL in $(grep -oE 'https://console\.(developers|cloud)\.google\.com/storage/browser/[^] ]+' "log_$label.txt" | sort -u || true); do
+              GS="gs://${URL#*storage/browser/}"; GS="${GS%/}"
+              for d in $(gcloud storage ls "$GS/" 2>/dev/null); do
+                axis=$(basename "$d")
+                mkdir -p "res_$label/$axis"
+                gcloud storage cp "${d%/}/logcat" "res_$label/$axis/logcat" 2>/dev/null || true
+                echo "${URL%/}/$axis/" > "res_$label/$axis/gcs.txt"
+              done
             done
           done
           ls -R res_* 2>/dev/null | head -50 || true

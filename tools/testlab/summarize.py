@@ -103,6 +103,13 @@ def summarize(outcome, log="", catalog=None, results_dir=None, label=""):
             p = os.path.join(results_dir, axis, "logcat")
             if os.path.exists(p):
                 crashed, kind, top = crash_from_logcat(open(p, errors="replace").read())
+        shots = (gcs + axis + "/") if gcs else (console or "")
+        if results_dir:
+            # sequential per-device matrices: each axis has its own results
+            # dir; the fetch step records it next to the logcat
+            g = os.path.join(results_dir, axis, "gcs.txt")
+            if os.path.exists(g):
+                shots = open(g).read().strip() or shots
         if not crashed and re.search(r"crash", details, re.I):
             crashed, kind, top = True, "reported", details
         ok = res in ("Passed", "Flaky") and not crashed
@@ -113,7 +120,7 @@ def summarize(outcome, log="", catalog=None, results_dir=None, label=""):
             "android": ("%s (API %d)" % (ANDROID_NAMES.get(api, "?"), api)) if api else "?",
             "robo": res + ((" — " + details) if details and details != "--" else ""),
             "crash": ("yes (%s): %s" % (kind, top)) if crashed else "no",
-            "shots": (gcs + axis + "/") if gcs else (console or ""),
+            "shots": shots,
             "verdict": verdict,
         })
     out = []
