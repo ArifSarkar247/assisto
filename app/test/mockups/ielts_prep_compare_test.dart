@@ -148,8 +148,8 @@ void main() {
                           children: [
                             Text(
                               bn
-                                  ? '${m.id.substring(0, 2)} · ${m.bn} — হ্যাঁ (inbox ০২৮), পরিবর্তনসহ'
-                                  : '${m.id.substring(0, 2)} · ${m.en} — YES (inbox 028), with the changes',
+                                  ? '${m.id.substring(0, 2)} · ${m.bn} — আপনার হ্যাঁ-র অপেক্ষায়'
+                                  : '${m.id.substring(0, 2)} · ${m.en} — waiting for your yes',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(c).textTheme.titleSmall
