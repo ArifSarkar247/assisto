@@ -169,6 +169,9 @@ const Map<String, bool> kFeatureDefaults = {
   // amarket (3 Nov): Assisto Market v1 - hidden until a real pilot.
   // task-calendar (mockup 79, owner yes inbox 031)
   'task_calendar': false,
+
+  // ps-suggest (mockup 82, owner yes inbox 031)
+  'ps_notif_suggest': false,
   'assisto_market': false,
   // shop-offers (26 Dec): verified shops' own offers on the Offers page.
   'shop_offers_public': false,

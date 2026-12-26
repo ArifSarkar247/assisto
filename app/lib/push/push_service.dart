@@ -66,6 +66,9 @@ import '../screens/agent_core/agent_core_push.dart'; // agent-core WP-APP
 import '../messaging/ai_reply/ai_reply.dart' show AiReplyHttp; // ai-reply-core
 import '../screens/watchman/watchman_alerts.dart'; // flag-cctv-e2e
 import '../screens/watchman/watchman_source.dart'; // flag-cctv-e2e
+import '../ps/ps_suggest_service.dart'; // ps-suggest (mockup 82)
+import '../widgets/app_sheet.dart' show showAppSheet; // ps-suggest
+import '../ps/ps_suggest_screens.dart' show PsSuggestConfirmSheet, psgConfirmTitleFor; // ps-suggest
 
 /// App-wide navigator, so a tapped push can open a screen from anywhere.
 final GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
@@ -140,6 +143,12 @@ class PushService {
 
     // 1) Local-notification taps / actions (UI isolate).
     Notifications.onResponse = _onLocalResponse;
+    // ps-suggest (mockup 82): native hand-overs -> one local proposal; the
+    // message text stays in memory only. Does nothing unless really allowed.
+    PsSuggestService.show = (p, sender) => Notifications.showPayload(
+        7301, psgConfirmTitleFor(_lang()), sender.isEmpty ? p.title : '${p.title} — $sender', p.toPayload());
+    PsSuggestService.wire();
+    unawaited(PsSuggestService.sync());
     // ring-everywhere: the native ring's ack needs the API base (no token).
     unawaited(_nativeConfig());
     try {
@@ -614,6 +623,30 @@ class PushService {
 
   void _onLocalResponse(NotificationResponse r) {
     AppEntry.mark('notification'); // p2-money: no app-open ad for this entry
+    // ps-suggest: "Add a reminder?" — saved only after "Yes, add"
+    final psp = PsProposal.fromPayload(r.payload);
+    if (psp != null) {
+      final nav = (_nav ?? appNavigatorKey).currentState;
+      final app = _app;
+      if (nav != null && app != null && app.loggedIn && PsSuggestService.allowed()) {
+        unawaited(showAppSheet<bool>(
+            context: nav.context,
+            builder: (_) => PsSuggestConfirmSheet(
+                proposal: psp,
+                onSave: (p) async {
+                  await app.reminders.add({
+                    'title': p.title,
+                    'notes': '',
+                    'due_at': p.when.toUtc().toIso8601String(),
+                    'recurrence': 'none',
+                    'date_only': p.dateOnly,
+                    'done': false,
+                    'source': 'ps_suggest',
+                  });
+                })));
+      }
+      return;
+    }
     // sjstart2: "Going to Office? Tell family?" -> Safe Journey filled in;
     // the "Start" button starts it at once (watchers remembered).
     if (JourneyHabits.isOurs(r)) {

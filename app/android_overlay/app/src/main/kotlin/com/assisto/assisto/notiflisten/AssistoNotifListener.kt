@@ -84,6 +84,12 @@ class AssistoNotifListener : NotificationListenerService() {
             AiReplyCore.onPosted(ctx, sbn)
         } catch (_: Throwable) {
         }
+        // ps-suggest (mockup 82): its OWN gate (consent + on + this app chosen);
+        // the text goes to the running app in memory only, never stored
+        try {
+            PsSuggestBridge.onPosted(ctx, sbn)
+        } catch (_: Throwable) {
+        }
         if (!NotifListenCore.anyOn(ctx)) return
         val pkg = sbn.packageName ?: return
         if (pkg == ctx.packageName) return

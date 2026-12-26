@@ -149,6 +149,10 @@ WHERE = {
     "sales_setup_interview": (
         "Business → AI sales agent → Setup → \"5-minute shop setup\" card",
         "বিজনেস → AI সেলস এজেন্ট → সেটআপ → \"৫ মিনিটে দোকান সেটআপ\" কার্ড"),
+
+    "ps_notif_suggest": (
+        "PS → Today → bell icon (only when really switched on)",
+        "পিএস → আজ → ঘণ্টার আইকন (সত্যিই চালু থাকলে তবেই)"),
     "assisto_market": (
         "Menu ☰ → Shopping → Assisto Market",
         "মেনু ☰ → কেনাকাটা → Assisto মার্কেট"),

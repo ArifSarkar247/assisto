@@ -278,6 +278,9 @@ REGISTRY = (
     # no AI cost; nothing saved before the owner's Save). OFF until the
     # owner's yes on mockup 81; app screen comes after that yes.
     ('sales_setup_interview', 'upcoming', 'AI sales: 5-minute shop setup interview', 'AI সেলস: ৫ মিনিটে দোকান সেটআপ', False, ()),
+
+    # ps-suggest (mockup 82, owner yes inbox 031): OFF EVERYWHERE (internal + closed too, previews never enable it) until the owner submits the Play notification-access declaration
+    ('ps_notif_suggest', 'work', 'PS: reminder suggestions from chat notifications', 'পিএস: চ্যাট নোটিফিকেশন থেকে রিমাইন্ডারের প্রস্তাব', False, ()),
     ('assisto_market', 'upcoming', 'Assisto Market (post a need, verified sellers offer)', 'Assisto Market (চাহিদা দিন, যাচাই করা বিক্রেতারা অফার দেন)', False, ('market',)),
     # The REAL Unseen World (owner 27 Oct): travel discovery — Bangladesh
     # divisions/districts/spots first, then countries. Not built yet; plan:
