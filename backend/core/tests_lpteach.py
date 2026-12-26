@@ -347,6 +347,44 @@ class RealCourseTests(SimpleTestCase):
                       "um … zu", "genitive", "n-declension", "plusquamperfekt"):
             self.assertIn(topic, grammar)
 
+    def test_german_b2_files_equal_the_generator_output(self):
+        """The B2 JSON is generated from tools/langcourse/de_b2/src (owner
+        order 029; same pattern as B1)."""
+        gen = os.path.join(REPO, "tools", "langcourse", "de_b2", "gen.py")
+        r = subprocess.run([sys.executable, gen, "--check"], capture_output=True, text=True, timeout=300)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_german_b2_is_live_and_fully_validated(self):
+        """Owner order 029: B2 complete — 12 units, every unit test, a
+        practice exam in the public four-module B2 shape (Lesen 5 parts /
+        30 q, Hören 4 parts / 30 q, Schreiben 2 tasks, Sprechen 2 tasks),
+        zero failing items. Premium (not the first level); the practice
+        label never claims a certificate."""
+        course, res = CK.check_course(REAL)
+        b2 = res.levels["B2"]
+        self.assertTrue(b2["complete"], b2["errors"][:10])
+        self.assertEqual(b2["fail"], 0)
+        self.assertGreaterEqual(b2["units"], 12)
+        self.assertGreaterEqual(b2["items"], 600)
+        self.assertGreaterEqual(b2["exams"], 1)
+        self.assertTrue(T.level_needs_premium(course, "B2"))
+        files = CK.course_files(REAL)
+        exam = files["levels"]["B2"]["exams"][0]
+        self.assertIn("practice", exam["label"]["en"].lower())
+        mods = {m["id"]: m for m in exam["modules"]}
+        self.assertEqual(sorted(mods), ["hoeren", "lesen", "schreiben", "sprechen"])
+        nq = {mid: sum(len(p.get("questions") or []) for p in m["parts"]) for mid, m in mods.items()}
+        self.assertEqual((len(mods["lesen"]["parts"]), nq["lesen"]), (5, 30))
+        self.assertEqual((len(mods["hoeren"]["parts"]), nq["hoeren"]), (4, 30))
+        self.assertEqual(len(mods["schreiben"]["parts"]), 2)
+        self.assertEqual(len(mods["sprechen"]["parts"]), 2)
+        # the B2 grammar of the public CEFR B2 profile is taught (one grammar lesson per unit)
+        grammar = " ".join(les["title"]["en"] for u in files["levels"]["B2"]["units"]
+                           for les in u["lessons"] if les["kind"] == "grammar").lower()
+        for topic in ("je … desto", "sein + zu", "lassen + sich", "konjunktiv i", "nominalisierung",
+                      "participle", "genitive", "relative", "modal particles", "n-declension"):
+            self.assertIn(topic, grammar)
+
     def test_every_item_has_every_field(self):
         files = CK.course_files(REAL)
         n = 0
@@ -441,10 +479,11 @@ class EngineLogicTests(SimpleTestCase):
         self.assertEqual(sorted(s["tokens"]), sorted(q["answer"]))
 
     def test_first_level_free_higher_levels_premium(self):
-        course = {"levels": ["A1", "A2", "B1"]}
+        course = {"levels": ["A1", "A2", "B1", "B2"]}
         self.assertFalse(T.level_needs_premium(course, "A1"))
         self.assertTrue(T.level_needs_premium(course, "A2"))
         self.assertTrue(T.level_needs_premium(course, "B1"))
+        self.assertTrue(T.level_needs_premium(course, "B2"))
 
     def test_profit_guard_margin(self):
         e = T.economics()

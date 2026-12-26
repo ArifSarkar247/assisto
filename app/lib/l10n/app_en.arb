@@ -32160,5 +32160,22 @@
   "vpfRestoreWrong": "Wrong passphrase. Try again.",
   "vpfRestored": "Restored {n} documents to this phone",
   "@vpfRestored": {"placeholders": {"n": {"type": "String"}}},
-  "vpfMoveWithoutBackup": "Move without backup"
+  "vpfMoveWithoutBackup": "Move without backup",
+  "startOpeningLabel": "Opening Assisto",
+  "startSafeModeNote": "Assisto did not open properly last time, so it is starting in safe mode. This may take a few seconds longer.",
+  "langPickEnglishBangla": "ইংরেজি",
+  "loginOrDivider": "or",
+  "notifNewCount": "{count} new",
+  "@notifNewCount": {"placeholders": {"count": {"type": "String"}}},
+  "notifAllSeen": "All caught up",
+  "pushSetStatusOn": "On",
+  "pushSetStatusOff": "Off",
+  "pushSetStatusOnOpen": "When open",
+  "pushSetSectionStatus": "Status",
+  "pushSetSectionMore": "So nothing is missed",
+  "pushSetSummaryOk": "Notifications are working",
+  "pushSetSummaryOkBody": "Messages, calls, reminders and family alerts will reach you.",
+  "pushSetSummaryIssues": "Items to check: {count}",
+  "@pushSetSummaryIssues": {"placeholders": {"count": {"type": "String"}}},
+  "pushSetSummaryIssuesBody": "Until then, some alerts may only show when you open Assisto."
 }

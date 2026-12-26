@@ -1,0 +1,1836 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B2",
+ "unit": 10,
+ "id": "de-b2-u10",
+ "version": 1,
+ "title": {
+  "bn": "শহর, আবাসন আর যাতায়াত",
+  "en": "City, housing and mobility"
+ },
+ "can_do": {
+  "bn": "শহরের উন্নয়ন, বাসার অভাব আর যানবাহন নিয়ে খবর ও আলোচনা বুঝতে পারবেন; শহর আর গ্রামের জীবনের সুবিধা-অসুবিধা যুক্তি দিয়ে তুলনা করতে পারবেন; Konjunktiv II অতীত (hätte gemacht, wäre gewesen) আর als ob দিয়ে না-ঘটা অতীত আর তুলনা বলতে পারবেন।",
+  "en": "Understand news and discussions about urban development, the housing shortage and transport; compare the pros and cons of city and country life with reasons; talk about an unreal past and comparisons with the Konjunktiv II past (hätte gemacht, wäre gewesen) and als ob."
+ },
+ "lessons": [
+  {
+   "id": "de-b2-u10-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: শহরে বাসা",
+    "en": "Words: housing in the city"
+   },
+   "intro": {
+    "bn": "জার্মানির বড় শহরে বাসা খোঁজা অনেকের জন্য সবচেয়ে কঠিন কাজ — ঢাকার মতোই। এই ইউনিটে আপনি আবাসন, যাতায়াত আর শহর-গ্রামের তুলনা নিয়ে B2 স্তরে কথা বলবেন: খবর বুঝবেন, মত দেবেন, যুক্তি দেখাবেন।",
+    "en": "Finding a flat in a big German city is the hardest task for many people — just like in Dhaka. In this unit you talk at B2 level about housing, transport and city versus country: you understand news, give opinions and argue your case."
+   },
+   "items": [
+    {
+     "id": "de-b2-u10-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Wohnraum",
+     "pron_bn": "ডের ভোনরাউম",
+     "bn": "বসবাসের জায়গা, আবাসন",
+     "en": "living space, housing",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "In vielen Städten fehlt bezahlbarer Wohnraum.",
+      "bn": "অনেক শহরে সাধ্যের মধ্যে আবাসনের অভাব।",
+      "en": "Many cities lack affordable housing."
+     }
+    },
+    {
+     "id": "de-b2-u10-v02",
+     "type": "word",
+     "pos": "adj",
+     "target": "bezahlbar",
+     "pron_bn": "বেৎসালবার",
+     "bn": "সাধ্যের মধ্যে, দামের দিক থেকে নাগালের মধ্যে",
+     "en": "affordable",
+     "example": {
+      "target": "Für Familien sind bezahlbare Wohnungen besonders wichtig.",
+      "bn": "পরিবারের জন্য সাধ্যের মধ্যে বাসা বিশেষভাবে জরুরি।",
+      "en": "Affordable flats are especially important for families."
+     }
+    },
+    {
+     "id": "de-b2-u10-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Wohnungsnot",
+     "pron_bn": "ডি ভোনুংসনোট",
+     "bn": "বাসার তীব্র অভাব",
+     "en": "housing shortage",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Wohnungsnot ist in großen Städten ein großes Problem.",
+      "bn": "বড় শহরে বাসার তীব্র অভাব একটা বড় সমস্যা।",
+      "en": "The housing shortage is a big problem in large cities."
+     }
+    },
+    {
+     "id": "de-b2-u10-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Wohnungsmarkt",
+     "pron_bn": "ডের ভোনুংসমার্কট",
+     "bn": "বাসা ভাড়া ও কেনাবেচার বাজার",
+     "en": "housing market",
+     "gender": "m",
+     "plural": "die Wohnungsmärkte",
+     "example": {
+      "target": "Auf dem Wohnungsmarkt in München sind die Preise sehr hoch.",
+      "bn": "মিউনিখের বাসার বাজারে দাম খুব বেশি।",
+      "en": "On the housing market in Munich prices are very high."
+     }
+    },
+    {
+     "id": "de-b2-u10-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Nachfrage",
+     "pron_bn": "ডি নাখফ্রাগে",
+     "bn": "চাহিদা",
+     "en": "demand",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Nachfrage nach kleinen Wohnungen ist sehr groß.",
+      "bn": "ছোট বাসার চাহিদা অনেক বেশি।",
+      "en": "The demand for small flats is very high."
+     }
+    },
+    {
+     "id": "de-b2-u10-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Stadtrand",
+     "pron_bn": "ডের শটাটরান্ট",
+     "bn": "শহরের প্রান্ত, শহরতলি",
+     "en": "outskirts",
+     "gender": "m",
+     "plural": "die Stadtränder",
+     "example": {
+      "target": "Am Stadtrand sind die Mieten günstiger als im Zentrum.",
+      "bn": "শহরের প্রান্তে ভাড়া কেন্দ্রের চেয়ে কম।",
+      "en": "On the outskirts rents are cheaper than in the centre."
+     }
+    },
+    {
+     "id": "de-b2-u10-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Viertel",
+     "pron_bn": "ডাস ফিয়ার্টেল",
+     "bn": "পাড়া, এলাকা",
+     "en": "district, neighbourhood",
+     "gender": "n",
+     "plural": "die Viertel",
+     "example": {
+      "target": "In unserem Viertel gibt es einen Markt, eine Schule und einen Park.",
+      "bn": "আমাদের পাড়ায় একটা বাজার, একটা স্কুল আর একটা পার্ক আছে।",
+      "en": "In our neighbourhood there is a market, a school and a park."
+     }
+    },
+    {
+     "id": "de-b2-u10-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Sanierung",
+     "pron_bn": "ডি জানীরুং",
+     "bn": "সংস্কার (পুরোনো ভবন মেরামত করে আধুনিক করা)",
+     "en": "refurbishment, renovation",
+     "gender": "f",
+     "plural": "die Sanierungen",
+     "example": {
+      "target": "Nach der Sanierung ist das alte Haus wieder schön.",
+      "bn": "সংস্কারের পরে পুরোনো বাড়িটা আবার সুন্দর হয়েছে।",
+      "en": "After the refurbishment the old house is beautiful again."
+     }
+    },
+    {
+     "id": "de-b2-u10-v09",
+     "type": "word",
+     "pos": "verb",
+     "target": "sanieren",
+     "pron_bn": "জানীরেন",
+     "bn": "সংস্কার করা",
+     "en": "to refurbish, to renovate",
+     "conj": {
+      "ich": "saniere",
+      "du": "sanierst",
+      "er": "saniert",
+      "wir": "sanieren",
+      "ihr": "saniert",
+      "sie_pl": "sanieren"
+     },
+     "forms": [
+      "saniert",
+      "sanierte"
+     ],
+     "example": {
+      "target": "Die Stadt saniert in diesem Jahr drei alte Schulen.",
+      "bn": "শহর এই বছর তিনটা পুরোনো স্কুল সংস্কার করছে।",
+      "en": "The city is refurbishing three old schools this year."
+     }
+    },
+    {
+     "id": "de-b2-u10-v10",
+     "type": "word",
+     "pos": "verb",
+     "target": "verdrängen",
+     "pron_bn": "ফেয়ারড্রেঙেন",
+     "bn": "হটিয়ে দেওয়া, সরে যেতে বাধ্য করা",
+     "en": "to push out, to displace",
+     "conj": {
+      "ich": "verdränge",
+      "du": "verdrängst",
+      "er": "verdrängt",
+      "wir": "verdrängen",
+      "ihr": "verdrängt",
+      "sie_pl": "verdrängen"
+     },
+     "forms": [
+      "verdrängt",
+      "verdrängte"
+     ],
+     "example": {
+      "target": "Die Mieten verdrängen viele alte Menschen aus dem Zentrum.",
+      "bn": "ভাড়ার চাপ অনেক বয়স্ক মানুষকে শহরের কেন্দ্র থেকে সরে যেতে বাধ্য করছে।",
+      "en": "Rents are pushing many old people out of the centre."
+     }
+    },
+    {
+     "id": "de-b2-u10-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Lebensqualität",
+     "pron_bn": "ডি লেবেন্সকভালিটেট",
+     "bn": "জীবনযাত্রার মান",
+     "en": "quality of life",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Parks und saubere Luft sind für die Lebensqualität sehr wichtig.",
+      "bn": "জীবনযাত্রার মানের জন্য পার্ক আর পরিষ্কার বাতাস খুব জরুরি।",
+      "en": "Parks and clean air are very important for the quality of life."
+     }
+    },
+    {
+     "id": "de-b2-u10-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "dicht besiedelt",
+     "pron_bn": "ডিশট বেজীডেল্ট",
+     "bn": "ঘনবসতিপূর্ণ",
+     "en": "densely populated",
+     "example": {
+      "target": "Dhaka ist eine sehr dicht besiedelte Stadt.",
+      "bn": "ঢাকা খুব ঘনবসতিপূর্ণ একটা শহর।",
+      "en": "Dhaka is a very densely populated city."
+     }
+    },
+    {
+     "id": "de-b2-u10-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Eigentumswohnung",
+     "pron_bn": "ডি আইগেনটুমসভোনুং",
+     "bn": "নিজের মালিকানার ফ্ল্যাট",
+     "en": "owner-occupied flat",
+     "gender": "f",
+     "plural": "die Eigentumswohnungen",
+     "example": {
+      "target": "Eine Eigentumswohnung ist für junge Leute oft zu teuer.",
+      "bn": "নিজের মালিকানার ফ্ল্যাট তরুণদের জন্য প্রায়ই খুব দামি।",
+      "en": "An owner-occupied flat is often too expensive for young people."
+     }
+    },
+    {
+     "id": "de-b2-u10-v14",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Leerstand",
+     "pron_bn": "ডের লেয়ারশটান্ট",
+     "bn": "খালি পড়ে থাকা বাড়ি বা দোকান",
+     "en": "empty buildings, vacancy",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "In vielen Dörfern gibt es viel Leerstand.",
+      "bn": "অনেক গ্রামে অনেক বাড়ি খালি পড়ে আছে।",
+      "en": "In many villages there are lots of empty buildings."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u10-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: যানবাহন আর যাতায়াত",
+    "en": "Words: transport and getting around"
+   },
+   "items": [
+    {
+     "id": "de-b2-u10-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Verkehrswende",
+     "pron_bn": "ডি ফেয়ারকেয়ার্সভেন্ডে",
+     "bn": "যাতায়াতে বড় পরিবর্তন (গাড়ি থেকে বাস, ট্রেন আর সাইকেলের দিকে)",
+     "en": "transport transition",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Für die Verkehrswende braucht man mehr Busse und Bahnen.",
+      "bn": "যাতায়াতে এই পরিবর্তনের জন্য আরও বাস আর ট্রেন দরকার।",
+      "en": "The transport transition needs more buses and trains."
+     }
+    },
+    {
+     "id": "de-b2-u10-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Nahverkehr",
+     "pron_bn": "ডের নাফেয়ারকেয়ার",
+     "bn": "স্থানীয় গণপরিবহন (বাস, ট্রাম, লোকাল ট্রেন)",
+     "en": "local public transport",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Der Nahverkehr in unserer Stadt ist pünktlich und sauber.",
+      "bn": "আমাদের শহরের স্থানীয় গণপরিবহন সময়মতো চলে আর পরিষ্কার।",
+      "en": "Local public transport in our city is punctual and clean."
+     }
+    },
+    {
+     "id": "de-b2-u10-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "ausbauen",
+     "pron_bn": "আউসবাউয়েন",
+     "bn": "সম্প্রসারণ করা, বাড়ানো",
+     "en": "to expand, to extend",
+     "conj": {
+      "ich": "baue aus",
+      "du": "baust aus",
+      "er": "baut aus",
+      "wir": "bauen aus",
+      "ihr": "baut aus",
+      "sie_pl": "bauen aus"
+     },
+     "forms": [
+      "ausgebaut"
+     ],
+     "example": {
+      "target": "Die Stadt baut die Radwege weiter aus.",
+      "bn": "শহর সাইকেলের রাস্তা আরও বাড়াচ্ছে।",
+      "en": "The city is expanding its cycle paths further."
+     }
+    },
+    {
+     "id": "de-b2-u10-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Radweg",
+     "pron_bn": "ডের রাটভেগ",
+     "bn": "সাইকেলের রাস্তা",
+     "en": "cycle path",
+     "gender": "m",
+     "plural": "die Radwege",
+     "example": {
+      "target": "Auf dem Radweg dürfen keine Autos parken.",
+      "bn": "সাইকেলের রাস্তায় কোনো গাড়ি পার্ক করা যাবে না।",
+      "en": "No cars may park on the cycle path."
+     }
+    },
+    {
+     "id": "de-b2-u10-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Lastenrad",
+     "pron_bn": "ডাস লাস্টেনরাট",
+     "bn": "মালবাহী সাইকেল",
+     "en": "cargo bike",
+     "gender": "n",
+     "plural": "die Lastenräder",
+     "example": {
+      "target": "Mit dem Lastenrad bringe ich die Kinder zur Schule.",
+      "bn": "মালবাহী সাইকেলে করে আমি বাচ্চাদের স্কুলে নিয়ে যাই।",
+      "en": "I take the children to school on the cargo bike."
+     }
+    },
+    {
+     "id": "de-b2-u10-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Pendler",
+     "pron_bn": "ডের পেন্ডলার",
+     "bn": "যিনি রোজ দূরের কর্মস্থলে যাওয়া-আসা করেন",
+     "en": "commuter",
+     "gender": "m",
+     "plural": "die Pendler",
+     "example": {
+      "target": "Jeden Morgen fahren viele Pendler mit dem Zug in die Stadt.",
+      "bn": "প্রতিদিন সকালে অনেক যাত্রী ট্রেনে করে শহরে কাজে যান।",
+      "en": "Every morning many commuters take the train into the city."
+     }
+    },
+    {
+     "id": "de-b2-u10-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "pendeln",
+     "pron_bn": "পেন্ডেলন",
+     "bn": "রোজ দূরের কর্মস্থলে যাওয়া-আসা করা",
+     "en": "to commute",
+     "conj": {
+      "ich": "pendle",
+      "du": "pendelst",
+      "er": "pendelt",
+      "wir": "pendeln",
+      "ihr": "pendelt",
+      "sie_pl": "pendeln"
+     },
+     "forms": [
+      "gependelt"
+     ],
+     "example": {
+      "target": "Ich pendle jeden Tag eine Stunde zur Arbeit.",
+      "bn": "আমি প্রতিদিন এক ঘণ্টা যাতায়াত করে কাজে যাই।",
+      "en": "I commute an hour to work every day."
+     }
+    },
+    {
+     "id": "de-b2-u10-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Anbindung",
+     "pron_bn": "ডি আনবিন্ডুং",
+     "bn": "যাতায়াতের সংযোগ",
+     "en": "transport link, connection",
+     "gender": "f",
+     "plural": "die Anbindungen",
+     "example": {
+      "target": "Das Dorf hat eine gute Anbindung an die Stadt.",
+      "bn": "গ্রামটার শহরের সাথে ভালো যোগাযোগ আছে।",
+      "en": "The village has a good link to the city."
+     }
+    },
+    {
+     "id": "de-b2-u10-n09",
+     "type": "word",
+     "pos": "adj",
+     "target": "autofrei",
+     "pron_bn": "আউটোফ্রাই",
+     "bn": "গাড়িমুক্ত",
+     "en": "car-free",
+     "example": {
+      "target": "Die Altstadt ist am Wochenende autofrei.",
+      "bn": "সপ্তাহান্তে পুরোনো শহর গাড়িমুক্ত থাকে।",
+      "en": "The old town is car-free at the weekend."
+     }
+    },
+    {
+     "id": "de-b2-u10-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Fußgängerzone",
+     "pron_bn": "ডি ফুসগেঙারৎসোনে",
+     "bn": "শুধু পথচারীদের এলাকা",
+     "en": "pedestrian zone",
+     "gender": "f",
+     "plural": "die Fußgängerzonen",
+     "example": {
+      "target": "In der Fußgängerzone gibt es viele Geschäfte und Restaurants.",
+      "bn": "পথচারীদের এলাকায় অনেক দোকান আর রেস্তোরাঁ আছে।",
+      "en": "There are many shops and restaurants in the pedestrian zone."
+     }
+    },
+    {
+     "id": "de-b2-u10-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Tempolimit",
+     "pron_bn": "ডাস টেম্পোলিমিট",
+     "bn": "গতিসীমা",
+     "en": "speed limit",
+     "gender": "n",
+     "plural": "die Tempolimits",
+     "example": {
+      "target": "In der Stadt gibt es meistens ein Tempolimit von 50.",
+      "bn": "শহরে সাধারণত গতিসীমা ৫০ (কিমি/ঘণ্টা)।",
+      "en": "In town there is usually a speed limit of 50."
+     }
+    },
+    {
+     "id": "de-b2-u10-n12",
+     "type": "word",
+     "pos": "verb",
+     "target": "verringern",
+     "pron_bn": "ফেয়াররিঙার্ন",
+     "bn": "কমানো",
+     "en": "to reduce",
+     "conj": {
+      "ich": "verringere",
+      "du": "verringerst",
+      "er": "verringert",
+      "wir": "verringern",
+      "ihr": "verringert",
+      "sie_pl": "verringern"
+     },
+     "forms": [
+      "verringert",
+      "verringerte"
+     ],
+     "example": {
+      "target": "Mehr Busse verringern den Verkehr im Zentrum.",
+      "bn": "বেশি বাস শহরের কেন্দ্রে যানজট কমায়।",
+      "en": "More buses reduce the traffic in the city centre."
+     }
+    },
+    {
+     "id": "de-b2-u10-n13",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Infrastruktur",
+     "pron_bn": "ডি ইনফ্রাশট্রুকটুর",
+     "bn": "অবকাঠামো (রাস্তা, রেল, বিদ্যুৎ, ইন্টারনেট)",
+     "en": "infrastructure",
+     "gender": "f",
+     "plural": "die Infrastrukturen",
+     "example": {
+      "target": "Die Infrastruktur auf dem Land muss besser werden.",
+      "bn": "গ্রামের অবকাঠামো আরও ভালো হতে হবে।",
+      "en": "The infrastructure in the countryside has to get better."
+     }
+    },
+    {
+     "id": "de-b2-u10-n14",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Umstieg",
+     "pron_bn": "ডের উমশটীগ",
+     "bn": "এক জিনিস ছেড়ে আরেকটায় যাওয়া, বদল",
+     "en": "switch, changeover",
+     "gender": "m",
+     "plural": "die Umstiege",
+     "example": {
+      "target": "Der Umstieg vom Auto auf das Fahrrad ist für viele schwer.",
+      "bn": "গাড়ি ছেড়ে সাইকেলে যাওয়া অনেকের জন্য কঠিন।",
+      "en": "Switching from the car to the bike is hard for many people."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u10-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: শহর আর গ্রাম",
+    "en": "Words: city and countryside"
+   },
+   "items": [
+    {
+     "id": "de-b2-u10-e01",
+     "type": "word",
+     "pos": "adj",
+     "target": "ländlich",
+     "pron_bn": "লেন্টলিশ",
+     "bn": "গ্রামীণ",
+     "en": "rural",
+     "example": {
+      "target": "Meine Eltern wohnen in einer ländlichen Gegend.",
+      "bn": "আমার মা-বাবা একটা গ্রামীণ এলাকায় থাকেন।",
+      "en": "My parents live in a rural area."
+     }
+    },
+    {
+     "id": "de-b2-u10-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Gegend",
+     "pron_bn": "ডি গেগেন্ট",
+     "bn": "এলাকা, অঞ্চল",
+     "en": "area, region",
+     "gender": "f",
+     "plural": "die Gegenden",
+     "example": {
+      "target": "In dieser Gegend gibt es kaum Arbeit.",
+      "bn": "এই এলাকায় কাজ প্রায় নেই।",
+      "en": "There is hardly any work in this area."
+     }
+    },
+    {
+     "id": "de-b2-u10-e03",
+     "type": "word",
+     "pos": "adj",
+     "target": "städtisch",
+     "pron_bn": "শটেটিশ",
+     "bn": "শহুরে; পৌরসভার",
+     "en": "urban; municipal |",
+     "example": {
+      "target": "Die städtischen Busse fahren auch in der Nacht.",
+      "bn": "পৌরসভার বাসগুলো রাতেও চলে।",
+      "en": "The municipal buses run at night too."
+     }
+    },
+    {
+     "id": "de-b2-u10-e04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Abwanderung",
+     "pron_bn": "ডি আপভান্ডেরুং",
+     "bn": "এলাকা ছেড়ে অন্যত্র চলে যাওয়া",
+     "en": "moving away, exodus",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Abwanderung junger Menschen ist ein Problem für viele Dörfer.",
+      "bn": "তরুণদের এলাকা ছেড়ে চলে যাওয়া অনেক গ্রামের জন্য একটা সমস্যা।",
+      "en": "Young people moving away is a problem for many villages."
+     }
+    },
+    {
+     "id": "de-b2-u10-e05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Versorgung",
+     "pron_bn": "ডি ফেয়ারজর্গুং",
+     "bn": "সরবরাহ, সেবার ব্যবস্থা (খাবার, চিকিৎসা ইত্যাদি)",
+     "en": "supply, provision",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Versorgung mit Ärzten ist auf dem Land oft schlecht.",
+      "bn": "গ্রামে ডাক্তারের ব্যবস্থা প্রায়ই খারাপ।",
+      "en": "The provision of doctors in the countryside is often poor."
+     }
+    },
+    {
+     "id": "de-b2-u10-e06",
+     "type": "word",
+     "pos": "adj",
+     "target": "überfüllt",
+     "pron_bn": "ঊবারফ্যুল্ট",
+     "bn": "উপচে পড়া ভিড়ে ভরা",
+     "en": "overcrowded",
+     "example": {
+      "target": "Morgens sind die Busse in Dhaka sehr überfüllt.",
+      "bn": "সকালে ঢাকার বাসগুলো ভিড়ে উপচে পড়ে।",
+      "en": "In the mornings the buses in Dhaka are very overcrowded."
+     }
+    },
+    {
+     "id": "de-b2-u10-e07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Grünfläche",
+     "pron_bn": "ডি গ্র্যুনফ্লেশে",
+     "bn": "সবুজ জায়গা (পার্ক, মাঠ)",
+     "en": "green space",
+     "gender": "f",
+     "plural": "die Grünflächen",
+     "example": {
+      "target": "Die Stadt plant mehr Grünflächen im Zentrum.",
+      "bn": "শহর কেন্দ্রে আরও সবুজ জায়গার পরিকল্পনা করছে।",
+      "en": "The city is planning more green spaces in the centre."
+     }
+    },
+    {
+     "id": "de-b2-u10-e08",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Umland",
+     "pron_bn": "ডাস উমলান্ট",
+     "bn": "শহরের আশপাশের এলাকা",
+     "en": "surrounding area",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Viele Familien ziehen ins Umland, weil die Mieten dort niedriger sind.",
+      "bn": "অনেক পরিবার শহরের আশপাশে চলে যায়, কারণ সেখানে ভাড়া কম।",
+      "en": "Many families move to the surrounding area because rents are lower there."
+     }
+    },
+    {
+     "id": "de-b2-u10-e09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Gemeinschaftsgarten",
+     "pron_bn": "ডের গেমাইনশাফটসগার্টেন",
+     "bn": "সবাই মিলে করা বাগান",
+     "en": "community garden",
+     "gender": "m",
+     "plural": "die Gemeinschaftsgärten",
+     "example": {
+      "target": "Im Gemeinschaftsgarten bauen Nachbarn zusammen Gemüse an.",
+      "bn": "সবার বাগানে প্রতিবেশীরা একসাথে সবজি চাষ করেন।",
+      "en": "In the community garden neighbours grow vegetables together."
+     }
+    },
+    {
+     "id": "de-b2-u10-e10",
+     "type": "word",
+     "pos": "adj",
+     "target": "lebenswert",
+     "pron_bn": "লেবেন্সভের্ট",
+     "bn": "বসবাসের উপযোগী, যেখানে থাকতে ভালো লাগে",
+     "en": "liveable",
+     "example": {
+      "target": "Eine lebenswerte Stadt braucht Parks und gute Busse.",
+      "bn": "বসবাসের উপযোগী শহরের জন্য পার্ক আর ভালো বাস দরকার।",
+      "en": "A liveable city needs parks and good buses."
+     }
+    },
+    {
+     "id": "de-b2-u10-e11",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Arbeitsweg",
+     "pron_bn": "ডের আর্বাইটসভেগ",
+     "bn": "কর্মস্থলে যাওয়ার পথ",
+     "en": "way to work, commute",
+     "gender": "m",
+     "plural": "die Arbeitswege",
+     "example": {
+      "target": "Mein Arbeitsweg dauert mit dem Zug nur zwanzig Minuten.",
+      "bn": "ট্রেনে আমার কাজে যেতে মাত্র বিশ মিনিট লাগে।",
+      "en": "My way to work takes only twenty minutes by train."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u10-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: শহর আর গ্রাম নিয়ে মত",
+    "en": "Phrases: opinions on city and country"
+   },
+   "items": [
+    {
+     "id": "de-b2-u10-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Dafür spricht, dass …",
+     "pron_bn": "ডাফ্যুর শপ্রিশট, ডাস …",
+     "bn": "এর পক্ষে যুক্তি হলো …",
+     "en": "One argument for it is that …",
+     "example": {
+      "target": "Autofreie Straßen? Dafür spricht, dass die Luft sauberer ist.",
+      "bn": "গাড়িমুক্ত রাস্তা? এর পক্ষে যুক্তি হলো, বাতাস বেশি পরিষ্কার।",
+      "en": "Car-free streets? One argument for it is that the air is cleaner."
+     }
+    },
+    {
+     "id": "de-b2-u10-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich könnte mir vorstellen, … zu …",
+     "pron_bn": "ইশ ক্যোন্টে মীর ফোরশটেলেন … ৎসু …",
+     "bn": "আমি … করার কথা ভাবতে পারি",
+     "en": "I could imagine …-ing",
+     "example": {
+      "target": "Ich könnte mir vorstellen, später auf dem Land zu wohnen.",
+      "bn": "পরে গ্রামে থাকার কথা আমি ভাবতে পারি।",
+      "en": "I could imagine living in the country later."
+     }
+    },
+    {
+     "id": "de-b2-u10-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Für mich kommt … nicht in Frage.",
+     "pron_bn": "ফ্যুর মিশ কম্ট … নিশট ইন ফ্রাগে",
+     "bn": "আমার জন্য … সম্ভব নয়",
+     "en": "For me … is not an option.",
+     "example": {
+      "target": "Ein Leben ohne Internet kommt für mich nicht in Frage.",
+      "bn": "ইন্টারনেট ছাড়া জীবন আমার জন্য সম্ভব নয়।",
+      "en": "For me a life without the internet is not an option."
+     }
+    },
+    {
+     "id": "de-b2-u10-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was mich am meisten stört, ist …",
+     "pron_bn": "ভাস মিশ আম মাইস্টেন শট্যোর্ট, ইস্ট …",
+     "bn": "আমাকে সবচেয়ে বেশি বিরক্ত করে …",
+     "en": "What bothers me most is …",
+     "example": {
+      "target": "Was mich am meisten stört, ist der Lärm in der Nacht.",
+      "bn": "আমাকে সবচেয়ে বেশি বিরক্ত করে রাতের কোলাহল।",
+      "en": "What bothers me most is the noise at night."
+     }
+    },
+    {
+     "id": "de-b2-u10-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "unter dem Strich",
+     "pron_bn": "উন্টার ডেম শট্রিশ",
+     "bn": "সব মিলিয়ে, শেষ হিসাবে",
+     "en": "all things considered",
+     "example": {
+      "target": "Unter dem Strich ist das Leben auf dem Land günstiger.",
+      "bn": "সব মিলিয়ে গ্রামের জীবনে খরচ কম।",
+      "en": "All things considered, life in the country is cheaper."
+     }
+    },
+    {
+     "id": "de-b2-u10-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin hin- und hergerissen.",
+     "pron_bn": "ইশ বিন হিন উন্ট হেয়ারগেরিসেন",
+     "bn": "আমি দোটানায় আছি।",
+     "en": "I'm torn.",
+     "example": {
+      "target": "Stadt oder Land? Ich bin hin- und hergerissen.",
+      "bn": "শহর না গ্রাম? আমি দোটানায় আছি।",
+      "en": "City or country? I'm torn."
+     }
+    },
+    {
+     "id": "de-b2-u10-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "auf Dauer",
+     "pron_bn": "আউফ ডাউয়ার",
+     "bn": "দীর্ঘমেয়াদে, লম্বা সময় ধরে",
+     "en": "in the long run",
+     "example": {
+      "target": "Auf Dauer ist mir die Stadt zu laut.",
+      "bn": "দীর্ঘমেয়াদে শহরটা আমার কাছে খুব বেশি কোলাহলপূর্ণ।",
+      "en": "In the long run the city is too loud for me."
+     }
+    },
+    {
+     "id": "de-b2-u10-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das hat zur Folge, dass …",
+     "pron_bn": "ডাস হাট ৎসুর ফোলগে, ডাস …",
+     "bn": "এর ফলে …",
+     "en": "As a result, …",
+     "example": {
+      "target": "Die Mieten steigen. Das hat zur Folge, dass viele Familien umziehen.",
+      "bn": "ভাড়া বাড়ছে। এর ফলে অনেক পরিবার বাসা বদলাচ্ছে।",
+      "en": "Rents are rising. As a result, many families are moving."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u10-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: শহরের সমস্যা আর সমাধান",
+    "en": "Sentences: city problems and solutions"
+   },
+   "items": [
+    {
+     "id": "de-b2-u10-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Mieten sind in den letzten Jahren stark gestiegen.",
+     "pron_bn": "ডী মীটেন জিন্ড ইন ডেন লেৎসটেন য়ারেন শটার্ক গেশটীগেন",
+     "bn": "গত কয়েক বছরে ভাড়া অনেক বেড়েছে।",
+     "en": "Rents have risen sharply in recent years.",
+     "example": {
+      "target": "Die Mieten sind in den letzten Jahren stark gestiegen, die Löhne aber kaum.",
+      "bn": "গত কয়েক বছরে ভাড়া অনেক বেড়েছে, কিন্তু বেতন প্রায় বাড়েনি।",
+      "en": "Rents have risen sharply in recent years, but wages hardly at all."
+     }
+    },
+    {
+     "id": "de-b2-u10-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wer in der Stadt wohnt, braucht nicht unbedingt ein Auto.",
+     "pron_bn": "ভের ইন ডের শটাট ভোন্ট, ব্রাউখট নিশট উনবেডিংট আইন আউটো",
+     "bn": "যে শহরে থাকে, তার গাড়ি থাকা জরুরি নয়।",
+     "en": "If you live in the city, you don't necessarily need a car.",
+     "example": {
+      "target": "Wer in der Stadt wohnt, braucht nicht unbedingt ein Auto, denn die Busse fahren oft.",
+      "bn": "যে শহরে থাকে, তার গাড়ি থাকা জরুরি নয়, কারণ বাস ঘন ঘন চলে।",
+      "en": "If you live in the city, you don't necessarily need a car, because the buses run often."
+     }
+    },
+    {
+     "id": "de-b2-u10-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Auf dem Land fährt der Bus oft nur zweimal am Tag.",
+     "pron_bn": "আউফ ডেম লান্ট ফেয়ার্ট ডের বুস অফট নুর ৎসভাইমাল আম টাগ",
+     "bn": "গ্রামে বাস প্রায়ই দিনে মাত্র দুবার চলে।",
+     "en": "In the country the bus often runs only twice a day.",
+     "example": {
+      "target": "Auf dem Land fährt der Bus oft nur zweimal am Tag, deshalb braucht man ein Auto.",
+      "bn": "গ্রামে বাস প্রায়ই দিনে মাত্র দুবার চলে, তাই গাড়ি লাগে।",
+      "en": "In the country the bus often runs only twice a day, so you need a car."
+     }
+    },
+    {
+     "id": "de-b2-u10-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Immer mehr Menschen ziehen vom Land in die Städte.",
+     "pron_bn": "ইমার মেয়ার মেনশেন ৎসীয়েন ফম লান্ট ইন ডী শটেটে",
+     "bn": "আরও বেশি মানুষ গ্রাম থেকে শহরে চলে যাচ্ছে।",
+     "en": "More and more people are moving from the country to the cities.",
+     "example": {
+      "target": "Immer mehr Menschen ziehen vom Land in die Städte, weil sie dort Arbeit finden.",
+      "bn": "আরও বেশি মানুষ গ্রাম থেকে শহরে চলে যাচ্ছে, কারণ সেখানে কাজ পাওয়া যায়।",
+      "en": "More and more people are moving from the country to the cities because they find work there."
+     }
+    },
+    {
+     "id": "de-b2-u10-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In Dhaka steht man oft stundenlang im Stau.",
+     "pron_bn": "ইন ঢাকা শটেয়েট মান অফট শটুন্ডেনলাং ইম শটাউ",
+     "bn": "ঢাকায় প্রায়ই ঘণ্টার পর ঘণ্টা যানজটে আটকে থাকতে হয়।",
+     "en": "In Dhaka you are often stuck in traffic jams for hours.",
+     "example": {
+      "target": "In Dhaka steht man oft stundenlang im Stau, auch am Wochenende.",
+      "bn": "ঢাকায় প্রায়ই সপ্তাহান্তেও ঘণ্টার পর ঘণ্টা যানজটে আটকে থাকতে হয়।",
+      "en": "In Dhaka you are often stuck in traffic for hours, even at the weekend."
+     }
+    },
+    {
+     "id": "de-b2-u10-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mit guten Bussen und Bahnen braucht man kein eigenes Auto.",
+     "pron_bn": "মিট গুটেন বুসেন উন্ট বানেন ব্রাউখট মান কাইন আইগেনেস আউটো",
+     "bn": "ভালো বাস আর ট্রেন থাকলে নিজের গাড়ির দরকার নেই।",
+     "en": "With good buses and trains you don't need your own car.",
+     "example": {
+      "target": "Mit guten Bussen und Bahnen braucht man in der Stadt kein eigenes Auto.",
+      "bn": "ভালো বাস আর ট্রেন থাকলে শহরে নিজের গাড়ির দরকার নেই।",
+      "en": "With good buses and trains you don't need your own car in the city."
+     }
+    },
+    {
+     "id": "de-b2-u10-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Stadt sollte mehr Geld in Radwege investieren.",
+     "pron_bn": "ডী শটাট জল্টে মেয়ার গেল্ট ইন রাটভেগে ইনভেস্টীরেন",
+     "bn": "শহরের উচিত সাইকেলের রাস্তায় আরও টাকা বিনিয়োগ করা।",
+     "en": "The city should invest more money in cycle paths.",
+     "example": {
+      "target": "Die Stadt sollte mehr Geld in Radwege und Busse investieren.",
+      "bn": "শহরের উচিত সাইকেলের রাস্তা আর বাসে আরও টাকা বিনিয়োগ করা।",
+      "en": "The city should invest more money in cycle paths and buses."
+     }
+    },
+    {
+     "id": "de-b2-u10-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Am Stadtrand wohnt man ruhiger, aber der Weg ist länger.",
+     "pron_bn": "আম শটাটরান্ট ভোন্ট মান রুইগার, আবার ডের ভেগ ইস্ট লেঙার",
+     "bn": "শহরের প্রান্তে থাকা বেশি শান্ত, কিন্তু পথ বেশি লম্বা।",
+     "en": "On the outskirts you live more quietly, but the journey is longer.",
+     "example": {
+      "target": "Am Stadtrand wohnt man ruhiger, aber der Weg zur Arbeit ist länger.",
+      "bn": "শহরের প্রান্তে থাকা বেশি শান্ত, কিন্তু কাজে যাওয়ার পথ বেশি লম্বা।",
+      "en": "On the outskirts you live more quietly, but the way to work is longer."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u10-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: Konjunktiv II অতীত আর als ob",
+    "en": "Grammar: Konjunktiv II past and als ob"
+   },
+   "explain": {
+    "bn": "১) Konjunktiv II অতীত = অতীতে যা ঘটেনি, তার কল্পনা বা আফসোস। গঠন: hätte / wäre + Partizip II, বাক্যের শেষে। Wenn ich früher gesucht hätte, hätte ich eine günstige Wohnung gefunden। (আগে খুঁজলে সস্তা বাসা পেতাম — কিন্তু আগে খুঁজিনি।)\n২) hätte না wäre? Perfekt-এর নিয়মই চলে: চলাচল বা অবস্থার পরিবর্তন হলে wäre (Ich wäre gekommen, Er wäre geblieben), বাকি সব ক্ষেত্রে hätte (Ich hätte gewartet)।\n৩) মোডাল ক্রিয়ার সাথে: hätte + মূল ক্রিয়া + মোডাল ক্রিয়া, দুটোই মূল রূপে, একদম শেষে: Wir hätten früher umziehen sollen। Du hättest mich anrufen müssen। এখানে কখনো wäre হয় না।\n৪) als ob + Konjunktiv II = যেন (আসলে তা নয়): Er tut so, als ob er die Stadt kennen würde। als ob-বাক্যে ক্রিয়া শেষে। শুধু als হলে ক্রিয়া সাথে সাথে আসে: Es sieht aus, als hätte es geregnet।\n৫) বাস্তবে কী হয়েছিল, সেটা প্রায়ই পরে বলা হয়: Ich wäre gern mitgekommen, aber ich musste arbeiten।",
+    "en": "1) The Konjunktiv II past = imagining or regretting something that did not happen in the past. Form: hätte / wäre + past participle at the end. Wenn ich früher gesucht hätte, hätte ich eine günstige Wohnung gefunden. (If I had searched earlier, I would have found a cheap flat — but I didn't.)\n2) hätte or wäre? The Perfekt rule applies: movement or change of state takes wäre (Ich wäre gekommen, Er wäre geblieben), everything else takes hätte (Ich hätte gewartet).\n3) With modal verbs: hätte + main verb + modal verb, both in the infinitive, right at the end: Wir hätten früher umziehen sollen. Du hättest mich anrufen müssen. Here it is never wäre.\n4) als ob + Konjunktiv II = as if (but it is not so): Er tut so, als ob er die Stadt kennen würde. In the als ob clause the verb goes to the end. With als alone the verb comes straight after it: Es sieht aus, als hätte es geregnet.\n5) What really happened often follows: Ich wäre gern mitgekommen, aber ich musste arbeiten."
+   },
+   "table": [
+    [
+     "; বর্তমান কল্পনা / unreal present",
+     "অতীত কল্পনা / unreal past"
+    ],
+    [
+     "haben",
+     "ich hätte Zeit",
+     "ich hätte Zeit gehabt"
+    ],
+    [
+     "sein",
+     "ich wäre da",
+     "ich wäre da gewesen"
+    ],
+    [
+     "চলাচল / movement",
+     "ich würde kommen",
+     "ich wäre gekommen"
+    ],
+    [
+     "মোডাল / modal",
+     "ich müsste gehen",
+     "ich hätte gehen müssen"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b2-u10-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "hätte + Partizip II",
+     "pron_bn": "হেটে + পার্টিৎসীপ ৎসভাই",
+     "bn": "অতীতে যা হয়নি: hätte আর শেষে Partizip",
+     "en": "unreal past: hätte and the participle at the end",
+     "example": {
+      "target": "Wenn ich früher gesucht hätte, hätte ich eine günstige Wohnung gefunden.",
+      "bn": "আগে খুঁজলে আমি একটা সস্তা বাসা পেতাম।",
+      "en": "If I had searched earlier, I would have found a cheap flat."
+     }
+    },
+    {
+     "id": "de-b2-u10-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wäre + Partizip II",
+     "pron_bn": "ভেরে + পার্টিৎসীপ ৎসভাই",
+     "bn": "চলাচল বা পরিবর্তনে: wäre আর শেষে Partizip",
+     "en": "movement or change: wäre and the participle at the end",
+     "example": {
+      "target": "Ohne den Stau wäre ich pünktlich gekommen.",
+      "bn": "যানজট না থাকলে আমি সময়মতো পৌঁছাতাম।",
+      "en": "Without the traffic jam I would have arrived on time."
+     }
+    },
+    {
+     "id": "de-b2-u10-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "hätte … müssen",
+     "pron_bn": "হেটে … ম্যুসেন",
+     "bn": "… করা উচিত ছিল / দরকার ছিল (করা হয়নি)",
+     "en": "had to … (unreal past)",
+     "example": {
+      "target": "Wir hätten die Wohnung früher kündigen müssen.",
+      "bn": "আমাদের আরও আগে বাসা ছাড়ার নোটিশ দেওয়া দরকার ছিল।",
+      "en": "We should have given notice on the flat earlier."
+     }
+    },
+    {
+     "id": "de-b2-u10-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "hätte … sollen",
+     "pron_bn": "হেটে … জলেন",
+     "bn": "… করা উচিত ছিল",
+     "en": "should have …",
+     "example": {
+      "target": "Die Stadt hätte die Radwege schon früher ausbauen sollen.",
+      "bn": "শহরের উচিত ছিল সাইকেলের রাস্তা আরও আগেই বাড়ানো।",
+      "en": "The city should have expanded the cycle paths earlier."
+     }
+    },
+    {
+     "id": "de-b2-u10-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "als ob + Konjunktiv II",
+     "pron_bn": "আলস অপ + কনইউংকটীফ ৎসভাই",
+     "bn": "যেন (আসলে নয়), ক্রিয়া শেষে",
+     "en": "as if (unreal), verb at the end",
+     "example": {
+      "target": "Er tut so, als ob er die ganze Stadt kennen würde.",
+      "bn": "সে এমন ভাব করে, যেন পুরো শহরটা চেনে।",
+      "en": "He acts as if he knew the whole city."
+     }
+    },
+    {
+     "id": "de-b2-u10-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "als hätte …",
+     "pron_bn": "আলস হেটে …",
+     "bn": "যেন … হয়েছে (als-এর পরেই ক্রিয়া)",
+     "en": "as if … had (verb right after als)",
+     "example": {
+      "target": "Er sieht aus, als hätte er die ganze Nacht gearbeitet.",
+      "bn": "তাকে দেখে মনে হচ্ছে, যেন সারা রাত কাজ করেছে।",
+      "en": "He looks as if he had worked all night."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u10-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক রূপ লিখুন (haben)।",
+      "en": "Write the correct form (haben)."
+     },
+     "explain": {
+      "bn": "wir → hätten।",
+      "en": "wir → hätten."
+     },
+     "target": "Wenn wir mehr Geld gehabt ___, hätten wir eine Wohnung gekauft.",
+     "answer": "hätten"
+    },
+    {
+     "id": "de-b2-u10-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "hätte না wäre? লিখুন।",
+      "en": "hätte or wäre? Write it."
+     },
+     "explain": {
+      "bn": "kommen চলাচল → wäre।",
+      "en": "kommen is movement → wäre."
+     },
+     "target": "Ohne den Unfall ___ ich pünktlich gekommen.",
+     "answer": "wäre"
+    },
+    {
+     "id": "de-b2-u10-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোন বাক্যটি ঠিক?",
+      "en": "Which sentence is correct?"
+     },
+     "explain": {
+      "bn": "মোডালসহ: hätte + মূল ক্রিয়া + মোডাল, শেষে।",
+      "en": "With a modal: hätte + main verb + modal at the end."
+     },
+     "options": [
+      "Ich hätte früher aufstehen müssen.",
+      "Ich hätte müssen früher aufstehen.",
+      "Ich wäre früher aufstehen müssen."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b2-u10-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "als-এর পরেই ক্রিয়া (hätte), Partizip শেষে।",
+      "en": "The verb (hätte) comes straight after als, the participle at the end."
+     },
+     "answer": [
+      "Er",
+      "sieht",
+      "aus,",
+      "als",
+      "hätte",
+      "er",
+      "nicht",
+      "geschlafen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u10-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: গাড়ি ছাড়া একটা পাড়া?",
+    "en": "Reading: a neighbourhood without cars?"
+   },
+   "text": {
+    "target": "Ein Jahr ohne Autos – Bilanz eines Experiments\nVor einem Jahr hat der Stadtrat einer mittelgroßen Stadt in Süddeutschland beschlossen, ein ganzes Viertel für zwölf Monate autofrei zu machen. Die Anwohner durften ihre Autos nur noch in einer Garage am Rand des Viertels parken. Auf den freien Flächen entstanden Bänke, Spielplätze und ein Gemeinschaftsgarten. Am Anfang war das Projekt sehr umstritten. Viele Geschäftsleute befürchteten, dass weniger Kunden kommen würden. Ein Bäcker sagt heute: „Wenn ich gewusst hätte, wie gut es läuft, hätte ich mich nicht so aufgeregt. Die Leute bleiben jetzt länger, als ob sie im Urlaub wären.“ Auch die Luft ist messbar besser geworden, und der Lärm hat deutlich abgenommen. Kritik gibt es trotzdem: Ältere Menschen und Handwerker finden die Wege zu weit. Eine Rentnerin meint: „Man hätte uns früher fragen sollen.“ Jetzt soll eine Umfrage entscheiden, ob das Viertel dauerhaft autofrei bleibt.",
+    "bn": "গাড়ি ছাড়া এক বছর – একটা পরীক্ষার হিসাব\nএক বছর আগে দক্ষিণ জার্মানির একটা মাঝারি শহরের নগর পরিষদ সিদ্ধান্ত নেয়, একটা পুরো পাড়াকে বারো মাসের জন্য গাড়িমুক্ত করা হবে। বাসিন্দারা তাঁদের গাড়ি শুধু পাড়ার প্রান্তের একটা গ্যারেজে রাখতে পারতেন। খালি জায়গায় তৈরি হলো বেঞ্চ, খেলার মাঠ আর সবার একটা বাগান। শুরুতে প্রকল্পটা নিয়ে অনেক বিতর্ক ছিল। অনেক ব্যবসায়ী ভয় পাচ্ছিলেন যে ক্রেতা কমে যাবে। একজন রুটির দোকানদার আজ বলেন: „আমি যদি জানতাম এটা এত ভালো চলবে, তাহলে এত উত্তেজিত হতাম না। মানুষ এখন বেশিক্ষণ থাকে, যেন ছুটিতে আছে।“ বাতাসও মেপে দেখা গেছে আগের চেয়ে ভালো, আর কোলাহল অনেক কমেছে। তবুও সমালোচনা আছে: বয়স্ক মানুষ আর মিস্ত্রিদের কাছে পথ খুব দূর মনে হয়। একজন অবসরপ্রাপ্ত নারী বলেন: „আমাদের আরও আগে জিজ্ঞেস করা উচিত ছিল।“ এখন একটা জরিপের মাধ্যমে ঠিক হবে পাড়াটা স্থায়ীভাবে গাড়িমুক্ত থাকবে কিনা।",
+    "en": "One year without cars – results of an experiment\nA year ago the town council of a medium-sized town in southern Germany decided to make an entire neighbourhood car-free for twelve months. Residents were only allowed to park their cars in a garage at the edge of the neighbourhood. On the free spaces, benches, playgrounds and a community garden appeared. At first the project was very controversial. Many shopkeepers feared that fewer customers would come. A baker says today: \"If I had known how well it would go, I wouldn't have got so worked up. People stay longer now, as if they were on holiday.\" The air has also become measurably better, and the noise has decreased considerably. There is still criticism, though: older people and tradespeople find the distances too far. A pensioner says: \"They should have asked us earlier.\" Now a survey is to decide whether the neighbourhood stays car-free permanently."
+   },
+   "items": [
+    {
+     "id": "de-b2-u10-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Anwohner",
+     "pron_bn": "ডের আনভোনার",
+     "bn": "(কোনো রাস্তা বা এলাকার) বাসিন্দা",
+     "en": "resident",
+     "gender": "m",
+     "plural": "die Anwohner",
+     "example": {
+      "target": "Die Anwohner haben sich über den Lärm beschwert.",
+      "bn": "বাসিন্দারা কোলাহল নিয়ে অভিযোগ করেছেন।",
+      "en": "The residents complained about the noise."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u10-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "প্রকল্পটা শুরু থেকেই সবাই সমর্থন করেছিলেন।",
+      "en": "Everyone supported the project from the start."
+     },
+     "explain": {
+      "bn": "Am Anfang war das Projekt sehr umstritten — শুরুতে বিতর্ক ছিল।",
+      "en": "At first it was very controversial."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-b2-u10-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "রুটির দোকানদার আজ প্রকল্পটা নিয়ে কী ভাবেন?",
+      "en": "What does the baker think about the project today?"
+     },
+     "explain": {
+      "bn": "„Wenn ich gewusst hätte, wie gut es läuft …“ — তিনি এখন সন্তুষ্ট।",
+      "en": "\"If I had known how well it would go …\" — he is satisfied now."
+     },
+     "options": [
+      "Er hat weniger Kunden und ist unzufrieden.",
+      "Er möchte seinen Laden schließen.",
+      "Er ist zufrieden, weil die Leute länger bleiben."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b2-u10-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "অবসরপ্রাপ্ত নারীর সমালোচনা কী?",
+      "en": "What is the pensioner's criticism?"
+     },
+     "explain": {
+      "bn": "„Man hätte uns früher fragen sollen.“ — আগে জিজ্ঞেস করা হয়নি।",
+      "en": "\"They should have asked us earlier.\" — they were not asked beforehand."
+     },
+     "options": [
+      "Die Luft ist schlechter geworden.",
+      "Die Anwohner wurden nicht früh genug gefragt.",
+      "Es gibt zu viele Spielplätze."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u10-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: শহর ছেড়ে ছোট শহরে?",
+    "en": "Listening: leaving the city for a small town?"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Tarek, stimmt es, dass ihr aus Frankfurt weggezogen seid?",
+     "bn": "তারেক, এটা কি সত্যি যে তোমরা ফ্রাঙ্কফুর্ট ছেড়ে চলে গেছ?",
+     "en": "Tarek, is it true that you've moved away from Frankfurt?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, seit März wohnen wir in einer Kleinstadt im Umland. Für unsere alte Wohnung hätten wir fast tausend Euro mehr zahlen müssen.",
+     "bn": "হ্যাঁ, মার্চ থেকে আমরা আশপাশের একটা ছোট শহরে থাকি। পুরোনো বাসার জন্য আমাদের প্রায় এক হাজার ইউরো বেশি দিতে হতো।",
+     "en": "Yes, since March we've been living in a small town in the surrounding area. For our old flat we would have had to pay almost a thousand euros more."
+    },
+    {
+     "spk": "A",
+     "text": "Und wie kommst du jetzt zur Arbeit? Pendelst du jeden Tag?",
+     "bn": "আর এখন কাজে যাও কীভাবে? প্রতিদিন যাতায়াত করো?",
+     "en": "And how do you get to work now? Do you commute every day?"
+    },
+    {
+     "spk": "B",
+     "text": "Nur dreimal pro Woche, an den anderen Tagen arbeite ich im Homeoffice. Die Fahrzeit mit dem Zug ist ungefähr vierzig Minuten.",
+     "bn": "সপ্তাহে মাত্র তিনবার, বাকি দিন বাসা থেকে কাজ করি। ট্রেনে যেতে প্রায় চল্লিশ মিনিট লাগে।",
+     "en": "Only three times a week; on the other days I work from home. The journey by train takes about forty minutes."
+    },
+    {
+     "spk": "A",
+     "text": "Vermisst du die Stadt nicht? Du hast doch immer gesagt, auf dem Land wäre es dir zu langweilig.",
+     "bn": "শহরের কথা মনে পড়ে না? তুমি তো সবসময় বলতে, গ্রামে তোমার খুব একঘেয়ে লাগবে।",
+     "en": "Don't you miss the city? You always said the country would be too boring for you."
+    },
+    {
+     "spk": "B",
+     "text": "Ehrlich gesagt, nein. Die Kinder haben einen Garten, und alles ist mit dem Fahrrad erreichbar. Ich hätte nie gedacht, dass ich mich so schnell eingewöhne.",
+     "bn": "সত্যি বলতে, না। বাচ্চারা একটা বাগান পেয়েছে, আর সবকিছু সাইকেলেই যাওয়া যায়। এত তাড়াতাড়ি মানিয়ে নেব, কখনো ভাবিনি।",
+     "en": "Honestly, no. The children have a garden, and everything can be reached by bike. I would never have thought I'd settle in so quickly."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b2-u10-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kleinstadt",
+     "pron_bn": "ডি ক্লাইনশটাট",
+     "bn": "ছোট শহর, মফস্বল শহর",
+     "en": "small town",
+     "gender": "f",
+     "plural": "die Kleinstädte",
+     "example": {
+      "target": "Meine Tante wohnt in einer Kleinstadt in der Nähe von Sylhet.",
+      "bn": "আমার খালা সিলেটের কাছে একটা ছোট শহরে থাকেন।",
+      "en": "My aunt lives in a small town near Sylhet."
+     }
+    },
+    {
+     "id": "de-b2-u10-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Fahrzeit",
+     "pron_bn": "ডি ফারৎসাইট",
+     "bn": "যাত্রার সময়",
+     "en": "travel time, journey time",
+     "gender": "f",
+     "plural": "die Fahrzeiten",
+     "example": {
+      "target": "Die Fahrzeit nach Hamburg beträgt zwei Stunden.",
+      "bn": "হামবুর্গ যেতে প্রায় দুই ঘণ্টা লাগে।",
+      "en": "The journey time to Hamburg is about two hours."
+     }
+    },
+    {
+     "id": "de-b2-u10-h03",
+     "type": "word",
+     "pos": "adj",
+     "target": "erreichbar",
+     "pron_bn": "এয়াররাইশবার",
+     "bn": "যাওয়া যায় এমন, পৌঁছানো যায় এমন",
+     "en": "reachable, accessible",
+     "example": {
+      "target": "Der Bahnhof ist zu Fuß in fünf Minuten erreichbar.",
+      "bn": "স্টেশনে হেঁটে পাঁচ মিনিটে পৌঁছানো যায়।",
+      "en": "The station can be reached on foot in five minutes."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u10-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তারেক কেন বাসা বদলেছেন?",
+      "en": "Listen: why did Tarek move?"
+     },
+     "explain": {
+      "bn": "Für unsere alte Wohnung hätten wir fast tausend Euro mehr zahlen müssen — খরচের কারণে।",
+      "en": "They would have had to pay much more for the old flat — because of the cost."
+     },
+     "tts": "Für unsere alte Wohnung hätten wir fast tausend Euro mehr zahlen müssen.",
+     "options": [
+      "wegen einer neuen Arbeit",
+      "wegen der Schule",
+      "wegen der hohen Miete"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b2-u10-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তারেক সপ্তাহে কতবার কাজে যাতায়াত করেন?",
+      "en": "Listen: how many times a week does Tarek commute?"
+     },
+     "explain": {
+      "bn": "Nur dreimal pro Woche।",
+      "en": "Only three times a week."
+     },
+     "tts": "Nur dreimal pro Woche, an den anderen Tagen arbeite ich im Homeoffice.",
+     "options": [
+      "jeden Tag",
+      "dreimal pro Woche",
+      "einmal pro Woche"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b2-u10-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ছোট শহর নিয়ে তারেক কী ভাবেন?",
+      "en": "Listen: what does Tarek think about the small town?"
+     },
+     "explain": {
+      "bn": "Ich hätte nie gedacht, dass ich mich so schnell eingewöhne — তিনি খুশি।",
+      "en": "He never thought he would settle in so quickly — he is happy."
+     },
+     "tts": "Ehrlich gesagt, nein. Die Kinder haben einen Garten, und alles ist mit dem Fahrrad erreichbar.",
+     "options": [
+      "Er möchte zurück nach Frankfurt.",
+      "Er fühlt sich dort sehr wohl.",
+      "Es ist ihm zu langweilig."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u10-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: অনলাইন ফোরামে মত — শহরের কেন্দ্র কি গাড়িমুক্ত হওয়া উচিত?",
+    "en": "Writing: a forum post — should the city centre be car-free?"
+   },
+   "task": {
+    "bn": "একটা শহরের অনলাইন ফোরামে প্রশ্ন: „শহরের কেন্দ্র কি গাড়িমুক্ত করা উচিত?“ আপনার মত লিখুন (১২০–১৫০ শব্দ): (১) নিজের মত স্পষ্ট বলুন, (২) পক্ষে অন্তত দুটো আর বিপক্ষে একটা যুক্তি দিন, (৩) ঢাকা বা নিজের শহরের একটা অভিজ্ঞতার সাথে তুলনা করুন, (৪) একটা প্রস্তাব দিয়ে শেষ করুন।",
+    "en": "A city's online forum asks: \"Should the city centre be made car-free?\" Write your opinion (120–150 words): (1) state your opinion clearly, (2) give at least two arguments for and one against, (3) compare with an experience from Dhaka or your own city, (4) end with a suggestion."
+   },
+   "min_words": 120,
+   "checks": [
+    {
+     "any": [
+      "meiner meinung nach",
+      "ich finde",
+      "ich bin der meinung",
+      "meines erachtens"
+     ],
+     "bn": "নিজের মত বলেছেন",
+     "en": "You stated your opinion"
+    },
+    {
+     "any": [
+      "einerseits",
+      "andererseits",
+      "zwar",
+      "dagegen",
+      "jedoch"
+     ],
+     "bn": "পক্ষে-বিপক্ষে যুক্তি দিয়েছেন",
+     "en": "You gave arguments for and against"
+    },
+    {
+     "any": [
+      "im vergleich zu",
+      "dhaka",
+      "in meiner stadt",
+      "bei uns"
+     ],
+     "bn": "তুলনা করেছেন",
+     "en": "You made a comparison"
+    },
+    {
+     "any": [
+      "sollte",
+      "schlage vor",
+      "vorschlag",
+      "wäre es gut"
+     ],
+     "bn": "প্রস্তাব দিয়েছেন",
+     "en": "You made a suggestion"
+    }
+   ],
+   "model": {
+    "target": "Meiner Meinung nach sollte die Innenstadt autofrei werden. Einerseits wäre die Luft viel sauberer, und der Lärm würde deutlich abnehmen. Andererseits hätten Geschäfte und Familien mehr Platz, denn auf den Parkplätzen könnte man Bänke und Grünflächen bauen. Zwar haben ältere Menschen und Handwerker dann längere Wege, aber man könnte für sie Ausnahmen machen. Im Vergleich zu Dhaka sind die Straßen hier zwar ruhig, doch auch hier steht man morgens im Stau. Als ich in Dhaka gewohnt habe, hätte ich mir oft eine Fußgängerzone gewünscht, in der man in Ruhe spazieren kann. Ich schlage deshalb vor, dass die Stadt das Projekt zuerst ein Jahr lang testet und den Nahverkehr gleichzeitig ausbaut.",
+    "bn": "আমার মতে শহরের কেন্দ্র গাড়িমুক্ত হওয়া উচিত। একদিকে বাতাস অনেক পরিষ্কার হবে, আর কোলাহল অনেক কমবে। অন্যদিকে দোকান আর পরিবারগুলো বেশি জায়গা পাবে, কারণ পার্কিংয়ের জায়গায় বেঞ্চ আর সবুজ জায়গা বানানো যাবে। অবশ্য বয়স্ক মানুষ আর মিস্ত্রিদের পথ লম্বা হবে, কিন্তু তাঁদের জন্য ব্যতিক্রম রাখা যায়। ঢাকার তুলনায় এখানকার রাস্তা অবশ্য শান্ত, তবু এখানেও সকালে যানজটে আটকে থাকতে হয়। আমি যখন ঢাকায় থাকতাম, প্রায়ই মনে হতো একটা পথচারী এলাকা থাকলে ভালো হতো, যেখানে শান্তিতে হাঁটা যায়। তাই আমার প্রস্তাব, শহর প্রথমে এক বছর প্রকল্পটা পরীক্ষা করুক আর একই সাথে গণপরিবহন বাড়াক।",
+    "en": "In my opinion the city centre should become car-free. On the one hand the air would be much cleaner and the noise would decrease considerably. On the other hand shops and families would have more space, because benches and green spaces could be built on the car parks. Older people and tradespeople would admittedly have longer journeys, but exceptions could be made for them. Compared with Dhaka the streets here are quiet, but here too you get stuck in traffic in the mornings. When I lived in Dhaka, I often wished there was a pedestrian zone where you could walk in peace. So I suggest that the city first tests the project for a year and expands local public transport at the same time."
+   },
+   "items": [
+    {
+     "id": "de-b2-u10-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Im Vergleich zu Dhaka sind die Straßen hier ruhig.",
+     "pron_bn": "ইম ফেয়ারগ্লাইশ ৎসু ঢাকা জিন্ড ডী শট্রাসেন হীর রুইশ",
+     "bn": "ঢাকার তুলনায় এখানকার রাস্তা শান্ত।",
+     "en": "Compared with Dhaka the streets here are quiet.",
+     "example": {
+      "target": "Im Vergleich zu Dhaka sind die Straßen hier ruhig, doch auch hier gibt es morgens Stau.",
+      "bn": "ঢাকার তুলনায় এখানকার রাস্তা শান্ত, তবু এখানেও সকালে যানজট হয়।",
+      "en": "Compared with Dhaka the streets here are quiet, but there are traffic jams here in the mornings too."
+     }
+    },
+    {
+     "id": "de-b2-u10-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich schlage vor, dass die Stadt das Projekt zuerst testet.",
+     "pron_bn": "ইশ শ্লাগে ফোর, ডাস ডী শটাট ডাস প্রোয়েক্ট ৎসুয়েরস্ট টেস্টেট",
+     "bn": "আমার প্রস্তাব, শহর প্রথমে প্রকল্পটা পরীক্ষা করুক।",
+     "en": "I suggest that the city tests the project first.",
+     "example": {
+      "target": "Ich schlage vor, dass die Stadt das Projekt zuerst ein Jahr lang testet.",
+      "bn": "আমার প্রস্তাব, শহর প্রথমে এক বছর প্রকল্পটা পরীক্ষা করুক।",
+      "en": "I suggest that the city tests the project for a year first."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u10-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: শহর না গ্রাম — একটা ছোট উপস্থাপনা",
+    "en": "Speaking: city or country — a short presentation"
+   },
+   "task": {
+    "bn": "মাইক চেপে ২–৩ মিনিট বলুন: (১) বিষয়টা পরিচয় করিয়ে দিন (শহর না গ্রাম?), (২) দুই জায়গার দুটো করে সুবিধা-অসুবিধা বলুন, (৩) নিজের জীবন থেকে একটা উদাহরণ দিন — অতীতে অন্যভাবে করলে কী হতো (hätte/wäre …), (৪) উপসংহার আর আপনার সুপারিশ।",
+    "en": "Hold the mic and speak for 2–3 minutes: (1) introduce the topic (city or country?), (2) name two pros and cons of each, (3) give an example from your own life — what would have happened if you had done it differently (hätte/wäre …), (4) conclusion and your recommendation."
+   },
+   "checks": [
+    {
+     "any": [
+      "thema",
+      "heute spreche ich",
+      "ich möchte über"
+     ],
+     "bn": "বিষয় পরিচয় করিয়েছেন",
+     "en": "You introduced the topic"
+    },
+    {
+     "any": [
+      "vorteil",
+      "nachteil",
+      "einerseits",
+      "andererseits"
+     ],
+     "bn": "সুবিধা-অসুবিধা বলেছেন",
+     "en": "You named pros and cons"
+    },
+    {
+     "any": [
+      "hätte",
+      "wäre"
+     ],
+     "bn": "Konjunktiv II অতীত ব্যবহার করেছেন",
+     "en": "You used the Konjunktiv II past"
+    },
+    {
+     "any": [
+      "unter dem strich",
+      "zum schluss",
+      "deshalb empfehle",
+      "ich empfehle"
+     ],
+     "bn": "উপসংহার টেনেছেন",
+     "en": "You gave a conclusion"
+    }
+   ],
+   "model": {
+    "target": "Heute spreche ich über die Frage, ob man besser in der Stadt oder auf dem Land wohnt. In der Stadt hat man kurze Wege und viele Angebote, aber die Mieten sind hoch und es ist oft laut. Auf dem Land ist das Leben ruhiger und günstiger, andererseits fährt der Bus selten, und die Versorgung mit Ärzten ist schlechter. Ich selbst bin vor zwei Jahren an den Stadtrand gezogen. Wenn ich im Zentrum geblieben wäre, hätte ich fast doppelt so viel Miete bezahlt. Unter dem Strich empfehle ich jungen Leuten ohne Kinder die Stadt und Familien eher eine Kleinstadt mit guter Anbindung.",
+    "bn": "আজ আমি এই প্রশ্ন নিয়ে বলব, শহরে থাকা ভালো না গ্রামে। শহরে পথ ছোট আর সুযোগ অনেক, কিন্তু ভাড়া বেশি আর প্রায়ই কোলাহল থাকে। গ্রামে জীবন শান্ত আর খরচ কম, অন্যদিকে বাস কম চলে, আর ডাক্তারের ব্যবস্থাও খারাপ। আমি নিজে দুই বছর আগে শহরের প্রান্তে চলে এসেছি। কেন্দ্রে থেকে গেলে প্রায় দ্বিগুণ ভাড়া দিতাম। সব মিলিয়ে, সন্তান নেই এমন তরুণদের আমি শহরে আর পরিবারগুলোকে বরং ভালো যোগাযোগসহ একটা ছোট শহরে থাকার পরামর্শ দিই।",
+    "en": "Today I'm talking about whether it is better to live in the city or in the country. In the city you have short distances and lots on offer, but rents are high and it is often noisy. In the country life is quieter and cheaper; on the other hand the bus runs rarely and the provision of doctors is worse. I myself moved to the outskirts two years ago. If I had stayed in the centre, I would have paid almost twice as much rent. All things considered, I recommend the city to young people without children and rather a small town with good transport links to families."
+   },
+   "items": [
+    {
+     "id": "de-b2-u10-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wenn ich im Zentrum geblieben wäre, hätte ich mehr Miete bezahlt.",
+     "pron_bn": "ভেন ইশ ইম ৎসেন্ট্রুম গেব্লীবেন ভেরে, হেটে ইশ মেয়ার মীটে বেৎসালট",
+     "bn": "কেন্দ্রে থেকে গেলে আমি বেশি ভাড়া দিতাম।",
+     "en": "If I had stayed in the centre, I would have paid more rent.",
+     "example": {
+      "target": "Wenn ich im Zentrum geblieben wäre, hätte ich viel mehr Miete bezahlt.",
+      "bn": "কেন্দ্রে থেকে গেলে আমি অনেক বেশি ভাড়া দিতাম।",
+      "en": "If I had stayed in the centre, I would have paid much more rent."
+     }
+    },
+    {
+     "id": "de-b2-u10-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Unter dem Strich empfehle ich Familien eine Kleinstadt.",
+     "pron_bn": "উন্টার ডেম শট্রিশ এম্পফেলে ইশ ফামিলিয়েন আইনে ক্লাইনশটাট",
+     "bn": "সব মিলিয়ে আমি পরিবারগুলোকে ছোট শহরের পরামর্শ দিই।",
+     "en": "All things considered, I recommend a small town to families.",
+     "example": {
+      "target": "Unter dem Strich empfehle ich Familien eine Kleinstadt mit einer guten Anbindung.",
+      "bn": "সব মিলিয়ে আমি পরিবারগুলোকে ভালো যোগাযোগসহ একটা ছোট শহরের পরামর্শ দিই।",
+      "en": "All things considered, I recommend a small town with good transport links to families."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b2-u10-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Wohnungsnot' মানে কী?",
+     "en": "What does 'die Wohnungsnot' mean?"
+    },
+    "explain": {
+     "bn": "Wohnungsnot = বাসার তীব্র অভাব।",
+     "en": "Wohnungsnot = housing shortage."
+    },
+    "options": [
+     "বাসার তীব্র অভাব / housing shortage",
+     "বাসা বদল / moving house",
+     "বাসার মেরামত / house repair"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u10-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'pendeln' মানে কী?",
+     "en": "What does 'pendeln' mean?"
+    },
+    "explain": {
+     "bn": "pendeln = রোজ দূরের কর্মস্থলে যাওয়া-আসা করা।",
+     "en": "pendeln = to commute."
+    },
+    "options": [
+     "বাসা বদলানো / to move house",
+     "রোজ দূরে কাজে যাওয়া-আসা করা / to commute",
+     "সাইকেল চালানো / to cycle"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u10-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'umstritten' মানে কী?",
+     "en": "What does 'umstritten' mean?"
+    },
+    "explain": {
+     "bn": "umstritten = বিতর্কিত।",
+     "en": "umstritten = controversial."
+    },
+    "options": [
+     "বিতর্কিত / controversial",
+     "জনপ্রিয় / popular",
+     "নিষিদ্ধ / forbidden"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u10-q04",
+    "type": "gap",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "সঠিক শব্দটি লিখুন।",
+     "en": "Write the correct word."
+    },
+    "explain": {
+     "bn": "Pendler = যিনি রোজ দূরে কাজে যাতায়াত করেন।",
+     "en": "Pendler = commuter."
+    },
+    "target": "Jeden Morgen fahren viele ___ mit dem Zug in die Stadt.",
+    "answer": "Pendler"
+   },
+   {
+    "id": "de-b2-u10-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "hätte না wäre? লিখুন।",
+     "en": "hätte or wäre? Write it."
+    },
+    "explain": {
+     "bn": "bleiben (অবস্থা) → wäre।",
+     "en": "bleiben takes sein → wäre."
+    },
+    "target": "Wenn ich im Zentrum geblieben ___, hätte ich mehr bezahlt.",
+    "answer": "wäre"
+   },
+   {
+    "id": "de-b2-u10-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক রূপ লিখুন।",
+     "en": "Write the correct form."
+    },
+    "explain": {
+     "bn": "du → hättest।",
+     "en": "du → hättest."
+    },
+    "target": "Du ___ mich früher anrufen sollen.",
+    "answer": "hättest"
+   },
+   {
+    "id": "de-b2-u10-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'সে এমন ভাব করে যেন সব জানে' — কোনটা?",
+     "en": "'He acts as if he knew everything' — which one?"
+    },
+    "explain": {
+     "bn": "als ob-এ ক্রিয়া শেষে।",
+     "en": "In an als ob clause the verb goes to the end."
+    },
+    "options": [
+     "Er tut so, als ob wüsste er alles.",
+     "Er tut so, ob er alles wüsste.",
+     "Er tut so, als ob er alles wüsste."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u10-q08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটি ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "মোডালের সাথে সবসময় hätte, শেষে দুটো মূল রূপ।",
+     "en": "With modals always hätte, two infinitives at the end."
+    },
+    "options": [
+     "Wir hätten früher umgezogen sollen.",
+     "Wir wären früher umziehen sollen.",
+     "Wir hätten früher umziehen sollen."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u10-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মহিলাটি কীভাবে কাজে যান?",
+     "en": "Listen: how does the woman get to work?"
+    },
+    "explain": {
+     "bn": "mit dem Lastenrad।",
+     "en": "by cargo bike."
+    },
+    "tts": "Seit wir das Lastenrad haben, fahre ich jeden Tag damit zur Arbeit und bringe vorher die Kinder in die Kita.",
+    "options": [
+     "mit dem Lastenrad",
+     "mit dem Auto",
+     "mit dem Bus"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u10-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: গ্রাম থেকে স্টেশনে যেতে কত সময় লাগে?",
+     "en": "Listen: how long does it take from the village to the station?"
+    },
+    "explain": {
+     "bn": "zwanzig Minuten mit dem Bus।",
+     "en": "twenty minutes by bus."
+    },
+    "tts": "Von unserem Dorf braucht man mit dem Bus zwanzig Minuten bis zum Bahnhof, aber der Bus fährt nur jede Stunde.",
+    "options": [
+     "eine Stunde",
+     "zehn Minuten",
+     "zwanzig Minuten"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u10-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Wegen der hohen Mieten ziehen immer mehr Familien ins Umland.' — বেশি ভাড়ার কারণে পরিবারগুলো আশপাশের এলাকায় চলে যাচ্ছে।",
+     "en": "Read: 'Wegen der hohen Mieten ziehen immer mehr Familien ins Umland.' — Because of high rents families are moving to the surrounding area."
+    },
+    "explain": {
+     "bn": "wegen der hohen Mieten = বেশি ভাড়ার কারণে।",
+     "en": "wegen der hohen Mieten = because of the high rents."
+    },
+    "answer": true
+   },
+   {
+    "id": "de-b2-u10-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Hätte die Stadt früher in Busse investiert, gäbe es heute weniger Stau.' — বাস্তবে কী হয়েছে?",
+     "en": "Read: 'Hätte die Stadt früher in Busse investiert, gäbe es heute weniger Stau.' — What actually happened?"
+    },
+    "explain": {
+     "bn": "Konjunktiv II অতীত = বাস্তবে বিনিয়োগ হয়নি।",
+     "en": "Konjunktiv II past = in reality it did not invest."
+    },
+    "options": [
+     "Die Stadt hat nicht früh genug in Busse investiert.",
+     "Die Stadt hat viel in Busse investiert.",
+     "Es gibt heute keinen Stau."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u10-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'এটা নির্ভর করে সন্তান আছে কিনা তার ওপর।'",
+     "en": "Write in German: 'That depends on whether you have children.'"
+    },
+    "explain": {
+     "bn": "Das hängt davon ab, ob … — ক্রিয়া (hat) শেষে।",
+     "en": "Das hängt davon ab, ob … — verb (hat) at the end."
+    },
+    "answer": [
+     "Das hängt davon ab, ob man Kinder hat.",
+     "Das hängt davon ab, ob man Kinder hat",
+     "Es hängt davon ab, ob man Kinder hat."
+    ]
+   },
+   {
+    "id": "de-b2-u10-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "Wenn-বাক্যে ক্রিয়া শেষে (wäre), তারপর মূলবাক্য hätte দিয়ে শুরু।",
+     "en": "Verb at the end of the wenn clause (wäre), then the main clause starts with hätte."
+    },
+    "answer": [
+     "Wenn",
+     "ich",
+     "geblieben",
+     "wäre,",
+     "hätte",
+     "ich",
+     "mehr",
+     "bezahlt."
+    ]
+   }
+  ]
+ }
+}

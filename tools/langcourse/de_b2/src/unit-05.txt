@@ -1,0 +1,247 @@
+#U 5
+T পরিবেশ আর জলবায়ু: সমস্যা আর সমাধান | Environment and climate: problems and solutions
+C জলবায়ু পরিবর্তন, জ্বালানি, বন্যা আর টেকসই ভোগ নিয়ে খবর, প্রতিবেদন আর আলোচনা বুঝতে পারবেন; কারণ, ফলাফল আর সমাধান নিয়ে যুক্তি দিয়ে কথা বলতে ও লিখতে পারবেন; বাড়ানো Partizipialattribut (die schnell steigenden Preise, das von uns gekaufte Auto) পড়ে বুঝতে আর নিজে লিখতে পারবেন। | Understand news, reports and discussions about climate change, energy, floods and sustainable consumption; speak and write about causes, consequences and solutions with arguments; read and write extended participle attributes (die schnell steigenden Preise, das von uns gekaufte Auto).
+
+#L vocab
+T শব্দ: জলবায়ু আর জ্বালানি | Words: climate and energy
+I B1-এ আপনি পরিবেশের মৌলিক শব্দ শিখেছেন (Müll, Energie, Klimawandel)। B2-তে আপনি পত্রিকার মতো ভাষায় কারণ আর ফলাফল বুঝবেন — আর বাংলাদেশের মতো দেশের জন্য বিষয়টা কেন এত জরুরি, তা জার্মানে বোঝাতে পারবেন। | At B1 you learned the basic environment words (Müll, Energie, Klimawandel). At B2 you understand causes and consequences in newspaper language — and you can explain in German why the topic is so urgent for a country like Bangladesh.
+n die Erderwärmung | ডি এয়ার্ডভের্মুং | পৃথিবীর উষ্ণতা বৃদ্ধি | global warming | f | -
+= Die Erderwärmung ist eine große Gefahr für unsere Zukunft. | পৃথিবীর উষ্ণতা বৃদ্ধি আমাদের ভবিষ্যতের জন্য বড় বিপদ। | Global warming is a great danger for our future.
+n das Treibhausgas | ডাস ট্রাইবহাউসগাস | গ্রিনহাউস গ্যাস | greenhouse gas | n | die Treibhausgase
+= Durch Autos entstehen viele Treibhausgase. | গাড়ি থেকে অনেক গ্রিনহাউস গ্যাস তৈরি হয়। | Cars produce a lot of greenhouse gases.
+n der Ausstoß | ডের আউসশটোস | নির্গমন, বের হওয়া (গ্যাস ইত্যাদি) | emissions, output | m | -
+= Der Ausstoß von Treibhausgasen muss schnell sinken. | গ্রিনহাউস গ্যাসের নির্গমন দ্রুত কমাতে হবে। | Greenhouse gas emissions must fall quickly.
+n die Solarenergie | ডি জোলারএনের্গী | সৌরশক্তি | solar energy | f | -
+= Viele Familien in Bangladesch haben Strom aus Solarenergie. | বাংলাদেশে অনেক পরিবার সৌরশক্তি থেকে বিদ্যুৎ পায়। | Many families in Bangladesh have electricity from solar energy.
+n die Windkraft | ডি ভিন্টক্রাফট | বায়ুশক্তি | wind power | f | -
+= An der Küste gibt es in Deutschland viel Windkraft. | জার্মানির উপকূলে অনেক বায়ুশক্তি ব্যবহার হয়। | On the coast in Germany there is a lot of wind power.
+n der Verbrauch | ডের ফেয়ারব্রাউখ | খরচ, ব্যবহার (বিদ্যুৎ, পানি ইত্যাদি) | consumption | m | -
+= Im Winter ist unser Verbrauch an Strom sehr hoch. | শীতে আমাদের বিদ্যুতের খরচ খুব বেশি। | In winter our electricity consumption is very high.
+v verbrauchen | ফেয়ারব্রাউখেন | খরচ করা, ব্যবহার করে শেষ করা | to consume, to use up | verbrauche, verbrauchst, verbraucht, verbrauchen, verbraucht, verbrauchen | verbraucht verbrauchte
+= Ein alter Fernseher verbraucht sehr viel Strom. | একটা পুরোনো টিভি অনেক বিদ্যুৎ খরচ করে। | An old TV uses a lot of electricity.
+a erneuerbar | এয়ারনয়ারবার | নবায়নযোগ্য | renewable
+= Wind und Sonne sind erneuerbare Energien. | বাতাস আর সূর্য নবায়নযোগ্য শক্তি। | Wind and sun are renewable energies.
+n die Dürre | ডি ড্যুরে | খরা | drought | f | die Dürren
+= Nach der langen Dürre gab es kaum Wasser für die Felder. | লম্বা খরার পরে খেতের জন্য প্রায় পানি ছিল না। | After the long drought there was hardly any water for the fields.
+v schmelzen | শমেল্ৎসেন | গলে যাওয়া | to melt | schmelze, schmilzt, schmilzt, schmelzen, schmelzt, schmelzen | geschmolzen schmolz
+= Wegen der Erderwärmung schmilzt das Eis in den Bergen. | উষ্ণতা বৃদ্ধির কারণে পাহাড়ের বরফ গলে যাচ্ছে। | Because of global warming the ice in the mountains is melting.
+v verursachen | ফেয়ারউরজাখেন | ঘটানো, কারণ হওয়া | to cause | verursache, verursachst, verursacht, verursachen, verursacht, verursachen | verursacht verursachte
+= Der starke Regen hat große Schäden verursacht. | প্রবল বৃষ্টিতে অনেক ক্ষতি হয়েছে। | The heavy rain caused great damage.
+n die Folge | ডি ফোলগে | ফল, পরিণাম | consequence | f | die Folgen
+= Die Folgen des Klimawandels sieht man schon heute. | জলবায়ু পরিবর্তনের পরিণাম আজই দেখা যায়। | You can already see the consequences of climate change today.
+v sinken | জিঙ্কেন | কমে যাওয়া, নেমে যাওয়া | to fall, to sink | sinke, sinkst, sinkt, sinken, sinkt, sinken | gesunken sank
+= Im Sommer sinkt das Wasser im Fluss stark. | গ্রীষ্মে নদীর পানি অনেক নেমে যায়। | In summer the water in the river falls a lot.
+n die Hitzewelle | ডি হিৎসেভেলে | দাবদাহ, তাপপ্রবাহ | heatwave | f | die Hitzewellen
+= Während der Hitzewelle blieben viele Menschen zu Hause. | দাবদাহের সময় অনেক মানুষ বাসায় ছিলেন। | During the heatwave many people stayed at home.
+
+#L vocab
+T শব্দ: বন্যা, ঘূর্ণিঝড় আর উপকূল | Words: floods, cyclones and the coast
+n das Hochwasser | ডাস হোখভাসার | বন্যা, পানি বেড়ে যাওয়া | flood, high water | n | -
+= Nach dem Hochwasser mussten viele Familien ihr Haus verlassen. | বন্যার পরে অনেক পরিবারকে বাড়ি ছাড়তে হয়েছিল। | After the flood many families had to leave their homes.
+n der Zyklon | ডের ৎসিক্লোন | ঘূর্ণিঝড় | cyclone | m | die Zyklone
+= Der Zyklon kam in der Nacht an die Küste. | ঘূর্ণিঝড়টা রাতে উপকূলে এলো। | The cyclone came to the coast at night.
+n die Küste | ডি ক্যুস্টে | উপকূল | coast | f | die Küsten
+= An der Küste leben viele Familien vom Fisch. | উপকূলে অনেক পরিবার মাছ ধরে জীবন চালায়। | On the coast many families live from fish.
+n der Meeresspiegel | ডের মেয়ারেসশপীগেল | সমুদ্রপৃষ্ঠের উচ্চতা | sea level | m | -
+= Wenn der Meeresspiegel steigt, kommt mehr Salzwasser auf die Felder. | সমুদ্রপৃষ্ঠ উঁচু হলে খেতে বেশি লোনা পানি ঢোকে। | When the sea level rises, more salt water gets onto the fields.
+n das Feld | ডাস ফেল্ট | খেত, মাঠ | field | n | die Felder
+= Nach dem Hochwasser war viel Wasser auf den Feldern. | বন্যার পরে খেতে অনেক পানি ছিল। | After the flood there was a lot of water on the fields.
+v zerstören | ৎসেয়ারশট্যোরেন | ধ্বংস করা, নষ্ট করা | to destroy | zerstöre, zerstörst, zerstört, zerstören, zerstört, zerstören | zerstört zerstörte
+= Der Zyklon hat viele Häuser zerstört. | ঘূর্ণিঝড় অনেক ঘরবাড়ি ধ্বংস করেছে। | The cyclone destroyed many houses.
+n das Salzwasser | ডাস জাল্ৎসভাসার | লোনা পানি | salt water | n | -
+= Reis wächst schlecht, wenn Salzwasser auf die Felder kommt. | খেতে লোনা পানি ঢুকলে ধান ভালো জন্মায় না। | Rice grows badly when salt water gets onto the fields.
+n der Deich | ডের ডাইশ | বাঁধ | dyke, embankment | m | die Deiche
+= Der neue Deich schützt das Dorf vor dem Wasser. | নতুন বাঁধটা গ্রামকে পানি থেকে রক্ষা করে। | The new embankment protects the village from the water.
+n die Katastrophe | ডি কাটাস্ট্রোফে | দুর্যোগ, বিপর্যয় | disaster | f | die Katastrophen
+= Nach der Katastrophe kam Hilfe aus dem ganzen Land. | দুর্যোগের পরে সারা দেশ থেকে সাহায্য এলো। | After the disaster help came from the whole country.
+n die Warnung | ডি ভার্নুং | সতর্কবার্তা | warning | f | die Warnungen
+= Dank der frühen Warnung waren die Menschen in Sicherheit. | আগেভাগে সতর্কবার্তার কারণে মানুষ নিরাপদে ছিলেন। | Thanks to the early warning people were safe.
+n der Schutzraum | ডের শুৎসরাউম | আশ্রয়কেন্দ্র | shelter | m | die Schutzräume
+= Bei einem Zyklon gehen die Familien in den Schutzraum. | ঘূর্ণিঝড় হলে পরিবারগুলো আশ্রয়কেন্দ্রে যায়। | During a cyclone the families go to the shelter.
+n die Ernte | ডি এয়ার্নটে | ফসল, ফসল তোলা | harvest | f | die Ernten
+= Das Hochwasser hat die ganze Ernte zerstört. | বন্যা পুরো ফসল নষ্ট করে দিয়েছে। | The flood destroyed the whole harvest.
+v evakuieren | এভাকুঈরেন | নিরাপদ জায়গায় সরিয়ে নেওয়া | to evacuate | evakuiere, evakuierst, evakuiert, evakuieren, evakuiert, evakuieren | evakuiert evakuierte
+= Vor dem Zyklon wurden über 100 000 Menschen evakuiert. | ঘূর্ণিঝড়ের আগে ১০০ ০০০-এর বেশি মানুষকে সরিয়ে নেওয়া হয়েছিল। | Before the cyclone over 100 000 people were evacuated.
+v retten | রেটেন | উদ্ধার করা, বাঁচানো | to rescue, to save | rette, rettest, rettet, retten, rettet, retten | gerettet rettete
+= Die Feuerwehr hat die Familie aus dem Wasser gerettet. | দমকল বাহিনী পরিবারটাকে পানি থেকে উদ্ধার করেছে। | The fire brigade rescued the family from the water.
+a betroffen | বেট্রফেন | ক্ষতিগ্রস্ত, আক্রান্ত | affected
+= Die betroffenen Familien brauchen Wasser und Essen. | ক্ষতিগ্রস্ত পরিবারগুলোর পানি আর খাবার দরকার। | The affected families need water and food.
+
+#L vocab
+T শব্দ: টেকসই ভোগ | Words: sustainable consumption
+n der Konsum | ডের কনজুম | ভোগ, কেনাকাটা ও ব্যবহার | consumption (of goods) | m | -
+= Unser Konsum ist ein großes Problem für die Umwelt. | আমাদের ভোগ পরিবেশের জন্য বড় সমস্যা। | Our consumption is a big problem for the environment.
+n die Ressource | ডি রেসুর্সে | সম্পদ (প্রাকৃতিক) | resource | f | die Ressourcen
+= Wasser ist eine wichtige Ressource. | পানি একটা গুরুত্বপূর্ণ সম্পদ। | Water is an important resource.
+n die Verschwendung | ডি ফেয়ারশভেন্ডুং | অপচয় | waste (wasting) | f | -
+= Essen wegzuwerfen ist eine große Verschwendung. | খাবার ফেলে দেওয়া বড় অপচয়। | Throwing food away is a big waste.
+n der Abfall | ডের আপফাল | বর্জ্য, আবর্জনা | waste, rubbish | m | die Abfälle
+= In der Kantine entsteht jeden Tag viel Abfall. | ক্যান্টিনে প্রতিদিন অনেক বর্জ্য তৈরি হয়। | A lot of waste is produced in the canteen every day.
+v entstehen | এন্টশটেয়েন | তৈরি হওয়া, সৃষ্টি হওয়া | to arise, to be produced | entstehe, entstehst, entsteht, entstehen, entsteht, entstehen | entstanden entstand
+= Beim Kochen entsteht viel Abfall. | রান্নার সময় অনেক বর্জ্য তৈরি হয়। | A lot of waste is produced when cooking.
+n die Mehrwegflasche | ডি মেয়ারভেগফ্লাশে | বারবার ব্যবহারযোগ্য বোতল | returnable bottle | f | die Mehrwegflaschen
+= Mehrwegflaschen bringt man zurück in den Supermarkt. | বারবার ব্যবহারযোগ্য বোতল সুপারমার্কেটে ফেরত দেওয়া হয়। | Returnable bottles are taken back to the supermarket.
+n der Fußabdruck | ডের ফুসআপড্রুক | পায়ের ছাপ; (পরিবেশের ওপর) প্রভাবের মাপ | footprint | m | die Fußabdrücke
+= Wer weniger fliegt, macht seinen Fußabdruck kleiner. | যে কম বিমানে চড়ে, সে নিজের পরিবেশগত ছাপ ছোট করে। | Whoever flies less makes their footprint smaller.
+v wegwerfen | ভেগভের্ফেন | ফেলে দেওয়া | to throw away | werfe weg, wirfst weg, wirft weg, werfen weg, werft weg, werfen weg | weggeworfen warf wegzuwerfen
+= Alte Kleidung sollte man nicht wegwerfen, sondern Freunden geben. | পুরোনো কাপড় ফেলে না দিয়ে বন্ধুদের দিয়ে দেওয়া উচিত। | You shouldn't throw old clothes away but give them to friends.
+v wiederverwenden | ভীডারফেয়ারভেন্ডেন | আবার ব্যবহার করা | to reuse | verwende wieder, verwendest wieder, verwendet wieder, verwenden wieder, verwendet wieder, verwenden wieder | wiederverwendet
+= Flaschen kann man gut wiederverwenden. | বোতল ভালোভাবে আবার ব্যবহার করা যায়। | Bottles can easily be reused.
+a umweltschädlich | উমভেল্টশেডলিশ | পরিবেশের জন্য ক্ষতিকর | harmful to the environment
+= Plastik ist sehr umweltschädlich. | প্লাস্টিক পরিবেশের জন্য খুব ক্ষতিকর। | Plastic is very harmful to the environment.
+a klimafreundlich | ক্লীমাফ্রয়ন্টলিশ | জলবায়ুর জন্য ভালো | climate-friendly
+= Mit dem Fahrrad zur Arbeit zu fahren ist klimafreundlich. | সাইকেলে কাজে যাওয়া জলবায়ুর জন্য ভালো। | Cycling to work is climate-friendly.
+a regional | রেগিওনাল | স্থানীয়, আঞ্চলিক | regional, local
+= Ich kaufe Obst und Gemüse lieber regional. | আমি ফল আর সবজি বরং স্থানীয়ভাবে কিনি। | I prefer to buy fruit and vegetables locally.
+a saisonal | জেজোনাল | মৌসুমি | seasonal
+= Saisonales Gemüse ist oft billiger und frischer. | মৌসুমি সবজি প্রায়ই সস্তা আর বেশি টাটকা। | Seasonal vegetables are often cheaper and fresher.
+
+#L phrases
+T বাক্যাংশ: কারণ, ফল আর সমাধান নিয়ে কথা | Phrases: talking about causes, consequences and solutions
+p Es ist höchste Zeit, dass … | এস ইস্ট হ্যোশস্টে ৎসাইট, ডাস … | এখনই সময় যে … (আর দেরি নয়) | It is high time that …
+= Es ist höchste Zeit, dass wir weniger Energie verbrauchen. | এখনই সময় আমাদের কম জ্বালানি খরচ করার। | It is high time that we used less energy.
+p Wir dürfen keine Zeit verlieren. | ভীর ড্যুর্ফেন কাইনে ৎসাইট ফেয়ারলীরেন | আমাদের আর সময় নষ্ট করা চলবে না। | We must not lose any time.
+= Der Meeresspiegel steigt jedes Jahr, wir dürfen keine Zeit verlieren. | সমুদ্রপৃষ্ঠ প্রতি বছর বাড়ছে, আমাদের আর সময় নষ্ট করা চলবে না। | The sea level rises every year; we must not lose any time.
+p Jeder Einzelne kann etwas tun. | ইয়েডার আইনৎসেলনে কান এটভাস টুন | প্রত্যেকে কিছু না কিছু করতে পারে। | Every single person can do something.
+= Auch wenn die Politik viel tun muss, jeder Einzelne kann etwas tun. | রাজনীতির অনেক কিছু করার থাকলেও প্রত্যেকে কিছু না কিছু করতে পারে। | Even if politics must do a lot, every single person can do something.
+p Das ist nur ein Tropfen auf den heißen Stein. | ডাস ইস্ট নুর আইন ট্রপফেন আউফ ডেন হাইসেন শটাইন | এটা সমুদ্রে এক ফোঁটা পানি মাত্র (প্রয়োজনের তুলনায় খুব কম)। | That is only a drop in the ocean.
+= Ein Tag ohne Auto ist gut, aber das ist nur ein Tropfen auf den heißen Stein. | গাড়ি ছাড়া একটা দিন ভালো, কিন্তু এটা সমুদ্রে এক ফোঁটা পানি মাত্র। | A day without a car is good, but that is only a drop in the ocean.
+p Das führt dazu, dass … | ডাস ফ্যুর্ট ডাৎসু, ডাস … | এর ফলে … | This leads to …
+= Die Hitze führt dazu, dass die Ernte kleiner wird. | গরমের ফলে ফসল কম হয়। | The heat leads to the harvest getting smaller.
+p Eine mögliche Lösung wäre … | আইনে ম্যোগলিশে ল্যোজুং ভেরে … | একটা সম্ভাব্য সমাধান হতে পারে … | One possible solution would be …
+= Eine mögliche Lösung wäre ein billiges Ticket für Busse und Züge. | একটা সম্ভাব্য সমাধান হতে পারে বাস আর ট্রেনের জন্য একটা সস্তা টিকিট। | One possible solution would be a cheap ticket for buses and trains.
+p Man sollte bedenken, dass … | মান জল্টে বেডেঙ্কেন, ডাস … | মনে রাখা উচিত যে … | One should bear in mind that …
+= Man sollte bedenken, dass arme Länder am stärksten betroffen sind. | মনে রাখা উচিত যে গরিব দেশগুলোই সবচেয়ে বেশি ক্ষতিগ্রস্ত। | One should bear in mind that poor countries are the most affected.
+p auf lange Sicht | আউফ লাঙে জিশট | দীর্ঘমেয়াদে | in the long run
+= Solarenergie ist teuer, aber auf lange Sicht spart man Geld. | সৌরশক্তি দামি, কিন্তু দীর্ঘমেয়াদে টাকা বাঁচে। | Solar energy is expensive, but in the long run you save money.
+
+#L sentences
+T বাক্য: পরিবেশ বাঁচানোর কথা | Sentences: talking about protecting the environment
+s Bangladesch gehört zu den Ländern, die am stärksten vom Klimawandel betroffen sind. | বাংলাডেশ গেহ্যোর্ট ৎসু ডেন লেন্ডার্ন, ডী আম শটের্কস্টেন ফম ক্লীমাভান্ডেল বেট্রফেন জিন্ড | বাংলাদেশ জলবায়ু পরিবর্তনে সবচেয়ে ক্ষতিগ্রস্ত দেশগুলোর একটা। | Bangladesh is one of the countries most affected by climate change.
+= Bangladesch gehört zu den Ländern, die am stärksten vom Klimawandel betroffen sind, obwohl es wenig Treibhausgase verursacht. | বাংলাদেশ কম গ্রিনহাউস গ্যাস তৈরি করলেও জলবায়ু পরিবর্তনে সবচেয়ে ক্ষতিগ্রস্ত দেশগুলোর একটা। | Bangladesh is one of the countries most affected by climate change, although it causes few greenhouse gases.
+s Ich schalte das Licht aus, wenn ich den Raum verlasse. | ইশ শাল্টে ডাস লিশট আউস, ভেন ইশ ডেন রাউম ফেয়ারলাসে | ঘর থেকে বের হলে আমি বাতি নিভিয়ে দিই। | I switch off the light when I leave the room.
+= Um Strom zu sparen, schalte ich das Licht aus, wenn ich den Raum verlasse. | বিদ্যুৎ বাঁচাতে ঘর থেকে বের হলে আমি বাতি নিভিয়ে দিই। | To save electricity, I switch off the light when I leave the room.
+s Wir nehmen zum Einkaufen immer eine eigene Tasche mit. | ভীর নেমেন ৎসুম আইনকাউফেন ইমার আইনে আইগেনে টাশে মিট | কেনাকাটায় আমরা সবসময় নিজের ব্যাগ নিয়ে যাই। | We always take our own bag when we go shopping.
+= Seit einem Jahr nehmen wir zum Einkaufen immer eine eigene Tasche mit. | এক বছর ধরে কেনাকাটায় আমরা সবসময় নিজের ব্যাগ নিয়ে যাই। | For a year we have always taken our own bag when we go shopping.
+s Die Regierung muss mehr in erneuerbare Energien investieren. | ডী রেগীরুং মুস মেয়ার ইন এয়ারনয়ারবারে এনের্গীয়েন ইনভেস্টীরেন | সরকারকে নবায়নযোগ্য শক্তিতে আরও বিনিয়োগ করতে হবে। | The government must invest more in renewable energies.
+= Meiner Ansicht nach muss die Regierung mehr in erneuerbare Energien investieren. | আমার মতে সরকারকে নবায়নযোগ্য শক্তিতে আরও বিনিয়োগ করতে হবে। | In my view the government must invest more in renewable energies.
+s Viele Bauern an der Küste können keinen Reis mehr anbauen. | ফীলে বাউয়ার্ন আন ডের ক্যুস্টে ক্যোনেন কাইনেন রাইস মেয়ার আনবাউয়েন | উপকূলের অনেক কৃষক আর ধান চাষ করতে পারেন না। | Many farmers on the coast can no longer grow rice.
+= Wegen des Salzwassers können viele Bauern an der Küste keinen Reis mehr anbauen. | লোনা পানির কারণে উপকূলের অনেক কৃষক আর ধান চাষ করতে পারেন না। | Because of the salt water many farmers on the coast can no longer grow rice.
+s Reparieren ist besser als wegwerfen. | রেপারীরেন ইস্ট বেসার আলস ভেগভের্ফেন | ফেলে দেওয়ার চেয়ে মেরামত করা ভালো। | Repairing is better than throwing away.
+= Mein Vater sagt immer: Reparieren ist besser als wegwerfen. | বাবা সবসময় বলেন: ফেলে দেওয়ার চেয়ে মেরামত করা ভালো। | My father always says: repairing is better than throwing away.
+s Die Hitzewellen werden immer häufiger. | ডী হিৎসেভেলেন ভের্ডেন ইমার হয়ফিগার | দাবদাহ দিন দিন বেশি হচ্ছে। | Heatwaves are becoming more and more frequent.
+= Auch in Deutschland werden die Hitzewellen immer häufiger. | জার্মানিতেও দাবদাহ দিন দিন বেশি হচ্ছে। | In Germany too heatwaves are becoming more and more frequent.
+
+#L grammar
+T ব্যাকরণ: বাড়ানো Partizipialattribut | Grammar: Extended participle attributes (Partizipialattribute)
+EB ১) পত্রিকা আর প্রতিবেদনে বিশেষ্যের আগে প্রায়ই একটা লম্বা বিশেষণ-অংশ থাকে, যার শেষে একটা Partizip: die schnell steigenden Preise (যে দাম দ্রুত বাড়ছে)। এটা আসলে একটা ছোট করা Relativsatz।
+EB ২) Partizip I = ইনফিনিটিভ + d (steigen → steigend): কাজটা এখন চলছে, সক্রিয় অর্থে। die steigenden Preise = die Preise, die steigen।
+EB ৩) Partizip II (gekauft, zerstört, betroffen): কাজটা হয়ে গেছে বা কর্মবাচ্য (Passiv) অর্থে। das gekaufte Auto = das Auto, das gekauft wurde।
+EB ৪) Partizip-এর আগে আরও তথ্য বসতে পারে: das von uns gekaufte Auto (যে গাড়িটা আমরা কিনেছি), die vom Hochwasser betroffenen Familien (বন্যায় ক্ষতিগ্রস্ত পরিবারগুলো)। পড়ার নিয়ম: আর্টিকেল দেখুন → সোজা বিশেষ্যে চলে যান → তারপর মাঝের অংশ পড়ুন।
+EB ৫) Partizip সাধারণ বিশেষণের মতোই শেষাংশ নেয় (-e, -en, -er, -es): ein steigender Meeresspiegel, mit den gesammelten Spenden।
+EE 1) In newspapers and reports a long adjective group often stands before the noun, ending in a participle: die schnell steigenden Preise (the prices that are rising quickly). It is really a shortened relative clause.
+EE 2) Partizip I = infinitive + d (steigen → steigend): the action is happening now, active meaning. die steigenden Preise = die Preise, die steigen.
+EE 3) Partizip II (gekauft, zerstört, betroffen): the action is finished, or passive meaning. das gekaufte Auto = das Auto, das gekauft wurde.
+EE 4) More information can stand before the participle: das von uns gekaufte Auto (the car we bought), die vom Hochwasser betroffenen Familien (the families affected by the flood). How to read it: see the article → jump to the noun → then read the middle part.
+EE 5) The participle takes the normal adjective endings (-e, -en, -er, -es): ein steigender Meeresspiegel, mit den gesammelten Spenden.
+TB Relativsatz / relative clause ; Partizipialattribut / participle attribute
+TB die Preise, die schnell steigen ; die schnell steigenden Preise
+TB das Auto, das von uns gekauft wurde ; das von uns gekaufte Auto
+TB die Familien, die vom Hochwasser betroffen sind ; die vom Hochwasser betroffenen Familien
+p die schnell steigenden Preise | ডী শনেল শটাইগেন্ডেন প্রাইজে | যে দাম দ্রুত বাড়ছে (Partizip I = চলমান) | the quickly rising prices (Partizip I = ongoing)
+= Die schnell steigenden Preise für Strom machen vielen Familien Sorgen. | বিদ্যুতের দ্রুত বাড়তে থাকা দাম অনেক পরিবারকে চিন্তায় ফেলছে। | The quickly rising electricity prices worry many families.
+p das von uns gekaufte Auto | ডাস ফন উন্স গেকাউফটে আউটো | যে গাড়িটা আমরা কিনেছি (Partizip II = হয়ে গেছে) | the car bought by us (Partizip II = finished)
+= Das von uns gekaufte Auto verbraucht nur wenig Strom. | আমাদের কেনা গাড়িটা খুব কম বিদ্যুৎ খরচ করে। | The car we bought uses only a little electricity.
+p die vom Hochwasser betroffenen Familien | ডী ফম হোখভাসার বেট্রফেনেন ফামীলিয়েন | বন্যায় ক্ষতিগ্রস্ত পরিবারগুলো | the families affected by the flood
+= Die vom Hochwasser betroffenen Familien bekommen Hilfe von der Gemeinde. | বন্যায় ক্ষতিগ্রস্ত পরিবারগুলো স্থানীয় প্রশাসনের সাহায্য পায়। | The families affected by the flood get help from the municipality.
+p der seit Jahren steigende Meeresspiegel | ডের জাইট ইয়ারেন শটাইগেন্ডে মেয়ারেসশপীগেল | বহু বছর ধরে বাড়তে থাকা সমুদ্রপৃষ্ঠ | the sea level that has been rising for years
+= Der seit Jahren steigende Meeresspiegel ist eine Gefahr für die Küste. | বহু বছর ধরে বাড়তে থাকা সমুদ্রপৃষ্ঠ উপকূলের জন্য বিপদ। | The sea level that has been rising for years is a danger for the coast.
+p die im Supermarkt gekauften Lebensmittel | ডী ইম জুপারমার্কট গেকাউফটেন লেবেন্সমিটেল | সুপারমার্কেট থেকে কেনা খাবার | the food bought in the supermarket
+= Viele der im Supermarkt gekauften Lebensmittel landen im Müll. | সুপারমার্কেট থেকে কেনা অনেক খাবার শেষে ময়লায় যায়। | A lot of the food bought in the supermarket ends up in the rubbish.
+p ein gut funktionierendes System | আইন গুট ফুঙ্কৎসিওনীরেন্ডেস সিস্টেম | ভালোভাবে চলা একটা ব্যবস্থা | a well-functioning system
+= Deutschland hat ein gut funktionierendes System für Mehrwegflaschen. | জার্মানিতে বারবার ব্যবহারযোগ্য বোতলের একটা ভালোভাবে চলা ব্যবস্থা আছে। | Germany has a well-functioning system for returnable bottles.
+X gap grammar | Partizip I লিখুন: steigen → die ___ Preise | Write Partizip I: steigen → die ___ Preise | ইনফিনিটিভ + d + বিশেষণের শেষাংশ -en। | Infinitive + d + adjective ending -en. | Die ___ Preise machen vielen Menschen Sorgen. | steigenden
+X mcq grammar | 'das Haus, das vom Zyklon zerstört wurde' — Partizipialattribut কোনটা? | 'das Haus, das vom Zyklon zerstört wurde' — which is the participle attribute? | Passiv/হয়ে গেছে → Partizip II: das vom Zyklon zerstörte Haus। | Passive/finished → Partizip II: das vom Zyklon zerstörte Haus. |  | das vom Zyklon zerstörte Haus ;; das vom Zyklon zerstörende Haus ;; das zerstört vom Zyklon Haus | 0
+X mcq grammar | 'die schnell wachsende Stadt' মানে কী? | What does 'die schnell wachsende Stadt' mean? | Partizip I → চলমান: শহরটা এখন দ্রুত বাড়ছে। | Partizip I → ongoing: the city is growing quickly now. |  | die Stadt, die schnell gewachsen ist ;; die Stadt, die schnell wächst ;; die Stadt, die man schnell baut | 1
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | আর্টিকেল die → মাঝের অংশ vom Hochwasser → Partizip betroffenen → বিশেষ্য Familien। | Article die → middle part vom Hochwasser → participle betroffenen → noun Familien. | Die vom Hochwasser betroffenen Familien brauchen Hilfe.
+
+#L reading
+T পড়া: উপকূলের একটা গ্রাম কীভাবে মানিয়ে নিচ্ছে | Reading: how a coastal village is adapting
+RT Schwimmende Gärten gegen das Salzwasser
+RT Das kleine Dorf liegt im Süden von Bangladesch, nur wenige Kilometer vom Meer entfernt. Früher bauten die Bauern hier vor allem Reis an. Doch durch den seit Jahren steigenden Meeresspiegel und die immer stärkeren Zyklone kommt immer mehr Salzwasser auf die Felder. „Vor zehn Jahren haben wir zwei Ernten im Jahr gehabt, heute ist es oft nur noch eine“, erzählt die Bäuerin Rupa Akter. Viele junge Leute sind deshalb in die großen Städte gezogen. Doch einige Familien haben eine alte Idee wiederentdeckt: schwimmende Gärten. Aus Wasserpflanzen bauen sie große Matten, die auf dem Wasser liegen. Darauf wachsen Gemüse und Kräuter, auch wenn das Land überflutet ist. Die so angebauten Lebensmittel reichen nicht nur für die eigene Familie, sondern werden auch auf dem Markt verkauft. Außerdem hat das Dorf einen neuen Schutzraum bekommen, in dem bei einem Zyklon bis zu 800 Menschen Platz finden. Rupa Akter ist trotzdem nicht nur optimistisch: „Wir können uns anpassen, aber die Ursachen des Problems liegen nicht bei uns. Die reichen Länder müssen ihren Ausstoß senken.“
+RB লোনা পানির বিরুদ্ধে ভাসমান বাগান
+RB ছোট গ্রামটা বাংলাদেশের দক্ষিণে, সমুদ্র থেকে মাত্র কয়েক কিলোমিটার দূরে। আগে এখানকার কৃষকরা মূলত ধান চাষ করতেন। কিন্তু বহু বছর ধরে বাড়তে থাকা সমুদ্রপৃষ্ঠ আর দিন দিন শক্তিশালী ঘূর্ণিঝড়ের কারণে খেতে আরও বেশি লোনা পানি ঢুকছে। „দশ বছর আগে আমরা বছরে দুবার ফসল পেতাম, এখন প্রায়ই মাত্র একবার“, বলেন কৃষক রুপা আক্তার। তাই অনেক তরুণ বড় শহরে চলে গেছেন। তবে কিছু পরিবার একটা পুরোনো ভাবনা আবার খুঁজে পেয়েছে: ভাসমান বাগান। জলজ উদ্ভিদ দিয়ে তাঁরা বড় বড় মাদুরের মতো ভেলা বানান, যা পানির ওপর ভাসে। তার ওপর সবজি আর ভেষজ জন্মায়, জমি ডুবে থাকলেও। এভাবে চাষ করা খাবার শুধু নিজের পরিবারের জন্যই যথেষ্ট নয়, বাজারেও বিক্রি হয়। তা ছাড়া গ্রামটা একটা নতুন আশ্রয়কেন্দ্র পেয়েছে, যেখানে ঘূর্ণিঝড়ের সময় ৮০০ জন পর্যন্ত মানুষ জায়গা পান। তবু রুপা আক্তার শুধু আশাবাদী নন: „আমরা মানিয়ে নিতে পারি, কিন্তু সমস্যার কারণ আমাদের কাছে নয়। ধনী দেশগুলোকে তাদের নির্গমন কমাতে হবে।“
+RE Floating gardens against the salt water
+RE The small village lies in the south of Bangladesh, only a few kilometres from the sea. In the past the farmers here mainly grew rice. But because of the sea level that has been rising for years and ever stronger cyclones, more and more salt water gets onto the fields. "Ten years ago we had two harvests a year, today it is often only one," says the farmer Rupa Akter. That is why many young people have moved to the big cities. But some families have rediscovered an old idea: floating gardens. From water plants they build large mats that lie on the water. Vegetables and herbs grow on them, even when the land is flooded. The food grown this way is not only enough for their own family but is also sold at the market. In addition, the village has got a new shelter in which up to 800 people find room during a cyclone. Even so, Rupa Akter is not only optimistic: "We can adapt, but the causes of the problem do not lie with us. The rich countries must reduce their emissions."
+v überfluten | ঊবারফ্লুটেন | ডুবিয়ে দেওয়া, প্লাবিত করা | to flood | überflute, überflutest, überflutet, überfluten, überflutet, überfluten | überflutet überflutete
+= Nach dem starken Regen war die ganze Straße überflutet. | প্রবল বৃষ্টির পরে পুরো রাস্তা ডুবে গিয়েছিল। | After the heavy rain the whole street was flooded.
+a schwimmend | শভিমেন্ট | ভাসমান | floating
+= Auf den schwimmenden Gärten wächst Gemüse. | ভাসমান বাগানে সবজি জন্মায়। | Vegetables grow on the floating gardens.
+v senken | জেঙ্কেন | কমানো | to reduce, to lower | senke, senkst, senkt, senken, senkt, senken | gesenkt senkte
+= Die Firma will ihren Verbrauch an Strom um 20 Prozent senken. | কোম্পানিটা তাদের বিদ্যুৎ খরচ ২০ শতাংশ কমাতে চায়। | The company wants to reduce its electricity consumption by 20 per cent.
+X tf reading | আগে গ্রামের কৃষকরা বছরে দুবার ফসল পেতেন। | In the past the village farmers had two harvests a year. | Vor zehn Jahren haben wir zwei Ernten im Jahr gehabt। | Vor zehn Jahren haben wir zwei Ernten im Jahr gehabt. | true
+X mcq reading | ভাসমান বাগানের সুবিধা কী? | What is the advantage of the floating gardens? | auch wenn das Land überflutet ist — জমি ডুবে থাকলেও সবজি জন্মায়। | Vegetables grow even when the land is flooded. |  | Man braucht kein Wasser. ;; Gemüse wächst auch bei Überschwemmung. ;; Sie sind ein Schutzraum. | 1
+X mcq reading | রুপা আক্তারের মতে কাদের নির্গমন কমাতে হবে? | According to Rupa Akter, who must reduce their emissions? | Die reichen Länder müssen ihren Ausstoß senken। | Die reichen Länder müssen ihren Ausstoß senken. |  | die Bauern im Dorf ;; die reichen Länder ;; die jungen Leute | 1
+
+#L listening
+T শোনা: বিদ্যুতের বিল নিয়ে কথা | Listening: talking about the electricity bill
+SL A | Hast du die Stromrechnung gesehen? Wir müssen 240 Euro nachzahlen! | বিদ্যুতের বিলটা দেখেছ? আমাদের আরও ২৪০ ইউরো দিতে হবে! | Have you seen the electricity bill? We have to pay an extra 240 euros!
+SL B | Was? Das kann nicht sein. Wir sind doch fast nie zu Hause. | কী? এটা হতে পারে না। আমরা তো প্রায় কখনো বাসায় থাকি না। | What? That can't be. We're hardly ever at home.
+SL A | Doch. Ich glaube, das liegt an dem alten Kühlschrank im Keller. Der läuft Tag und Nacht, obwohl fast nichts drin ist. | হ্যাঁ, হতে পারে। আমার মনে হয়, এর কারণ ভাঁড়ার ঘরের পুরোনো ফ্রিজটা। প্রায় কিছু না থাকলেও ওটা দিনরাত চলে। | Yes, it can. I think it's because of the old fridge in the cellar. It runs day and night although there's almost nothing in it.
+SL B | Stimmt. Und der Fernseher ist auch immer auf Standby. Das verbraucht auch Strom. | ঠিক। আর টিভিটাও সবসময় স্ট্যান্ডবাইয়ে থাকে। তাতেও বিদ্যুৎ খরচ হয়। | True. And the TV is always on standby too. That uses electricity as well.
+SL A | Lass uns den Kühlschrank im Keller abschalten und eine Steckdosenleiste mit Schalter kaufen. Dann sparen wir bestimmt 100 Euro im Jahr. | চলো ভাঁড়ার ঘরের ফ্রিজটা বন্ধ করে দিই আর সুইচসহ একটা মাল্টিপ্লাগ কিনি। তাহলে নিশ্চয়ই বছরে ১০০ ইউরো বাঁচবে। | Let's switch off the fridge in the cellar and buy a power strip with a switch. Then we'll save 100 euros a year for sure.
+SL B | Gute Idee. Und für die Umwelt ist es auch besser. | ভালো বুদ্ধি। আর পরিবেশের জন্যও এটা ভালো। | Good idea. And it's better for the environment too.
+n die Stromrechnung | ডি শট্রোমরেশনুং | বিদ্যুৎ বিল | electricity bill | f | die Stromrechnungen
+= Die Stromrechnung ist dieses Jahr sehr hoch. | এ বছর বিদ্যুৎ বিল অনেক বেশি। | The electricity bill is very high this year.
+v nachzahlen | নাখৎসালেন | পরে বাড়তি টাকা দেওয়া | to pay extra (afterwards) | zahle nach, zahlst nach, zahlt nach, zahlen nach, zahlt nach, zahlen nach | nachgezahlt zahlte
+= Wenn man zu viel Strom verbraucht, muss man am Ende des Jahres nachzahlen. | বেশি বিদ্যুৎ খরচ করলে বছর শেষে বাড়তি টাকা দিতে হয়। | If you use too much electricity, you have to pay extra at the end of the year.
+v abschalten | আপশাল্টেন | বন্ধ করে দেওয়া (যন্ত্র) | to switch off | schalte ab, schaltest ab, schaltet ab, schalten ab, schaltet ab, schalten ab | abgeschaltet schaltete
+= Am Abend schalten wir den Fernseher immer ganz ab. | সন্ধ্যায় আমরা টিভিটা সবসময় পুরো বন্ধ করে দিই। | In the evening we always switch the TV off completely.
+X listen_mcq listening | শুনুন: পরিবারটাকে কত টাকা বাড়তি দিতে হবে? | Listen: how much extra does the family have to pay? | 240 Euro নাখৎসালেন। | 240 euros extra. | Hast du die Stromrechnung gesehen? Wir müssen 240 Euro nachzahlen! | 140 Euro ;; 240 Euro ;; 420 Euro | 1
+X listen_mcq listening | শুনুন: বেশি খরচের একটা কারণ কী? | Listen: what is one reason for the high bill? | der alte Kühlschrank im Keller। | the old fridge in the cellar. | Ich glaube, das liegt an dem alten Kühlschrank im Keller. | die neue Waschmaschine ;; der alte Kühlschrank im Keller ;; die Heizung | 1
+X listen_mcq listening | শুনুন: তাঁরা বছরে কত টাকা বাঁচানোর আশা করেন? | Listen: how much do they hope to save a year? | 100 Euro im Jahr। | 100 euros a year. | Dann sparen wir bestimmt 100 Euro im Jahr. | 100 Euro ;; 10 Euro ;; 1000 Euro | 0
+
+#L writing
+T লেখা: পত্রিকায় পাঠকের চিঠি | Writing: a letter to the editor
+K একটা পত্রিকায় লেখা: „শহরে প্লাস্টিকের ব্যাগ পুরো নিষিদ্ধ হবে।“ পাঠক হিসেবে প্রতিক্রিয়া লিখুন (১২০–১৫০ শব্দ): পরিকল্পনাটা সম্পর্কে আপনার মত, পরিবেশের জন্য একটা কারণ, দোকান বা ক্রেতার জন্য একটা সমস্যা, বাংলাদেশ বা অন্য দেশের অভিজ্ঞতা, আর একটা প্রস্তাব। | A newspaper writes: "Plastic bags will be completely banned in the city." Write a reaction as a reader (120–150 words): your opinion of the plan, one reason for the environment, one problem for shops or customers, experience from Bangladesh or another country, and a suggestion.
+M 120
+CK sehr geehrte; liebe redaktion | সম্বোধন | Greeting
+CK meiner ansicht nach; ich finde; ich halte | নিজের মত লিখেছেন | You gave your opinion
+CK umwelt; plastik; müll; abfall | পরিবেশের কারণ লিখেছেন | You gave an environmental reason
+CK problem; nachteil; allerdings; aber | একটা সমস্যা লিখেছেন | You named a problem
+CK in bangladesch; zum beispiel; erfahrung | অভিজ্ঞতা বা উদাহরণ দিয়েছেন | You gave an experience or example
+CK vorschlag; schlage vor; lösung wäre; sollte | প্রস্তাব দিয়েছেন | You made a suggestion
+MO Sehr geehrte Damen und Herren, mit großem Interesse habe ich Ihren Artikel über das Verbot von Plastiktüten gelesen. Meiner Ansicht nach ist das Verbot ein richtiger Schritt. Plastiktüten werden oft nur wenige Minuten benutzt, aber sie bleiben hunderte Jahre in der Umwelt. In Bangladesch sind Plastiktüten schon seit über zwanzig Jahren verboten, weil sie bei starkem Regen die Abwasserkanäle verstopft und so Überschwemmungen verursacht haben. Allerdings sollte man auch an die kleinen Geschäfte denken. Für sie sind Papiertüten teurer, und manche Kunden vergessen ihre eigene Tasche. Eine mögliche Lösung wäre, dass die Stadt am Anfang günstige Stofftaschen verteilt. Außerdem sollten die Geschäfte genug Zeit für die Umstellung bekommen. Mit freundlichen Grüßen, Imran Hossain | মাননীয় সম্পাদক, প্লাস্টিকের ব্যাগ নিষিদ্ধ করা নিয়ে আপনাদের লেখাটা আমি খুব আগ্রহ নিয়ে পড়েছি। আমার মতে নিষেধাজ্ঞাটা সঠিক পদক্ষেপ। প্লাস্টিকের ব্যাগ প্রায়ই মাত্র কয়েক মিনিট ব্যবহার হয়, কিন্তু শত শত বছর পরিবেশে থেকে যায়। বাংলাদেশে বিশ বছরেরও বেশি আগে থেকে প্লাস্টিকের ব্যাগ নিষিদ্ধ, কারণ প্রবল বৃষ্টিতে এগুলো নর্দমা আটকে দিয়ে বন্যা ঘটিয়েছিল। তবে ছোট দোকানগুলোর কথাও ভাবা উচিত। তাদের জন্য কাগজের ব্যাগ বেশি দামি, আর কিছু ক্রেতা নিজের ব্যাগ আনতে ভুলে যান। একটা সম্ভাব্য সমাধান হতে পারে, শুরুতে শহর সস্তা কাপড়ের ব্যাগ বিতরণ করবে। তা ছাড়া দোকানগুলোকে পরিবর্তনের জন্য যথেষ্ট সময় দেওয়া উচিত। শুভেচ্ছাসহ, ইমরান হোসেন | Dear Sir or Madam, I read your article about the ban on plastic bags with great interest. In my view the ban is a right step. Plastic bags are often used for only a few minutes, but they stay in the environment for hundreds of years. In Bangladesh plastic bags have been banned for over twenty years because in heavy rain they blocked the drains and so caused floods. However, one should also think of the small shops. For them paper bags are more expensive, and some customers forget their own bag. One possible solution would be for the city to hand out cheap cloth bags at the beginning. In addition, the shops should get enough time for the change. Yours faithfully, Imran Hossain
+s Mit großem Interesse habe ich Ihren Artikel gelesen. | মিট গ্রোসেম ইন্টারেসে হাবে ইশ ঈরেন আর্টিকেল গেলেজেন | আমি খুব আগ্রহ নিয়ে আপনাদের লেখাটা পড়েছি। | I read your article with great interest.
+= Mit großem Interesse habe ich Ihren Artikel über den Klimawandel gelesen. | আমি খুব আগ্রহ নিয়ে জলবায়ু পরিবর্তন নিয়ে আপনাদের লেখাটা পড়েছি। | I read your article about climate change with great interest.
+s Allerdings sollte man auch an die kleinen Geschäfte denken. | আলার্ডিংস জল্টে মান আউখ আন ডী ক্লাইনেন গেশেফটে ডেঙ্কেন | তবে ছোট দোকানগুলোর কথাও ভাবা উচিত। | However, one should also think of the small shops.
+= Das Verbot ist gut, allerdings sollte man auch an die kleinen Geschäfte denken. | নিষেধাজ্ঞাটা ভালো, তবে ছোট দোকানগুলোর কথাও ভাবা উচিত। | The ban is good; however, one should also think of the small shops.
+
+#L speaking
+T বলা: বাংলাদেশে জলবায়ু পরিবর্তন — একটা ছোট উপস্থাপনা | Speaking: climate change in Bangladesh — a short presentation
+K মাইক চেপে প্রায় ২ মিনিট বলুন: „জলবায়ু পরিবর্তন বাংলাদেশকে কীভাবে ছুঁয়ে যায়?“ (১) বিষয়ের পরিচয়, (২) দুটো পরিণাম (যেমন বন্যা, লোনা পানি, দাবদাহ), (৩) মানুষ কীভাবে মানিয়ে নিচ্ছে, (৪) অন্য দেশগুলোর কী করা উচিত — আপনার মত। | Hold the mic and speak for about 2 minutes: "How does climate change affect Bangladesh?" (1) introduce the topic, (2) two consequences (e.g. floods, salt water, heatwaves), (3) how people are adapting, (4) what other countries should do — your opinion.
+CK mein thema; ich möchte über; heute spreche ich | বিষয়ের পরিচয় দিয়েছেন | You introduced the topic
+CK hochwasser; salzwasser; zyklon; hitze; überschwemmung | পরিণাম বলেছেন | You named consequences
+CK anpassen; schutzraum; deich; gärten | মানিয়ে নেওয়ার কথা বলেছেন | You talked about adapting
+CK meiner ansicht nach; sollten; müssen | নিজের মত বলেছেন | You gave your opinion
+MO Heute spreche ich über die Folgen des Klimawandels in Bangladesch. Bangladesch ist ein flaches Land mit vielen Flüssen, und ein großer Teil liegt nur wenig über dem Meer. Eine erste Folge sind die immer stärkeren Zyklone und Überschwemmungen. Eine zweite Folge ist das Salzwasser, das auf die Felder kommt, sodass die Bauern weniger Reis ernten. Die Menschen passen sich an: Es gibt mehr Schutzräume, neue Deiche und schwimmende Gärten, und dank früher Warnungen sterben heute viel weniger Menschen als früher. Meiner Ansicht nach müssen die reichen Länder ihren Ausstoß schneller senken und den betroffenen Ländern beim Schutz helfen. | আজ আমি বাংলাদেশে জলবায়ু পরিবর্তনের পরিণাম নিয়ে বলব। বাংলাদেশ অনেক নদীর একটা সমতল দেশ, আর এর বড় একটা অংশ সমুদ্রের চেয়ে সামান্য উঁচুতে। প্রথম পরিণাম হলো দিন দিন শক্তিশালী ঘূর্ণিঝড় আর বন্যা। দ্বিতীয় পরিণাম হলো খেতে ঢোকা লোনা পানি, যাতে কৃষকরা কম ধান পান। মানুষ মানিয়ে নিচ্ছেন: আরও আশ্রয়কেন্দ্র, নতুন বাঁধ আর ভাসমান বাগান আছে, আর আগেভাগে সতর্কবার্তার কারণে আজ আগের চেয়ে অনেক কম মানুষ মারা যান। আমার মতে ধনী দেশগুলোকে দ্রুত নির্গমন কমাতে হবে আর ক্ষতিগ্রস্ত দেশগুলোকে সুরক্ষায় সাহায্য করতে হবে। | Today I'm talking about the consequences of climate change in Bangladesh. Bangladesh is a flat country with many rivers, and a large part lies only a little above the sea. A first consequence is the ever stronger cyclones and floods. A second consequence is the salt water that gets onto the fields, so that the farmers harvest less rice. People are adapting: there are more shelters, new embankments and floating gardens, and thanks to early warnings far fewer people die today than in the past. In my view the rich countries must reduce their emissions faster and help the affected countries with protection.
+s Dank früher Warnungen sterben heute viel weniger Menschen. | ডাঙ্ক ফ্র্যুয়ার ভার্নুঙেন শটের্বেন হয়টে ফীল ভেনিগার মেনশেন | আগেভাগে সতর্কবার্তার কারণে আজ অনেক কম মানুষ মারা যান। | Thanks to early warnings far fewer people die today.
+= Dank früher Warnungen sterben heute bei einem Zyklon viel weniger Menschen als früher. | আগেভাগে সতর্কবার্তার কারণে আজ ঘূর্ণিঝড়ে আগের চেয়ে অনেক কম মানুষ মারা যান। | Thanks to early warnings far fewer people die in a cyclone today than in the past.
+s Die reichen Länder müssen ihren Ausstoß schneller senken. | ডী রাইশেন লেন্ডার মুসেন ঈরেন আউসশটোস শনেলার জেঙ্কেন | ধনী দেশগুলোকে দ্রুত নির্গমন কমাতে হবে। | The rich countries must reduce their emissions faster.
+= Meiner Ansicht nach müssen die reichen Länder ihren Ausstoß schneller senken. | আমার মতে ধনী দেশগুলোকে দ্রুত নির্গমন কমাতে হবে। | In my view the rich countries must reduce their emissions faster.
+
+#TEST
+X mcq vocab | 'die Dürre' মানে কী? | What does 'die Dürre' mean? | Dürre = অনেক দিন বৃষ্টি নেই। | Dürre = no rain for a long time. |  | খরা / drought ;; বন্যা / flood ;; ঝড় / storm | 0
+X mcq vocab | 'der Schutzraum' মানে কী? | What does 'der Schutzraum' mean? | Schutzraum = বিপদের সময় নিরাপদ জায়গা। | Schutzraum = a safe place in danger. |  | বাঁধ / dyke ;; আশ্রয়কেন্দ্র / shelter ;; উপকূল / coast | 1
+X mcq vocab | 'umweltschädlich'-এর উল্টো কোনটা? | What is the opposite of 'umweltschädlich'? | klimafreundlich / umweltfreundlich = পরিবেশের জন্য ভালো। | klimafreundlich / umweltfreundlich = good for the environment. |  | erneuerbar ;; klimafreundlich ;; betroffen | 1
+X gap vocab | সঠিক শব্দ লিখুন: অপচয় = die ___ | Write the right word: waste (wasting) = die ___ | verschwenden → die Verschwendung। | verschwenden → die Verschwendung. | Essen wegzuwerfen ist eine große ___. | Verschwendung
+X gap grammar | Partizip II লিখুন: kaufen → das von uns ___ Auto | Write Partizip II: kaufen → das von uns ___ Auto | হয়ে গেছে/Passiv → Partizip II + -e। | Finished/passive → Partizip II + -e. | Das von uns ___ Auto ist sehr klimafreundlich. | gekaufte
+X mcq grammar | 'die Familien, die vom Zyklon betroffen sind' — Partizipialattribut কোনটা? | 'die Familien, die vom Zyklon betroffen sind' — which is the participle attribute? | আর্টিকেল + মাঝের অংশ + Partizip + বিশেষ্য। | Article + middle part + participle + noun. |  | die betroffen vom Zyklon Familien ;; die vom Zyklon betroffenen Familien ;; die Familien vom Zyklon betroffenen | 1
+X mcq grammar | 'der steigende Meeresspiegel' — Partizip I কী বোঝায়? | 'der steigende Meeresspiegel' — what does Partizip I show? | Partizip I = কাজটা এখন চলছে। | Partizip I = the action is going on now. |  | etwas ist schon passiert ;; etwas passiert gerade ;; etwas passiert morgen | 1
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | die → schnell steigenden → Preise, তারপর ক্রিয়া। | die → schnell steigenden → Preise, then the verb. | Die schnell steigenden Preise machen uns Sorgen.
+X tf reading | পড়ুন: 'Seit 2002 sind Plastiktüten in Bangladesch verboten, weil sie bei Regen die Kanäle verstopft haben.' — বাংলাদেশে প্লাস্টিকের ব্যাগ এখনো অনুমোদিত। | Read: 'Seit 2002 sind Plastiktüten in Bangladesch verboten, weil sie bei Regen die Kanäle verstopft haben.' — Plastic bags are still allowed in Bangladesh. | verboten = নিষিদ্ধ। | verboten = banned. | false
+X mcq reading | পড়ুন: 'Wegen der Hitzewelle bleiben die Schulen am Nachmittag geschlossen.' — স্কুল কেন বন্ধ? | Read: 'Wegen der Hitzewelle bleiben die Schulen am Nachmittag geschlossen.' — Why are the schools closed? | Wegen der Hitzewelle = দাবদাহের কারণে। | Because of the heatwave. |  | wegen eines Zyklons ;; wegen der Hitze ;; wegen der Ferien | 1
+X listen_mcq listening | শুনুন: ঘূর্ণিঝড়ের আগে কতজনকে সরিয়ে নেওয়া হয়েছিল? | Listen: how many people were evacuated before the cyclone? | 50 000 Menschen। | 50 000 people. | Vor dem Zyklon wurden an der Küste rund 50 000 Menschen evakuiert. | 15 000 ;; 50 000 ;; 500 000 | 1
+X listen_mcq listening | শুনুন: লোকটা কেন সাইকেলে কাজে যান? | Listen: why does the man cycle to work? | weil es klimafreundlich ist und er Geld spart। | because it is climate-friendly and he saves money. | Ich fahre mit dem Fahrrad zur Arbeit, weil es klimafreundlich ist und ich Geld spare. | weil er kein Auto hat ;; weil es klimafreundlich und billig ist ;; weil der Bus zu voll ist | 1
+X type writing | জার্মানে লিখুন: 'এটা আমাদের সবার বিষয়।' | Write in German: 'That concerns all of us.' | angehen: Das geht uns alle an. | angehen: Das geht uns alle an. | Das geht uns alle an. ;; Das geht uns alle an
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | Es ist höchste Zeit, তারপর dass-বাক্য, ক্রিয়া শেষে। | Es ist höchste Zeit, then the dass clause with the verb at the end. | Es ist höchste Zeit, dass wir handeln.

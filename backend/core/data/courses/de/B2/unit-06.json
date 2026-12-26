@@ -1,0 +1,1839 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B2",
+ "unit": 6,
+ "id": "de-b2-u06",
+ "version": 1,
+ "title": {
+  "bn": "স্বাস্থ্য আর স্বাস্থ্যব্যবস্থা",
+  "en": "Health and the health system"
+ },
+ "can_do": {
+  "bn": "জার্মানির স্বাস্থ্যব্যবস্থা (স্বাস্থ্যবিমা, পারিবারিক ডাক্তার আর বিশেষজ্ঞ, আগাম পরীক্ষা, সেবা) নিয়ে লেখা ও আলোচনা বুঝতে পারবেন; মানসিক স্বাস্থ্য নিয়ে সম্মানের সাথে কথা বলতে পারবেন; বিমা বা ডাক্তারখানায় আনুষ্ঠানিক প্রশ্ন লিখতে পারবেন; Genitiv-এর সাথে প্রিপোজিশন (trotz, aufgrund, innerhalb, statt, mithilfe, bezüglich) ব্যবহার করতে পারবেন।",
+  "en": "Understand texts and discussions about the German health system (health insurance, family doctor and specialists, check-ups, care); talk respectfully about mental health; write formal questions to an insurer or a practice; use prepositions with the genitive (trotz, aufgrund, innerhalb, statt, mithilfe, bezüglich)."
+ },
+ "lessons": [
+  {
+   "id": "de-b2-u06-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: স্বাস্থ্যব্যবস্থা",
+    "en": "Words: the health system"
+   },
+   "intro": {
+    "bn": "B1-এ আপনি ডাক্তারের কাছে যাওয়া, অ্যাপয়েন্টমেন্ট আর ওষুধের কথা শিখেছেন। B2-তে আপনি ব্যবস্থাটা নিজেই বুঝবেন: কে খরচ দেয়, কোন সেবা বিমায় ধরা আছে, আর মানসিক চাপ নিয়ে কোথায় সাহায্য মেলে। এখানে শুধু সাধারণ তথ্য — নিজের চিকিৎসার জন্য সবসময় ডাক্তারের সাথে কথা বলুন।",
+    "en": "At B1 you learned about visiting the doctor, appointments and medicine. At B2 you understand the system itself: who pays, which services the insurance covers, and where to get help with mental strain. This is general information only — always talk to a doctor about your own treatment."
+   },
+   "items": [
+    {
+     "id": "de-b2-u06-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Gesundheitssystem",
+     "pron_bn": "ডাস গেজুন্টহাইটসসিস্টেম",
+     "bn": "স্বাস্থ্যব্যবস্থা",
+     "en": "health system",
+     "gender": "n",
+     "plural": "die Gesundheitssysteme",
+     "example": {
+      "target": "Das Gesundheitssystem in Deutschland ist teuer, aber sehr gut.",
+      "bn": "জার্মানির স্বাস্থ্যব্যবস্থা ব্যয়বহুল, কিন্তু খুব ভালো।",
+      "en": "The health system in Germany is expensive but very good."
+     }
+    },
+    {
+     "id": "de-b2-u06-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Krankenversicherung",
+     "pron_bn": "ডি ক্রাঙ্কেনফেয়ারজিশেরুং",
+     "bn": "স্বাস্থ্যবিমা",
+     "en": "health insurance",
+     "gender": "f",
+     "plural": "die Krankenversicherungen",
+     "example": {
+      "target": "In Deutschland muss jeder eine Krankenversicherung haben.",
+      "bn": "জার্মানিতে প্রত্যেকের স্বাস্থ্যবিমা থাকতে হয়।",
+      "en": "In Germany everyone must have health insurance."
+     }
+    },
+    {
+     "id": "de-b2-u06-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Zuzahlung",
+     "pron_bn": "ডি ৎসুৎসালুং",
+     "bn": "নিজের অংশের টাকা (বাকিটা বিমা দেয়)",
+     "en": "co-payment",
+     "gender": "f",
+     "plural": "die Zuzahlungen",
+     "example": {
+      "target": "Für viele Medikamente gibt es eine kleine Zuzahlung von 5 bis 10 Euro.",
+      "bn": "অনেক ওষুধে ৫ থেকে ১০ ইউরো নিজের অংশ দিতে হয়।",
+      "en": "For many medicines there is a small co-payment of 5 to 10 euros."
+     }
+    },
+    {
+     "id": "de-b2-u06-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Spezialist",
+     "pron_bn": "ডের শপেৎসিয়ালিস্ট",
+     "bn": "বিশেষজ্ঞ",
+     "en": "specialist",
+     "gender": "m",
+     "plural": "die Spezialisten",
+     "example": {
+      "target": "Mit der Überweisung kann ich zu einem Spezialisten gehen.",
+      "bn": "রেফারেল দিয়ে আমি একজন বিশেষজ্ঞের কাছে যেতে পারি।",
+      "en": "With the referral I can go to a specialist."
+     }
+    },
+    {
+     "id": "de-b2-u06-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Diagnose",
+     "pron_bn": "ডি ডিয়াগ্নোজে",
+     "bn": "রোগনির্ণয়",
+     "en": "diagnosis",
+     "gender": "f",
+     "plural": "die Diagnosen",
+     "example": {
+      "target": "Nach der Untersuchung hat die Ärztin mir die Diagnose erklärt.",
+      "bn": "পরীক্ষার পরে ডাক্তার আমাকে রোগনির্ণয়টা বুঝিয়ে বললেন।",
+      "en": "After the examination the doctor explained the diagnosis to me."
+     }
+    },
+    {
+     "id": "de-b2-u06-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Therapie",
+     "pron_bn": "ডি টেরাপী",
+     "bn": "চিকিৎসা-পদ্ধতি, থেরাপি",
+     "en": "therapy, treatment",
+     "gender": "f",
+     "plural": "die Therapien",
+     "example": {
+      "target": "Die Therapie dauert ungefähr sechs Wochen.",
+      "bn": "থেরাপিটা প্রায় ছয় সপ্তাহ চলে।",
+      "en": "The therapy takes about six weeks."
+     }
+    },
+    {
+     "id": "de-b2-u06-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Befund",
+     "pron_bn": "ডের বেফুন্ট",
+     "bn": "পরীক্ষার ফল (চিকিৎসা)",
+     "en": "test result, findings",
+     "gender": "m",
+     "plural": "die Befunde",
+     "example": {
+      "target": "Den Befund bekommen Sie in drei Tagen.",
+      "bn": "পরীক্ষার ফল আপনি তিন দিনের মধ্যে পাবেন।",
+      "en": "You will get the results in three days."
+     }
+    },
+    {
+     "id": "de-b2-u06-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Sprechstunde",
+     "pron_bn": "ডি শপ্রেশশটুন্ডে",
+     "bn": "ডাক্তারের রোগী দেখার সময়",
+     "en": "consulting hours, surgery hours",
+     "gender": "f",
+     "plural": "die Sprechstunden",
+     "example": {
+      "target": "Die Sprechstunde ist montags bis freitags von 8 bis 12 Uhr.",
+      "bn": "রোগী দেখার সময় সোমবার থেকে শুক্রবার ৮টা থেকে ১২টা।",
+      "en": "Consulting hours are Monday to Friday from 8 to 12."
+     }
+    },
+    {
+     "id": "de-b2-u06-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Wartezimmer",
+     "pron_bn": "ডাস ভার্টেৎসিমার",
+     "bn": "অপেক্ষার ঘর",
+     "en": "waiting room",
+     "gender": "n",
+     "plural": "die Wartezimmer",
+     "example": {
+      "target": "Bitte nehmen Sie noch einen Moment im Wartezimmer Platz.",
+      "bn": "দয়া করে আর একটু অপেক্ষার ঘরে বসুন।",
+      "en": "Please take a seat in the waiting room for a moment."
+     }
+    },
+    {
+     "id": "de-b2-u06-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Rettungswagen",
+     "pron_bn": "ডের রেটুংসভাগেন",
+     "bn": "অ্যাম্বুলেন্স",
+     "en": "ambulance",
+     "gender": "m",
+     "plural": "die Rettungswagen",
+     "example": {
+      "target": "Bei einem Notfall ruft man sofort den Rettungswagen.",
+      "bn": "জরুরি অবস্থায় সাথে সাথে অ্যাম্বুলেন্স ডাকা হয়।",
+      "en": "In an emergency you call the ambulance immediately."
+     }
+    },
+    {
+     "id": "de-b2-u06-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Lebenserwartung",
+     "pron_bn": "ডি লেবেন্সএয়ারভার্টুং",
+     "bn": "গড় আয়ু",
+     "en": "life expectancy",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Lebenserwartung ist in den letzten 50 Jahren stark gestiegen.",
+      "bn": "গত ৫০ বছরে গড় আয়ু অনেক বেড়েছে।",
+      "en": "Life expectancy has risen sharply in the last 50 years."
+     }
+    },
+    {
+     "id": "de-b2-u06-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "medizinisch",
+     "pron_bn": "মেডিৎসিনিশ",
+     "bn": "চিকিৎসা-সংক্রান্ত",
+     "en": "medical",
+     "example": {
+      "target": "Für eine medizinische Frage rufen Sie bitte die Praxis an.",
+      "bn": "চিকিৎসা-সংক্রান্ত প্রশ্নের জন্য দয়া করে ডাক্তারখানায় ফোন করুন।",
+      "en": "For a medical question please call the practice."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u06-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: আগাম পরীক্ষা আর সেবা",
+    "en": "Words: check-ups and care"
+   },
+   "items": [
+    {
+     "id": "de-b2-u06-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Vorsorgeuntersuchung",
+     "pron_bn": "ডি ফোরজর্গেউন্টারজুখুং",
+     "bn": "আগাম স্বাস্থ্য পরীক্ষা",
+     "en": "check-up, screening",
+     "gender": "f",
+     "plural": "die Vorsorgeuntersuchungen",
+     "example": {
+      "target": "Ab 35 Jahren kann man alle drei Jahre eine Vorsorgeuntersuchung machen.",
+      "bn": "৩৫ বছর বয়স থেকে প্রতি তিন বছরে একবার আগাম স্বাস্থ্য পরীক্ষা করানো যায়।",
+      "en": "From the age of 35 you can have a check-up every three years."
+     }
+    },
+    {
+     "id": "de-b2-u06-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Früherkennung",
+     "pron_bn": "ডি ফ্র্যুএয়ারকেনুং",
+     "bn": "রোগ আগেভাগে ধরা পড়া",
+     "en": "early detection",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Früherkennung kann Leben retten.",
+      "bn": "রোগ আগেভাগে ধরা পড়লে জীবন বাঁচতে পারে।",
+      "en": "Early detection can save lives."
+     }
+    },
+    {
+     "id": "de-b2-u06-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Bluthochdruck",
+     "pron_bn": "ডের ব্লুটহোখড্রুক",
+     "bn": "উচ্চ রক্তচাপ",
+     "en": "high blood pressure",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Viele Menschen haben Bluthochdruck und wissen es nicht.",
+      "bn": "অনেকের উচ্চ রক্তচাপ আছে, কিন্তু তাঁরা জানেন না।",
+      "en": "Many people have high blood pressure and don't know it."
+     }
+    },
+    {
+     "id": "de-b2-u06-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Prävention",
+     "pron_bn": "ডি প্রেভেন্ৎসিওন",
+     "bn": "রোগ প্রতিরোধ",
+     "en": "prevention",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Sport und gesunde Ernährung sind eine gute Prävention.",
+      "bn": "খেলাধুলা আর স্বাস্থ্যকর খাবার ভালো রোগ প্রতিরোধ।",
+      "en": "Sport and healthy food are good prevention."
+     }
+    },
+    {
+     "id": "de-b2-u06-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "vorbeugen",
+     "pron_bn": "ফোরবয়গেন",
+     "bn": "আগেভাগে ঠেকানো, প্রতিরোধ করা",
+     "en": "to prevent",
+     "conj": {
+      "ich": "beuge vor",
+      "du": "beugst vor",
+      "er": "beugt vor",
+      "wir": "beugen vor",
+      "ihr": "beugt vor",
+      "sie_pl": "beugen vor"
+     },
+     "forms": [
+      "vorgebeugt",
+      "beugte"
+     ],
+     "example": {
+      "target": "Mit viel Bewegung kann man vielen Krankheiten vorbeugen.",
+      "bn": "বেশি নড়াচড়া করলে অনেক রোগ আগেভাগে ঠেকানো যায়।",
+      "en": "With lots of exercise you can prevent many illnesses."
+     }
+    },
+    {
+     "id": "de-b2-u06-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Wirkung",
+     "pron_bn": "ডি ভির্কুং",
+     "bn": "প্রভাব, কার্যকারিতা",
+     "en": "effect",
+     "gender": "f",
+     "plural": "die Wirkungen",
+     "example": {
+      "target": "Die Wirkung der Tablette beginnt nach einer Stunde.",
+      "bn": "ট্যাবলেটের কাজ এক ঘণ্টা পরে শুরু হয়।",
+      "en": "The tablet starts to take effect after an hour."
+     }
+    },
+    {
+     "id": "de-b2-u06-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "wirken",
+     "pron_bn": "ভির্কেন",
+     "bn": "কাজ করা (ওষুধ), প্রভাব ফেলা",
+     "en": "to work, to take effect",
+     "conj": {
+      "ich": "wirke",
+      "du": "wirkst",
+      "er": "wirkt",
+      "wir": "wirken",
+      "ihr": "wirkt",
+      "sie_pl": "wirken"
+     },
+     "forms": [
+      "gewirkt",
+      "wirkte"
+     ],
+     "example": {
+      "target": "Das Medikament wirkt schnell, aber nicht lange.",
+      "bn": "ওষুধটা দ্রুত কাজ করে, কিন্তু বেশিক্ষণ নয়।",
+      "en": "The medicine works quickly, but not for long."
+     }
+    },
+    {
+     "id": "de-b2-u06-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Pflegekraft",
+     "pron_bn": "ডি প্ফ্লেগেক্রাফট",
+     "bn": "সেবাকর্মী, নার্স",
+     "en": "care worker, nurse",
+     "gender": "f",
+     "plural": "die Pflegekräfte",
+     "example": {
+      "target": "Im Krankenhaus fehlen viele Pflegekräfte.",
+      "bn": "হাসপাতালে অনেক সেবাকর্মীর ঘাটতি।",
+      "en": "The hospital is short of many nurses."
+     }
+    },
+    {
+     "id": "de-b2-u06-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Pflegeheim",
+     "pron_bn": "ডাস প্ফ্লেগেহাইম",
+     "bn": "বৃদ্ধাশ্রম, সেবাকেন্দ্র",
+     "en": "care home",
+     "gender": "n",
+     "plural": "die Pflegeheime",
+     "example": {
+      "target": "Meine Nachbarin lebt seit einem Jahr in einem Pflegeheim.",
+      "bn": "আমার প্রতিবেশী এক বছর ধরে একটা সেবাকেন্দ্রে থাকেন।",
+      "en": "My neighbour has been living in a care home for a year."
+     }
+    },
+    {
+     "id": "de-b2-u06-n10",
+     "type": "word",
+     "pos": "adj",
+     "target": "pflegebedürftig",
+     "pron_bn": "প্ফ্লেগেবেড্যুর্ফটিশ",
+     "bn": "সেবার প্রয়োজন এমন",
+     "en": "in need of care",
+     "example": {
+      "target": "In Deutschland gibt es immer mehr pflegebedürftige Menschen.",
+      "bn": "জার্মানিতে সেবার প্রয়োজন এমন মানুষ দিন দিন বাড়ছে।",
+      "en": "In Germany there are more and more people in need of care."
+     }
+    },
+    {
+     "id": "de-b2-u06-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Belastung",
+     "pron_bn": "ডি বেলাস্টুং",
+     "bn": "চাপ, বোঝা",
+     "en": "strain, burden",
+     "gender": "f",
+     "plural": "die Belastungen",
+     "example": {
+      "target": "Die Arbeit in der Nacht ist eine große Belastung.",
+      "bn": "রাতের কাজ একটা বড় চাপ।",
+      "en": "Working at night is a great strain."
+     }
+    },
+    {
+     "id": "de-b2-u06-n12",
+     "type": "word",
+     "pos": "verb",
+     "target": "belasten",
+     "pron_bn": "বেলাস্টেন",
+     "bn": "চাপ দেওয়া, ভারাক্রান্ত করা",
+     "en": "to burden, to weigh on",
+     "conj": {
+      "ich": "belaste",
+      "du": "belastest",
+      "er": "belastet",
+      "wir": "belasten",
+      "ihr": "belastet",
+      "sie_pl": "belasten"
+     },
+     "forms": [
+      "belastet",
+      "belastete"
+     ],
+     "example": {
+      "target": "Die Sorgen um seine Mutter belasten ihn sehr.",
+      "bn": "মায়ের জন্য দুশ্চিন্তা তাঁকে খুব ভারাক্রান্ত করছে।",
+      "en": "The worries about his mother weigh on him a lot."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u06-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: মানসিক স্বাস্থ্য",
+    "en": "Words: mental health"
+   },
+   "items": [
+    {
+     "id": "de-b2-u06-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die psychische Gesundheit",
+     "pron_bn": "ডি প্সুশিশে গেজুন্টহাইট",
+     "bn": "মানসিক স্বাস্থ্য",
+     "en": "mental health",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die psychische Gesundheit ist genauso wichtig wie die körperliche.",
+      "bn": "মানসিক স্বাস্থ্য শারীরিক স্বাস্থ্যের মতোই জরুরি।",
+      "en": "Mental health is just as important as physical health."
+     }
+    },
+    {
+     "id": "de-b2-u06-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Depression",
+     "pron_bn": "ডি ডেপ্রেসিওন",
+     "bn": "বিষণ্নতা (রোগ)",
+     "en": "depression",
+     "gender": "f",
+     "plural": "die Depressionen",
+     "example": {
+      "target": "Eine Depression ist eine Krankheit, die man behandeln kann.",
+      "bn": "বিষণ্নতা এমন একটা রোগ, যার চিকিৎসা করা যায়।",
+      "en": "Depression is an illness that can be treated."
+     }
+    },
+    {
+     "id": "de-b2-u06-e03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Psychotherapie",
+     "pron_bn": "ডি প্সুশোটেরাপী",
+     "bn": "মনোচিকিৎসা, সাইকোথেরাপি",
+     "en": "psychotherapy",
+     "gender": "f",
+     "plural": "die Psychotherapien",
+     "example": {
+      "target": "Die Kosten für eine Psychotherapie übernimmt oft die Krankenkasse.",
+      "bn": "সাইকোথেরাপির খরচ প্রায়ই স্বাস্থ্যবিমা দেয়।",
+      "en": "The health insurance fund often covers the cost of psychotherapy."
+     }
+    },
+    {
+     "id": "de-b2-u06-e04",
+     "type": "word",
+     "pos": "adj",
+     "target": "erschöpft",
+     "pron_bn": "এয়ারশ্যোপফট",
+     "bn": "ক্লান্ত, অবসন্ন",
+     "en": "exhausted",
+     "example": {
+      "target": "Nach zwölf Stunden Arbeit war die Pflegekraft sehr erschöpft.",
+      "bn": "বারো ঘণ্টা কাজের পরে সেবাকর্মী খুব অবসন্ন ছিলেন।",
+      "en": "After twelve hours of work the nurse was very exhausted."
+     }
+    },
+    {
+     "id": "de-b2-u06-e05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Erschöpfung",
+     "pron_bn": "ডি এয়ারশ্যোপফুং",
+     "bn": "অবসাদ, ক্লান্তি",
+     "en": "exhaustion",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Zu wenig Schlaf kann zu Erschöpfung führen.",
+      "bn": "খুব কম ঘুম অবসাদের দিকে নিয়ে যেতে পারে।",
+      "en": "Too little sleep can lead to exhaustion."
+     }
+    },
+    {
+     "id": "de-b2-u06-e06",
+     "type": "word",
+     "pos": "adj",
+     "target": "überfordert",
+     "pron_bn": "ঊবারফোর্ডার্ট",
+     "bn": "সামর্থ্যের বেশি চাপে থাকা",
+     "en": "overwhelmed, overstretched",
+     "example": {
+      "target": "Am Anfang war ich mit dem neuen Job oft überfordert.",
+      "bn": "শুরুতে নতুন চাকরিতে আমি প্রায়ই হিমশিম খেতাম।",
+      "en": "At the beginning I was often overwhelmed by the new job."
+     }
+    },
+    {
+     "id": "de-b2-u06-e07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Einsamkeit",
+     "pron_bn": "ডি আইনজামকাইট",
+     "bn": "একাকীত্ব",
+     "en": "loneliness",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Einsamkeit im Alter ist ein großes Problem.",
+      "bn": "বৃদ্ধ বয়সের একাকীত্ব একটা বড় সমস্যা।",
+      "en": "Loneliness in old age is a big problem."
+     }
+    },
+    {
+     "id": "de-b2-u06-e08",
+     "type": "word",
+     "pos": "adj",
+     "target": "einsam",
+     "pron_bn": "আইনজাম",
+     "bn": "একা, নিঃসঙ্গ",
+     "en": "lonely",
+     "example": {
+      "target": "Im ersten Winter in Deutschland habe ich mich oft einsam gefühlt.",
+      "bn": "জার্মানিতে প্রথম শীতে আমার প্রায়ই নিঃসঙ্গ লাগত।",
+      "en": "In my first winter in Germany I often felt lonely."
+     }
+    },
+    {
+     "id": "de-b2-u06-e09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Selbsthilfegruppe",
+     "pron_bn": "ডি জেল্বস্টহিল্ফেগ্রুপে",
+     "bn": "স্বনির্ভর সহায়তা দল",
+     "en": "self-help group",
+     "gender": "f",
+     "plural": "die Selbsthilfegruppen",
+     "example": {
+      "target": "In der Selbsthilfegruppe sprechen Menschen offen über ihre Probleme.",
+      "bn": "স্বনির্ভর সহায়তা দলে মানুষ নিজেদের সমস্যা নিয়ে খোলাখুলি কথা বলেন।",
+      "en": "In the self-help group people talk openly about their problems."
+     }
+    },
+    {
+     "id": "de-b2-u06-e10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Beratungsstelle",
+     "pron_bn": "ডি বেরাটুংসশটেলে",
+     "bn": "পরামর্শকেন্দ্র",
+     "en": "advice centre, counselling service",
+     "gender": "f",
+     "plural": "die Beratungsstellen",
+     "example": {
+      "target": "Die Beratungsstelle hilft kostenlos und in vielen Sprachen.",
+      "bn": "পরামর্শকেন্দ্র বিনা পয়সায় আর অনেক ভাষায় সাহায্য করে।",
+      "en": "The advice centre helps free of charge and in many languages."
+     }
+    },
+    {
+     "id": "de-b2-u06-e11",
+     "type": "word",
+     "pos": "adj",
+     "target": "vertraulich",
+     "pron_bn": "ফেয়ারট্রাউলিশ",
+     "bn": "গোপনীয়",
+     "en": "confidential",
+     "example": {
+      "target": "Alles, was Sie hier erzählen, bleibt vertraulich.",
+      "bn": "আপনি এখানে যা বলবেন, সব গোপন থাকবে।",
+      "en": "Everything you say here remains confidential."
+     }
+    },
+    {
+     "id": "de-b2-u06-e12",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Schweigepflicht",
+     "pron_bn": "ডি শভাইগেপ্ফ্লিশট",
+     "bn": "গোপনীয়তার বাধ্যবাধকতা (ডাক্তারের)",
+     "en": "duty of confidentiality",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Ärzte haben Schweigepflicht.",
+      "bn": "ডাক্তাররা গোপনীয়তা রক্ষায় বাধ্য।",
+      "en": "Doctors are bound by confidentiality."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u06-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: স্বাস্থ্য নিয়ে আনুষ্ঠানিক আর সংবেদনশীল কথা",
+    "en": "Phrases: formal and sensitive talk about health"
+   },
+   "items": [
+    {
+     "id": "de-b2-u06-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich mache mir Sorgen um …",
+     "pron_bn": "ইশ মাখে মীর জর্গেন উম …",
+     "bn": "আমি … নিয়ে দুশ্চিন্তা করছি",
+     "en": "I'm worried about …",
+     "example": {
+      "target": "Ich mache mir Sorgen um meinen Vater, er schläft kaum noch.",
+      "bn": "আমি বাবাকে নিয়ে দুশ্চিন্তা করছি, তিনি প্রায় ঘুমান না।",
+      "en": "I'm worried about my father; he hardly sleeps any more."
+     }
+    },
+    {
+     "id": "de-b2-u06-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wird das von der Krankenkasse übernommen?",
+     "pron_bn": "ভির্ট ডাস ফন ডের ক্রাঙ্কেনকাসে ঊবারনমেন?",
+     "bn": "এর খরচ কি স্বাস্থ্যবিমা দেবে?",
+     "en": "Is that covered by the health insurance fund?",
+     "example": {
+      "target": "Wird das von der Krankenkasse übernommen, oder muss ich selbst bezahlen?",
+      "bn": "এর খরচ কি স্বাস্থ্যবিমা দেবে, নাকি আমাকে নিজে দিতে হবে?",
+      "en": "Is that covered by the health insurance fund, or do I have to pay myself?"
+     }
+    },
+    {
+     "id": "de-b2-u06-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich hätte gern eine zweite Meinung.",
+     "pron_bn": "ইশ হেটে গের্ন আইনে ৎসভাইটে মাইনুং",
+     "bn": "আমি আরেকজন ডাক্তারের মতামত নিতে চাই।",
+     "en": "I'd like a second opinion.",
+     "example": {
+      "target": "Die Operation ist sehr wichtig, deshalb hätte ich gern eine zweite Meinung.",
+      "bn": "অপারেশনটা খুব গুরুত্বপূর্ণ, তাই আমি আরেকজন ডাক্তারের মতামত নিতে চাই।",
+      "en": "The operation is very important, so I'd like a second opinion."
+     }
+    },
+    {
+     "id": "de-b2-u06-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was würden Sie mir empfehlen?",
+     "pron_bn": "ভাস ভ্যুর্ডেন জী মীর এম্পফেলেন?",
+     "bn": "আপনি আমাকে কী পরামর্শ দেবেন?",
+     "en": "What would you recommend to me?",
+     "example": {
+      "target": "Ich habe oft Rückenschmerzen. Was würden Sie mir empfehlen?",
+      "bn": "আমার প্রায়ই পিঠে ব্যথা হয়। আপনি আমাকে কী পরামর্শ দেবেন?",
+      "en": "I often have back pain. What would you recommend to me?"
+     }
+    },
+    {
+     "id": "de-b2-u06-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Es ist wissenschaftlich erwiesen, dass …",
+     "pron_bn": "এস ইস্ট ভিসেনশাফটলিশ এয়ারভীজেন, ডাস …",
+     "bn": "বিজ্ঞানে প্রমাণিত যে …",
+     "en": "It is scientifically proven that …",
+     "example": {
+      "target": "Es ist wissenschaftlich erwiesen, dass Bewegung gegen Stress hilft.",
+      "bn": "বিজ্ঞানে প্রমাণিত যে নড়াচড়া মানসিক চাপ কমাতে সাহায্য করে।",
+      "en": "It is scientifically proven that exercise helps against stress."
+     }
+    },
+    {
+     "id": "de-b2-u06-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist kein Grund, sich zu schämen.",
+     "pron_bn": "ডাস ইস্ট কাইন গ্রুন্ট, জিশ ৎসু শেমেন",
+     "bn": "এতে লজ্জার কিছু নেই।",
+     "en": "That is no reason to be ashamed.",
+     "example": {
+      "target": "Viele Menschen haben eine Depression, das ist kein Grund, sich zu schämen.",
+      "bn": "অনেকেরই বিষণ্নতা আছে, এতে লজ্জার কিছু নেই।",
+      "en": "Many people have depression; that is no reason to be ashamed."
+     }
+    },
+    {
+     "id": "de-b2-u06-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Mir wächst alles über den Kopf.",
+     "pron_bn": "মীর ভেক্স্ট আলেস ঊবার ডেন কপফ",
+     "bn": "সবকিছু আমার সামর্থ্যের বাইরে চলে যাচ্ছে।",
+     "en": "Everything is getting on top of me.",
+     "example": {
+      "target": "Mit Arbeit, Kindern und Kochen wächst mir alles über den Kopf.",
+      "bn": "কাজ, বাচ্চা আর রান্না মিলিয়ে সবকিছু আমার সামর্থ্যের বাইরে চলে যাচ্ছে।",
+      "en": "With work, children and cooking everything is getting on top of me."
+     }
+    },
+    {
+     "id": "de-b2-u06-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Gönn dir eine Pause.",
+     "pron_bn": "গ্যোন ডীর আইনে পাউজে",
+     "bn": "নিজেকে একটু বিশ্রাম দাও।",
+     "en": "Give yourself a break.",
+     "example": {
+      "target": "Du arbeitest seit Wochen ohne Wochenende, gönn dir eine Pause.",
+      "bn": "তুমি কয়েক সপ্তাহ ধরে সপ্তাহান্ত ছাড়াই কাজ করছ, নিজেকে একটু বিশ্রাম দাও।",
+      "en": "You've been working for weeks without a weekend; give yourself a break."
+     }
+    },
+    {
+     "id": "de-b2-u06-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "im Vergleich zu Bangladesch",
+     "pron_bn": "ইম ফেয়ারগ্লাইশ ৎসু বাংলাডেশ",
+     "bn": "বাংলাদেশের তুলনায়",
+     "en": "compared with Bangladesh",
+     "example": {
+      "target": "Im Vergleich zu Bangladesch wartet man hier oft lange auf einen Termin beim Facharzt.",
+      "bn": "বাংলাদেশের তুলনায় এখানে বিশেষজ্ঞের অ্যাপয়েন্টমেন্টের জন্য প্রায়ই অনেক দিন অপেক্ষা করতে হয়।",
+      "en": "Compared with Bangladesh you often wait a long time here for an appointment with a specialist."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u06-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: স্বাস্থ্যব্যবস্থা নিয়ে কথা",
+    "en": "Sentences: talking about the health system"
+   },
+   "items": [
+    {
+     "id": "de-b2-u06-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Zuerst geht man zum Hausarzt, dann zum Facharzt.",
+     "pron_bn": "ৎসুয়ের্স্ট গেট মান ৎসুম হাউসআর্ৎসট, ডান ৎসুম ফাখআর্ৎসট",
+     "bn": "প্রথমে পারিবারিক ডাক্তারের কাছে যেতে হয়, তারপর বিশেষজ্ঞের কাছে।",
+     "en": "First you go to the family doctor, then to the specialist.",
+     "example": {
+      "target": "In Deutschland geht man meistens zuerst zum Hausarzt, dann zum Facharzt.",
+      "bn": "জার্মানিতে সাধারণত প্রথমে পারিবারিক ডাক্তারের কাছে যেতে হয়, তারপর বিশেষজ্ঞের কাছে।",
+      "en": "In Germany you usually go to the family doctor first, then to the specialist."
+     }
+    },
+    {
+     "id": "de-b2-u06-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Beiträge zur Krankenversicherung hängen vom Einkommen ab.",
+     "pron_bn": "ডী বাইট্রেগে ৎসুর ক্রাঙ্কেনফেয়ারজিশেরুং হেঙেন ফম আইনকমেন আপ",
+     "bn": "স্বাস্থ্যবিমার চাঁদা আয়ের ওপর নির্ভর করে।",
+     "en": "Health insurance contributions depend on income.",
+     "example": {
+      "target": "Bei der gesetzlichen Kasse hängen die Beiträge zur Krankenversicherung vom Einkommen ab.",
+      "bn": "সরকারি বিমায় স্বাস্থ্যবিমার চাঁদা আয়ের ওপর নির্ভর করে।",
+      "en": "With statutory insurance, health insurance contributions depend on income."
+     }
+    },
+    {
+     "id": "de-b2-u06-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich lasse mich jedes Jahr gegen Grippe impfen.",
+     "pron_bn": "ইশ লাসে মিশ ইয়েডেস ইয়ার গেগেন গ্রিপে ইম্পফেন",
+     "bn": "আমি প্রতি বছর ফ্লুর টিকা নিই।",
+     "en": "I get vaccinated against flu every year.",
+     "example": {
+      "target": "Weil ich in der Pflege arbeite, lasse ich mich jedes Jahr gegen Grippe impfen.",
+      "bn": "আমি সেবাখাতে কাজ করি বলে প্রতি বছর ফ্লুর টিকা নিই।",
+      "en": "Because I work in care, I get vaccinated against flu every year."
+     }
+    },
+    {
+     "id": "de-b2-u06-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Auf einen Termin beim Facharzt muss man oft lange warten.",
+     "pron_bn": "আউফ আইনেন টের্মীন বাইম ফাখআর্ৎসট মুস মান অফট লাঙে ভার্টেন",
+     "bn": "বিশেষজ্ঞের অ্যাপয়েন্টমেন্টের জন্য প্রায়ই অনেক দিন অপেক্ষা করতে হয়।",
+     "en": "You often have to wait a long time for an appointment with a specialist.",
+     "example": {
+      "target": "Auf einen Termin beim Facharzt muss man oft drei Wochen warten.",
+      "bn": "বিশেষজ্ঞের অ্যাপয়েন্টমেন্টের জন্য প্রায়ই তিন সপ্তাহ অপেক্ষা করতে হয়।",
+      "en": "You often have to wait three weeks for an appointment with a specialist."
+     }
+    },
+    {
+     "id": "de-b2-u06-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Psychische Krankheiten sind genauso ernst wie körperliche.",
+     "pron_bn": "প্সুশিশে ক্রাঙ্কহাইটেন জিন্ড গেনাউজো এয়ার্নস্ট ভী ক্যোর্পারলিশে",
+     "bn": "মানসিক রোগ শারীরিক রোগের মতোই গুরুতর।",
+     "en": "Mental illnesses are just as serious as physical ones.",
+     "example": {
+      "target": "Viele wissen inzwischen, dass psychische Krankheiten genauso ernst sind wie körperliche.",
+      "bn": "অনেকে এখন জানেন যে মানসিক রোগ শারীরিক রোগের মতোই গুরুতর।",
+      "en": "Many people now know that mental illnesses are just as serious as physical ones."
+     }
+    },
+    {
+     "id": "de-b2-u06-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In Deutschland werden dringend Pflegekräfte gesucht.",
+     "pron_bn": "ইন ডয়চলান্ট ভের্ডেন ড্রিঙেন্ট প্ফ্লেগেক্রেফটে গেজুখট",
+     "bn": "জার্মানিতে জরুরি ভিত্তিতে সেবাকর্মী খোঁজা হচ্ছে।",
+     "en": "In Germany nurses are urgently needed.",
+     "example": {
+      "target": "In Deutschland werden dringend Pflegekräfte gesucht, auch aus dem Ausland.",
+      "bn": "জার্মানিতে জরুরি ভিত্তিতে সেবাকর্মী খোঁজা হচ্ছে, বিদেশ থেকেও।",
+      "en": "In Germany nurses are urgently needed, from abroad too."
+     }
+    },
+    {
+     "id": "de-b2-u06-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Bei Fragen zu Ihrer Versicherung hilft Ihnen unser Team gern weiter.",
+     "pron_bn": "বাই ফ্রাগেন ৎসু ঈরার ফেয়ারজিশেরুং হিল্ফট ঈনেন উনজার টীম গের্ন ভাইটার",
+     "bn": "আপনার বিমা নিয়ে প্রশ্ন থাকলে আমাদের দল খুশি হয়ে সাহায্য করবে।",
+     "en": "If you have questions about your insurance, our team will be happy to help you.",
+     "example": {
+      "target": "Bei Fragen zu Ihrer Versicherung hilft Ihnen unser Team von Montag bis Freitag gern weiter.",
+      "bn": "আপনার বিমা নিয়ে প্রশ্ন থাকলে আমাদের দল সোমবার থেকে শুক্রবার খুশি হয়ে সাহায্য করবে।",
+      "en": "If you have questions about your insurance, our team will be happy to help you from Monday to Friday."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u06-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: Genitiv-এর সাথে প্রিপোজিশন",
+    "en": "Grammar: Prepositions with the genitive (trotz, aufgrund, innerhalb, statt, mithilfe, bezüglich)"
+   },
+   "explain": {
+    "bn": "১) আনুষ্ঠানিক লেখায় (চিঠি, বিমার কাগজ, খবর) কিছু প্রিপোজিশনের পরে Genitiv আসে: trotz (সত্ত্বেও), wegen / aufgrund (কারণে), während (চলাকালে), innerhalb (ভেতরে, মধ্যে), außerhalb (বাইরে), statt / anstatt (বদলে), mithilfe (সাহায্যে), bezüglich (বিষয়ে)।\n২) Genitiv-এর রূপ: পুংলিঙ্গ ও ক্লীবলিঙ্গে des + বিশেষ্যে -s/-es (des Termins, des Hauses), স্ত্রীলিঙ্গ ও বহুবচনে der (der Behandlung, der Kosten)। বিশেষণ: -en (trotz des schlechten Wetters)।\n৩) innerhalb/außerhalb সময় আর জায়গা দুটোর জন্যই: innerhalb einer Woche (এক সপ্তাহের মধ্যে), außerhalb der Sprechstunde (রোগী দেখার সময়ের বাইরে)।\n৪) কথ্য ভাষায় trotz, wegen আর statt-এর পরে প্রায়ই Dativ শোনা যায় (wegen dem Regen) — এটা বুঝবেন, কিন্তু লেখায় Genitiv ব্যবহার করুন।\n৫) trotz = obwohl-এর বিশেষ্যরূপ: Obwohl er krank war, … → Trotz seiner Krankheit …।",
+    "en": "1) In formal writing (letters, insurance papers, news) some prepositions take the genitive: trotz (despite), wegen / aufgrund (because of, due to), während (during), innerhalb (within), außerhalb (outside), statt / anstatt (instead of), mithilfe (with the help of), bezüglich (regarding).\n2) Genitive forms: masculine and neuter des + -s/-es on the noun (des Termins, des Hauses), feminine and plural der (der Behandlung, der Kosten). Adjectives: -en (trotz des schlechten Wetters).\n3) innerhalb/außerhalb work for time and place: innerhalb einer Woche (within a week), außerhalb der Sprechstunde (outside consulting hours).\n4) In spoken German you often hear the dative after trotz, wegen and statt (wegen dem Regen) — understand it, but use the genitive in writing.\n5) trotz is the noun version of obwohl: Obwohl er krank war, … → Trotz seiner Krankheit …."
+   },
+   "table": [
+    [
+     "m / n",
+     "f / Plural"
+    ],
+    [
+     "trotz des Termins",
+     "trotz der Behandlung"
+    ],
+    [
+     "innerhalb eines Monats",
+     "innerhalb einer Woche"
+    ],
+    [
+     "statt des Medikaments",
+     "statt der Tabletten"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b2-u06-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "trotz seiner Schmerzen",
+     "pron_bn": "ট্রৎস জাইনার শমের্ৎসেন",
+     "bn": "trotz + Genitiv: ব্যথা সত্ত্বেও",
+     "en": "trotz + genitive: despite his pain",
+     "example": {
+      "target": "Trotz seiner Schmerzen ist er zur Arbeit gegangen.",
+      "bn": "ব্যথা সত্ত্বেও তিনি কাজে গেছেন।",
+      "en": "Despite his pain he went to work."
+     }
+    },
+    {
+     "id": "de-b2-u06-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "aufgrund + Genitiv",
+     "pron_bn": "আউফগ্রুন্ট + গেনিটিফ",
+     "bn": "aufgrund = কারণে (আনুষ্ঠানিক)",
+     "en": "aufgrund = due to (formal)",
+     "example": {
+      "target": "Aufgrund einer Krankheit bleibt die Praxis heute geschlossen.",
+      "bn": "অসুস্থতার কারণে ডাক্তারখানা আজ বন্ধ থাকবে।",
+      "en": "Due to illness the practice is closed today."
+     }
+    },
+    {
+     "id": "de-b2-u06-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "innerhalb + Genitiv",
+     "pron_bn": "ইনারহাল্প + গেনিটিফ",
+     "bn": "innerhalb = মধ্যে (সময় বা জায়গা)",
+     "en": "innerhalb = within",
+     "example": {
+      "target": "Bitte reichen Sie die Krankmeldung innerhalb einer Woche ein.",
+      "bn": "দয়া করে এক সপ্তাহের মধ্যে অসুস্থতার সনদ জমা দিন।",
+      "en": "Please hand in the sick note within a week."
+     }
+    },
+    {
+     "id": "de-b2-u06-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "außerhalb + Genitiv",
+     "pron_bn": "আউসারহাল্প + গেনিটিফ",
+     "bn": "außerhalb = বাইরে",
+     "en": "außerhalb = outside",
+     "example": {
+      "target": "Außerhalb der Sprechstunde gehen Sie bitte ins Krankenhaus.",
+      "bn": "রোগী দেখার সময়ের বাইরে দয়া করে হাসপাতালে যান।",
+      "en": "Outside consulting hours please go to the hospital."
+     }
+    },
+    {
+     "id": "de-b2-u06-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "statt + Genitiv",
+     "pron_bn": "শটাট + গেনিটিফ",
+     "bn": "statt = বদলে",
+     "en": "statt = instead of",
+     "example": {
+      "target": "Statt eines Medikaments soll ich mehr Sport machen.",
+      "bn": "ওষুধের বদলে আমাকে বেশি খেলাধুলা করতে বলা হয়েছে।",
+      "en": "Instead of a medicine I am supposed to do more sport."
+     }
+    },
+    {
+     "id": "de-b2-u06-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "mithilfe + Genitiv",
+     "pron_bn": "মিটহিল্ফে + গেনিটিফ",
+     "bn": "mithilfe = সাহায্যে",
+     "en": "mithilfe = with the help of",
+     "example": {
+      "target": "Mithilfe einer App kann man seinen Blutdruck messen.",
+      "bn": "একটা অ্যাপের সাহায্যে রক্তচাপ মাপা যায়।",
+      "en": "With the help of an app you can measure your blood pressure."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u06-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Genitiv-এর আর্টিকেল লিখুন।",
+      "en": "Write the genitive article."
+     },
+     "explain": {
+      "bn": "das Wetter (ক্লীব) → des schlechten Wetters।",
+      "en": "das Wetter (neuter) → des schlechten Wetters."
+     },
+     "target": "Trotz ___ schlechten Wetters sind viele Patienten gekommen.",
+     "answer": "des"
+    },
+    {
+     "id": "de-b2-u06-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Genitiv-এর আর্টিকেল লিখুন।",
+      "en": "Write the genitive article."
+     },
+     "explain": {
+      "bn": "die Woche (স্ত্রী) → einer Woche।",
+      "en": "die Woche (feminine) → einer Woche."
+     },
+     "target": "Bitte melden Sie sich innerhalb ___ Woche.",
+     "answer": "einer"
+    },
+    {
+     "id": "de-b2-u06-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'Obwohl sie krank war, ist sie gekommen.' — Genitiv দিয়ে কোনটা?",
+      "en": "'Obwohl sie krank war, ist sie gekommen.' — which one uses the genitive?"
+     },
+     "explain": {
+      "bn": "obwohl → trotz + Genitiv।",
+      "en": "obwohl → trotz + genitive."
+     },
+     "options": [
+      "Statt ihrer Krankheit ist sie gekommen.",
+      "Trotz ihrer Krankheit ist sie gekommen.",
+      "Wegen ihrer Krankheit ist sie gekommen."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b2-u06-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "Aufgrund + Genitiv দিয়ে শুরু, তারপর ক্রিয়া (bleibt) দ্বিতীয় স্থানে।",
+      "en": "Start with aufgrund + genitive, then the verb (bleibt) in second position."
+     },
+     "answer": [
+      "Aufgrund",
+      "des",
+      "Feiertags",
+      "bleibt",
+      "die",
+      "Praxis",
+      "geschlossen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u06-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: বিদেশ থেকে আসা সেবাকর্মী",
+    "en": "Reading: nurses from abroad"
+   },
+   "text": {
+    "target": "„Hier werde ich gebraucht“ – eine Pflegekraft aus Bangladesch erzählt\nAyesha Begum ist 29 Jahre alt und arbeitet seit zwei Jahren als Pflegefachkraft in einem Krankenhaus in einer kleinen Stadt in Niedersachsen. In Dhaka hatte sie Krankenpflege studiert und sechs Jahre gearbeitet. Aufgrund des Fachkräftemangels suchen deutsche Kliniken schon lange Personal im Ausland – und Ayesha wollte neue Erfahrungen sammeln. Bevor sie kam, musste sie innerhalb eines Jahres Deutsch bis zum Niveau B2 lernen und ihre Ausbildung anerkennen lassen. „Das war die schwierigste Zeit. Tagsüber habe ich gearbeitet, abends gelernt“, erzählt sie. Trotz der guten Vorbereitung war der Anfang hart: Die Kollegen sprachen Dialekt, und viele medizinische Wörter klangen ganz anders als im Lehrbuch. Auch die Aufgaben sind anders: In Bangladesch übernehmen oft die Angehörigen die Grundpflege, in Deutschland machen das die Pflegekräfte. Heute fühlt sich Ayesha im Team wohl. Sie arbeitet im Schichtdienst, was eine Belastung ist, aber sie schätzt das gute Gehalt und die klaren Regeln. „Was mir manchmal fehlt, ist die Zeit für die Patienten. Wir sind zu wenige“, sagt sie. Ihr Rat für andere: „Lernt die Sprache gründlich – nicht nur für die Prüfung, sondern für die Menschen, die ihr pflegt.“",
+    "bn": "„এখানে আমাকে দরকার“ – বাংলাদেশের এক সেবাকর্মীর গল্প\nআয়েশা বেগমের বয়স ২৯ বছর, আর তিনি দুই বছর ধরে নিডারজাখসেনের একটা ছোট শহরের হাসপাতালে নার্স হিসেবে কাজ করছেন। ঢাকায় তিনি নার্সিং পড়েছিলেন আর ছয় বছর কাজ করেছিলেন। দক্ষ কর্মীর ঘাটতির কারণে জার্মান হাসপাতালগুলো অনেক দিন ধরে বিদেশে কর্মী খুঁজছে – আর আয়েশা নতুন অভিজ্ঞতা নিতে চেয়েছিলেন। আসার আগে তাঁকে এক বছরের মধ্যে B2 স্তর পর্যন্ত জার্মান শিখতে আর নিজের শিক্ষার স্বীকৃতি নিতে হয়েছিল। „ওটাই ছিল সবচেয়ে কঠিন সময়। দিনে কাজ করতাম, রাতে পড়তাম“, বলেন তিনি। ভালো প্রস্তুতি সত্ত্বেও শুরুটা কঠিন ছিল: সহকর্মীরা আঞ্চলিক ভাষায় কথা বলতেন, আর অনেক চিকিৎসার শব্দ বইয়ের চেয়ে একদম আলাদা শোনাত। কাজও আলাদা: বাংলাদেশে প্রায়ই রোগীর আত্মীয়রা মৌলিক সেবা করেন, জার্মানিতে সেটা করেন সেবাকর্মীরা। আজ আয়েশা দলের মধ্যে স্বচ্ছন্দ। তিনি শিফটে কাজ করেন, যা একটা চাপ, কিন্তু তিনি ভালো বেতন আর পরিষ্কার নিয়মের কদর করেন। „মাঝে মাঝে যা পাই না, তা হলো রোগীদের জন্য সময়। আমরা সংখ্যায় খুব কম“, বলেন তিনি। অন্যদের জন্য তাঁর পরামর্শ: „ভাষাটা ভালো করে শিখুন – শুধু পরীক্ষার জন্য নয়, যে মানুষদের সেবা করবেন তাঁদের জন্য।“",
+    "en": "\"I am needed here\" – a nurse from Bangladesh tells her story\nAyesha Begum is 29 years old and has been working as a qualified nurse for two years in a hospital in a small town in Lower Saxony. In Dhaka she had studied nursing and worked for six years. Due to the shortage of skilled workers, German clinics have long been looking for staff abroad – and Ayesha wanted to gain new experience. Before she came, she had to learn German up to level B2 within one year and have her training recognised. \"That was the hardest time. I worked during the day and studied in the evening,\" she says. Despite the good preparation the start was hard: her colleagues spoke dialect, and many medical words sounded completely different from the textbook. The tasks are different too: in Bangladesh relatives often do the basic care, in Germany the nurses do it. Today Ayesha feels at home in the team. She works shifts, which is a strain, but she values the good salary and the clear rules. \"What I sometimes miss is time for the patients. There are too few of us,\" she says. Her advice for others: \"Learn the language thoroughly – not just for the exam, but for the people you care for.\""
+   },
+   "items": [
+    {
+     "id": "de-b2-u06-r01",
+     "type": "word",
+     "pos": "verb",
+     "target": "anerkennen",
+     "pron_bn": "আনএয়ারকেনেন",
+     "bn": "স্বীকৃতি দেওয়া",
+     "en": "to recognise (officially)",
+     "conj": {
+      "ich": "erkenne an",
+      "du": "erkennst an",
+      "er": "erkennt an",
+      "wir": "erkennen an",
+      "ihr": "erkennt an",
+      "sie_pl": "erkennen an"
+     },
+     "forms": [
+      "anerkannt",
+      "erkannte"
+     ],
+     "example": {
+      "target": "Ihr Abschluss aus Bangladesch wurde in Deutschland anerkannt.",
+      "bn": "তাঁর বাংলাদেশের ডিগ্রি জার্মানিতে স্বীকৃতি পেয়েছে।",
+      "en": "Her degree from Bangladesh was recognised in Germany."
+     }
+    },
+    {
+     "id": "de-b2-u06-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Angehörige",
+     "pron_bn": "ডের আনগেহ্যোরিগে",
+     "bn": "আত্মীয়, পরিবারের সদস্য",
+     "en": "relative, family member",
+     "gender": "m",
+     "plural": "die Angehörigen",
+     "example": {
+      "target": "Im Krankenhaus dürfen Angehörige am Nachmittag zu Besuch kommen.",
+      "bn": "হাসপাতালে আত্মীয়রা বিকেলে দেখা করতে আসতে পারেন।",
+      "en": "In the hospital relatives may visit in the afternoon."
+     }
+    },
+    {
+     "id": "de-b2-u06-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "schätzen",
+     "pron_bn": "শেৎসেন",
+     "bn": "কদর করা, মূল্য দেওয়া; আন্দাজ করা",
+     "en": "to value; to estimate",
+     "conj": {
+      "ich": "schätze",
+      "du": "schätzt",
+      "er": "schätzt",
+      "wir": "schätzen",
+      "ihr": "schätzt",
+      "sie_pl": "schätzen"
+     },
+     "forms": [
+      "geschätzt",
+      "schätzte"
+     ],
+     "example": {
+      "target": "Ich schätze die Ruhe in der kleinen Stadt sehr.",
+      "bn": "ছোট শহরের শান্তির আমি খুব কদর করি।",
+      "en": "I really value the peace in the small town."
+     }
+    },
+    {
+     "id": "de-b2-u06-r04",
+     "type": "word",
+     "pos": "adj",
+     "target": "gründlich",
+     "pron_bn": "গ্র্যুন্টলিশ",
+     "bn": "ভালো করে, পুঙ্খানুপুঙ্খ",
+     "en": "thorough",
+     "example": {
+      "target": "Die Ärztin hat mich sehr gründlich untersucht.",
+      "bn": "ডাক্তার আমাকে খুব ভালো করে পরীক্ষা করেছেন।",
+      "en": "The doctor examined me very thoroughly."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u06-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "আয়েশা জার্মানিতে আসার আগে কখনো নার্স হিসেবে কাজ করেননি।",
+      "en": "Ayesha had never worked as a nurse before coming to Germany."
+     },
+     "explain": {
+      "bn": "sechs Jahre gearbeitet — ঢাকায় ছয় বছর কাজ করেছেন।",
+      "en": "She worked in Dhaka for six years."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-b2-u06-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "শুরুতে কী কঠিন ছিল?",
+      "en": "What was hard at the beginning?"
+     },
+     "explain": {
+      "bn": "Die Kollegen sprachen Dialekt — সহকর্মীরা আঞ্চলিক ভাষায় কথা বলতেন।",
+      "en": "Her colleagues spoke dialect."
+     },
+     "options": [
+      "der Dialekt der Kollegen",
+      "die Wohnung",
+      "das Gehalt"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b2-u06-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "আয়েশা মাঝে মাঝে কী পান না?",
+      "en": "What does Ayesha sometimes miss?"
+     },
+     "explain": {
+      "bn": "die Zeit für die Patienten।",
+      "en": "time for the patients."
+     },
+     "options": [
+      "Zeit für die Patienten",
+      "Freunde aus Dhaka",
+      "klare Regeln"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u06-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ডাক্তারখানায় ফোন",
+    "en": "Listening: a phone call to the practice"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Praxis Dr. Weber, Sie sprechen mit Frau Klein. Was kann ich für Sie tun?",
+     "bn": "ডা. ভেবারের চেম্বার, আপনি ফ্রাউ ক্লাইনের সাথে কথা বলছেন। আপনার জন্য কী করতে পারি?",
+     "en": "Dr Weber's practice, you're speaking to Ms Klein. What can I do for you?"
+    },
+    {
+     "spk": "B",
+     "text": "Guten Tag, mein Name ist Habib Rahman. Ich bin 36 und möchte gern eine Vorsorgeuntersuchung machen.",
+     "bn": "শুভদিন, আমার নাম হাবিব রহমান। আমার বয়স ৩৬, আর আমি একটা আগাম স্বাস্থ্য পরীক্ষা করাতে চাই।",
+     "en": "Good day, my name is Habib Rahman. I'm 36 and I'd like to have a check-up."
+    },
+    {
+     "spk": "A",
+     "text": "Gern. Der nächste freie Termin ist am Dienstag in drei Wochen um 8 Uhr. Bitte kommen Sie nüchtern, also ohne Frühstück, weil wir Blut abnehmen.",
+     "bn": "অবশ্যই। পরের খালি সময় তিন সপ্তাহ পরে মঙ্গলবার সকাল ৮টায়। দয়া করে খালি পেটে আসবেন, মানে নাশতা ছাড়া, কারণ আমরা রক্ত নেব।",
+     "en": "Certainly. The next free appointment is on Tuesday in three weeks at 8 o'clock. Please come fasting, that is without breakfast, because we will take blood."
+    },
+    {
+     "spk": "B",
+     "text": "In Ordnung. Muss ich für die Untersuchung etwas bezahlen?",
+     "bn": "ঠিক আছে। পরীক্ষার জন্য কি আমাকে কিছু দিতে হবে?",
+     "en": "All right. Do I have to pay anything for the examination?"
+    },
+    {
+     "spk": "A",
+     "text": "Nein, die Kosten übernimmt Ihre Krankenkasse. Bringen Sie bitte nur Ihre Versichertenkarte mit.",
+     "bn": "না, খরচ আপনার স্বাস্থ্যবিমা দেবে। শুধু আপনার বিমা কার্ডটা নিয়ে আসবেন।",
+     "en": "No, your health insurance fund covers the costs. Just bring your insurance card, please."
+    },
+    {
+     "spk": "B",
+     "text": "Sehr gut. Und falls ich den Termin absagen muss, rufe ich spätestens einen Tag vorher an.",
+     "bn": "খুব ভালো। আর যদি অ্যাপয়েন্টমেন্ট বাতিল করতে হয়, আমি অন্তত এক দিন আগে ফোন করব।",
+     "en": "Very good. And if I have to cancel the appointment, I'll call at least one day before."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b2-u06-h01",
+     "type": "word",
+     "pos": "adj",
+     "target": "nüchtern",
+     "pron_bn": "ন্যুশটার্ন",
+     "bn": "খালি পেটে",
+     "en": "on an empty stomach, fasting",
+     "example": {
+      "target": "Für die Blutabnahme müssen Sie nüchtern sein.",
+      "bn": "রক্ত নেওয়ার জন্য আপনাকে খালি পেটে থাকতে হবে।",
+      "en": "You must be fasting for the blood test."
+     }
+    },
+    {
+     "id": "de-b2-u06-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Versichertenkarte",
+     "pron_bn": "ডি ফেয়ারজিশার্টেনকার্টে",
+     "bn": "বিমা কার্ড",
+     "en": "insurance card",
+     "gender": "f",
+     "plural": "die Versichertenkarten",
+     "example": {
+      "target": "Bitte bringen Sie immer Ihre Versichertenkarte mit.",
+      "bn": "দয়া করে সবসময় আপনার বিমা কার্ড নিয়ে আসবেন।",
+      "en": "Please always bring your insurance card."
+     }
+    },
+    {
+     "id": "de-b2-u06-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Blutabnahme",
+     "pron_bn": "ডি ব্লুটআপনামে",
+     "bn": "রক্ত নেওয়া (পরীক্ষার জন্য)",
+     "en": "blood test, taking blood",
+     "gender": "f",
+     "plural": "die Blutabnahmen",
+     "example": {
+      "target": "Die Blutabnahme dauert nur fünf Minuten.",
+      "bn": "রক্ত নিতে মাত্র পাঁচ মিনিট লাগে।",
+      "en": "Taking blood only takes five minutes."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u06-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: হাবিব রহমান কী চান?",
+      "en": "Listen: what does Habib Rahman want?"
+     },
+     "explain": {
+      "bn": "eine Vorsorgeuntersuchung।",
+      "en": "a check-up."
+     },
+     "tts": "Ich bin 36 und möchte gern eine Vorsorgeuntersuchung machen.",
+     "options": [
+      "eine Vorsorgeuntersuchung",
+      "eine Überweisung",
+      "ein Rezept"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b2-u06-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: অ্যাপয়েন্টমেন্টের দিন সকালে তাঁকে কী মানতে হবে?",
+      "en": "Listen: what must he do on the morning of the appointment?"
+     },
+     "explain": {
+      "bn": "nüchtern, ohne Frühstück।",
+      "en": "come fasting, without breakfast."
+     },
+     "tts": "Bitte kommen Sie nüchtern, also ohne Frühstück, weil wir Blut abnehmen.",
+     "options": [
+      "früh Sport machen",
+      "nichts essen",
+      "viel trinken"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b2-u06-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তাঁকে কী নিয়ে আসতে হবে?",
+      "en": "Listen: what does he have to bring?"
+     },
+     "explain": {
+      "bn": "die Versichertenkarte।",
+      "en": "his insurance card."
+     },
+     "tts": "Bringen Sie bitte nur Ihre Versichertenkarte mit.",
+     "options": [
+      "die Versichertenkarte",
+      "20 Euro",
+      "seinen Pass"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u06-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: স্বাস্থ্যবিমাকে আনুষ্ঠানিক প্রশ্ন",
+    "en": "Writing: a formal question to the health insurance fund"
+   },
+   "task": {
+    "bn": "আপনার ডাক্তার আপনাকে ফিজিওথেরাপির পরামর্শ দিয়েছেন। আপনার স্বাস্থ্যবিমাকে একটা আনুষ্ঠানিক ইমেইল লিখুন (১০০–১৩০ শব্দ): কেন লিখছেন, আপনার পরিস্থিতি (সাধারণভাবে), খরচ বিমা দেবে কিনা আর কোন কাগজ লাগবে, বাংলাভাষী থেরাপিস্ট পাওয়া যায় কিনা, আর উত্তরের জন্য একটা সময়সীমা।",
+    "en": "Your doctor has recommended physiotherapy. Write a formal email to your health insurance fund (100–130 words): why you are writing, your situation (in general), whether the insurance covers the costs and which documents are needed, whether a Bangla-speaking therapist is available, and a deadline for the answer."
+   },
+   "min_words": 100,
+   "checks": [
+    {
+     "any": [
+      "sehr geehrte"
+     ],
+     "bn": "আনুষ্ঠানিক সম্বোধন",
+     "en": "Formal greeting"
+    },
+    {
+     "any": [
+      "bezüglich",
+      "ich schreibe ihnen",
+      "ich wende mich"
+     ],
+     "bn": "কেন লিখছেন বলেছেন",
+     "en": "You said why you are writing"
+    },
+    {
+     "any": [
+      "kosten",
+      "übernommen",
+      "übernehmen",
+      "zuzahlung"
+     ],
+     "bn": "খরচের প্রশ্ন করেছেন",
+     "en": "You asked about the costs"
+    },
+    {
+     "any": [
+      "unterlagen",
+      "dokumente",
+      "formular",
+      "verordnung"
+     ],
+     "bn": "কাগজের কথা জিজ্ঞেস করেছেন",
+     "en": "You asked about documents"
+    },
+    {
+     "any": [
+      "mit freundlichen grüßen"
+     ],
+     "bn": "আনুষ্ঠানিক সমাপ্তি",
+     "en": "Formal closing"
+    }
+   ],
+   "model": {
+    "target": "Sehr geehrte Damen und Herren, ich schreibe Ihnen bezüglich einer Physiotherapie. Aufgrund starker Rückenschmerzen hat mir meine Hausärztin zehn Termine Physiotherapie verordnet. Ich möchte gern wissen, ob die Kosten von Ihnen übernommen werden und wie hoch meine Zuzahlung ist. Außerdem habe ich folgende Fragen: Welche Unterlagen muss ich Ihnen schicken? Reicht die Verordnung der Ärztin, oder brauche ich ein zusätzliches Formular? Da mein Deutsch im medizinischen Bereich noch nicht perfekt ist, würde ich mich freuen, wenn Sie mir eine Praxis mit einer Bangla sprechenden Therapeutin nennen könnten. Ich wäre Ihnen dankbar, wenn Sie mir innerhalb der nächsten zwei Wochen antworten könnten, damit ich die Termine planen kann. Mit freundlichen Grüßen, Shirin Akter",
+    "bn": "মাননীয় মহোদয়, আমি ফিজিওথেরাপির বিষয়ে আপনাদের লিখছি। তীব্র পিঠের ব্যথার কারণে আমার পারিবারিক ডাক্তার আমাকে দশ দিনের ফিজিওথেরাপি লিখে দিয়েছেন। আমি জানতে চাই, খরচ আপনারা দেবেন কিনা আর আমার নিজের অংশ কত। তা ছাড়া আমার আরও কিছু প্রশ্ন আছে: কোন কাগজপত্র আপনাদের পাঠাতে হবে? ডাক্তারের প্রেসক্রিপশনই কি যথেষ্ট, নাকি বাড়তি কোনো ফর্ম লাগবে? চিকিৎসার ক্ষেত্রে আমার জার্মান এখনো নিখুঁত নয়, তাই বাংলা বলেন এমন থেরাপিস্ট আছেন এমন একটা চেম্বারের নাম জানালে খুশি হব। পরের দুই সপ্তাহের মধ্যে উত্তর দিলে কৃতজ্ঞ থাকব, যাতে আমি সময়গুলো ঠিক করতে পারি। শুভেচ্ছাসহ, শিরিন আক্তার",
+    "en": "Dear Sir or Madam, I am writing to you regarding physiotherapy. Due to severe back pain my family doctor has prescribed ten physiotherapy sessions. I would like to know whether you cover the costs and how much my co-payment is. I also have the following questions: which documents do I have to send you? Is the doctor's prescription enough, or do I need an additional form? As my German in the medical field is not yet perfect, I would be glad if you could name a practice with a Bangla-speaking therapist. I would be grateful if you could answer within the next two weeks so that I can plan the appointments. Yours faithfully, Shirin Akter"
+   },
+   "items": [
+    {
+     "id": "de-b2-u06-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich schreibe Ihnen bezüglich einer Physiotherapie.",
+     "pron_bn": "ইশ শ্রাইবে ঈনেন বেৎস্যুগলিশ আইনার ফ্যুজিওটেরাপী",
+     "bn": "আমি ফিজিওথেরাপির বিষয়ে আপনাদের লিখছি।",
+     "en": "I am writing to you regarding physiotherapy.",
+     "example": {
+      "target": "Sehr geehrte Damen und Herren, ich schreibe Ihnen bezüglich einer Physiotherapie.",
+      "bn": "মাননীয় মহোদয়, আমি ফিজিওথেরাপির বিষয়ে আপনাদের লিখছি।",
+      "en": "Dear Sir or Madam, I am writing to you regarding physiotherapy."
+     }
+    },
+    {
+     "id": "de-b2-u06-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich wäre Ihnen dankbar, wenn Sie mir bald antworten könnten.",
+     "pron_bn": "ইশ ভেরে ঈনেন ডাঙ্কবার, ভেন জী মীর বাল্ট আন্টভোর্টেন ক্যোনটেন",
+     "bn": "আপনি শিগগির উত্তর দিলে আমি কৃতজ্ঞ থাকব।",
+     "en": "I would be grateful if you could answer me soon.",
+     "example": {
+      "target": "Ich wäre Ihnen dankbar, wenn Sie mir innerhalb einer Woche antworten könnten.",
+      "bn": "আপনি এক সপ্তাহের মধ্যে উত্তর দিলে আমি কৃতজ্ঞ থাকব।",
+      "en": "I would be grateful if you could answer me within a week."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u06-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: মানসিক স্বাস্থ্য নিয়ে আলোচনা",
+    "en": "Speaking: a discussion about mental health"
+   },
+   "task": {
+    "bn": "মাইক চেপে প্রায় ২ মিনিট বলুন: „কাজ আর পড়াশোনার চাপের মধ্যে মানসিক স্বাস্থ্য কীভাবে ভালো রাখা যায়?“ (১) সমস্যাটা কেন জরুরি, (২) দুটো বাস্তব পরামর্শ, (৩) কোথায় সাহায্য পাওয়া যায় (যেমন পরামর্শকেন্দ্র, ডাক্তার), (৪) বাংলাদেশ আর জার্মানিতে বিষয়টা নিয়ে কথা বলার পার্থক্য — আপনার মত।",
+    "en": "Hold the mic and speak for about 2 minutes: \"How can you look after your mental health under the pressure of work and study?\" (1) why the problem matters, (2) two practical tips, (3) where to find help (e.g. an advice centre, a doctor), (4) the difference in talking about it in Bangladesh and Germany — your opinion."
+   },
+   "checks": [
+    {
+     "any": [
+      "stress",
+      "belastung",
+      "überfordert",
+      "erschöpft"
+     ],
+     "bn": "সমস্যাটা ব্যাখ্যা করেছেন",
+     "en": "You explained the problem"
+    },
+    {
+     "any": [
+      "bewegung",
+      "schlaf",
+      "pause",
+      "freunde"
+     ],
+     "bn": "পরামর্শ দিয়েছেন",
+     "en": "You gave tips"
+    },
+    {
+     "any": [
+      "beratungsstelle",
+      "arzt",
+      "ärztin",
+      "therapie",
+      "hausarzt"
+     ],
+     "bn": "সাহায্যের জায়গা বলেছেন",
+     "en": "You named where to find help"
+    },
+    {
+     "any": [
+      "in bangladesch",
+      "in deutschland",
+      "im vergleich"
+     ],
+     "bn": "তুলনা করেছেন",
+     "en": "You made a comparison"
+    }
+   ],
+   "model": {
+    "target": "Psychische Gesundheit ist ein Thema, über das man zu wenig spricht. Viele Menschen sind durch Arbeit, Studium und Familie überfordert, und das kann zu Erschöpfung oder sogar zu einer Depression führen. Zwei Dinge helfen mir persönlich: regelmäßige Bewegung, zum Beispiel ein Spaziergang nach der Arbeit, und genug Schlaf ohne Handy im Bett. Wenn die Belastung zu groß wird, sollte man sich Hilfe suchen, zum Beispiel beim Hausarzt oder bei einer Beratungsstelle, wo alles vertraulich bleibt. Im Vergleich zu Deutschland spricht man in Bangladesch noch weniger offen über psychische Probleme, oft aus Angst vor dem, was die Nachbarn denken. Meiner Ansicht nach muss sich das ändern, denn Hilfe zu suchen ist kein Grund, sich zu schämen.",
+    "bn": "মানসিক স্বাস্থ্য এমন একটা বিষয়, যা নিয়ে খুব কম কথা হয়। অনেকে কাজ, পড়াশোনা আর পরিবারের চাপে হিমশিম খান, আর তাতে অবসাদ, এমনকি বিষণ্নতাও হতে পারে। আমাকে ব্যক্তিগতভাবে দুটো জিনিস সাহায্য করে: নিয়মিত নড়াচড়া, যেমন কাজের পরে একটু হাঁটা, আর বিছানায় মোবাইল ছাড়া যথেষ্ট ঘুম। চাপ খুব বেশি হয়ে গেলে সাহায্য নেওয়া উচিত, যেমন পারিবারিক ডাক্তার বা পরামর্শকেন্দ্রে, যেখানে সব গোপন থাকে। জার্মানির তুলনায় বাংলাদেশে মানসিক সমস্যা নিয়ে আরও কম খোলাখুলি কথা হয়, প্রায়ই প্রতিবেশীরা কী ভাববে সেই ভয়ে। আমার মতে এটা বদলানো দরকার, কারণ সাহায্য চাওয়ায় লজ্জার কিছু নেই।",
+    "en": "Mental health is a topic people talk about too little. Many people are overwhelmed by work, study and family, and that can lead to exhaustion or even depression. Two things help me personally: regular exercise, for example a walk after work, and enough sleep without a phone in bed. When the strain becomes too great, you should look for help, for example from your family doctor or an advice centre, where everything stays confidential. Compared with Germany, people in Bangladesh talk even less openly about mental problems, often out of fear of what the neighbours think. In my view that must change, because looking for help is no reason to be ashamed."
+   },
+   "items": [
+    {
+     "id": "de-b2-u06-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wenn die Belastung zu groß wird, sollte man sich Hilfe suchen.",
+     "pron_bn": "ভেন ডী বেলাস্টুং ৎসু গ্রোস ভির্ট, জল্টে মান জিশ হিল্ফে জুখেন",
+     "bn": "চাপ খুব বেশি হয়ে গেলে সাহায্য নেওয়া উচিত।",
+     "en": "When the strain becomes too great, you should look for help.",
+     "example": {
+      "target": "Wenn die Belastung zu groß wird, sollte man sich früh Hilfe suchen.",
+      "bn": "চাপ খুব বেশি হয়ে গেলে আগেভাগে সাহায্য নেওয়া উচিত।",
+      "en": "When the strain becomes too great, you should look for help early."
+     }
+    },
+    {
+     "id": "de-b2-u06-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Über psychische Probleme spricht man zu wenig.",
+     "pron_bn": "ঊবার প্সুশিশে প্রোব্লেমে শপ্রিশট মান ৎসু ভেনিশ",
+     "bn": "মানসিক সমস্যা নিয়ে খুব কম কথা হয়।",
+     "en": "People talk too little about mental problems.",
+     "example": {
+      "target": "In vielen Familien spricht man über psychische Probleme zu wenig.",
+      "bn": "অনেক পরিবারে মানসিক সমস্যা নিয়ে খুব কম কথা হয়।",
+      "en": "In many families people talk too little about mental problems."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b2-u06-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Zuzahlung' মানে কী?",
+     "en": "What does 'die Zuzahlung' mean?"
+    },
+    "explain": {
+     "bn": "Zuzahlung = খরচের যে অংশ রোগী নিজে দেন।",
+     "en": "Zuzahlung = the part of the cost the patient pays."
+    },
+    "options": [
+     "জরিমানা / fine",
+     "নিজের অংশের টাকা / co-payment",
+     "বেতন / salary"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u06-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Vorsorgeuntersuchung' মানে কী?",
+     "en": "What does 'die Vorsorgeuntersuchung' mean?"
+    },
+    "explain": {
+     "bn": "Vorsorge = আগেভাগে খেয়াল রাখা।",
+     "en": "Vorsorge = taking care in advance."
+    },
+    "options": [
+     "জরুরি বিভাগ / emergency room",
+     "অপারেশন / operation",
+     "আগাম স্বাস্থ্য পরীক্ষা / check-up"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u06-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'vertraulich' মানে কী?",
+     "en": "What does 'vertraulich' mean?"
+    },
+    "explain": {
+     "bn": "vertraulich = অন্য কেউ জানবে না।",
+     "en": "vertraulich = nobody else will know."
+    },
+    "options": [
+     "গোপনীয় / confidential",
+     "বিনা পয়সায় / free of charge",
+     "জরুরি / urgent"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u06-q04",
+    "type": "gap",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "সঠিক শব্দ লিখুন: খালি পেটে = ___",
+     "en": "Write the right word: fasting, on an empty stomach = ___"
+    },
+    "explain": {
+     "bn": "nüchtern = নাশতা ছাড়া।",
+     "en": "nüchtern = without breakfast."
+    },
+    "target": "Für die Blutabnahme müssen Sie ___ sein.",
+    "answer": [
+     "nüchtern",
+     "nuechtern"
+    ]
+   },
+   {
+    "id": "de-b2-u06-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Genitiv-এর আর্টিকেল লিখুন।",
+     "en": "Write the genitive article."
+    },
+    "explain": {
+     "bn": "die Sprechstunde (স্ত্রী) → der।",
+     "en": "die Sprechstunde (feminine) → der."
+    },
+    "target": "Außerhalb ___ Sprechstunde ist die Praxis telefonisch nicht erreichbar.",
+    "answer": "der"
+   },
+   {
+    "id": "de-b2-u06-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটি আনুষ্ঠানিক লেখায় ঠিক?",
+     "en": "Which sentence is correct in formal writing?"
+    },
+    "explain": {
+     "bn": "trotz + Genitiv: trotz des Regens।",
+     "en": "trotz + genitive: trotz des Regens."
+    },
+    "options": [
+     "Trotz den Regen kamen alle.",
+     "Trotz dem Regen kamen alle.",
+     "Trotz des Regens kamen alle."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u06-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'ওষুধের বদলে' — কোনটা?",
+     "en": "'Instead of a medicine' — which one?"
+    },
+    "explain": {
+     "bn": "statt + Genitiv: statt eines Medikaments।",
+     "en": "statt + genitive: statt eines Medikaments."
+    },
+    "options": [
+     "statt einem Medikament",
+     "statt ein Medikament",
+     "statt eines Medikaments"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u06-q08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'এক সপ্তাহের মধ্যে' — কোনটা?",
+     "en": "'Within a week' — which one?"
+    },
+    "explain": {
+     "bn": "innerhalb + Genitiv (স্ত্রী) → einer Woche।",
+     "en": "innerhalb + genitive (feminine) → einer Woche."
+    },
+    "options": [
+     "außerhalb einer Woche",
+     "während eine Woche",
+     "innerhalb einer Woche"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u06-q09",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Die Kosten für die Vorsorgeuntersuchung ab 35 Jahren übernimmt die gesetzliche Krankenkasse alle drei Jahre.' — প্রতি বছর এই পরীক্ষা বিনা পয়সায় করানো যায়।",
+     "en": "Read: 'Die Kosten für die Vorsorgeuntersuchung ab 35 Jahren übernimmt die gesetzliche Krankenkasse alle drei Jahre.' — You can have this check-up free every year."
+    },
+    "explain": {
+     "bn": "alle drei Jahre = প্রতি তিন বছরে।",
+     "en": "alle drei Jahre = every three years."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-b2-u06-q10",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Aufgrund einer Fortbildung ist die Praxis vom 3. bis 7. Juni geschlossen. Vertretung: Dr. Braun, Lindenweg 4.' — এই সময় রোগীরা কোথায় যাবেন?",
+     "en": "Read: 'Aufgrund einer Fortbildung ist die Praxis vom 3. bis 7. Juni geschlossen. Vertretung: Dr. Braun, Lindenweg 4.' — Where should patients go during this time?"
+    },
+    "explain": {
+     "bn": "Vertretung = বদলি ডাক্তার: Dr. Braun।",
+     "en": "Vertretung = the stand-in doctor: Dr Braun."
+    },
+    "options": [
+     "zur Apotheke",
+     "ins Krankenhaus",
+     "zu Dr. Braun"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u06-q11",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: পরামর্শকেন্দ্র কোন দিন খোলা?",
+     "en": "Listen: on which day is the advice centre open?"
+    },
+    "explain": {
+     "bn": "jeden Mittwoch।",
+     "en": "every Wednesday."
+    },
+    "tts": "Unsere Beratungsstelle ist jeden Mittwoch von 14 bis 18 Uhr geöffnet, die Beratung ist kostenlos.",
+    "options": [
+     "jeden Freitag",
+     "jeden Montag",
+     "jeden Mittwoch"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u06-q12",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মহিলা কেন ক্লান্ত?",
+     "en": "Listen: why is the woman exhausted?"
+    },
+    "explain": {
+     "bn": "Nachtschichten und kaum Schlaf।",
+     "en": "night shifts and hardly any sleep."
+    },
+    "tts": "Ich hatte diese Woche vier Nachtschichten und habe kaum geschlafen, ich bin völlig erschöpft.",
+    "options": [
+     "wegen ihrer Kinder",
+     "wegen einer Grippe",
+     "wegen der Nachtschichten"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u06-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'এর খরচ কি স্বাস্থ্যবিমা দেবে?'",
+     "en": "Write in German: 'Is that covered by the health insurance fund?'"
+    },
+    "explain": {
+     "bn": "übernehmen → Wird das von der Krankenkasse übernommen?",
+     "en": "übernehmen → Wird das von der Krankenkasse übernommen?"
+    },
+    "answer": [
+     "Wird das von der Krankenkasse übernommen?",
+     "Wird das von der Krankenkasse übernommen",
+     "Übernimmt das die Krankenkasse?"
+    ]
+   },
+   {
+    "id": "de-b2-u06-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "Ich schreibe Ihnen + bezüglich + Genitiv।",
+     "en": "Ich schreibe Ihnen + bezüglich + genitive."
+    },
+    "answer": [
+     "Ich",
+     "schreibe",
+     "Ihnen",
+     "bezüglich",
+     "meiner",
+     "Rechnung."
+    ]
+   }
+  ]
+ }
+}

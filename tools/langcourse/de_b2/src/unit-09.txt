@@ -1,0 +1,273 @@
+#U 9
+T অর্থনীতি, ভোগ আর টাকা | Economy, consumption and money
+C ক্রেতা হিসেবে নিজের অধিকার সাধারণভাবে বুঝতে আর লিখিত অভিযোগ (Reklamation) করতে পারবেন; অনলাইন কেনাকাটা, বিজ্ঞাপন, সঞ্চয় আর মোবাইলে টাকা পাঠানো নিয়ে যুক্তি দিয়ে আলোচনা করতে পারবেন; n-Deklination (der Kunde → den Kunden, des Namens, Herrn …) নির্ভুলভাবে ব্যবহার করতে পারবেন। | Understand your rights as a consumer in general terms and write a complaint (Reklamation); discuss online shopping, advertising, saving and mobile payments with arguments; use the n-declension (der Kunde → den Kunden, des Namens, Herrn …) correctly.
+
+#L vocab
+T শব্দ: ভোগ আর কেনাকাটা | Words: consumption and shopping
+I কেনাকাটা এখন বেশির ভাগ অনলাইনে, টাকা দেওয়া মোবাইলে। B2-তে আপনাকে শুধু কিনতে নয়, সমস্যা হলে নিজের অধিকারের কথা ভদ্র কিন্তু দৃঢ়ভাবে বলতেও পারতে হবে। | Shopping is now mostly online and paying is done on the phone. At B2 you need not only to buy things but also, when something goes wrong, to state your rights politely but firmly.
+n der Verbraucher | ডের ফেয়ারব্রাউখার | ভোক্তা, ক্রেতা | consumer | m | die Verbraucher
+= Der Verbraucher hat ein Recht auf Information. | ভোক্তার তথ্য পাওয়ার অধিকার আছে। | The consumer has a right to information.
+n die Ware | ডি ভারে | পণ্য, মাল | goods, merchandise | f | die Waren
+= Die Ware kommt innerhalb von drei Tagen. | পণ্যটা তিন দিনের মধ্যে পৌঁছাবে। | The goods will arrive within three days.
+n die Qualität | ডি কোয়ালিটেট | মান, গুণগত মান | quality | f | die Qualitäten
+= Billige Kleidung hat oft keine gute Qualität. | সস্তা কাপড়ের মান প্রায়ই ভালো হয় না। | Cheap clothing often isn't of good quality.
+n die Marke | ডি মার্কে | ব্র্যান্ড | brand | f | die Marken
+= Mir ist die Marke nicht so wichtig. | আমার কাছে ব্র্যান্ড অত জরুরি নয়। | The brand is not that important to me.
+a preiswert | প্রাইসভের্ট | দামের তুলনায় ভালো, সাশ্রয়ী | good value
+= Der Markt am Samstag ist preiswert und die Ware ist frisch. | শনিবারের বাজারটা সাশ্রয়ী আর পণ্য টাটকা। | The market on Saturday is good value and the goods are fresh.
+a überteuert | ঊবারটয়ার্ট | অযথা বেশি দামি | overpriced
+= Am Flughafen ist alles überteuert. | বিমানবন্দরে সবকিছুর দাম অযথা বেশি। | Everything is overpriced at the airport.
+n das Schnäppchen | ডাস শ্নেপশেন | সস্তায় ভালো জিনিস, দারুণ দাম | bargain | n | die Schnäppchen
+= Die Jacke ist ein Schnäppchen, sie kostet nur 20 Euro. | জ্যাকেটটা দারুণ সস্তা, মাত্র ২০ ইউরো। | The jacket is a bargain; it only costs 20 euros.
+n der Kauf | ডের কাউফ | কেনা, ক্রয় | purchase | m | die Käufe
+= Vor dem Kauf lese ich immer die Kundenbewertungen. | কেনার আগে আমি সবসময় ক্রেতাদের রিভিউ পড়ি। | Before a purchase I always read the customer reviews.
+n der Preisvergleich | ডের প্রাইসফেয়ারগ্লাইশ | দামের তুলনা | price comparison | m | die Preisvergleiche
+= Vor dem Kauf mache ich immer einen Preisvergleich im Internet. | কেনার আগে আমি সবসময় ইন্টারনেটে দাম তুলনা করি। | Before buying I always do a price comparison on the internet.
+n die Kundenbewertung | ডি কুন্ডেনবেভের্টুং | ক্রেতাদের মূল্যায়ন/রিভিউ | customer review | f | die Kundenbewertungen
+= Die Kundenbewertungen für das Handy sind sehr gut. | ফোনটার ক্রেতা-রিভিউ খুব ভালো। | The customer reviews for the phone are very good.
+n die Kaufentscheidung | ডি কাউফএন্টশাইডুং | কেনার সিদ্ধান্ত | purchasing decision | f | die Kaufentscheidungen
+= Für meine Kaufentscheidung ist die Qualität wichtiger als der Preis. | আমার কেনার সিদ্ধান্তে দামের চেয়ে মান বেশি গুরুত্বপূর্ণ। | For my purchasing decision quality is more important than price.
+v werben | ভের্বেন | বিজ্ঞাপন দেওয়া, প্রচার করা | to advertise | werbe, wirbst, wirbt, werben, werbt, werben | geworben
+= Die Firma wirbt im Fernsehen für ein neues Handy. | কোম্পানিটা টেলিভিশনে একটা নতুন ফোনের বিজ্ঞাপন দিচ্ছে। | The company is advertising a new phone on television.
+v verführen | ফেয়ারফ্যুরেন | প্রলুব্ধ করা | to tempt, to lure | verführe, verführst, verführt, verführen, verführt, verführen | verführt
+= Werbung verführt uns oft, mehr zu kaufen, als wir brauchen. | বিজ্ঞাপন প্রায়ই আমাদের দরকারের চেয়ে বেশি কিনতে প্রলুব্ধ করে। | Advertising often tempts us to buy more than we need.
+n der Händler | ডের হেন্ডলার | ব্যবসায়ী, বিক্রেতা | dealer, retailer | m | die Händler
+= Der Händler muss die Ware ersetzen, wenn sie kaputt ist. | পণ্য নষ্ট হলে বিক্রেতাকে তা বদলে দিতে হবে। | The retailer has to replace the goods if they are broken.
+n der Onlinehandel | ডের অনলাইনহান্ডেল | অনলাইন ব্যবসা | online retail | m | -
+= Der Onlinehandel wächst jedes Jahr. | অনলাইন ব্যবসা প্রতি বছর বাড়ছে। | Online retail is growing every year.
+n die Lieferzeit | ডি লীফারৎসাইট | পৌঁছাতে কত সময় লাগে | delivery time | f | die Lieferzeiten
+= Die Lieferzeit beträgt zwei bis drei Tage. | পৌঁছাতে দুই থেকে তিন দিন লাগে। | The delivery time is two to three days.
+n der Versand | ডের ফেয়ারজান্ট | পাঠানো, ডেলিভারি | shipping | m | -
+= Ab 50 Euro ist der Versand kostenlos. | ৫০ ইউরো থেকে পাঠানোর খরচ লাগে না। | From 50 euros shipping is free.
+n der Absender | ডের আপজেন্ডার | প্রেরক | sender | m | die Absender
+= Auf dem Paket steht kein Absender. | প্যাকেটে কোনো প্রেরকের নাম নেই। | There is no sender on the parcel.
+n der Empfänger | ডের এম্প্ফেঙার | প্রাপক | recipient | m | die Empfänger
+= Der Empfänger muss das Paket selbst unterschreiben. | প্রাপককে নিজে প্যাকেটে সই করতে হবে। | The recipient has to sign for the parcel personally.
+n das Abonnement | ডাস আবোনেমাঁ | নিয়মিত চাঁদা/সাবস্ক্রিপশন | subscription | n | die Abonnements
+= Ich habe das Abonnement für die Zeitung gekündigt. | আমি পত্রিকার সাবস্ক্রিপশন বাতিল করেছি। | I have cancelled my newspaper subscription.
+
+#L vocab
+T শব্দ: অধিকার আর অভিযোগ | Words: rights and complaints
+n die Reklamation | ডি রেক্লামাৎসিওন | (পণ্য নিয়ে) অভিযোগ | complaint (about goods) | f | die Reklamationen
+= Für eine Reklamation brauchen Sie den Kassenbon. | অভিযোগ করতে আপনার রসিদ লাগবে। | For a complaint you need the receipt.
+n die Garantie | ডি গারান্টী | গ্যারান্টি | guarantee | f | die Garantien
+= Auf das Handy gibt es zwei Jahre Garantie. | ফোনটায় দুই বছরের গ্যারান্টি আছে। | There is a two-year guarantee on the phone.
+n die Gewährleistung | ডি গেভেরলাইস্টুং | আইনি ওয়ারেন্টি (বিক্রেতার দায়) | statutory warranty | f | -
+= Die Gewährleistung gilt auch, wenn der Händler keine Garantie gibt. | বিক্রেতা গ্যারান্টি না দিলেও আইনি ওয়ারেন্টি থাকে। | The statutory warranty applies even if the retailer gives no guarantee.
+n der Mangel | ডের মাঙেল | ত্রুটি | defect, fault | m | die Mängel
+= Der Mangel war schon beim Kauf da. | ত্রুটিটা কেনার সময়েই ছিল। | The defect was already there at the time of purchase.
+a defekt | ডেফেক্ট | নষ্ট, ত্রুটিপূর্ণ | defective
+= Das Gerät war schon nach einer Woche defekt. | যন্ত্রটা এক সপ্তাহের মধ্যেই নষ্ট হয়ে গিয়েছিল। | The device was already defective after one week.
+n der Umtausch | ডের উমটাউশ | বদলানো (পণ্য) | exchange | m | -
+= Ein Umtausch ist nur mit dem Kassenbon möglich. | রসিদ ছাড়া পণ্য বদলানো যায় না। | An exchange is only possible with the receipt.
+n die Rücksendung | ডি র্যুকজেন্ডুং | ফেরত পাঠানো | return (of goods) | f | die Rücksendungen
+= Die Rücksendung ist für Sie kostenlos. | ফেরত পাঠাতে আপনার কোনো খরচ লাগবে না। | The return is free of charge for you.
+n die Rückerstattung | ডি র্যুকএয়ারশটাটুং | টাকা ফেরত | refund | f | die Rückerstattungen
+= Die Rückerstattung dauert ungefähr eine Woche. | টাকা ফেরত পেতে প্রায় এক সপ্তাহ লাগে। | The refund takes about a week.
+n der Beleg | ডের বেলেক | প্রমাণপত্র, রসিদ | receipt, proof | m | die Belege
+= Bitte heben Sie alle Belege gut auf. | দয়া করে সব রসিদ ভালো করে রেখে দিন। | Please keep all receipts safely.
+n der Kaufvertrag | ডের কাউফফেয়ারট্রাগ | ক্রয় চুক্তি | purchase contract | m | die Kaufverträge
+= Lesen Sie den Kaufvertrag genau, bevor Sie unterschreiben. | সই করার আগে ক্রয় চুক্তিটা ভালো করে পড়ুন। | Read the purchase contract carefully before you sign.
+n das Widerrufsrecht | ডাস ভীডাররুফসরেখট | (অনলাইন কেনাকাটায়) সিদ্ধান্ত ফিরিয়ে নেওয়ার অধিকার | right of withdrawal | n | -
+= Beim Onlinehandel haben Sie ein Widerrufsrecht von 14 Tagen. | অনলাইন কেনাকাটায় আপনার ১৪ দিনের মধ্যে সিদ্ধান্ত ফিরিয়ে নেওয়ার অধিকার আছে। | With online shopping you have a 14-day right of withdrawal.
+n der Anspruch | ডের আনশপ্রুখ | দাবি, অধিকার | claim, entitlement | m | die Ansprüche
+= Sie haben Anspruch auf ein neues Gerät. | আপনার একটা নতুন যন্ত্র পাওয়ার অধিকার আছে। | You are entitled to a new device.
+n der Ersatz | ডের এয়ারজাৎস | বদলি জিনিস | replacement | m | -
+= Bis zur Reparatur bekommen Sie ein Gerät als Ersatz. | মেরামত না হওয়া পর্যন্ত আপনি বদলি একটা যন্ত্র পাবেন। | Until the repair you will get a device as a replacement.
+n der Gutschein | ডের গুটশাইন | ভাউচার, কুপন | voucher | m | die Gutscheine
+= Statt Geld hat mir der Laden einen Gutschein gegeben. | টাকার বদলে দোকানটা আমাকে একটা ভাউচার দিয়েছে। | Instead of money the shop gave me a voucher.
+n der Verbraucherschutz | ডের ফেয়ারব্রাউখারশুৎস | ভোক্তা অধিকার সুরক্ষা | consumer protection | m | -
+= Der Verbraucherschutz ist in Europa stark. | ইউরোপে ভোক্তা অধিকার সুরক্ষা শক্ত। | Consumer protection is strong in Europe.
+n das Kleingedruckte | ডাস ক্লাইনগেড্রুকটে | চুক্তির ছোট অক্ষরের শর্ত | the small print | n | -
+= Im Kleingedruckten stehen oft wichtige Informationen. | ছোট অক্ষরের শর্তে প্রায়ই গুরুত্বপূর্ণ তথ্য থাকে। | Important information is often in the small print.
+n die Vertragslaufzeit | ডি ফেয়ারট্রাগসলাউফৎসাইট | চুক্তির মেয়াদ | contract term | f | die Vertragslaufzeiten
+= Die Vertragslaufzeit beträgt 24 Monate. | চুক্তির মেয়াদ ২৪ মাস। | The contract term is 24 months.
+
+#L vocab
+T শব্দ: টাকা আর সঞ্চয় | Words: money and saving
+n das Einkommen | ডাস আইনকমেন | আয় | income | n | die Einkommen
+= Mit einem kleinen Einkommen muss man gut planen. | কম আয়ে ভালো করে পরিকল্পনা করতে হয়। | With a small income you have to plan well.
+n die Ausgaben | ডি আউসগাবেন | খরচ | expenses | f | die Ausgaben | plural_only
+= Die meisten Ausgaben habe ich für Miete und Essen. | আমার বেশির ভাগ খরচ বাসা ভাড়া আর খাবারে। | Most of my expenses are for rent and food.
+v ausgeben | আউসগেবেন | খরচ করা | to spend | gebe aus, gibst aus, gibt aus, geben aus, gebt aus, geben aus | ausgegeben gab aus
+= Wie viel Geld gibst du im Monat für dein Handy aus? | তুমি মাসে ফোনের জন্য কত টাকা খরচ করো? | How much money do you spend on your phone a month?
+n das Budget | ডাস ব্যুজে | বাজেট | budget | n | die Budgets
+= Für den Urlaub haben wir ein Budget von 1.000 Euro. | ছুটির জন্য আমাদের বাজেট ১,০০০ ইউরো। | We have a budget of 1,000 euros for the holiday.
+n die Ersparnisse | ডি এয়ারশপারনিসে | সঞ্চয় | savings | f | die Ersparnisse | plural_only
+= Mit unseren Ersparnissen haben wir die Hochzeit bezahlt. | আমাদের সঞ্চয় দিয়ে আমরা বিয়ের খরচ দিয়েছি। | We paid for the wedding with our savings.
+n das Sparkonto | ডাস শপারকন্টো | সঞ্চয়ী হিসাব | savings account | n | die Sparkonten
+= Jeden Monat überweise ich 100 Euro auf mein Sparkonto. | প্রতি মাসে আমি আমার সঞ্চয়ী হিসাবে ১০০ ইউরো পাঠাই। | Every month I transfer 100 euros to my savings account.
+n die Schulden | ডি শুল্ডেন | ঋণ, দেনা | debts | f | die Schulden | plural_only
+= Er hat Schulden bei der Bank und muss jeden Monat eine Rate zahlen. | ব্যাংকে তাঁর ঋণ আছে আর প্রতি মাসে একটা কিস্তি দিতে হয়। | He has debts with the bank and has to pay an instalment every month.
+n die Inflation | ডি ইনফ্লাৎসিওন | মুদ্রাস্ফীতি | inflation | f | -
+= Wegen der Inflation ist das Essen viel teurer geworden. | মুদ্রাস্ফীতির কারণে খাবারের দাম অনেক বেড়ে গেছে। | Because of inflation food has become much more expensive.
+n das Bargeld | ডাস বারগেল্ট | নগদ টাকা | cash | n | -
+= In Deutschland zahlen viele Menschen noch gern mit Bargeld. | জার্মানিতে অনেক মানুষ এখনো নগদ টাকায় দিতে পছন্দ করেন। | In Germany many people still like paying in cash.
+a bargeldlos | বারগেল্টলোস | নগদ ছাড়া | cashless
+= In vielen Läden kann man inzwischen bargeldlos bezahlen. | অনেক দোকানে এখন নগদ ছাড়া টাকা দেওয়া যায়। | In many shops you can now pay without cash.
+n das mobile Bezahlen | ডাস মোবীলে বেৎসালেন | মোবাইলে টাকা দেওয়া | mobile payment | n | -
+= In Bangladesch ist das mobile Bezahlen sehr verbreitet. | বাংলাদেশে মোবাইলে টাকা দেওয়া খুব প্রচলিত। | In Bangladesh mobile payment is very widespread.
+a verbreitet | ফেয়ারব্রাইটেট | প্রচলিত, ছড়ানো | widespread
+= Diese Meinung ist auch in Deutschland weit verbreitet. | এই মত জার্মানিতেও খুব প্রচলিত। | This opinion is also widespread in Germany.
+v sich leisten | জিশ লাইস্টেন | (কিছু কেনার) সামর্থ্য থাকা | to afford | leiste mir, leistest dir, leistet sich, leisten uns, leistet euch, leisten sich | geleistet
+= Ein neues Auto können wir uns im Moment nicht leisten. | এই মুহূর্তে নতুন গাড়ি কেনার সামর্থ্য আমাদের নেই। | We can't afford a new car at the moment.
+n der Haushalt | ডের হাউসহাল্ট | পরিবার/সংসার (খরচের হিসাবে) | household | m | die Haushalte
+= Ein Haushalt mit vier Personen braucht viel Geld für Essen. | চারজনের সংসারে খাবারের জন্য অনেক টাকা লাগে। | A household of four people needs a lot of money for food.
+
+#L phrases
+T বাক্যাংশ: অভিযোগ আর দাবি | Phrases: complaints and demands
+p Ich möchte mich über … beschweren. | ইশ ম্যোশটে মিশ ঊবার … বেশভেরেন | আমি … নিয়ে অভিযোগ করতে চাই। | I would like to complain about …
+= Ich möchte mich über die lange Lieferzeit beschweren. | আমি দীর্ঘ ডেলিভারি সময় নিয়ে অভিযোগ করতে চাই। | I would like to complain about the long delivery time.
+p Leider musste ich feststellen, dass … | লাইডার মুস্টে ইশ ফেস্টশটেলেন, ডাস … | দুঃখের সাথে লক্ষ করলাম যে … | Unfortunately I had to discover that …
+= Leider musste ich feststellen, dass das Gerät defekt ist. | দুঃখের সাথে লক্ষ করলাম যে যন্ত্রটা নষ্ট। | Unfortunately I had to discover that the device is defective.
+p Ich bitte Sie, … | ইশ বিটে জী, … | আমি আপনাকে অনুরোধ করছি … | I ask you to …
+= Ich bitte Sie, mir das Geld innerhalb von 14 Tagen zu überweisen. | আমি আপনাকে অনুরোধ করছি ১৪ দিনের মধ্যে আমাকে টাকাটা পাঠাতে। | I ask you to transfer the money to me within 14 days.
+p Ich bestehe auf … | ইশ বেশটেয়ে আউফ … | আমি … এর দাবিতে অটল | I insist on …
+= Ich bestehe auf einer Rückerstattung des Preises. | আমি দামের টাকা ফেরতের দাবিতে অটল। | I insist on a refund of the price.
+p Das ist mein gutes Recht. | ডাস ইস্ট মাইন গুটেস রেখট | এটা আমার ন্যায্য অধিকার। | That is my right.
+= Ich möchte das Geld zurück, das ist mein gutes Recht. | আমি টাকা ফেরত চাই, এটা আমার ন্যায্য অধিকার। | I want my money back; that is my right.
+p Wie lange gilt die Garantie? | ভী লাঙে গিল্ট ডি গারান্টী? | গ্যারান্টি কত দিন থাকে? | How long is the guarantee valid?
+= Entschuldigung, wie lange gilt die Garantie für den Fernseher? | মাফ করবেন, টেলিভিশনের গ্যারান্টি কত দিন থাকে? | Excuse me, how long is the guarantee valid for the television?
+p Das lasse ich mir nicht gefallen. | ডাস লাসে ইশ মীর নিশট গেফালেন | এটা আমি মেনে নেব না। | I won't put up with that.
+= Schon wieder eine falsche Rechnung? Das lasse ich mir nicht gefallen. | আবার ভুল বিল? এটা আমি মেনে নেব না। | Another wrong bill? I won't put up with that.
+p am falschen Ende sparen | আম ফালশেন এন্ডে শপারেন | ভুল জায়গায় টাকা বাঁচানো | to make false economies
+= Wer immer die billigsten Schuhe kauft, spart am falschen Ende. | যে সবসময় সবচেয়ে সস্তা জুতো কেনে, সে ভুল জায়গায় টাকা বাঁচায়। | Anyone who always buys the cheapest shoes is making a false economy.
+p Das ist sein Geld wert. | ডাস ইস্ট জাইন গেল্ট ভের্ট | দামের সাথে মানানসই, টাকা উসুল | It's worth the money.
+= Die Tasche war teuer, aber sie ist ihr Geld wert. | ব্যাগটা দামি ছিল, কিন্তু টাকা উসুল। | The bag was expensive, but it's worth the money.
+p Sonst sehe ich mich gezwungen, … | জন্স্ট জেয়ে ইশ মিশ গেৎসভুঙেন, … | তা না হলে আমি … করতে বাধ্য হব | Otherwise I shall be forced to …
+= Bitte antworten Sie bis Freitag, sonst sehe ich mich gezwungen, den Vertrag zu kündigen. | দয়া করে শুক্রবারের মধ্যে উত্তর দিন, তা না হলে আমি চুক্তি বাতিল করতে বাধ্য হব। | Please reply by Friday; otherwise I shall be forced to cancel the contract.
+
+#L sentences
+T বাক্য: কেনাকাটা আর টাকা নিয়ে মত | Sentences: opinions on shopping and money
+s Werbung zeigt uns eine Welt, die es nicht gibt. | ভের্বুং ৎসাইক্ট উন্স আইনে ভেল্ট, ডি এস নিশট গিপ্ট | বিজ্ঞাপন আমাদের এমন একটা দুনিয়া দেখায়, যা বাস্তবে নেই। | Advertising shows us a world that doesn't exist.
+= Werbung zeigt uns eine Welt, die es nicht gibt, und trotzdem glauben wir ihr. | বিজ্ঞাপন আমাদের এমন একটা দুনিয়া দেখায়, যা বাস্তবে নেই, তবুও আমরা তা বিশ্বাস করি। | Advertising shows us a world that doesn't exist, and we believe it anyway.
+s Online einzukaufen spart Zeit, aber nicht immer Geld. | অনলাইন আইনৎসুকাউফেন শপার্ট ৎসাইট, আবার নিশট ইমার গেল্ট | অনলাইনে কেনাকাটায় সময় বাঁচে, কিন্তু সবসময় টাকা নয়। | Shopping online saves time, but not always money.
+= Online einzukaufen spart Zeit, aber nicht immer Geld, weil man mehr kauft. | অনলাইনে কেনাকাটায় সময় বাঁচে, কিন্তু সবসময় টাকা নয়, কারণ বেশি কেনা হয়। | Shopping online saves time, but not always money, because you buy more.
+s In Bangladesch schicken viele Menschen Geld per Handy. | ইন বাংলাডেশ শিকেন ফীলে মেনশেন গেল্ট পের হেন্ডি | বাংলাদেশে অনেক মানুষ মোবাইলে টাকা পাঠান। | In Bangladesh many people send money by mobile phone.
+= In Bangladesch schicken viele Menschen Geld per Handy, auch in kleinen Dörfern. | বাংলাদেশে অনেক মানুষ মোবাইলে টাকা পাঠান, ছোট গ্রামেও। | In Bangladesh many people send money by mobile phone, in small villages too.
+s Man sollte jeden Monat einen Teil des Einkommens sparen. | মান জোল্টে ইয়েডেন মোনাট আইনেন টাইল ডেস আইনকমেন্স শপারেন | প্রতি মাসে আয়ের একটা অংশ সঞ্চয় করা উচিত। | You should save part of your income every month.
+= Man sollte jeden Monat einen Teil des Einkommens sparen, auch wenn es nur wenig ist. | প্রতি মাসে আয়ের একটা অংশ সঞ্চয় করা উচিত, তা অল্প হলেও। | You should save part of your income every month, even if it's only a little.
+s Das Gerät ging nach zwei Monaten kaputt. | ডাস গেরেট গিং নাখ ৎসভাই মোনাটেন কাপুট | যন্ত্রটা দুই মাস পরে নষ্ট হয়ে গেল। | The device broke after two months.
+= Das Gerät ging schon nach zwei Monaten kaputt, obwohl ich es kaum benutzt habe. | যন্ত্রটা মাত্র দুই মাস পরেই নষ্ট হয়ে গেল, যদিও আমি প্রায় ব্যবহারই করিনি। | The device broke after only two months, although I hardly used it.
+s Billig gekauft ist oft doppelt gekauft. | বিলিশ গেকাউফট ইস্ট অফট ডপেল্ট গেকাউফট | সস্তায় কেনা মানে প্রায়ই দুবার কেনা। | Buy cheap, buy twice.
+= Meine Mutter sagt immer: Billig gekauft ist oft doppelt gekauft. | আমার মা সবসময় বলেন: সস্তায় কেনা মানে প্রায়ই দুবার কেনা। | My mother always says: buy cheap, buy twice.
+a doppelt | ডপেল্ট | দ্বিগুণ, দুবার | double, twice
+= Im Dezember war die Rechnung doppelt so hoch. | ডিসেম্বরে বিলটা দ্বিগুণ বেশি ছিল। | In December the bill was twice as high.
+s Wer Schulden hat, sollte zuerst die teuren Kredite zurückzahlen. | ভের শুল্ডেন হাট, জোল্টে ৎসুএয়ার্স্ট ডি টয়রেন ক্রেডীটে ৎসুর্যুকৎসালেন | যার ঋণ আছে, তার প্রথমে বেশি সুদের ঋণগুলো শোধ করা উচিত। | Anyone who has debts should first pay back the expensive loans.
+= Wer Schulden hat, sollte zuerst die teuren Kredite zurückzahlen und erst dann sparen. | যার ঋণ আছে, তার প্রথমে বেশি সুদের ঋণগুলো শোধ করা উচিত, তারপর সঞ্চয়। | Anyone who has debts should first pay back the expensive loans and only then save.
+
+#L grammar
+T ব্যাকরণ: n-Deklination আবার (der Kunde, den Kunden, des Namens, Herrn) | Grammar: n-declension review (der Kunde, den Kunden, des Namens, Herrn)
+EB ১) কিছু পুংলিঙ্গ বিশেষ্য Nominativ ছাড়া সব কারকে (Akkusativ, Dativ, Genitiv) আর বহুবচনে -n বা -en নেয়: der Kunde → den Kunden, dem Kunden, des Kunden। এদের বলে n-Deklination।
+EB ২) কোন শব্দগুলো? (ক) -e দিয়ে শেষ হওয়া পুংলিঙ্গ মানুষ/প্রাণী: der Kunde, der Kollege, der Junge, der Experte, der Neffe, der Löwe। (খ) বিদেশি শব্দ -ent, -ant, -ist, -oge দিয়ে: der Student, der Präsident, der Praktikant, der Journalist, der Psychologe। (গ) কিছু আলাদা শব্দ: der Mensch, der Herr, der Nachbar, der Bauer।
+EB ৩) Herr একবচনে -n নেয়, বহুবচনে -en: Ich spreche mit Herrn Islam। Sehr geehrte Herren। চিঠির ঠিকানায়ও: An Herrn Karim Hossain।
+EB ৪) কয়েকটা শব্দ Genitiv-এ -ns নেয়: der Name → des Namens, der Gedanke → des Gedankens, der Glaube → des Glaubens।
+EB ৫) সাবধান: জার্মানরা কথায় মাঝে মাঝে -n বাদ দেন (mit dem Kollege), কিন্তু লেখায় আর পরীক্ষায় -n লাগবেই। অভিযোগের চিঠিতে বিশেষভাবে: Ich habe mit Ihrem Kollegen gesprochen।
+EE 1) Some masculine nouns take -n or -en in every case except the nominative (accusative, dative, genitive) and in the plural: der Kunde → den Kunden, dem Kunden, des Kunden. This is called the n-declension.
+EE 2) Which words? (a) masculine people/animals ending in -e: der Kunde, der Kollege, der Junge, der Experte, der Neffe, der Löwe. (b) foreign words ending in -ent, -ant, -ist, -oge: der Student, der Präsident, der Praktikant, der Journalist, der Psychologe. (c) a few others: der Mensch, der Herr, der Nachbar, der Bauer.
+EE 3) Herr takes -n in the singular and -en in the plural: Ich spreche mit Herrn Islam. Sehr geehrte Herren. Also in addresses: An Herrn Karim Hossain.
+EE 4) A few words take -ns in the genitive: der Name → des Namens, der Gedanke → des Gedankens, der Glaube → des Glaubens.
+EE 5) Careful: Germans sometimes drop the -n in speech (mit dem Kollege), but in writing and in exams the -n is required. Especially in complaint letters: Ich habe mit Ihrem Kollegen gesprochen.
+TB  ; Nominativ ; Akkusativ ; Dativ ; Genitiv
+TB der Kunde ; der Kunde ; den Kunden ; dem Kunden ; des Kunden
+TB der Student ; der Student ; den Studenten ; dem Studenten ; des Studenten
+TB der Herr ; der Herr ; den Herrn ; dem Herrn ; des Herrn
+TB der Name ; der Name ; den Namen ; dem Namen ; des Namens
+p den Kunden beraten | ডেন কুন্ডেন বেরাটেন | ক্রেতাকে পরামর্শ দেওয়া | to advise the customer
+= Die Verkäuferin hat den Kunden sehr gut beraten. | বিক্রেতা ক্রেতাকে খুব ভালো পরামর্শ দিয়েছেন। | The saleswoman advised the customer very well.
+p mit meinem Kollegen | মিট মাইনেম কলেগেন | আমার সহকর্মীর সাথে | with my colleague
+= Ich habe gestern mit Ihrem Kollegen telefoniert. | আমি গতকাল আপনার সহকর্মীর সাথে ফোনে কথা বলেছি। | I spoke to your colleague on the phone yesterday.
+p einen Experten fragen | আইনেন এক্সপের্টেন ফ্রাগেন | একজন বিশেষজ্ঞকে জিজ্ঞেস করা | to ask an expert
+= Bevor ich einen Kredit nehme, frage ich einen Experten. | ঋণ নেওয়ার আগে আমি একজন বিশেষজ্ঞকে জিজ্ঞেস করি। | Before I take out a loan, I ask an expert.
+p Herrn Islam | হের্ন ইসলাম | জনাব ইসলামকে/এর | Mr Islam (accusative/dative)
+= Können Sie bitte Herrn Islam sagen, dass ich hier war? | দয়া করে জনাব ইসলামকে বলবেন যে আমি এসেছিলাম? | Could you please tell Mr Islam that I was here?
+p des Namens | ডেস নামেন্স | নামের | of the name
+= Am Anfang des Namens fehlt ein Buchstabe. | নামের শুরুতে একটা অক্ষর নেই। | A letter is missing at the beginning of the name.
+p dem Nachbarn helfen | ডেম নাখবার্ন হেল্ফেন | প্রতিবেশীকে সাহায্য করা | to help the neighbour
+= Ich habe dem Nachbarn das Paket gebracht. | আমি প্রতিবেশীকে প্যাকেটটা পৌঁছে দিয়েছি। | I brought the parcel to the neighbour.
+X gap grammar | n-Deklination: সঠিক রূপ লিখুন। | n-declension: write the correct form. | Akkusativ → den Kunden। | Accusative → den Kunden. | Der Verkäufer hat den ___ freundlich begrüßt. | Kunden
+X gap grammar | Herr-এর সঠিক রূপ লিখুন। | Write the correct form of Herr. | mit + Dativ → Herrn। | mit + dative → Herrn. | Ich habe mit ___ Rahman gesprochen. | Herrn
+X mcq grammar | কোন বাক্যটি ঠিক? | Which sentence is correct? | Genitiv: des Namens। | Genitive: des Namens. |  | Die Schreibweise des Namens ist falsch. ;; Die Schreibweise des Name ist falsch. ;; Die Schreibweise des Namen ist falsch. | 0
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | einen Experten (Akkusativ)। | einen Experten (accusative). | Ich frage lieber einen Experten.
+
+#L reading
+T পড়া: অনলাইনে কেনাকাটা — ক্রেতার জন্য পরামর্শ | Reading: shopping online — advice for consumers
+RT Online einkaufen – aber sicher! Fünf Tipps für Verbraucher
+RT Immer mehr Menschen kaufen im Internet ein: Kleidung, Elektrogeräte, sogar Lebensmittel. Das ist bequem, aber nicht ohne Risiko. Hier sind fünf Tipps, mit denen Sie Ärger vermeiden. Erstens: Prüfen Sie den Händler. Ein Shop ohne Adresse und Telefonnummer im Impressum ist ein Warnsignal. Zweitens: Lesen Sie die Kundenbewertungen, aber nicht nur die besten – gerade die schlechten zeigen, wie ein Händler mit Problemen umgeht. Drittens: Bezahlen Sie nie im Voraus an Unbekannte, sondern wählen Sie eine sichere Zahlungsart. Viertens: Kennen Sie Ihre Rechte. In der EU haben Kunden bei Onlinekäufen in der Regel ein Widerrufsrecht von 14 Tagen; außerdem haftet der Händler für Mängel, die schon beim Kauf vorhanden waren. Fünftens: Heben Sie alle Belege auf, auch E-Mails und Bildschirmfotos. Ein Experte für Verbraucherfragen meint: „Wer diese Regeln kennt, braucht vor dem Onlinehandel keine Angst zu haben. Wichtig ist nur, dass man sich als Kunde nicht unter Druck setzen lässt.“
+RB অনলাইনে কেনাকাটা — তবে নিরাপদে! ক্রেতাদের জন্য পাঁচটা পরামর্শ
+RB দিন দিন বেশি মানুষ ইন্টারনেটে কেনাকাটা করছেন: কাপড়, বৈদ্যুতিক যন্ত্র, এমনকি খাবারও। এটা আরামদায়ক, তবে ঝুঁকিমুক্ত নয়। এখানে পাঁচটা পরামর্শ, যা দিয়ে আপনি ঝামেলা এড়াতে পারবেন। প্রথমত: বিক্রেতাকে যাচাই করুন। পরিচিতি-পাতায় ঠিকানা আর ফোন নম্বর নেই এমন দোকান একটা সতর্কসংকেত। দ্বিতীয়ত: ক্রেতাদের রিভিউ পড়ুন, তবে শুধু সবচেয়ে ভালোগুলো নয় — খারাপগুলোই দেখায় একজন বিক্রেতা সমস্যা কীভাবে সামলান। তৃতীয়ত: অচেনা কাউকে কখনো আগে টাকা দেবেন না, বরং একটা নিরাপদ পরিশোধের উপায় বেছে নিন। চতুর্থত: নিজের অধিকার জানুন। ইইউ-তে অনলাইন কেনাকাটায় ক্রেতাদের সাধারণত ১৪ দিনের মধ্যে সিদ্ধান্ত ফিরিয়ে নেওয়ার অধিকার আছে; এ ছাড়া কেনার সময়েই যে ত্রুটি ছিল, তার দায় বিক্রেতার। পঞ্চমত: সব প্রমাণ রেখে দিন, ইমেইল আর স্ক্রিনশটও। একজন ভোক্তা-বিষয়ক বিশেষজ্ঞ বলেন: „যে এই নিয়মগুলো জানে, তার অনলাইন কেনাকাটায় ভয় পাওয়ার কিছু নেই। শুধু জরুরি হলো, ক্রেতা হিসেবে কেউ যেন চাপের মুখে না পড়ে।“
+RE Shopping online – but safely! Five tips for consumers
+RE More and more people shop on the internet: clothing, electrical appliances, even food. It's convenient, but not without risk. Here are five tips that help you avoid trouble. First: check the retailer. A shop without an address and phone number in its legal notice is a warning sign. Second: read the customer reviews, but not only the best ones — the bad ones in particular show how a retailer deals with problems. Third: never pay strangers in advance; choose a safe payment method instead. Fourth: know your rights. In the EU customers buying online generally have a 14-day right of withdrawal; in addition, the retailer is liable for defects that were already there at the time of purchase. Fifth: keep all proof, including emails and screenshots. An expert on consumer issues says: "Anyone who knows these rules need not be afraid of online shopping. The only important thing is not to let yourself be put under pressure as a customer."
+v umgehen mit | উমগেয়েন মিট | (কিছু) সামলানো | to deal with | gehe um, gehst um, geht um, gehen um, geht um, gehen um | umgegangen ging um
+= Der Händler ist mit meinem Problem sehr gut umgegangen. | বিক্রেতা আমার সমস্যাটা খুব ভালোভাবে সামলেছেন। | The retailer dealt with my problem very well.
+n das Warnsignal | ডাস ভার্নজিগনাল | সতর্কসংকেত | warning sign | n | die Warnsignale
+= Ein sehr niedriger Preis kann ein Warnsignal sein. | খুব কম দাম একটা সতর্কসংকেত হতে পারে। | A very low price can be a warning sign.
+d im Voraus | ইম ফোরআউস | আগে থেকে, অগ্রিম | in advance
+= Die Miete muss man im Voraus bezahlen. | ভাড়া অগ্রিম দিতে হয়। | The rent has to be paid in advance.
+X tf reading | লেখাটা অনুযায়ী শুধু ভালো রিভিউ পড়াই যথেষ্ট। | According to the text, reading only the good reviews is enough. | gerade die schlechten zeigen … — খারাপগুলোও পড়ুন। | Read the bad ones too. | false
+X mcq reading | কোনটা সতর্কসংকেত? | What is a warning sign? | ein Shop ohne Adresse und Telefonnummer। | A shop without an address and phone number. |  | ein Shop mit vielen Bewertungen ;; ein Shop ohne Adresse und Telefonnummer ;; ein Shop mit kostenlosem Versand | 1
+X mcq reading | বিশেষজ্ঞের মতে সবচেয়ে জরুরি কী? | According to the expert, what is most important? | sich nicht unter Druck setzen lassen। | Not letting yourself be put under pressure. |  | immer bar zu bezahlen ;; sich nicht unter Druck setzen zu lassen ;; nur bei großen Firmen zu kaufen | 1
+
+#L listening
+T শোনা: ফোনে অভিযোগ | Listening: a complaint on the phone
+SL A | Kundenservice, mein Name ist Weber. Was kann ich für Sie tun? | কাস্টমার সার্ভিস, আমার নাম ভেবার। আপনার জন্য কী করতে পারি? | Customer service, my name is Weber. What can I do for you?
+SL B | Guten Tag, hier ist Ayesha Rahman. Ich habe vor drei Wochen eine Waschmaschine bei Ihnen bestellt, und sie ist immer noch nicht da. | শুভদিন, আমি আয়শা রহমান। তিন সপ্তাহ আগে আমি আপনাদের কাছ থেকে একটা ওয়াশিং মেশিন অর্ডার করেছি, আর সেটা এখনো আসেনি। | Good afternoon, this is Ayesha Rahman. I ordered a washing machine from you three weeks ago and it still hasn't arrived.
+SL A | Das tut mir leid. Haben Sie eine Bestellnummer? | দুঃখিত। আপনার কাছে কি অর্ডার নম্বর আছে? | I'm sorry. Do you have an order number?
+SL B | Ja, 4471. Ich habe letzte Woche schon mit Ihrem Kollegen gesprochen, und er hat mir versprochen, dass die Maschine am Montag kommt. | হ্যাঁ, ৪৪৭১। গত সপ্তাহে আমি আপনার সহকর্মীর সাথে কথা বলেছি, আর তিনি কথা দিয়েছিলেন যে সোমবার মেশিনটা আসবে। | Yes, 4471. Last week I already spoke to your colleague, and he promised me that the machine would come on Monday.
+SL A | Ich sehe hier, dass es beim Versand ein Problem gab. Ich kann Ihnen die Lieferung für Donnerstag garantieren und Ihnen einen Gutschein über 30 Euro geben. | আমি দেখছি, পাঠানোর সময় একটা সমস্যা হয়েছিল। আমি আপনাকে বৃহস্পতিবার ডেলিভারির নিশ্চয়তা দিতে পারি আর ৩০ ইউরোর একটা ভাউচার দিতে পারি। | I can see here that there was a problem with the shipping. I can guarantee you delivery on Thursday and give you a voucher for 30 euros.
+SL B | Gut, das akzeptiere ich. Aber wenn sie am Donnerstag nicht kommt, trete ich vom Kauf zurück. | ঠিক আছে, আমি মেনে নিলাম। কিন্তু বৃহস্পতিবার না এলে আমি কেনাটা বাতিল করব। | Fine, I accept that. But if it doesn't come on Thursday, I will withdraw from the purchase.
+n der Kundenservice | ডের কুন্ডেনজ্যোর্ভিস | গ্রাহক সেবা | customer service | m | -
+= Der Kundenservice ist nur bis 18 Uhr da. | গ্রাহক সেবা শুধু ১৮টা পর্যন্ত খোলা। | Customer service is only there until 18 hrs.
+v garantieren | গারান্টীরেন | নিশ্চয়তা দেওয়া | to guarantee | garantiere, garantierst, garantiert, garantieren, garantiert, garantieren | garantiert
+= Wir garantieren Ihnen die Lieferung bis Freitag. | আমরা আপনাকে শুক্রবারের মধ্যে ডেলিভারির নিশ্চয়তা দিচ্ছি। | We guarantee you delivery by Friday.
+v zurücktreten | ৎসুর্যুকট্রেটেন | (চুক্তি থেকে) সরে আসা, বাতিল করা | to withdraw (from a contract) | trete zurück, trittst zurück, tritt zurück, treten zurück, tretet zurück, treten zurück | zurückgetreten
+= Wenn die Ware nicht kommt, können Sie vom Kauf zurücktreten. | পণ্য না এলে আপনি কেনা বাতিল করতে পারেন। | If the goods don't arrive, you can withdraw from the purchase.
+X listen_mcq listening | শুনুন: আয়শা রহমান কী অর্ডার করেছেন? | Listen: what did Ayesha Rahman order? | eine Waschmaschine = একটা ওয়াশিং মেশিন। | a washing machine. | Ich habe vor drei Wochen eine Waschmaschine bei Ihnen bestellt, und sie ist immer noch nicht da. | einen Fernseher ;; eine Waschmaschine ;; ein Handy | 1
+X listen_mcq listening | শুনুন: কোম্পানি কী দিচ্ছে? | Listen: what is the company offering? | einen Gutschein über 30 Euro = ৩০ ইউরোর ভাউচার। | a voucher for 30 euros. | Ich kann Ihnen die Lieferung für Donnerstag garantieren und Ihnen einen Gutschein über 30 Euro geben. | das Geld zurück ;; einen Gutschein über 30 Euro ;; eine neue Maschine | 1
+X listen_mcq listening | শুনুন: বৃহস্পতিবার মেশিন না এলে তিনি কী করবেন? | Listen: what will she do if the machine doesn't come on Thursday? | trete ich vom Kauf zurück = কেনা বাতিল করবেন। | She will withdraw from the purchase. | Aber wenn sie am Donnerstag nicht kommt, trete ich vom Kauf zurück. | noch einmal anrufen ;; vom Kauf zurücktreten ;; eine Bewertung schreiben | 1
+
+#L writing
+T লেখা: লিখিত অভিযোগ (Reklamation) | Writing: a formal complaint
+K আপনি অনলাইনে একটা ল্যাপটপ কিনেছেন, যা দুই সপ্তাহ পরে নষ্ট হয়ে গেছে। বিক্রেতার কাছে একটা আনুষ্ঠানিক অভিযোগের ইমেইল লিখুন (১২০–১৫০ শব্দ): কী, কবে কিনেছেন, সমস্যাটা কী, আগে কী করেছেন (যেমন সহকর্মীর সাথে ফোন), আপনি কী চান (মেরামত, নতুন যন্ত্র বা টাকা ফেরত) আর কত দিনের মধ্যে। অন্তত দুটো n-Deklination রূপ ব্যবহার করুন (Herrn, Kollegen, Kunden …)। | You bought a laptop online that broke after two weeks. Write a formal complaint email to the retailer (120–150 words): what you bought and when, what the problem is, what you have already done (e.g. a phone call with a colleague), what you want (repair, a new device or a refund) and by when. Use at least two n-declension forms (Herrn, Kollegen, Kunden …).
+M 120
+CK sehr geehrte | আনুষ্ঠানিক সম্বোধন | Formal greeting
+CK bestellt; gekauft; am | কী আর কবে কিনেছেন লিখেছেন | You said what you bought and when
+CK defekt; funktioniert nicht; mangel; kaputt | সমস্যাটা লিখেছেন | You described the problem
+CK rückerstattung; ersatz; reparatur; geld zurück; neues gerät | কী চান লিখেছেন | You said what you want
+CK herrn; kollegen; kunden; experten | n-Deklination ব্যবহার করেছেন | You used the n-declension
+CK mit freundlichen grüßen | আনুষ্ঠানিক সমাপ্তি | Formal closing
+MO Sehr geehrte Damen und Herren, am 3. März habe ich in Ihrem Onlineshop einen Laptop gekauft (Bestellnummer 20931). Leider musste ich schon nach zwei Wochen feststellen, dass das Gerät defekt ist: Der Bildschirm bleibt nach dem Einschalten schwarz. Am 18. März habe ich deshalb mit Ihrem Kollegen, Herrn Becker, telefoniert. Er hat mir versprochen, dass ich innerhalb von drei Tagen eine Antwort bekomme, doch bis heute habe ich nichts von Ihnen gehört. Da der Mangel offensichtlich schon beim Kauf vorhanden war, habe ich Anspruch auf ein neues Gerät oder eine Rückerstattung des Kaufpreises. Ich bitte Sie, mir bis zum 5. April ein neues Gerät zu schicken oder mir den vollen Betrag zu überweisen. Als langjährige Kundin hoffe ich auf eine schnelle Lösung. Mit freundlichen Grüßen, Nadia Islam | সম্মানিত মহোদয়/মহোদয়া, ৩ মার্চ আমি আপনাদের অনলাইন দোকান থেকে একটা ল্যাপটপ কিনেছি (অর্ডার নম্বর ২০৯৩১)। দুঃখের সাথে মাত্র দুই সপ্তাহ পরেই লক্ষ করলাম যে যন্ত্রটা নষ্ট: চালু করার পরে স্ক্রিন কালো থাকে। তাই ১৮ মার্চ আমি আপনাদের সহকর্মী জনাব বেকারের সাথে ফোনে কথা বলেছি। তিনি কথা দিয়েছিলেন যে তিন দিনের মধ্যে আমি উত্তর পাব, কিন্তু আজ পর্যন্ত আপনাদের কাছ থেকে কিছু শুনিনি। যেহেতু ত্রুটিটা স্পষ্টতই কেনার সময়েই ছিল, তাই আমার নতুন যন্ত্র বা কেনা দামের টাকা ফেরত পাওয়ার অধিকার আছে। আমি অনুরোধ করছি, ৫ এপ্রিলের মধ্যে আমাকে একটা নতুন যন্ত্র পাঠান বা পুরো টাকা ফেরত পাঠান। দীর্ঘদিনের ক্রেতা হিসেবে আমি দ্রুত সমাধান আশা করি। শুভেচ্ছাসহ, নাদিয়া ইসলাম | Dear Sir or Madam, on 3 March I bought a laptop in your online shop (order number 20931). Unfortunately I had to discover after only two weeks that the device is defective: the screen stays black after switching on. On 18 March I therefore phoned your colleague, Mr Becker. He promised me that I would receive an answer within three days, but to this day I have heard nothing from you. As the defect was obviously already present at the time of purchase, I am entitled to a new device or a refund of the purchase price. I ask you to send me a new device or transfer the full amount to me by 5 April. As a long-standing customer I hope for a quick solution. Yours faithfully, Nadia Islam
+s Leider musste ich feststellen, dass der Laptop defekt ist. | লাইডার মুস্টে ইশ ফেস্টশটেলেন, ডাস ডের লেপটপ ডেফেক্ট ইস্ট | দুঃখের সাথে লক্ষ করলাম যে ল্যাপটপটা নষ্ট। | Unfortunately I had to discover that the laptop is defective.
+= Leider musste ich schon nach zwei Wochen feststellen, dass der Laptop defekt ist. | দুঃখের সাথে মাত্র দুই সপ্তাহ পরেই লক্ষ করলাম যে ল্যাপটপটা নষ্ট। | Unfortunately I had to discover after only two weeks that the laptop is defective.
+s Ich habe Anspruch auf eine Rückerstattung. | ইশ হাবে আনশপ্রুখ আউফ আইনে র্যুকএয়ারশটাটুং | টাকা ফেরত পাওয়ার অধিকার আমার আছে। | I am entitled to a refund.
+= Da der Mangel schon beim Kauf da war, habe ich Anspruch auf eine Rückerstattung. | যেহেতু ত্রুটিটা কেনার সময়েই ছিল, টাকা ফেরত পাওয়ার অধিকার আমার আছে। | As the defect was already there at the time of purchase, I am entitled to a refund.
+
+#L speaking
+T বলা: নগদ টাকা না মোবাইলে টাকা? | Speaking: cash or mobile payment?
+K মাইক চেপে প্রায় ৩ মিনিট বলুন (একজন সঙ্গীর সাথে আলোচনার মতো): বিষয় „ভবিষ্যতে কি নগদ টাকা পুরোপুরি উঠে যাওয়া উচিত?“ (১) নিজের মত বলুন, (২) বাংলাদেশে মোবাইলে টাকা পাঠানোর অভিজ্ঞতা বলুন, (৩) একটা সুবিধা আর একটা ঝুঁকি বলুন (যেমন প্রতারণা, বয়স্ক মানুষ), (৪) অন্য মতের প্রতি সাড়া দিন, (৫) একটা আপসের প্রস্তাব দিন। | Hold the mic and speak for about 3 minutes (as in a discussion with a partner): topic "Should cash disappear completely in the future?" (1) give your opinion, (2) talk about your experience of mobile payments in Bangladesh, (3) name one advantage and one risk (e.g. fraud, older people), (4) respond to the other opinion, (5) suggest a compromise.
+CK meiner meinung; ich finde; ich bin der meinung | নিজের মত বলেছেন | You gave your opinion
+CK bangladesch; handy; mobile | বাংলাদেশের অভিজ্ঞতা বলেছেন | You talked about Bangladesh
+CK vorteil; risiko; betrug; gefahr | সুবিধা আর ঝুঁকি বলেছেন | You named an advantage and a risk
+CK da hast du recht; das stimmt; einerseits; andererseits | অন্য মতের প্রতি সাড়া দিয়েছেন | You responded to the other opinion
+CK kompromiss; vorschlag; ich schlage vor; beides | আপসের প্রস্তাব দিয়েছেন | You suggested a compromise
+MO Ich bin der Meinung, dass wir Bargeld noch lange brauchen. In Bangladesch habe ich gesehen, wie praktisch das mobile Bezahlen ist: Meine Eltern im Dorf bekommen das Geld von mir in einer Minute, ohne zur Bank zu fahren. Das ist ein großer Vorteil. Andererseits gibt es ein Risiko: Betrüger rufen an und fragen nach der Geheimzahl, und gerade ältere Menschen fallen darauf herein. Du sagst, dass Bargeld teuer und unpraktisch ist – da hast du recht, aber nicht alle Menschen haben ein Smartphone oder ein Konto. Deshalb schlage ich einen Kompromiss vor: Man sollte überall bargeldlos bezahlen können, aber niemand sollte gezwungen werden, auf Bargeld zu verzichten. | আমার মত হলো, নগদ টাকা আমাদের আরও অনেক দিন লাগবে। বাংলাদেশে দেখেছি মোবাইলে টাকা দেওয়া কত সুবিধাজনক: গ্রামে আমার মা-বাবা এক মিনিটে আমার কাছ থেকে টাকা পান, ব্যাংকে যেতে হয় না। এটা একটা বড় সুবিধা। অন্যদিকে একটা ঝুঁকি আছে: প্রতারকরা ফোন করে গোপন নম্বর জানতে চায়, আর বিশেষ করে বয়স্ক মানুষ এতে ঠকে যান। তুমি বলছ নগদ টাকা ব্যয়বহুল আর অসুবিধাজনক — এ কথা ঠিক, কিন্তু সব মানুষের স্মার্টফোন বা ব্যাংক হিসাব নেই। তাই আমি একটা আপসের প্রস্তাব দিচ্ছি: সবখানে নগদ ছাড়া টাকা দেওয়ার সুযোগ থাকা উচিত, কিন্তু কাউকে নগদ টাকা ছাড়তে বাধ্য করা উচিত নয়। | I am of the opinion that we will need cash for a long time yet. In Bangladesh I have seen how practical mobile payment is: my parents in the village receive money from me in one minute without going to the bank. That is a big advantage. On the other hand there is a risk: fraudsters call and ask for the PIN, and older people in particular fall for it. You say that cash is expensive and impractical — you're right there, but not everyone has a smartphone or an account. That's why I suggest a compromise: it should be possible to pay without cash everywhere, but nobody should be forced to give up cash.
+s Meine Eltern bekommen das Geld in einer Minute. | মাইনে এলটার্ন বেকমেন ডাস গেল্ট ইন আইনার মিনুটে | আমার মা-বাবা এক মিনিটে টাকা পেয়ে যান। | My parents receive the money in one minute.
+= Meine Eltern im Dorf bekommen das Geld in einer Minute, ohne zur Bank zu fahren. | গ্রামে আমার মা-বাবা এক মিনিটে টাকা পেয়ে যান, ব্যাংকে যেতে হয় না। | My parents in the village receive the money in one minute without going to the bank.
+s Niemand sollte gezwungen werden, auf Bargeld zu verzichten. | নীমান্ট জোল্টে গেৎসভুঙেন ভের্ডেন, আউফ বারগেল্ট ৎসু ফেয়ারৎসিখটেন | কাউকে নগদ টাকা ছাড়তে বাধ্য করা উচিত নয়। | Nobody should be forced to give up cash.
+= Man sollte bargeldlos bezahlen können, aber niemand sollte gezwungen werden, auf Bargeld zu verzichten. | নগদ ছাড়া টাকা দেওয়ার সুযোগ থাকা উচিত, কিন্তু কাউকে নগদ টাকা ছাড়তে বাধ্য করা উচিত নয়। | It should be possible to pay without cash, but nobody should be forced to give up cash.
+
+#TEST
+X mcq vocab | 'das Schnäppchen' মানে কী? | What does 'das Schnäppchen' mean? | Schnäppchen = সস্তায় ভালো জিনিস। | Schnäppchen = bargain. |  | সস্তায় ভালো জিনিস / bargain ;; নষ্ট জিনিস / broken item ;; উপহার / present | 0
+X mcq vocab | 'die Rückerstattung' মানে কী? | What does 'die Rückerstattung' mean? | Rückerstattung = টাকা ফেরত। | Rückerstattung = refund. |  | ডেলিভারি / delivery ;; টাকা ফেরত / refund ;; বিল / bill | 1
+X mcq vocab | 'überteuert' মানে কী? | What does 'überteuert' mean? | überteuert = অযথা বেশি দামি। | überteuert = overpriced. |  | অযথা বেশি দামি / overpriced ;; সাশ্রয়ী / good value ;; বিনা খরচে / free | 0
+X gap grammar | n-Deklination: সঠিক রূপ লিখুন। | n-declension: write the correct form. | mit + Dativ → dem Kollegen। | mit + dative → dem Kollegen. | Ich habe mit dem ___ gesprochen. (Kollege) | Kollegen
+X gap grammar | Genitiv লিখুন (der Name)। | Write the genitive (der Name). | der Name → des Namens। | der Name → des Namens. | Die Schreibweise des ___ ist falsch. | Namens
+X mcq grammar | কোন বাক্যটি ঠিক? | Which sentence is correct? | Akkusativ → den Studenten। | Accusative → den Studenten. |  | Ich kenne den Student. ;; Ich kenne den Studenten. ;; Ich kenne der Studenten. | 1
+X mcq grammar | চিঠির ঠিকানায় কোনটা ঠিক? | Which is correct in a letter address? | An + Herr → An Herrn। | An + Herr → An Herrn. |  | An Herr Hossain ;; An Herrn Hossain ;; An Herren Hossain | 1
+X listen_mcq listening | শুনুন: পাঠানোর খরচ কখন লাগে না? | Listen: when is shipping free? | ab 50 Euro = ৫০ ইউরো থেকে। | from 50 euros. | Ab 50 Euro ist der Versand kostenlos. | ab 15 Euro ;; ab 50 Euro ;; ab 500 Euro ;; ab 5 Euro | 1
+X listen_mcq listening | শুনুন: গ্যারান্টি কত দিনের? | Listen: how long is the guarantee? | zwei Jahre = দুই বছর। | two years. | Auf das Handy gibt es zwei Jahre Garantie. | zwei Jahre ;; zwei Monate ;; zwei Wochen | 0
+X tf reading | পড়ুন: 'Ein Umtausch ist nur mit dem Kassenbon möglich.' — রসিদ ছাড়াও পণ্য বদলানো যায়। | Read: 'Ein Umtausch ist nur mit dem Kassenbon möglich.' — You can exchange goods without the receipt. | nur mit dem Kassenbon = শুধু রসিদ থাকলে। | only with the receipt. | false
+X mcq reading | পড়ুন: 'Wegen der Inflation geben wir mehr für Lebensmittel aus und sparen weniger.' — কী কমেছে? | Read: 'Wegen der Inflation geben wir mehr für Lebensmittel aus und sparen weniger.' — What has decreased? | sparen weniger = কম সঞ্চয়। | They save less. |  | die Ausgaben für Lebensmittel ;; das Sparen ;; die Preise ;; das Einkommen | 1
+X type writing | জার্মানে লিখুন: 'এটা আমার ন্যায্য অধিকার।' | Write in German: 'That is my right.' | mein gutes Recht। | mein gutes Recht. | Das ist mein gutes Recht. ;; Das ist mein gutes Recht ;; Das ist mein Recht.
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | Herrn (Dativ) + Partizip শেষে। | Herrn (dative) + participle at the end. | Ich habe mit Herrn Weber telefoniert.
+X mcq speaking | ফোনে অভিযোগ কীভাবে শুরু করবেন? | How do you start a complaint on the phone? | Ich möchte mich über … beschweren। | Ich möchte mich über … beschweren. |  | Ich möchte mich über die Lieferung beschweren. ;; Das ist ja toll! ;; Komm doch mit! | 0

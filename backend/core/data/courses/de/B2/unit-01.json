@@ -1,0 +1,2004 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B2",
+ "unit": 1,
+ "id": "de-b2-u01",
+ "version": 1,
+ "title": {
+  "bn": "কাজ আর ক্যারিয়ার: আবেদন, দরকষাকষি আর বদলে যাওয়া কাজের জগৎ",
+  "en": "Work and career: applications, negotiation and a changing world of work"
+ },
+ "can_do": {
+  "bn": "চাকরির বিজ্ঞাপন আর আবেদনের প্রক্রিয়া বিস্তারিত বুঝতে পারবেন; ইন্টারভিউতে নিজের যোগ্যতা যুক্তি দিয়ে তুলে ধরতে পারবেন; বেতন আর কাজের শর্ত নিয়ে ভদ্রভাবে দরকষাকষি করতে পারবেন; কাজের জগতের পরিবর্তন নিয়ে মত দিতে পারবেন; je … desto, sowohl … als auch, weder … noch, entweder … oder ব্যবহার করতে পারবেন।",
+  "en": "Understand job ads and the application process in detail; present your qualifications with arguments in an interview; negotiate pay and working conditions politely; give your opinion on the changing world of work; use je … desto, sowohl … als auch, weder … noch, entweder … oder."
+ },
+ "lessons": [
+  {
+   "id": "de-b2-u01-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: আবেদন আর বাছাই",
+    "en": "Words: application and selection"
+   },
+   "intro": {
+    "bn": "B2 লেভেলে আপনি শুধু চাকরি খুঁজবেন না — নিজের যোগ্যতা যুক্তি দিয়ে বোঝাবেন, শর্ত নিয়ে আলোচনা করবেন। জার্মান চাকরির বিজ্ঞাপনে প্রায়ই Belastbarkeit, Teamfähigkeit, Zuverlässigkeit-এর মতো লম্বা শব্দ থাকে — এগুলো আগে শিখে নিন।",
+    "en": "At B2 you don't just look for a job — you argue for your qualifications and discuss the conditions. German job ads are full of long words such as Belastbarkeit, Teamfähigkeit, Zuverlässigkeit — learn them first."
+   },
+   "items": [
+    {
+     "id": "de-b2-u01-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Qualifikation",
+     "pron_bn": "ডি কোয়ালিফিকাৎসিওন",
+     "bn": "যোগ্যতা",
+     "en": "qualification",
+     "gender": "f",
+     "plural": "die Qualifikationen",
+     "example": {
+      "target": "Ihre Qualifikationen passen sehr gut zu dieser Stelle.",
+      "bn": "আপনার যোগ্যতা এই পদের সাথে খুব ভালো মেলে।",
+      "en": "Your qualifications fit this position very well."
+     }
+    },
+    {
+     "id": "de-b2-u01-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kompetenz",
+     "pron_bn": "ডি কম্পেটেন্ৎস",
+     "bn": "দক্ষতা, সক্ষমতা",
+     "en": "competence, skill",
+     "gender": "f",
+     "plural": "die Kompetenzen",
+     "example": {
+      "target": "Digitale Kompetenzen sind heute in vielen Berufen gefragt.",
+      "bn": "ডিজিটাল দক্ষতা আজ অনেক পেশায় চাহিদাসম্পন্ন।",
+      "en": "Digital skills are in demand in many jobs today."
+     }
+    },
+    {
+     "id": "de-b2-u01-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Herausforderung",
+     "pron_bn": "ডি হেরাউসফর্ডেরুং",
+     "bn": "চ্যালেঞ্জ, কঠিন কাজ",
+     "en": "challenge",
+     "gender": "f",
+     "plural": "die Herausforderungen",
+     "example": {
+      "target": "Die neue Aufgabe ist eine große Herausforderung für mich.",
+      "bn": "নতুন কাজটা আমার জন্য একটা বড় চ্যালেঞ্জ।",
+      "en": "The new task is a big challenge for me."
+     }
+    },
+    {
+     "id": "de-b2-u01-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Belastbarkeit",
+     "pron_bn": "ডি বেলাস্টবারকাইট",
+     "bn": "চাপ সামলানোর ক্ষমতা",
+     "en": "ability to cope with pressure",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "In der Anzeige werden Teamfähigkeit und Belastbarkeit erwartet.",
+      "bn": "বিজ্ঞাপনে দলে কাজের ক্ষমতা আর চাপ সামলানোর ক্ষমতা চাওয়া হয়েছে।",
+      "en": "The ad asks for teamwork and the ability to cope with pressure."
+     }
+    },
+    {
+     "id": "de-b2-u01-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Teamfähigkeit",
+     "pron_bn": "ডি টীমফেয়িশকাইট",
+     "bn": "দলে কাজ করার ক্ষমতা",
+     "en": "ability to work in a team",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Teamfähigkeit ist für diese Stelle besonders wichtig.",
+      "bn": "এই পদের জন্য দলে কাজ করার ক্ষমতা বিশেষ করে গুরুত্বপূর্ণ।",
+      "en": "Teamwork is especially important for this position."
+     }
+    },
+    {
+     "id": "de-b2-u01-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Zuverlässigkeit",
+     "pron_bn": "ডি ৎসুফেয়ারলেসিশকাইট",
+     "bn": "নির্ভরযোগ্যতা",
+     "en": "reliability",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Mein Chef weiß, dass er sich auf meine Zuverlässigkeit verlassen kann.",
+      "bn": "আমার বস জানেন, তিনি আমার নির্ভরযোগ্যতার ওপর ভরসা করতে পারেন।",
+      "en": "My boss knows that he can rely on my reliability."
+     }
+    },
+    {
+     "id": "de-b2-u01-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Auswahlverfahren",
+     "pron_bn": "ডাস আউসভালফেয়ারফারেন",
+     "bn": "বাছাই প্রক্রিয়া",
+     "en": "selection process",
+     "gender": "n",
+     "plural": "die Auswahlverfahren",
+     "example": {
+      "target": "Das Auswahlverfahren besteht aus einer Prüfung und zwei Gesprächen.",
+      "bn": "বাছাই প্রক্রিয়ায় একটা পরীক্ষা আর দুটো সাক্ষাৎকার আছে।",
+      "en": "The selection process consists of a test and two interviews."
+     }
+    },
+    {
+     "id": "de-b2-u01-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Eignung",
+     "pron_bn": "ডি আইগনুং",
+     "bn": "উপযুক্ততা",
+     "en": "suitability",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Im Gespräch wird Ihre Eignung für die Stelle geprüft.",
+      "bn": "সাক্ষাৎকারে পদের জন্য আপনার উপযুক্ততা যাচাই করা হয়।",
+      "en": "In the interview your suitability for the position is checked."
+     }
+    },
+    {
+     "id": "de-b2-u01-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Werdegang",
+     "pron_bn": "ডের ভের্ডেগাং",
+     "bn": "পেশাগত পথচলা, পটভূমি",
+     "en": "career path, background",
+     "gender": "m",
+     "plural": "die Werdegänge",
+     "example": {
+      "target": "Erzählen Sie uns bitte kurz etwas über Ihren Werdegang.",
+      "bn": "দয়া করে আপনার পেশাগত পথচলা সম্পর্কে আমাদের সংক্ষেপে কিছু বলুন।",
+      "en": "Please tell us briefly about your career so far."
+     }
+    },
+    {
+     "id": "de-b2-u01-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Zusage",
+     "pron_bn": "ডি ৎসুজাগে",
+     "bn": "হ্যাঁ-সূচক উত্তর, নিয়োগের সম্মতি",
+     "en": "offer, acceptance",
+     "gender": "f",
+     "plural": "die Zusagen",
+     "example": {
+      "target": "Nach zwei Gesprächen habe ich endlich die Zusage bekommen.",
+      "bn": "দুটো সাক্ষাৎকারের পরে অবশেষে আমি হ্যাঁ-সূচক উত্তর পেয়েছি।",
+      "en": "After two interviews I finally got the offer."
+     }
+    },
+    {
+     "id": "de-b2-u01-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich eignen",
+     "pron_bn": "জিশ আইগনেন",
+     "bn": "উপযুক্ত হওয়া",
+     "en": "to be suitable",
+     "conj": {
+      "ich": "eigne mich",
+      "du": "eignest dich",
+      "er": "eignet sich",
+      "wir": "eignen uns",
+      "ihr": "eignet euch",
+      "sie_pl": "eignen sich"
+     },
+     "forms": [
+      "geeignet"
+     ],
+     "example": {
+      "target": "Ich glaube, dass ich mich gut für diese Stelle eigne.",
+      "bn": "আমার মনে হয় আমি এই পদের জন্য বেশ উপযুক্ত।",
+      "en": "I believe that I am well suited to this position."
+     }
+    },
+    {
+     "id": "de-b2-u01-v12",
+     "type": "word",
+     "pos": "verb",
+     "target": "voraussetzen",
+     "pron_bn": "ফোরাউসজেৎসেন",
+     "bn": "পূর্বশর্ত হিসেবে চাওয়া",
+     "en": "to require",
+     "conj": {
+      "ich": "setze voraus",
+      "du": "setzt voraus",
+      "er": "setzt voraus",
+      "wir": "setzen voraus",
+      "ihr": "setzt voraus",
+      "sie_pl": "setzen voraus"
+     },
+     "forms": [
+      "vorausgesetzt"
+     ],
+     "example": {
+      "target": "Die Stelle setzt gute Kenntnisse in Englisch voraus.",
+      "bn": "এই পদের জন্য ইংরেজির ভালো জ্ঞান পূর্বশর্ত।",
+      "en": "The position requires a good knowledge of English."
+     }
+    },
+    {
+     "id": "de-b2-u01-v13",
+     "type": "word",
+     "pos": "verb",
+     "target": "nachweisen",
+     "pron_bn": "নাখভাইজেন",
+     "bn": "প্রমাণ দেখানো",
+     "en": "to prove, to provide evidence of",
+     "conj": {
+      "ich": "weise nach",
+      "du": "weist nach",
+      "er": "weist nach",
+      "wir": "weisen nach",
+      "ihr": "weist nach",
+      "sie_pl": "weisen nach"
+     },
+     "forms": [
+      "nachgewiesen"
+     ],
+     "example": {
+      "target": "Ihre Berufserfahrung müssen Sie mit Zeugnissen nachweisen.",
+      "bn": "আপনার পেশাগত অভিজ্ঞতা সনদ দিয়ে প্রমাণ করতে হবে।",
+      "en": "You have to prove your work experience with references."
+     }
+    },
+    {
+     "id": "de-b2-u01-v14",
+     "type": "word",
+     "pos": "adj",
+     "target": "belastbar",
+     "pron_bn": "বেলাস্টবার",
+     "bn": "চাপ সামলাতে পারে এমন",
+     "en": "able to cope with pressure",
+     "example": {
+      "target": "Wir suchen eine belastbare Kollegin mit Erfahrung.",
+      "bn": "আমরা অভিজ্ঞ, চাপ সামলাতে পারেন এমন একজন সহকর্মী খুঁজছি।",
+      "en": "We are looking for an experienced colleague who can cope with pressure."
+     }
+    },
+    {
+     "id": "de-b2-u01-v15",
+     "type": "word",
+     "pos": "adj",
+     "target": "eigenverantwortlich",
+     "pron_bn": "আইগেনফেয়ারআন্টভোর্টলিশ",
+     "bn": "নিজ দায়িত্বে",
+     "en": "independently, on one's own responsibility",
+     "example": {
+      "target": "In diesem Job arbeiten Sie meistens eigenverantwortlich.",
+      "bn": "এই চাকরিতে আপনি বেশির ভাগ সময় নিজ দায়িত্বে কাজ করবেন।",
+      "en": "In this job you mostly work on your own responsibility."
+     }
+    },
+    {
+     "id": "de-b2-u01-v16",
+     "type": "word",
+     "pos": "adj",
+     "target": "ausschlaggebend",
+     "pron_bn": "আউসশ্লাগগেবেন্ট",
+     "bn": "নির্ণায়ক, সিদ্ধান্তে মূল ভূমিকা রাখে এমন",
+     "en": "decisive",
+     "example": {
+      "target": "Ausschlaggebend für die Entscheidung war ihre Erfahrung im Ausland.",
+      "bn": "সিদ্ধান্তে মূল ভূমিকা রেখেছে বিদেশে তাঁর অভিজ্ঞতা।",
+      "en": "Her experience abroad was decisive for the decision."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u01-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: দরকষাকষি আর কাজের শর্ত",
+    "en": "Words: negotiation and working conditions"
+   },
+   "items": [
+    {
+     "id": "de-b2-u01-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Verhandlung",
+     "pron_bn": "ডি ফেয়ারহান্ডলুং",
+     "bn": "দরকষাকষি, আলোচনা",
+     "en": "negotiation",
+     "gender": "f",
+     "plural": "die Verhandlungen",
+     "example": {
+      "target": "Die Verhandlung über das Gehalt hat fast eine Stunde gedauert.",
+      "bn": "বেতন নিয়ে দরকষাকষি প্রায় এক ঘণ্টা চলেছিল।",
+      "en": "The negotiation about the salary lasted almost an hour."
+     }
+    },
+    {
+     "id": "de-b2-u01-n02",
+     "type": "word",
+     "pos": "verb",
+     "target": "verhandeln",
+     "pron_bn": "ফেয়ারহান্ডেলন",
+     "bn": "দরকষাকষি করা",
+     "en": "to negotiate",
+     "conj": {
+      "ich": "verhandle",
+      "du": "verhandelst",
+      "er": "verhandelt",
+      "wir": "verhandeln",
+      "ihr": "verhandelt",
+      "sie_pl": "verhandeln"
+     },
+     "forms": [
+      "verhandelt"
+     ],
+     "example": {
+      "target": "Über das Gehalt kann man in Deutschland durchaus verhandeln.",
+      "bn": "জার্মানিতে বেতন নিয়ে দরকষাকষি করা যায়।",
+      "en": "In Germany you can certainly negotiate your salary."
+     }
+    },
+    {
+     "id": "de-b2-u01-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Forderung",
+     "pron_bn": "ডি ফর্ডেরুং",
+     "bn": "দাবি",
+     "en": "demand",
+     "gender": "f",
+     "plural": "die Forderungen",
+     "example": {
+      "target": "Ihre Forderung war hoch, aber gut begründet.",
+      "bn": "তাঁর দাবি বেশি ছিল, কিন্তু ভালো যুক্তিসহ।",
+      "en": "Her demand was high, but well justified."
+     }
+    },
+    {
+     "id": "de-b2-u01-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Gehaltserhöhung",
+     "pron_bn": "ডি গেহাল্টসএয়ারহ্যোউং",
+     "bn": "বেতন বৃদ্ধি",
+     "en": "pay rise",
+     "gender": "f",
+     "plural": "die Gehaltserhöhungen",
+     "example": {
+      "target": "Nach zwei Jahren möchte ich meinen Chef um eine Gehaltserhöhung bitten.",
+      "bn": "দুই বছর পরে আমি বসের কাছে বেতন বাড়ানোর অনুরোধ করতে চাই।",
+      "en": "After two years I would like to ask my boss for a pay rise."
+     }
+    },
+    {
+     "id": "de-b2-u01-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Vergütung",
+     "pron_bn": "ডি ফেয়ারগ্যুটুং",
+     "bn": "পারিশ্রমিক",
+     "en": "pay, remuneration",
+     "gender": "f",
+     "plural": "die Vergütungen",
+     "example": {
+      "target": "Die Vergütung hängt von Erfahrung und Leistung ab.",
+      "bn": "পারিশ্রমিক অভিজ্ঞতা আর কাজের মানের ওপর নির্ভর করে।",
+      "en": "Pay depends on experience and performance."
+     }
+    },
+    {
+     "id": "de-b2-u01-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Bruttogehalt",
+     "pron_bn": "ডাস ব্রুটোগেহাল্ট",
+     "bn": "কর কাটার আগের বেতন",
+     "en": "gross salary",
+     "gender": "n",
+     "plural": "die Bruttogehälter",
+     "example": {
+      "target": "Das Bruttogehalt liegt bei 3.800 Euro im Monat.",
+      "bn": "কর কাটার আগের বেতন মাসে প্রায় ৩,৮০০ ইউরো।",
+      "en": "The gross salary is around 3,800 euros a month."
+     }
+    },
+    {
+     "id": "de-b2-u01-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Nettogehalt",
+     "pron_bn": "ডাস নেটোগেহাল্ট",
+     "bn": "কর কাটার পরের বেতন, হাতে পাওয়া বেতন",
+     "en": "net salary",
+     "gender": "n",
+     "plural": "die Nettogehälter",
+     "example": {
+      "target": "Nach Steuern und Versicherungen bleibt ein Nettogehalt von ungefähr 2.500 Euro.",
+      "bn": "কর আর বিমার পরে হাতে থাকে প্রায় ২,৫০০ ইউরো।",
+      "en": "After taxes and insurance a net salary of about 2,500 euros is left."
+     }
+    },
+    {
+     "id": "de-b2-u01-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Vereinbarung",
+     "pron_bn": "ডি ফেয়ারআইনবারুং",
+     "bn": "সমঝোতা, চুক্তি",
+     "en": "agreement",
+     "gender": "f",
+     "plural": "die Vereinbarungen",
+     "example": {
+      "target": "Wir haben eine schriftliche Vereinbarung über das Homeoffice getroffen.",
+      "bn": "আমরা হোম অফিস নিয়ে একটা লিখিত সমঝোতা করেছি।",
+      "en": "We made a written agreement about working from home."
+     }
+    },
+    {
+     "id": "de-b2-u01-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Gleitzeit",
+     "pron_bn": "ডি গ্লাইটৎসাইট",
+     "bn": "নমনীয় কাজের সময়",
+     "en": "flexitime",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Dank Gleitzeit kann ich mein Kind morgens zur Schule bringen.",
+      "bn": "নমনীয় কাজের সময়ের কারণে আমি সকালে বাচ্চাকে স্কুলে দিয়ে আসতে পারি।",
+      "en": "Thanks to flexitime I can take my child to school in the morning."
+     }
+    },
+    {
+     "id": "de-b2-u01-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Leistung",
+     "pron_bn": "ডি লাইস্টুং",
+     "bn": "কাজের মান, অর্জন",
+     "en": "performance, achievement",
+     "gender": "f",
+     "plural": "die Leistungen",
+     "example": {
+      "target": "Ihre Leistung im letzten Jahr war sehr gut.",
+      "bn": "গত বছর আপনার কাজের মান খুব ভালো ছিল।",
+      "en": "Your performance last year was very good."
+     }
+    },
+    {
+     "id": "de-b2-u01-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Beförderung",
+     "pron_bn": "ডি বেফ্যোর্ডেরুং",
+     "bn": "পদোন্নতি",
+     "en": "promotion",
+     "gender": "f",
+     "plural": "die Beförderungen",
+     "example": {
+      "target": "Mit der Beförderung bekommt sie auch mehr Verantwortung.",
+      "bn": "পদোন্নতির সাথে তিনি আরও বেশি দায়িত্বও পাচ্ছেন।",
+      "en": "With the promotion she also gets more responsibility."
+     }
+    },
+    {
+     "id": "de-b2-u01-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Erwartung",
+     "pron_bn": "ডি এয়ারভার্টুং",
+     "bn": "প্রত্যাশা",
+     "en": "expectation",
+     "gender": "f",
+     "plural": "die Erwartungen",
+     "example": {
+      "target": "Was sind Ihre Erwartungen an die neue Stelle?",
+      "bn": "নতুন পদ নিয়ে আপনার প্রত্যাশা কী?",
+      "en": "What are your expectations of the new position?"
+     }
+    },
+    {
+     "id": "de-b2-u01-n13",
+     "type": "word",
+     "pos": "verb",
+     "target": "erwarten",
+     "pron_bn": "এয়ারভার্টেন",
+     "bn": "আশা করা, প্রত্যাশা করা",
+     "en": "to expect",
+     "conj": {
+      "ich": "erwarte",
+      "du": "erwartest",
+      "er": "erwartet",
+      "wir": "erwarten",
+      "ihr": "erwartet",
+      "sie_pl": "erwarten"
+     },
+     "forms": [
+      "erwartet"
+     ],
+     "example": {
+      "target": "Ich erwarte ein Gehalt, das meiner Erfahrung entspricht.",
+      "bn": "আমি এমন বেতন আশা করি, যা আমার অভিজ্ঞতার সাথে মানানসই।",
+      "en": "I expect a salary that matches my experience."
+     }
+    },
+    {
+     "id": "de-b2-u01-n14",
+     "type": "word",
+     "pos": "verb",
+     "target": "entsprechen",
+     "pron_bn": "এন্টশপ্রেশেন",
+     "bn": "মিলে যাওয়া, মানানসই হওয়া",
+     "en": "to correspond to, to match",
+     "conj": {
+      "ich": "entspreche",
+      "du": "entsprichst",
+      "er": "entspricht",
+      "wir": "entsprechen",
+      "ihr": "entsprecht",
+      "sie_pl": "entsprechen"
+     },
+     "forms": [
+      "entsprochen",
+      "entsprach"
+     ],
+     "example": {
+      "target": "Das Angebot entspricht leider nicht meinen Erwartungen.",
+      "bn": "প্রস্তাবটা দুঃখজনকভাবে আমার প্রত্যাশার সাথে মেলে না।",
+      "en": "Unfortunately the offer does not match my expectations."
+     }
+    },
+    {
+     "id": "de-b2-u01-n15",
+     "type": "word",
+     "pos": "verb",
+     "target": "begründen",
+     "pron_bn": "বেগ্রুন্ডেন",
+     "bn": "কারণ দেখানো, যুক্তি দেওয়া",
+     "en": "to justify, to give reasons for",
+     "conj": {
+      "ich": "begründe",
+      "du": "begründest",
+      "er": "begründet",
+      "wir": "begründen",
+      "ihr": "begründet",
+      "sie_pl": "begründen"
+     },
+     "forms": [
+      "begründet"
+     ],
+     "example": {
+      "target": "Können Sie Ihre Forderung genauer begründen?",
+      "bn": "আপনি কি আপনার দাবির পক্ষে আরও স্পষ্ট যুক্তি দিতে পারবেন?",
+      "en": "Can you justify your demand more precisely?"
+     }
+    },
+    {
+     "id": "de-b2-u01-n16",
+     "type": "word",
+     "pos": "adj",
+     "target": "angemessen",
+     "pron_bn": "আনগেমেসেন",
+     "bn": "উপযুক্ত, ন্যায্য",
+     "en": "appropriate, reasonable",
+     "example": {
+      "target": "Ich halte 10 Prozent mehr für angemessen.",
+      "bn": "আমার মতে ১০ শতাংশ বেশি ন্যায্য।",
+      "en": "I think 10 percent more is reasonable."
+     }
+    },
+    {
+     "id": "de-b2-u01-n17",
+     "type": "word",
+     "pos": "adj",
+     "target": "branchenüblich",
+     "pron_bn": "ব্রাংশেনঊপলিশ",
+     "bn": "এই খাতে প্রচলিত",
+     "en": "usual in the industry",
+     "example": {
+      "target": "Das Gehalt ist branchenüblich, aber nicht besonders hoch.",
+      "bn": "বেতনটা এই খাতে প্রচলিত, কিন্তু বিশেষ বেশি নয়।",
+      "en": "The salary is usual for the industry, but not especially high."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u01-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: বদলে যাওয়া কাজের জগৎ",
+    "en": "Words: the changing world of work"
+   },
+   "items": [
+    {
+     "id": "de-b2-u01-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Arbeitsmarkt",
+     "pron_bn": "ডের আরবাইটসমার্কট",
+     "bn": "শ্রমবাজার",
+     "en": "labour market",
+     "gender": "m",
+     "plural": "die Arbeitsmärkte",
+     "example": {
+      "target": "Auf dem Arbeitsmarkt werden Fachkräfte für die Pflege dringend gesucht.",
+      "bn": "শ্রমবাজারে সেবা খাতের দক্ষ কর্মীদের জরুরি ভিত্তিতে খোঁজা হচ্ছে।",
+      "en": "Skilled care workers are urgently needed on the labour market."
+     }
+    },
+    {
+     "id": "de-b2-u01-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Arbeitnehmer",
+     "pron_bn": "ডের আরবাইটনেমার",
+     "bn": "কর্মচারী, চাকরিজীবী",
+     "en": "employee",
+     "gender": "m",
+     "plural": "die Arbeitnehmer",
+     "example": {
+      "target": "Viele Arbeitnehmer wünschen sich mehr Zeit für die Familie.",
+      "bn": "অনেক কর্মচারী পরিবারের জন্য আরও সময় চান।",
+      "en": "Many employees want more time for their family."
+     }
+    },
+    {
+     "id": "de-b2-u01-e03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Automatisierung",
+     "pron_bn": "ডি আউটোমাটিজীরুং",
+     "bn": "স্বয়ংক্রিয়করণ",
+     "en": "automation",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Durch die Automatisierung verändern sich viele Berufe.",
+      "bn": "স্বয়ংক্রিয়করণের ফলে অনেক পেশা বদলে যাচ্ছে।",
+      "en": "Many jobs are changing because of automation."
+     }
+    },
+    {
+     "id": "de-b2-u01-e04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Fachkräftemangel",
+     "pron_bn": "ডের ফাখক্রেফটেমাঙেল",
+     "bn": "দক্ষ কর্মীর ঘাটতি",
+     "en": "shortage of skilled workers",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Wegen des Fachkräftemangels suchen Firmen auch im Ausland.",
+      "bn": "দক্ষ কর্মীর ঘাটতির কারণে প্রতিষ্ঠানগুলো বিদেশেও খুঁজছে।",
+      "en": "Because of the shortage of skilled workers, companies are also searching abroad."
+     }
+    },
+    {
+     "id": "de-b2-u01-e05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Vereinbarkeit",
+     "pron_bn": "ডি ফেয়ারআইনবারকাইট",
+     "bn": "সামঞ্জস্য (কাজ আর পরিবারের)",
+     "en": "compatibility, balance",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Vereinbarkeit von Familie und Beruf ist für mich sehr wichtig.",
+      "bn": "পরিবার আর কাজের সামঞ্জস্য আমার জন্য খুব গুরুত্বপূর্ণ।",
+      "en": "Balancing family and work is very important to me."
+     }
+    },
+    {
+     "id": "de-b2-u01-e06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Gründung",
+     "pron_bn": "ডি গ্র্যুন্ডুং",
+     "bn": "প্রতিষ্ঠা, নতুন ব্যবসা শুরু",
+     "en": "founding, start-up",
+     "gender": "f",
+     "plural": "die Gründungen",
+     "example": {
+      "target": "Nach der Gründung ihrer Firma hatte sie kaum Freizeit.",
+      "bn": "নিজের প্রতিষ্ঠান শুরুর পরে তাঁর প্রায় অবসর ছিল না।",
+      "en": "After founding her company she hardly had any free time."
+     }
+    },
+    {
+     "id": "de-b2-u01-e07",
+     "type": "word",
+     "pos": "verb",
+     "target": "ersetzen",
+     "pron_bn": "এয়ারজেৎসেন",
+     "bn": "প্রতিস্থাপন করা, জায়গা নেওয়া",
+     "en": "to replace",
+     "conj": {
+      "ich": "ersetze",
+      "du": "ersetzt",
+      "er": "ersetzt",
+      "wir": "ersetzen",
+      "ihr": "ersetzt",
+      "sie_pl": "ersetzen"
+     },
+     "forms": [
+      "ersetzt"
+     ],
+     "example": {
+      "target": "Maschinen können einige Aufgaben ersetzen, aber nicht alle.",
+      "bn": "যন্ত্র কিছু কাজের জায়গা নিতে পারে, কিন্তু সব কাজের নয়।",
+      "en": "Machines can replace some tasks, but not all of them."
+     }
+    },
+    {
+     "id": "de-b2-u01-e08",
+     "type": "word",
+     "pos": "adj",
+     "target": "gefragt",
+     "pron_bn": "গেফ্রাগট",
+     "bn": "চাহিদাসম্পন্ন",
+     "en": "in demand",
+     "example": {
+      "target": "Fachkräfte in der Pflege sind sehr gefragt.",
+      "bn": "সেবা খাতের দক্ষ কর্মীদের অনেক চাহিদা।",
+      "en": "Skilled care workers are very much in demand."
+     }
+    },
+    {
+     "id": "de-b2-u01-e09",
+     "type": "word",
+     "pos": "adj",
+     "target": "zukunftssicher",
+     "pron_bn": "ৎসুকুনফটসজিশার",
+     "bn": "ভবিষ্যতেও নিরাপদ",
+     "en": "future-proof, secure |",
+     "example": {
+      "target": "Ist mein Beruf in zehn Jahren noch zukunftssicher?",
+      "bn": "দশ বছর পরেও কি আমার পেশা নিরাপদ থাকবে?",
+      "en": "Will my job still be secure in ten years?"
+     }
+    },
+    {
+     "id": "de-b2-u01-e10",
+     "type": "word",
+     "pos": "adv",
+     "target": "zunehmend",
+     "pron_bn": "ৎসুনেমেন্ট",
+     "bn": "ক্রমশ, দিন দিন",
+     "en": "increasingly",
+     "example": {
+      "target": "Zunehmend arbeiten Menschen von zu Hause aus.",
+      "bn": "দিন দিন আরও বেশি মানুষ বাসা থেকে কাজ করছেন।",
+      "en": "Increasingly, people are working from home."
+     }
+    },
+    {
+     "id": "de-b2-u01-e11",
+     "type": "word",
+     "pos": "adv",
+     "target": "weltweit",
+     "pron_bn": "ভেল্টভাইট",
+     "bn": "বিশ্বজুড়ে",
+     "en": "worldwide",
+     "example": {
+      "target": "Unsere Firma hat weltweit über 2.000 Mitarbeiter.",
+      "bn": "আমাদের প্রতিষ্ঠানের বিশ্বজুড়ে ২,০০০-এর বেশি কর্মী আছেন।",
+      "en": "Our company has over 2,000 employees worldwide."
+     }
+    },
+    {
+     "id": "de-b2-u01-e12",
+     "type": "word",
+     "pos": "adv",
+     "target": "durchaus",
+     "pron_bn": "ডুর্খাউস",
+     "bn": "অবশ্যই, একেবারে (জোর দিতে)",
+     "en": "certainly, quite",
+     "example": {
+      "target": "Mit 40 einen neuen Beruf zu lernen, ist durchaus möglich.",
+      "bn": "৪০ বছর বয়সে নতুন পেশা শেখা অবশ্যই সম্ভব।",
+      "en": "Learning a new job at 40 is certainly possible."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u01-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: যুক্তি দিয়ে দরকষাকষি",
+    "en": "Phrases: negotiating with arguments"
+   },
+   "items": [
+    {
+     "id": "de-b2-u01-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich würde gern über mein Gehalt sprechen.",
+     "pron_bn": "ইশ ভ্যুর্ডে গের্ন ঊবার মাইন গেহাল্ট শপ্রেশেন",
+     "bn": "আমি আমার বেতন নিয়ে কথা বলতে চাই।",
+     "en": "I would like to talk about my salary.",
+     "example": {
+      "target": "Nach einem Jahr in der Firma würde ich gern über mein Gehalt sprechen.",
+      "bn": "প্রতিষ্ঠানে এক বছর পরে আমি আমার বেতন নিয়ে কথা বলতে চাই।",
+      "en": "After a year in the company I would like to talk about my salary."
+     }
+    },
+    {
+     "id": "de-b2-u01-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was mir besonders wichtig ist, ist …",
+     "pron_bn": "ভাস মীর বেজোন্ডার্স ভিশটিশ ইস্ট, ইস্ট …",
+     "bn": "আমার কাছে বিশেষ করে যা গুরুত্বপূর্ণ, তা হলো …",
+     "en": "What is especially important to me is …",
+     "example": {
+      "target": "Was mir besonders wichtig ist, ist eine gute Weiterbildung.",
+      "bn": "আমার কাছে বিশেষ করে যা গুরুত্বপূর্ণ, তা হলো ভালো প্রশিক্ষণ।",
+      "en": "What is especially important to me is good further training."
+     }
+    },
+    {
+     "id": "de-b2-u01-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Darüber lässt sich reden.",
+     "pron_bn": "ডারঊবার লেস্ট জিশ রেডেন",
+     "bn": "এ নিয়ে কথা বলা যায়।",
+     "en": "We can talk about that.",
+     "example": {
+      "target": "Ein Tag Homeoffice pro Woche? Darüber lässt sich reden.",
+      "bn": "সপ্তাহে এক দিন হোম অফিস? এ নিয়ে কথা বলা যায়।",
+      "en": "One day working from home per week? We can talk about that."
+     }
+    },
+    {
+     "id": "de-b2-u01-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wäre es möglich, dass …?",
+     "pron_bn": "ভেয়ারে এস ম্যোগলিশ, ডাস …?",
+     "bn": "এমন কি সম্ভব যে …?",
+     "en": "Would it be possible that …?",
+     "example": {
+      "target": "Wäre es möglich, dass ich freitags früher gehe?",
+      "bn": "এমন কি সম্ভব যে আমি শুক্রবারে আগে চলে যাই?",
+      "en": "Would it be possible for me to leave earlier on Fridays?"
+     }
+    },
+    {
+     "id": "de-b2-u01-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Lassen Sie uns einen Kompromiss finden.",
+     "pron_bn": "লাসেন জী উন্স আইনেন কম্প্রোমিস ফিন্ডেন",
+     "bn": "চলুন একটা মাঝামাঝি সমাধান খুঁজি।",
+     "en": "Let's find a compromise.",
+     "example": {
+      "target": "Das ist schwierig, lassen Sie uns einen Kompromiss finden.",
+      "bn": "এটা কঠিন, চলুন একটা মাঝামাঝি সমাধান খুঁজি।",
+      "en": "That is difficult, let's find a compromise."
+     }
+    },
+    {
+     "id": "de-b2-u01-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "unter der Bedingung, dass …",
+     "pron_bn": "উন্টার ডের বেডিঙ্গুং, ডাস …",
+     "bn": "এই শর্তে যে …",
+     "en": "on condition that …",
+     "example": {
+      "target": "Ich nehme die Stelle an, unter der Bedingung, dass ich Gleitzeit habe.",
+      "bn": "আমি পদটা নেব, এই শর্তে যে আমার নমনীয় কাজের সময় থাকবে।",
+      "en": "I'll accept the position on condition that I have flexitime."
+     }
+    },
+    {
+     "id": "de-b2-u01-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das kommt darauf an, …",
+     "pron_bn": "ডাস কম্ট ডারাউফ আন, …",
+     "bn": "সেটা নির্ভর করে …",
+     "en": "That depends …",
+     "example": {
+      "target": "Das kommt darauf an, wie viele Stunden pro Woche ich arbeite.",
+      "bn": "সেটা নির্ভর করে আমি সপ্তাহে কত ঘণ্টা কাজ করি তার ওপর।",
+      "en": "That depends on how many hours a week I work."
+     }
+    },
+    {
+     "id": "de-b2-u01-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich sehe das etwas anders.",
+     "pron_bn": "ইশ জেয়ে ডাস এটভাস আন্ডার্স",
+     "bn": "আমি বিষয়টা একটু অন্যভাবে দেখি।",
+     "en": "I see that a little differently.",
+     "example": {
+      "target": "Ich sehe das etwas anders, denn meine Aufgaben sind viel größer geworden.",
+      "bn": "আমি বিষয়টা একটু অন্যভাবে দেখি, কারণ আমার কাজ অনেক বেড়ে গেছে।",
+      "en": "I see that a little differently, because my tasks have become much bigger."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u01-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: ইন্টারভিউতে নিজেকে তুলে ধরা",
+    "en": "Sentences: presenting yourself in an interview"
+   },
+   "items": [
+    {
+     "id": "de-b2-u01-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Meine Stärke liegt in der Organisation.",
+     "pron_bn": "মাইনে শটেয়ার্কে লীগট ইন ডের অর্গানিজাৎসিওন",
+     "bn": "আমার শক্তির জায়গা হলো গুছিয়ে কাজ করা।",
+     "en": "My strength lies in organisation.",
+     "example": {
+      "target": "Meine Stärke liegt in der Organisation, deshalb plane ich gern Projekte.",
+      "bn": "আমার শক্তির জায়গা হলো গুছিয়ে কাজ করা, তাই আমি প্রকল্প পরিকল্পনা করতে ভালোবাসি।",
+      "en": "My strength lies in organisation, so I like planning projects."
+     }
+    },
+    {
+     "id": "de-b2-u01-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In meiner letzten Stelle habe ich ein Team geleitet.",
+     "pron_bn": "ইন মাইনার লেৎসটেন শটেলে হাবে ইশ আইন টীম গেলাইটেট",
+     "bn": "আমার আগের চাকরিতে আমি একটা দল পরিচালনা করেছি।",
+     "en": "In my last job I led a team.",
+     "example": {
+      "target": "In meiner letzten Stelle habe ich ein Team von fünf Personen geleitet.",
+      "bn": "আমার আগের চাকরিতে আমি পাঁচজনের একটা দল পরিচালনা করেছি।",
+      "en": "In my last job I led a team of five people."
+     }
+    },
+    {
+     "id": "de-b2-u01-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich bin bereit, mich weiterzubilden.",
+     "pron_bn": "ইশ বিন বেরাইট, মিশ ভাইটারৎসুবিল্ডেন",
+     "bn": "আমি নিজেকে আরও শিখিয়ে নিতে প্রস্তুত।",
+     "en": "I am willing to do further training.",
+     "example": {
+      "target": "Für diese Aufgabe bin ich gern bereit, mich weiterzubilden.",
+      "bn": "এই কাজের জন্য আমি নিজেকে আরও শিখিয়ে নিতে আনন্দের সাথে প্রস্তুত।",
+      "en": "For this task I am happy to do further training."
+     }
+    },
+    {
+     "id": "de-b2-u01-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Gerade in Zeiten des Wandels ist Weiterbildung wichtig.",
+     "pron_bn": "গেরাডে ইন ৎসাইটেন ডেস ভান্ডেলস ইস্ট ভাইটারবিল্ডুং ভিশটিশ",
+     "bn": "বিশেষ করে পরিবর্তনের সময়ে প্রশিক্ষণ গুরুত্বপূর্ণ।",
+     "en": "Especially in times of change, further training is important.",
+     "example": {
+      "target": "Gerade in Zeiten des Wandels ist Weiterbildung für alle Arbeitnehmer wichtig.",
+      "bn": "বিশেষ করে পরিবর্তনের সময়ে সব কর্মচারীর জন্য প্রশিক্ষণ গুরুত্বপূর্ণ।",
+      "en": "Especially in times of change, further training is important for all employees."
+     }
+    },
+    {
+     "id": "de-b2-u01-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Warum haben Sie sich gerade bei uns beworben?",
+     "pron_bn": "ভারুম হাবেন জী জিশ গেরাডে বাই উন্স বেভর্বেন?",
+     "bn": "আপনি ঠিক আমাদের এখানেই কেন আবেদন করেছেন?",
+     "en": "Why did you apply to us in particular?",
+     "example": {
+      "target": "Warum haben Sie sich gerade bei uns in Hamburg beworben?",
+      "bn": "আপনি ঠিক হামবুর্গে আমাদের এখানেই কেন আবেদন করেছেন?",
+      "en": "Why did you apply to us in Hamburg in particular?"
+     }
+    },
+    {
+     "id": "de-b2-u01-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wo sehen Sie sich in fünf Jahren?",
+     "pron_bn": "ভো জেয়েন জী জিশ ইন ফ্যুন্ফ ইয়ারেন?",
+     "bn": "পাঁচ বছর পরে নিজেকে কোথায় দেখতে চান?",
+     "en": "Where do you see yourself in five years?",
+     "example": {
+      "target": "Wo sehen Sie sich in fünf Jahren, und welche Aufgaben möchten Sie dann haben?",
+      "bn": "পাঁচ বছর পরে নিজেকে কোথায় দেখতে চান, আর তখন কী কাজ করতে চান?",
+      "en": "Where do you see yourself in five years, and what tasks would you like to have then?"
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u01-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: দুই অংশের সংযোজক",
+    "en": "Grammar: Two-part connectors: je … desto, sowohl … als auch, weder … noch, entweder … oder"
+   },
+   "explain": {
+    "bn": "১) je + তুলনামূলক বিশেষণ …, desto + তুলনামূলক বিশেষণ … = যত বেশি …, তত বেশি …। je-অংশ পার্শ্ববাক্য (ক্রিয়া শেষে); desto-অংশে তুলনামূলক শব্দের ঠিক পরেই ক্রিয়া: Je mehr Erfahrung man hat, desto höher ist das Gehalt। desto-র বদলে umso-ও চলে।\n২) sowohl … als auch = … এবং … দুটোই: Sie spricht sowohl Deutsch als auch Englisch। দুটো জিনিস একসাথে কর্তা হলে ক্রিয়া সাধারণত বহুবচন।\n৩) weder … noch = … ও না, … ও না (দুটোই বাদ): Er hat weder Zeit noch Geld। weder-এর সাথে আর nicht বা kein লাগে না — weder নিজেই না-বোধক।\n৪) entweder … oder = হয় … নয়তো … (দুটোর একটা): Entweder arbeite ich im Homeoffice oder ich komme später। entweder বাক্যের শুরুতে বসলে ক্রিয়া সরাসরি তার পরে বা স্বাভাবিক ক্রমেও বসতে পারে।\n৫) আরও দুটো: nicht nur … sondern auch = শুধু … নয়, বরং …ও; zwar … aber = অবশ্য …, কিন্তু …: Die Stelle ist zwar gut bezahlt, aber sehr stressig।",
+    "en": "1) je + comparative …, desto + comparative … = the more …, the more …. The je part is a subordinate clause (verb at the end); in the desto part the verb comes straight after the comparative: Je mehr Erfahrung man hat, desto höher ist das Gehalt. umso can replace desto.\n2) sowohl … als auch = both … and: Sie spricht sowohl Deutsch als auch Englisch. When both things together are the subject, the verb is usually plural.\n3) weder … noch = neither … nor (both excluded): Er hat weder Zeit noch Geld. With weder you do not add nicht or kein — weder is already negative.\n4) entweder … oder = either … or (one of the two): Entweder arbeite ich im Homeoffice oder ich komme später. When entweder starts the sentence, the verb can follow it directly or keep normal order.\n5) Two more: nicht nur … sondern auch = not only … but also; zwar … aber = admittedly …, but …: Die Stelle ist zwar gut bezahlt, aber sehr stressig."
+   },
+   "table": [
+    [
+     "সংযোজক / connector",
+     "অর্থ / meaning",
+     "উদাহরণ / example"
+    ],
+    [
+     "je … desto",
+     "যত … তত / the more … the more",
+     "Je früher, desto besser."
+    ],
+    [
+     "sowohl … als auch",
+     "দুটোই / both … and",
+     "sowohl Lohn als auch Urlaub"
+    ],
+    [
+     "weder … noch",
+     "একটাও না / neither … nor",
+     "weder Zeit noch Geld"
+    ],
+    [
+     "entweder … oder",
+     "একটা / either … or",
+     "entweder heute oder morgen"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b2-u01-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "je … desto",
+     "pron_bn": "ইয়ে … ডেস্টো",
+     "bn": "যত …, তত …",
+     "en": "the more …, the more …",
+     "example": {
+      "target": "Je öfter ich Deutsch spreche, desto besser verstehe ich die Menschen.",
+      "bn": "আমি যত বেশি জার্মান বলি, তত ভালো মানুষকে বুঝি।",
+      "en": "The more often I speak German, the better I understand people."
+     }
+    },
+    {
+     "id": "de-b2-u01-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "sowohl … als auch",
+     "pron_bn": "জোভোল … আলস আউখ",
+     "bn": "… এবং … দুটোই",
+     "en": "both … and",
+     "example": {
+      "target": "Die Firma bietet sowohl Gleitzeit als auch Homeoffice an.",
+      "bn": "প্রতিষ্ঠানটা নমনীয় সময় এবং হোম অফিস দুটোই দেয়।",
+      "en": "The company offers both flexitime and working from home."
+     }
+    },
+    {
+     "id": "de-b2-u01-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "weder … noch",
+     "pron_bn": "ভেডার … নখ",
+     "bn": "… ও না, … ও না",
+     "en": "rules out two things",
+     "example": {
+      "target": "Für ein Hobby habe ich zurzeit weder Zeit noch Energie.",
+      "bn": "এখন শখের জন্য আমার সময়ও নেই, শক্তিও নেই।",
+      "en": "At the moment I lack both the time and the energy for a hobby."
+     }
+    },
+    {
+     "id": "de-b2-u01-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "entweder … oder",
+     "pron_bn": "এন্টভেডার … ওডার",
+     "bn": "হয় …, নয়তো …",
+     "en": "either … or",
+     "example": {
+      "target": "Entweder bekomme ich mehr Gehalt oder ich suche mir eine neue Stelle.",
+      "bn": "হয় আমি বেশি বেতন পাব, নয়তো নতুন চাকরি খুঁজব।",
+      "en": "Either I get a higher salary or I look for a new job."
+     }
+    },
+    {
+     "id": "de-b2-u01-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "nicht nur … sondern auch",
+     "pron_bn": "নিশট নুর … জোন্ডার্ন আউখ",
+     "bn": "শুধু … নয়, বরং …ও",
+     "en": "not only … but also",
+     "example": {
+      "target": "Sie spricht nicht nur Deutsch, sondern auch sehr gut Englisch.",
+      "bn": "তিনি শুধু জার্মান নয়, খুব ভালো ইংরেজিও বলেন।",
+      "en": "She speaks not only German but also very good English."
+     }
+    },
+    {
+     "id": "de-b2-u01-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "zwar … aber",
+     "pron_bn": "ৎসভার … আবার",
+     "bn": "অবশ্য …, কিন্তু …",
+     "en": "admittedly …, but …",
+     "example": {
+      "target": "Die Arbeit ist zwar stressig, aber sie macht mir Spaß.",
+      "bn": "কাজটা অবশ্য চাপের, কিন্তু আমার ভালো লাগে।",
+      "en": "The work is admittedly stressful, but I enjoy it."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u01-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক শব্দ লিখুন।",
+      "en": "Write the correct word."
+     },
+     "explain": {
+      "bn": "je …, desto …।",
+      "en": "je …, desto …."
+     },
+     "target": "Je mehr ich übe, ___ sicherer werde ich.",
+     "answer": [
+      "desto",
+      "umso"
+     ]
+    },
+    {
+     "id": "de-b2-u01-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'তার সময়ও নেই, টাকাও নেই' — কোনটা ঠিক?",
+      "en": "'He has neither time nor money' — which one is correct?"
+     },
+     "explain": {
+      "bn": "weder … noch-এর সাথে nicht/kein লাগে না।",
+      "en": "weder … noch needs no nicht/kein."
+     },
+     "options": [
+      "Er hat weder Zeit oder Geld.",
+      "Er hat weder Zeit noch Geld.",
+      "Er hat nicht weder Zeit noch Geld."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b2-u01-g-x3",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক শব্দ লিখুন।",
+      "en": "Write the correct word."
+     },
+     "explain": {
+      "bn": "sowohl … als auch = দুটোই।",
+      "en": "sowohl … als auch = both … and."
+     },
+     "target": "Wir suchen sowohl Ingenieure ___ auch Techniker.",
+     "answer": "als"
+    },
+    {
+     "id": "de-b2-u01-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "je-অংশে ক্রিয়া শেষে; desto + তুলনামূলক শব্দ, তারপর ক্রিয়া।",
+      "en": "Verb at the end of the je part; desto + comparative, then the verb."
+     },
+     "answer": [
+      "Je",
+      "früher",
+      "wir",
+      "anfangen,",
+      "desto",
+      "schneller",
+      "sind",
+      "wir",
+      "fertig."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u01-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: চার দিন কাজ, পাঁচ দিনের বেতন?",
+    "en": "Reading: four days of work, five days of pay?"
+   },
+   "text": {
+    "target": "Vier Tage arbeiten – und trotzdem voll bezahlt?\nEine mittelgroße Softwarefirma aus Leipzig hat vor einem Jahr ein Experiment gestartet: Alle 80 Mitarbeiterinnen und Mitarbeiter arbeiten nur noch vier Tage pro Woche, bekommen aber weiterhin das volle Gehalt. Die Geschäftsführerin, Petra Lange, zieht nun eine erste Bilanz. „Je ausgeruhter die Leute sind, desto konzentrierter arbeiten sie“, sagt sie. Die Zahl der Krankheitstage sei deutlich gesunken, und die Firma habe sowohl ihre Kunden als auch ihre Mitarbeiter behalten. Neue Bewerbungen kämen jetzt fast jede Woche, obwohl auch in Leipzig ein großer Fachkräftemangel herrscht. Ganz ohne Probleme lief das Experiment allerdings nicht. Meetings mussten kürzer werden, und manche Kunden erwarteten, dass jemand auch am Freitag erreichbar ist. Die Lösung: Die Teams wechseln sich ab, sodass jeden Tag jemand da ist. Kritiker weisen darauf hin, dass das Modell nicht für jede Branche passt. In der Pflege oder im Handel könne man die Arbeit weder einfach verdichten noch auf weniger Tage verteilen. Für Petra Lange ist trotzdem klar: Entweder passen sich die Firmen an die Wünsche der jungen Generation an, oder sie finden bald keine Fachkräfte mehr.",
+    "bn": "চার দিন কাজ – তবুও পুরো বেতন?\nলাইপজিগের একটা মাঝারি আকারের সফটওয়্যার প্রতিষ্ঠান এক বছর আগে একটা পরীক্ষা শুরু করেছে: ৮০ জন কর্মীর সবাই এখন সপ্তাহে মাত্র চার দিন কাজ করেন, কিন্তু আগের মতোই পুরো বেতন পান। ব্যবস্থাপনা পরিচালক পেট্রা লাঙে এখন প্রথম হিসাব টানছেন। „মানুষ যত বিশ্রাম পায়, তত মনোযোগ দিয়ে কাজ করে“, তিনি বলেন। তাঁর কথায়, অসুস্থতার ছুটির দিন অনেক কমেছে, আর প্রতিষ্ঠানটা গ্রাহক আর কর্মী দুটোই ধরে রাখতে পেরেছে। এখন প্রায় প্রতি সপ্তাহে নতুন আবেদন আসে, যদিও লাইপজিগেও দক্ষ কর্মীর বড় ঘাটতি আছে। তবে পরীক্ষাটা পুরোপুরি সমস্যাহীন ছিল না। মিটিং ছোট করতে হয়েছে, আর কিছু গ্রাহক চেয়েছিলেন শুক্রবারেও কাউকে পাওয়া যাক। সমাধান: দলগুলো পালা করে কাজ করে, যাতে প্রতিদিন কেউ না কেউ থাকে। সমালোচকেরা মনে করিয়ে দেন, এই মডেল সব খাতে খাটে না। সেবা খাতে বা দোকানে কাজকে সহজে ঘন করাও যায় না, কম দিনে ভাগ করাও যায় না। পেট্রা লাঙের কাছে তবুও বিষয়টা স্পষ্ট: হয় প্রতিষ্ঠানগুলো তরুণ প্রজন্মের চাওয়ার সাথে নিজেদের মানিয়ে নেবে, নয়তো শিগগিরই আর দক্ষ কর্মী পাবে না।",
+    "en": "Working four days – and still fully paid?\nA medium-sized software company from Leipzig started an experiment a year ago: all 80 employees now work only four days a week but still receive their full salary. The managing director, Petra Lange, is now taking stock for the first time. \"The more rested people are, the more concentrated they work,\" she says. According to her, the number of sick days has gone down clearly, and the company has kept both its customers and its employees. New applications now come in almost every week, although Leipzig also has a big shortage of skilled workers. However, the experiment did not run entirely without problems. Meetings had to become shorter, and some customers expected someone to be reachable on Fridays too. The solution: the teams take turns, so that someone is there every day. Critics point out that the model does not suit every industry. In care or in retail, they say, work can neither simply be compressed nor spread over fewer days. For Petra Lange it is clear all the same: either companies adapt to the wishes of the young generation, or they will soon find no skilled workers at all."
+   },
+   "items": [
+    {
+     "id": "de-b2-u01-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Experiment",
+     "pron_bn": "ডাস এক্সপেরিমেন্ট",
+     "bn": "পরীক্ষা-নিরীক্ষা",
+     "en": "experiment",
+     "gender": "n",
+     "plural": "die Experimente",
+     "example": {
+      "target": "Das Experiment in unserer Firma dauert ein Jahr.",
+      "bn": "আমাদের প্রতিষ্ঠানে পরীক্ষাটা এক বছর চলবে।",
+      "en": "The experiment in our company lasts a year."
+     }
+    },
+    {
+     "id": "de-b2-u01-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Bilanz",
+     "pron_bn": "ডি বিলান্ৎস",
+     "bn": "হিসাব, ফলাফলের মূল্যায়ন",
+     "en": "balance, assessment",
+     "gender": "f",
+     "plural": "die Bilanzen",
+     "example": {
+      "target": "Nach einem Jahr ziehen wir eine erste Bilanz.",
+      "bn": "এক বছর পরে আমরা প্রথম হিসাব টানছি।",
+      "en": "After a year we are taking stock for the first time."
+     }
+    },
+    {
+     "id": "de-b2-u01-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich anpassen",
+     "pron_bn": "জিশ আনপাসেন",
+     "bn": "মানিয়ে নেওয়া",
+     "en": "to adapt",
+     "conj": {
+      "ich": "passe mich an",
+      "du": "passt dich an",
+      "er": "passt sich an",
+      "wir": "passen uns an",
+      "ihr": "passt euch an",
+      "sie_pl": "passen sich an"
+     },
+     "forms": [
+      "angepasst"
+     ],
+     "example": {
+      "target": "Firmen müssen sich an die Wünsche der Mitarbeiter anpassen.",
+      "bn": "প্রতিষ্ঠানগুলোকে কর্মীদের চাওয়ার সাথে নিজেদের মানিয়ে নিতে হবে।",
+      "en": "Companies have to adapt to the wishes of their employees."
+     }
+    },
+    {
+     "id": "de-b2-u01-r04",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich abwechseln",
+     "pron_bn": "জিশ আপভেক্সেলন",
+     "bn": "পালা করে করা",
+     "en": "to take turns",
+     "conj": {
+      "ich": "wechsle mich ab",
+      "du": "wechselst dich ab",
+      "er": "wechselt sich ab",
+      "wir": "wechseln uns ab",
+      "ihr": "wechselt euch ab",
+      "sie_pl": "wechseln sich ab"
+     },
+     "forms": [
+      "abgewechselt"
+     ],
+     "example": {
+      "target": "Die Kollegen wechseln sich am Freitag ab.",
+      "bn": "সহকর্মীরা শুক্রবারে পালা করে কাজ করেন।",
+      "en": "The colleagues take turns on Fridays."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u01-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "প্রতিষ্ঠানের কর্মীরা চার দিন কাজ করে কম বেতন পান।",
+      "en": "The company's employees get less pay for working four days."
+     },
+     "explain": {
+      "bn": "bekommen weiterhin das volle Gehalt — পুরো বেতন।",
+      "en": "They still get the full salary."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-b2-u01-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "পরীক্ষার পরে কী বদলেছে?",
+      "en": "What has changed since the experiment?"
+     },
+     "explain": {
+      "bn": "die Zahl der Krankheitstage sei deutlich gesunken — অসুস্থতার দিন কমেছে।",
+      "en": "The number of sick days has gone down."
+     },
+     "options": [
+      "Die Mitarbeiter sind seltener krank.",
+      "Die Firma hat Kunden verloren.",
+      "Es gibt weniger Bewerbungen."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b2-u01-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সমালোচকেরা কী বলেন?",
+      "en": "What do the critics say?"
+     },
+     "explain": {
+      "bn": "das Modell passt nicht für jede Branche — সব খাতে নয়।",
+      "en": "The model does not suit every industry."
+     },
+     "options": [
+      "Das Modell passt nicht überall.",
+      "Die Mitarbeiter wollen mehr arbeiten.",
+      "Das Modell ist zu teuer."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u01-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: বেতন নিয়ে আলোচনা",
+    "en": "Listening: a salary negotiation"
+   },
+   "script": [
+    {
+     "spk": "Frau Weber",
+     "text": "Frau Rahman, schön, dass Sie da sind. Sie wollten über Ihre Vergütung sprechen?",
+     "bn": "মিসেস রহমান, আপনি এসেছেন বলে ভালো লাগল। আপনি পারিশ্রমিক নিয়ে কথা বলতে চেয়েছিলেন?",
+     "en": "Ms Rahman, nice that you are here. You wanted to talk about your pay?"
+    },
+    {
+     "spk": "Nadia",
+     "text": "Ja, genau. Seit ich vor zwei Jahren angefangen habe, sind meine Aufgaben deutlich gewachsen. Ich betreue jetzt sowohl die Kunden in Asien als auch die neuen Kollegen.",
+     "bn": "জি, ঠিক তাই। দুই বছর আগে শুরু করার পর থেকে আমার কাজ অনেক বেড়েছে। এখন আমি এশিয়ার গ্রাহক আর নতুন সহকর্মী দুটোই দেখাশোনা করি।",
+     "en": "Yes, exactly. Since I started two years ago, my tasks have grown considerably. I now look after both the customers in Asia and the new colleagues."
+    },
+    {
+     "spk": "Frau Weber",
+     "text": "Das stimmt, Ihre Leistung ist sehr gut. An welche Gehaltserhöhung haben Sie gedacht?",
+     "bn": "ঠিক, আপনার কাজের মান খুব ভালো। কত বেতন বৃদ্ধির কথা ভেবেছেন?",
+     "en": "That's true, your performance is very good. What pay rise did you have in mind?"
+    },
+    {
+     "spk": "Nadia",
+     "text": "Ich halte zwölf Prozent für angemessen. Das entspricht dem, was in der Branche üblich ist.",
+     "bn": "আমার মতে বারো শতাংশ ন্যায্য। এটা এই খাতে যা প্রচলিত, তার সাথে মেলে।",
+     "en": "I think twelve percent is reasonable. That matches what is usual in the industry."
+    },
+    {
+     "spk": "Frau Weber",
+     "text": "Zwölf Prozent sind dieses Jahr leider nicht möglich. Ich könnte Ihnen sieben Prozent anbieten und zusätzlich einen Tag Homeoffice pro Woche.",
+     "bn": "এ বছর দুঃখজনকভাবে বারো শতাংশ সম্ভব নয়। আমি আপনাকে সাত শতাংশ আর এর সাথে সপ্তাহে এক দিন হোম অফিস দিতে পারি।",
+     "en": "Unfortunately twelve percent isn't possible this year. I could offer you seven percent and, in addition, one day working from home per week."
+    },
+    {
+     "spk": "Nadia",
+     "text": "Darüber lässt sich reden. Wenn wir im nächsten Jahr noch einmal sprechen, bin ich mit sieben Prozent einverstanden.",
+     "bn": "এ নিয়ে কথা বলা যায়। আগামী বছর আবার কথা বললে আমি সাত শতাংশে রাজি।",
+     "en": "We can talk about that. If we talk again next year, I agree to seven percent."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b2-u01-h01",
+     "type": "word",
+     "pos": "verb",
+     "target": "betreuen",
+     "pron_bn": "বেট্রয়েন",
+     "bn": "দেখাশোনা করা, দায়িত্বে থাকা",
+     "en": "to look after, to be in charge of",
+     "conj": {
+      "ich": "betreue",
+      "du": "betreust",
+      "er": "betreut",
+      "wir": "betreuen",
+      "ihr": "betreut",
+      "sie_pl": "betreuen"
+     },
+     "forms": [
+      "betreut"
+     ],
+     "example": {
+      "target": "Ich betreue die Kunden in Asien und die neuen Kollegen.",
+      "bn": "আমি এশিয়ার গ্রাহক আর নতুন সহকর্মীদের দেখাশোনা করি।",
+      "en": "I look after the customers in Asia and the new colleagues."
+     }
+    },
+    {
+     "id": "de-b2-u01-h02",
+     "type": "word",
+     "pos": "adv",
+     "target": "zusätzlich",
+     "pron_bn": "ৎসুজেৎসলিশ",
+     "bn": "এর সাথে, বাড়তি",
+     "en": "in addition, additionally",
+     "example": {
+      "target": "Zusätzlich bekommen Sie einen Tag Homeoffice pro Woche.",
+      "bn": "এর সাথে আপনি সপ্তাহে এক দিন হোম অফিস পাবেন।",
+      "en": "In addition you get one day working from home per week."
+     }
+    },
+    {
+     "id": "de-b2-u01-h03",
+     "type": "word",
+     "pos": "adv",
+     "target": "deutlich",
+     "pron_bn": "ডয়টলিশ",
+     "bn": "স্পষ্টভাবে, অনেকটা",
+     "en": "clearly, considerably",
+     "example": {
+      "target": "Mein Gehalt ist deutlich gestiegen.",
+      "bn": "আমার বেতন অনেকটা বেড়েছে।",
+      "en": "My salary has risen considerably."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u01-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: নাদিয়া কত শতাংশ বেতন বৃদ্ধি চান?",
+      "en": "Listen: what pay rise does Nadia ask for?"
+     },
+     "explain": {
+      "bn": "zwölf Prozent = বারো শতাংশ।",
+      "en": "zwölf Prozent = twelve percent."
+     },
+     "tts": "Ich halte zwölf Prozent für angemessen.",
+     "options": [
+      "20 %",
+      "7 %",
+      "12 %"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b2-u01-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: বস কী প্রস্তাব দেন?",
+      "en": "Listen: what does the boss offer?"
+     },
+     "explain": {
+      "bn": "sieben Prozent und einen Tag Homeoffice।",
+      "en": "seven percent and one day working from home."
+     },
+     "tts": "Ich könnte Ihnen sieben Prozent anbieten und zusätzlich einen Tag Homeoffice pro Woche.",
+     "options": [
+      "7 % und Homeoffice",
+      "12 % ohne Homeoffice",
+      "nur Homeoffice"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b2-u01-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: নাদিয়া এখন কাদের দেখাশোনা করেন?",
+      "en": "Listen: whom does Nadia look after now?"
+     },
+     "explain": {
+      "bn": "sowohl die Kunden in Asien als auch die neuen Kollegen — দুটোই।",
+      "en": "Both the customers in Asia and the new colleagues."
+     },
+     "tts": "Ich betreue jetzt sowohl die Kunden in Asien als auch die neuen Kollegen.",
+     "options": [
+      "nur die neuen Kollegen",
+      "Kunden und neue Kollegen",
+      "nur die Kunden"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u01-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: অনলাইন ফোরামে মত: হোম অফিস",
+    "en": "Writing: an opinion in an online forum: working from home"
+   },
+   "task": {
+    "bn": "একটা অনলাইন ফোরামে প্রশ্ন: „Homeoffice für alle – eine gute Idee?“ আপনার মত লিখুন (১২০–১৫০ শব্দ): আপনার মত স্পষ্ট বলুন, দুটো সুবিধা আর একটা অসুবিধা লিখুন, নিজের বা পরিচিত কারও অভিজ্ঞতা দিন, আর শেষে একটা প্রস্তাব দিন। অন্তত দুটো দুই অংশের সংযোজক (je … desto, zwar … aber, sowohl … als auch …) ব্যবহার করুন।",
+    "en": "An online forum asks: „Homeoffice für alle – eine gute Idee?“ Write your opinion (120–150 words): state your view clearly, give two advantages and one disadvantage, add your own experience or someone else's, and end with a suggestion. Use at least two two-part connectors (je … desto, zwar … aber, sowohl … als auch …)."
+   },
+   "min_words": 120,
+   "checks": [
+    {
+     "any": [
+      "meiner meinung nach",
+      "ich finde",
+      "ich bin der meinung",
+      "ich halte"
+     ],
+     "bn": "নিজের মত স্পষ্ট বলেছেন",
+     "en": "You stated your opinion"
+    },
+    {
+     "any": [
+      "vorteil",
+      "nachteil",
+      "einerseits",
+      "andererseits"
+     ],
+     "bn": "সুবিধা-অসুবিধা লিখেছেন",
+     "en": "You wrote advantages and disadvantages"
+    },
+    {
+     "any": [
+      "je",
+      "desto",
+      "zwar",
+      "sowohl",
+      "weder",
+      "entweder"
+     ],
+     "bn": "দুই অংশের সংযোজক ব্যবহার করেছেন",
+     "en": "You used a two-part connector"
+    },
+    {
+     "any": [
+      "ich schlage vor",
+      "mein vorschlag",
+      "man sollte",
+      "es wäre"
+     ],
+     "bn": "একটা প্রস্তাব দিয়েছেন",
+     "en": "You made a suggestion"
+    }
+   ],
+   "model": {
+    "target": "Meiner Meinung nach ist Homeoffice eine gute Idee, aber nicht für alle und nicht jeden Tag. Ein großer Vorteil ist, dass man keine Zeit im Verkehr verliert. Mein Bruder fährt jeden Tag eine Stunde zur Arbeit – im Homeoffice hat er diese Zeit für seine Kinder. Außerdem kann man zu Hause oft konzentrierter arbeiten, weil es ruhiger ist. Homeoffice ist zwar praktisch, aber es hat auch einen Nachteil: Der Kontakt zu den Kollegen fehlt. Je länger man allein arbeitet, desto schwieriger wird es, im Team zu bleiben. Ich habe das selbst erlebt, als ich ein halbes Jahr nur von zu Hause gearbeitet habe. Deshalb schlage ich vor, dass Firmen sowohl Büro als auch Homeoffice anbieten, zum Beispiel zwei Tage zu Hause und drei Tage im Büro. So haben alle die Vorteile von beiden Modellen.",
+    "bn": "আমার মতে হোম অফিস একটা ভালো ধারণা, তবে সবার জন্য নয় আর প্রতিদিন নয়। একটা বড় সুবিধা হলো যানজটে সময় নষ্ট হয় না। আমার ভাই প্রতিদিন এক ঘণ্টা গাড়ি চালিয়ে কাজে যায় – হোম অফিসে সেই সময়টা সে বাচ্চাদের দেয়। এছাড়া বাসায় প্রায়ই বেশি মনোযোগ দিয়ে কাজ করা যায়, কারণ পরিবেশ শান্ত। হোম অফিস অবশ্য সুবিধাজনক, কিন্তু এর একটা অসুবিধাও আছে: সহকর্মীদের সাথে যোগাযোগ থাকে না। যত বেশি সময় একা কাজ করা হয়, দলের অংশ থাকা তত কঠিন হয়। আমি নিজে এটা অনুভব করেছি, যখন ছয় মাস শুধু বাসা থেকে কাজ করেছিলাম। তাই আমার প্রস্তাব, প্রতিষ্ঠানগুলো অফিস আর হোম অফিস দুটোই দিক, যেমন দুই দিন বাসায় আর তিন দিন অফিসে। এভাবে সবাই দুই মডেলেরই সুবিধা পাবে।",
+    "en": "In my opinion working from home is a good idea, but not for everyone and not every day. A big advantage is that you lose no time in traffic. My brother drives to work for an hour every day – when he works from home he has that time for his children. Besides, you can often concentrate better at home because it is quieter. Working from home is admittedly practical, but it also has a disadvantage: contact with colleagues is missing. The longer you work alone, the harder it becomes to stay part of the team. I experienced this myself when I worked only from home for half a year. That is why I suggest that companies offer both the office and working from home, for example two days at home and three days in the office. That way everyone has the advantages of both models."
+   },
+   "items": [
+    {
+     "id": "de-b2-u01-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Homeoffice ist zwar praktisch, aber es hat auch Nachteile.",
+     "pron_bn": "হোমঅফিস ইস্ট ৎসভার প্রাকটিশ, আবার এস হাট আউখ নাখটাইলে",
+     "bn": "হোম অফিস অবশ্য সুবিধাজনক, কিন্তু এর অসুবিধাও আছে।",
+     "en": "Working from home is admittedly practical, but it also has disadvantages.",
+     "example": {
+      "target": "Homeoffice ist zwar praktisch, aber es hat auch Nachteile für das Team.",
+      "bn": "হোম অফিস অবশ্য সুবিধাজনক, কিন্তু দলের জন্য এর অসুবিধাও আছে।",
+      "en": "Working from home is admittedly practical, but it also has disadvantages for the team."
+     }
+    },
+    {
+     "id": "de-b2-u01-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Deshalb schlage ich vor, dass Firmen beides anbieten.",
+     "pron_bn": "ডেসহাল্প শ্লাগে ইশ ফোর, ডাস ফির্মেন বাইডেস আনবীটেন",
+     "bn": "তাই আমার প্রস্তাব, প্রতিষ্ঠানগুলো দুটোই দিক।",
+     "en": "That is why I suggest that companies offer both.",
+     "example": {
+      "target": "Deshalb schlage ich vor, dass Firmen sowohl Büro als auch Homeoffice anbieten.",
+      "bn": "তাই আমার প্রস্তাব, প্রতিষ্ঠানগুলো অফিস আর হোম অফিস দুটোই দিক।",
+      "en": "That is why I suggest that companies offer both the office and working from home."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u01-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: আলোচনা: কাজ আর ব্যক্তিগত জীবনের ভারসাম্য",
+    "en": "Speaking: discussion: balancing work and private life"
+   },
+   "task": {
+    "bn": "মাইক চেপে প্রায় দুই মিনিট বলুন: „Ist eine Vier-Tage-Woche für alle sinnvoll?“ (১) নিজের মত দিন, (২) দুটো যুক্তি দিন (একটা পক্ষে, একটা বিপক্ষে), (৩) বাংলাদেশ বা অন্য দেশের সাথে তুলনা করুন, (৪) একটা মাঝামাঝি সমাধান প্রস্তাব করুন।",
+    "en": "Hold the mic and speak for about two minutes: „Ist eine Vier-Tage-Woche für alle sinnvoll?“ (1) give your opinion, (2) give two arguments (one for, one against), (3) compare with Bangladesh or another country, (4) suggest a compromise."
+   },
+   "checks": [
+    {
+     "any": [
+      "meiner meinung nach",
+      "ich finde",
+      "ich bin der meinung"
+     ],
+     "bn": "নিজের মত দিয়েছেন",
+     "en": "You gave your opinion"
+    },
+    {
+     "any": [
+      "dafür spricht",
+      "dagegen spricht",
+      "einerseits",
+      "andererseits",
+      "vorteil",
+      "nachteil"
+     ],
+     "bn": "পক্ষে-বিপক্ষে যুক্তি দিয়েছেন",
+     "en": "You gave arguments for and against"
+    },
+    {
+     "any": [
+      "bangladesch",
+      "bei uns",
+      "in meinem land"
+     ],
+     "bn": "অন্য দেশের সাথে তুলনা করেছেন",
+     "en": "You compared with another country"
+    },
+    {
+     "any": [
+      "kompromiss",
+      "vorschlag",
+      "ich schlage vor",
+      "zum beispiel"
+     ],
+     "bn": "সমাধান প্রস্তাব করেছেন",
+     "en": "You suggested a solution"
+    }
+   ],
+   "model": {
+    "target": "Meiner Meinung nach ist eine Vier-Tage-Woche nicht für alle sinnvoll, aber für viele Büroberufe schon. Dafür spricht, dass ausgeruhte Menschen besser arbeiten: Je weniger Stress man hat, desto seltener ist man krank. Dagegen spricht, dass man in der Pflege oder im Handel weder einfach weniger arbeiten noch die Arbeit auf vier Tage verteilen kann. In Bangladesch arbeiten viele Menschen sogar sechs Tage pro Woche, deshalb klingt die Idee für meine Familie fast unglaublich. Ich schlage einen Kompromiss vor: Entweder arbeitet man vier lange Tage, oder man arbeitet fünf kürzere Tage – jeder sollte wählen können.",
+    "bn": "আমার মতে চার দিনের কর্মসপ্তাহ সবার জন্য অর্থবহ নয়, তবে অনেক অফিসের পেশার জন্য অবশ্যই। পক্ষে যুক্তি হলো বিশ্রাম পাওয়া মানুষ ভালো কাজ করে: চাপ যত কম, অসুস্থতা তত কম। বিপক্ষে যুক্তি হলো সেবা খাতে বা দোকানে সহজে কম কাজ করাও যায় না, কাজ চার দিনে ভাগ করাও যায় না। বাংলাদেশে অনেকে এমনকি সপ্তাহে ছয় দিন কাজ করেন, তাই আমার পরিবারের কাছে ধারণাটা প্রায় অবিশ্বাস্য শোনায়। আমি একটা মাঝামাঝি সমাধান প্রস্তাব করি: হয় চারটা লম্বা দিন কাজ, নয়তো পাঁচটা ছোট দিন – প্রত্যেকে বেছে নিতে পারুক।",
+    "en": "In my opinion a four-day week does not make sense for everyone, but it does for many office jobs. In favour of it is that rested people work better: the less stress you have, the less often you are ill. Against it is that in care or in retail you can neither simply work less nor spread the work over four days. In Bangladesh many people even work six days a week, so the idea sounds almost unbelievable to my family. I suggest a compromise: either you work four long days or five shorter days – everyone should be able to choose."
+   },
+   "items": [
+    {
+     "id": "de-b2-u01-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Dafür spricht, dass ausgeruhte Menschen besser arbeiten.",
+     "pron_bn": "ডাফ্যুর শপ্রিশট, ডাস আউসগেরুটে মেনশেন বেসার আরবাইটেন",
+     "bn": "পক্ষে যুক্তি হলো, বিশ্রাম পাওয়া মানুষ ভালো কাজ করে।",
+     "en": "In favour of it is that rested people work better.",
+     "example": {
+      "target": "Dafür spricht, dass ausgeruhte Menschen besser und schneller arbeiten.",
+      "bn": "পক্ষে যুক্তি হলো, বিশ্রাম পাওয়া মানুষ ভালো আর দ্রুত কাজ করে।",
+      "en": "In favour of it is that rested people work better and faster."
+     }
+    },
+    {
+     "id": "de-b2-u01-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Dagegen spricht, dass es nicht für jede Branche passt.",
+     "pron_bn": "ডাগেগেন শপ্রিশট, ডাস এস নিশট ফ্যুর ইয়েডে ব্রাংশে পাস্ট",
+     "bn": "বিপক্ষে যুক্তি হলো, এটা সব খাতে খাটে না।",
+     "en": "Against it is that it does not suit every industry.",
+     "example": {
+      "target": "Dagegen spricht, dass die Idee nicht für jede Branche passt, zum Beispiel für die Pflege.",
+      "bn": "বিপক্ষে যুক্তি হলো, ধারণাটা সব খাতে খাটে না, যেমন সেবা খাতে।",
+      "en": "Against it is that the idea does not suit every industry, for example care."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b2-u01-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Gehaltserhöhung' মানে কী?",
+     "en": "What does 'die Gehaltserhöhung' mean?"
+    },
+    "explain": {
+     "bn": "Gehalt = বেতন, Erhöhung = বৃদ্ধি।",
+     "en": "Gehalt = salary, Erhöhung = increase."
+    },
+    "options": [
+     "বেতন কাটা / pay cut",
+     "বেতনের হিসাব / payslip",
+     "বেতন বৃদ্ধি / pay rise"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u01-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'belastbar' মানে কী?",
+     "en": "What does 'belastbar' mean?"
+    },
+    "explain": {
+     "bn": "belastbar = চাপ সামলাতে পারে এমন।",
+     "en": "belastbar = able to cope with pressure."
+    },
+    "options": [
+     "চাপ সামলাতে পারে / able to cope with pressure",
+     "বেকার / unemployed",
+     "ক্লান্ত / tired"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u01-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'der Fachkräftemangel' মানে কী?",
+     "en": "What does 'der Fachkräftemangel' mean?"
+    },
+    "explain": {
+     "bn": "Mangel = ঘাটতি।",
+     "en": "Mangel = shortage."
+    },
+    "options": [
+     "দক্ষ কর্মীর প্রশিক্ষণ / training of skilled workers",
+     "বেশি কর্মী / too many workers",
+     "দক্ষ কর্মীর ঘাটতি / shortage of skilled workers"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u01-q04",
+    "type": "gap",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "সঠিক শব্দ লিখুন।",
+     "en": "Write the correct word."
+    },
+    "explain": {
+     "bn": "voraussetzen = পূর্বশর্ত হিসেবে চাওয়া; উপসর্গ voraus শেষে যায়।",
+     "en": "voraussetzen = to require; the prefix voraus goes to the end."
+    },
+    "target": "Die Stelle setzt gute Englischkenntnisse ___.",
+    "answer": "voraus"
+   },
+   {
+    "id": "de-b2-u01-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক শব্দ লিখুন।",
+     "en": "Write the correct word."
+    },
+    "explain": {
+     "bn": "entweder … oder = হয় … নয়তো।",
+     "en": "entweder … oder = either … or."
+    },
+    "target": "Entweder du rufst ihn an, ___ du schreibst ihm eine E-Mail.",
+    "answer": "oder"
+   },
+   {
+    "id": "de-b2-u01-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক শব্দ লিখুন।",
+     "en": "Write the correct word."
+    },
+    "explain": {
+     "bn": "weder … noch।",
+     "en": "weder … noch."
+    },
+    "target": "Sie hat weder Erfahrung ___ ein Zeugnis.",
+    "answer": "noch"
+   },
+   {
+    "id": "de-b2-u01-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটি ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "desto + তুলনামূলক শব্দ, তারপর সরাসরি ক্রিয়া।",
+     "en": "desto + comparative, then the verb directly."
+    },
+    "options": [
+     "Je mehr ich lerne, desto ich verstehe besser.",
+     "Je ich lerne mehr, desto besser verstehe ich.",
+     "Je mehr ich lerne, desto besser verstehe ich."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u01-q08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'তিনি শুধু অভিজ্ঞ নন, বন্ধুসুলভও' — কোনটা?",
+     "en": "'She is not only experienced but also friendly' — which one?"
+    },
+    "explain": {
+     "bn": "nicht nur … sondern auch।",
+     "en": "nicht nur … sondern auch."
+    },
+    "options": [
+     "Sie ist entweder erfahren oder freundlich.",
+     "Sie ist weder erfahren noch freundlich.",
+     "Sie ist nicht nur erfahren, sondern auch freundlich."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u01-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মহিলা কত বছর ধরে প্রতিষ্ঠানে আছেন?",
+     "en": "Listen: how long has the woman been with the company?"
+    },
+    "explain": {
+     "bn": "seit drei Jahren = তিন বছর ধরে।",
+     "en": "seit drei Jahren = for three years."
+    },
+    "tts": "Ich arbeite seit drei Jahren in der Firma und betreue inzwischen zwei Projekte.",
+    "options": [
+     "5 Jahre",
+     "2 Jahre",
+     "3 Jahre"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u01-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটা কেন চাকরি বদলাতে চান?",
+     "en": "Listen: why does the man want to change jobs?"
+    },
+    "explain": {
+     "bn": "weder Gleitzeit noch Homeoffice — দুটোর কোনোটাই নেই।",
+     "en": "His company has no flexitime and no working from home."
+    },
+    "tts": "In meiner Firma gibt es weder Gleitzeit noch Homeoffice, deshalb suche ich etwas Neues.",
+    "options": [
+     "ein schlechter Chef",
+     "zu wenig Gehalt",
+     "keine flexiblen Arbeitszeiten"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u01-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Die Stelle ist zwar befristet, aber gut bezahlt.' — পদটা স্থায়ী।",
+     "en": "Read: 'Die Stelle ist zwar befristet, aber gut bezahlt.' — The position is permanent."
+    },
+    "explain": {
+     "bn": "befristet = নির্দিষ্ট মেয়াদের।",
+     "en": "befristet = fixed-term."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-b2-u01-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Wir bieten sowohl ein faires Gehalt als auch 30 Tage Urlaub.' — প্রতিষ্ঠান কী দেয়?",
+     "en": "Read: 'Wir bieten sowohl ein faires Gehalt als auch 30 Tage Urlaub.' — What does the company offer?"
+    },
+    "explain": {
+     "bn": "sowohl … als auch = দুটোই।",
+     "en": "sowohl … als auch = both."
+    },
+    "options": [
+     "Gehalt und Urlaub",
+     "nur ein faires Gehalt",
+     "nur 30 Tage Urlaub"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u01-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'এ নিয়ে কথা বলা যায়।'",
+     "en": "Write in German: 'We can talk about that.'"
+    },
+    "explain": {
+     "bn": "sich lassen + Infinitiv: Darüber lässt sich reden.",
+     "en": "sich lassen + infinitive: Darüber lässt sich reden."
+    },
+    "answer": [
+     "Darüber lässt sich reden.",
+     "Darüber lässt sich reden",
+     "Darüber kann man reden."
+    ]
+   },
+   {
+    "id": "de-b2-u01-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "zwar … aber: প্রথম অংশে ক্রিয়া দ্বিতীয় স্থানে, aber-এর পরে স্বাভাবিক ক্রম।",
+     "en": "zwar … aber: verb second in the first part, normal order after aber."
+    },
+    "answer": [
+     "Die",
+     "Arbeit",
+     "ist",
+     "zwar",
+     "anstrengend,",
+     "aber",
+     "interessant."
+    ]
+   }
+  ]
+ }
+}
