@@ -388,8 +388,23 @@ void main() {
     });
 
     test('turning either feature off never stops the other', () {
-      expect(channel, contains('setComponentOn(ctx, cn || mo || AiReplyCore.masterOn(ctx))'));
+      // ps-suggest (mockup 82) joins the same rule: PS on keeps the listener on too
+      expect(channel, contains('setComponentOn(ctx, cn || mo || AiReplyCore.masterOn(ctx) || PsSuggestBridge.on(ctx))'));
       expect(channel, contains('live || NotifListenCore.callNoteOn(ctx) || NotifListenCore.moneyOn(ctx)'));
+    });
+
+    test('ps-suggest: own gate, hands over before callmoney, never stores the message text', () {
+      final ps = File('$_kt/PsSuggestBridge.kt')
+          .readAsStringSync();
+      final posted = listener.substring(listener.indexOf('private fun handlePosted'));
+      expect(posted.indexOf('PsSuggestBridge.onPosted'), lessThan(posted.indexOf('anyOn(ctx)) return')));
+      final onPosted = ps.substring(ps.indexOf('fun onPosted('));
+      // gate first: on + consent, the running app, a chosen chat app, then the blocks
+      expect(onPosted.indexOf('if (!on(ctx)) return'), lessThan(onPosted.indexOf('EXTRA_TEXT')));
+      expect(onPosted.indexOf('in apps(ctx)'), lessThan(onPosted.indexOf('EXTRA_TEXT')));
+      expect(onPosted, contains('AiReplyAllow.blockedText(sender, text) != null) return'));
+      // the text is never written anywhere (no prefs / file / log)
+      expect(RegExp(r'putString\([^)]*text|Log\.|println|FileOutputStream').hasMatch(ps), isFalse);
     });
 
     test('no credits -> no card in the notification (counted for the in-app unlock)', () {
