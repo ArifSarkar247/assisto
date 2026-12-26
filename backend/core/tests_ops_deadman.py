@@ -230,6 +230,27 @@ class SummaryLineTests(TestCase):
             with open(p) as fh:
                 self.assertEqual(fh.read(), "hello\n")
 
+    def test_write_summary_two_writers_at_once(self):
+        # 26 Dec: a shared "<p>.tmp" let the first os.replace move a second
+        # writer's temp away (FileNotFoundError, summary lost) — now each
+        # writer has its own temp; worst-case interleaving forced here
+        real, state = os.replace, {"nested": False}
+
+        def replace(src, dst):
+            if not state["nested"]:
+                state["nested"] = True
+                self.assertTrue(D.write_summary("second", path=dst))
+            return real(src, dst)
+
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "ops_line.txt")
+            with mock.patch("core.ops_deadman.os.replace", side_effect=replace):
+                self.assertEqual(D.write_summary("first", path=path), path)
+            self.assertTrue(state["nested"])
+            self.assertEqual(os.listdir(d), ["ops_line.txt"])      # no temp left
+            with open(path) as fh:
+                self.assertEqual(fh.read(), "first\n")
+
 
 ALL_OK = "LoadState=loaded\nActiveState=active\nSubState=running"
 

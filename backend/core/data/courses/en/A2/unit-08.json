@@ -1,0 +1,1593 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A2",
+ "unit": 8,
+ "id": "en-a2-u08",
+ "version": 1,
+ "title": {
+  "bn": "অভিজ্ঞতা: Have you ever …?",
+  "en": "Experiences: Have you ever …?"
+ },
+ "can_do": {
+  "bn": "জীবনে কী কী করেছেন বা কখনো করেননি তা বলতে পারবেন (present perfect: I have been, I've never …); অন্যকে Have you ever …? দিয়ে প্রশ্ন করতে পারবেন; নির্দিষ্ট সময় বললে past simple-এ বদলাতে পারবেন (I went there in 2022)।",
+  "en": "Say what you have done or have never done in your life (present perfect: I have been, I've never …); ask others Have you ever …?; switch to the past simple when you give a time (I went there in 2022)."
+ },
+ "lessons": [
+  {
+   "id": "en-a2-u08-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ক্রিয়ার তৃতীয় রূপ (been, flown, written)",
+    "en": "Words: verbs and their third form (been, flown, written)"
+   },
+   "intro": {
+    "bn": "present perfect-এ ক্রিয়ার তৃতীয় রূপ (past participle) লাগে: see → saw → seen, fly → flew → flown। নিয়মিত ক্রিয়ায় তৃতীয় রূপ অতীতের মতোই: visit → visited → visited। প্রতিটা কার্ডে তিন রূপই দেখুন।",
+    "en": "The present perfect needs the third form (past participle): see → saw → seen, fly → flew → flown. For regular verbs it is the same as the past: visit → visited → visited. Look at all three forms on each card."
+   },
+   "items": [
+    {
+     "id": "en-a2-u08-v01",
+     "type": "word",
+     "pos": "verb",
+     "target": "fly",
+     "pron_bn": "ফ্লাই",
+     "bn": "ওড়া; বিমানে যাওয়া",
+     "en": "to move through the air; to travel by plane",
+     "conj": {
+      "base": "fly",
+      "s3": "flies",
+      "ing": "flying",
+      "past": "flew"
+     },
+     "forms": [
+      "flew",
+      "flown"
+     ],
+     "example": {
+      "target": "I have never flown in a plane.",
+      "bn": "আমি কখনো বিমানে চড়িনি।",
+      "en": "A plane trip is something I have not done."
+     }
+    },
+    {
+     "id": "en-a2-u08-v02",
+     "type": "word",
+     "pos": "verb",
+     "target": "try",
+     "pron_bn": "ট্রাই",
+     "bn": "চেষ্টা করা; চেখে দেখা",
+     "en": "to do or taste something to see what it is like",
+     "conj": {
+      "base": "try",
+      "s3": "tries",
+      "ing": "trying",
+      "past": "tried"
+     },
+     "forms": [
+      "tried"
+     ],
+     "example": {
+      "target": "Have you ever tried hilsa?",
+      "bn": "আপনি কি কখনো ইলিশ খেয়ে দেখেছেন?",
+      "en": "Is hilsa a fish you have eaten?"
+     }
+    },
+    {
+     "id": "en-a2-u08-v03",
+     "type": "word",
+     "pos": "verb",
+     "target": "taste",
+     "pron_bn": "টেস্ট",
+     "bn": "স্বাদ নেওয়া, চেখে দেখা",
+     "en": "to put a little food in your mouth to know its flavour",
+     "conj": {
+      "base": "taste",
+      "s3": "tastes",
+      "ing": "tasting",
+      "past": "tasted"
+     },
+     "example": {
+      "target": "Taste this dal. Is it too spicy?",
+      "bn": "ডালটা চেখে দেখো। বেশি ঝাল?",
+      "en": "Have a little of this dal. Is it too hot?"
+     }
+    },
+    {
+     "id": "en-a2-u08-v04",
+     "type": "word",
+     "pos": "verb",
+     "target": "write",
+     "pron_bn": "রাইট",
+     "bn": "লেখা",
+     "en": "to put words on paper or on a screen",
+     "conj": {
+      "base": "write",
+      "s3": "writes",
+      "ing": "writing",
+      "past": "wrote"
+     },
+     "forms": [
+      "wrote",
+      "written"
+     ],
+     "example": {
+      "target": "I have written a letter to my uncle.",
+      "bn": "আমি চাচাকে একটা চিঠি লিখেছি।",
+      "en": "A letter to my uncle is ready."
+     }
+    },
+    {
+     "id": "en-a2-u08-v05",
+     "type": "word",
+     "pos": "verb",
+     "target": "hear",
+     "pron_bn": "হিয়ার",
+     "bn": "শোনা (কানে আসা)",
+     "en": "to get sounds with your ears",
+     "conj": {
+      "base": "hear",
+      "s3": "hears",
+      "ing": "hearing",
+      "past": "heard"
+     },
+     "forms": [
+      "heard"
+     ],
+     "example": {
+      "target": "Have you heard this song?",
+      "bn": "তুমি কি এই গানটা শুনেছ?",
+      "en": "Do you know this song?"
+     }
+    },
+    {
+     "id": "en-a2-u08-v06",
+     "type": "word",
+     "pos": "verb",
+     "target": "know",
+     "pron_bn": "নো",
+     "bn": "জানা, চেনা",
+     "en": "to have information in your head; to have met a person before",
+     "conj": {
+      "base": "know",
+      "s3": "knows",
+      "ing": "knowing",
+      "past": "knew"
+     },
+     "forms": [
+      "knew",
+      "known"
+     ],
+     "example": {
+      "target": "I have known Rafi since school.",
+      "bn": "স্কুল থেকে আমি রাফিকে চিনি।",
+      "en": "Rafi and I have been friends from our school days."
+     }
+    },
+    {
+     "id": "en-a2-u08-v07",
+     "type": "word",
+     "pos": "verb",
+     "target": "give",
+     "pron_bn": "গিভ",
+     "bn": "দেওয়া",
+     "en": "to put something in a person's hand or let them have it",
+     "conj": {
+      "base": "give",
+      "s3": "gives",
+      "ing": "giving",
+      "past": "gave"
+     },
+     "forms": [
+      "gave",
+      "given"
+     ],
+     "example": {
+      "target": "My father gave me a new phone.",
+      "bn": "বাবা আমাকে একটা নতুন ফোন দিয়েছিলেন।",
+      "en": "I got a new phone from my father."
+     }
+    },
+    {
+     "id": "en-a2-u08-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "letter",
+     "pron_bn": "লেটার",
+     "bn": "চিঠি",
+     "en": "a written message that you send by post",
+     "plural": "letters",
+     "example": {
+      "target": "I wrote a letter to my grandmother.",
+      "bn": "আমি নানিকে একটা চিঠি লিখেছিলাম।",
+      "en": "I sent my grandmother a written message."
+     }
+    },
+    {
+     "id": "en-a2-u08-v09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "been",
+     "pron_bn": "বিন",
+     "bn": "be-র তৃতীয় রূপ; have been to = গিয়েছি (ঘুরে এসেছি)",
+     "en": "the third form of be; have been to = have visited",
+     "example": {
+      "target": "I have been to Sylhet three times.",
+      "bn": "আমি তিনবার সিলেট গিয়েছি।",
+      "en": "I have visited Sylhet on three trips."
+     }
+    },
+    {
+     "id": "en-a2-u08-v10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "seen · eaten · done",
+     "pron_bn": "সিন · ইটেন · ডান",
+     "bn": "see, eat, do-র তৃতীয় রূপ",
+     "en": "the third forms of see, eat and do",
+     "example": {
+      "target": "I have done my homework.",
+      "bn": "আমি হোমওয়ার্ক করে ফেলেছি।",
+      "en": "My homework is finished."
+     }
+    },
+    {
+     "id": "en-a2-u08-v11",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "gone · met · won",
+     "pron_bn": "গন · মেট · ওয়ান",
+     "bn": "go, meet, win-এর তৃতীয় রূপ",
+     "en": "the third forms of go, meet and win",
+     "example": {
+      "target": "Our team has won the cup!",
+      "bn": "আমাদের দল কাপ জিতেছে!",
+      "en": "Our team is the winner of the cup!"
+     }
+    },
+    {
+     "id": "en-a2-u08-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "team",
+     "pron_bn": "টিম",
+     "bn": "দল",
+     "en": "a group of people who play or work together",
+     "plural": "teams",
+     "example": {
+      "target": "Our cricket team has eleven players.",
+      "bn": "আমাদের ক্রিকেট দলে এগারোজন খেলোয়াড়।",
+      "en": "Eleven people play together in our cricket group."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u08-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: নতুন অভিজ্ঞতা",
+    "en": "Words: new experiences"
+   },
+   "intro": {
+    "bn": "জীবনের অভিজ্ঞতার কথা বলতে: abroad (বিদেশে), famous (বিখ্যাত), exciting (রোমাঞ্চকর), once/twice (একবার/দুবার)।",
+    "en": "To talk about life experiences: abroad, famous, exciting, once, twice."
+   },
+   "items": [
+    {
+     "id": "en-a2-u08-n01",
+     "type": "word",
+     "pos": "adv",
+     "target": "abroad",
+     "pron_bn": "অ্যাব্রড",
+     "bn": "বিদেশে",
+     "en": "in or to another country",
+     "example": {
+      "target": "My uncle has worked abroad for ten years.",
+      "bn": "আমার চাচা দশ বছর ধরে বিদেশে কাজ করছেন।",
+      "en": "My uncle's job has been in another country for ten years."
+     }
+    },
+    {
+     "id": "en-a2-u08-n02",
+     "type": "word",
+     "pos": "adj",
+     "target": "foreign",
+     "pron_bn": "ফরেন",
+     "bn": "বিদেশি",
+     "en": "from another country",
+     "example": {
+      "target": "Have you ever met a foreign tourist?",
+      "bn": "আপনি কি কখনো কোনো বিদেশি পর্যটকের সাথে পরিচিত হয়েছেন?",
+      "en": "Is there a visitor from another country that you have met?"
+     }
+    },
+    {
+     "id": "en-a2-u08-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "world",
+     "pron_bn": "ওয়ার্ল্ড",
+     "bn": "পৃথিবী, বিশ্ব",
+     "en": "all the countries and people on earth",
+     "plural": "-",
+     "example": {
+      "target": "I want to travel around the world.",
+      "bn": "আমি সারা পৃথিবী ঘুরতে চাই।",
+      "en": "My dream is to visit many countries on earth."
+     }
+    },
+    {
+     "id": "en-a2-u08-n04",
+     "type": "word",
+     "pos": "adj",
+     "target": "famous",
+     "pron_bn": "ফেমাস",
+     "bn": "বিখ্যাত",
+     "en": "known by a lot of people",
+     "example": {
+      "target": "Cox's Bazar has a famous beach.",
+      "bn": "কক্সবাজারে একটা বিখ্যাত সৈকত আছে।",
+      "en": "Lots of people know the beach at Cox's Bazar."
+     }
+    },
+    {
+     "id": "en-a2-u08-n05",
+     "type": "word",
+     "pos": "adj",
+     "target": "exciting",
+     "pron_bn": "এক্সাইটিং",
+     "bn": "রোমাঞ্চকর, উত্তেজনাপূর্ণ",
+     "en": "making you feel very happy and full of energy",
+     "example": {
+      "target": "The cricket match was very exciting.",
+      "bn": "ক্রিকেট ম্যাচটা খুব রোমাঞ্চকর ছিল।",
+      "en": "The cricket game made us very happy and full of energy."
+     }
+    },
+    {
+     "id": "en-a2-u08-n06",
+     "type": "word",
+     "pos": "adj",
+     "target": "amazing",
+     "pron_bn": "অ্যামেজিং",
+     "bn": "অসাধারণ, চমৎকার",
+     "en": "very surprising and very good",
+     "example": {
+      "target": "The view from the hill was amazing.",
+      "bn": "পাহাড় থেকে দৃশ্যটা অসাধারণ ছিল।",
+      "en": "What we saw from the hill was wonderful."
+     }
+    },
+    {
+     "id": "en-a2-u08-n07",
+     "type": "word",
+     "pos": "adj",
+     "target": "scary",
+     "pron_bn": "স্কেয়ারি",
+     "bn": "ভয়ের, ভয়ংকর",
+     "en": "making you afraid",
+     "example": {
+      "target": "The storm at night was scary.",
+      "bn": "রাতের ঝড়টা ভয়ের ছিল।",
+      "en": "The storm at night made us afraid."
+     }
+    },
+    {
+     "id": "en-a2-u08-n08",
+     "type": "word",
+     "pos": "adv",
+     "target": "once",
+     "pron_bn": "ওয়ান্স",
+     "bn": "একবার",
+     "en": "one time",
+     "example": {
+      "target": "I have been to Chattogram once.",
+      "bn": "আমি একবার চট্টগ্রাম গিয়েছি।",
+      "en": "I have visited Chattogram one time."
+     }
+    },
+    {
+     "id": "en-a2-u08-n09",
+     "type": "word",
+     "pos": "adv",
+     "target": "ever",
+     "pron_bn": "এভার",
+     "bn": "কখনো (প্রশ্নে: জীবনে কোনো সময়)",
+     "en": "at any time in your life (in questions)",
+     "example": {
+      "target": "Have you ever been to India?",
+      "bn": "আপনি কি কখনো ভারতে গিয়েছেন?",
+      "en": "Is India a country you have visited at any time?"
+     }
+    },
+    {
+     "id": "en-a2-u08-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "museum",
+     "pron_bn": "মিউজিয়াম",
+     "bn": "জাদুঘর",
+     "en": "a building where you can see old or interesting things",
+     "plural": "museums",
+     "forms": [
+      "National"
+     ],
+     "example": {
+      "target": "We visited the National Museum in Shahbagh.",
+      "bn": "আমরা শাহবাগে জাতীয় জাদুঘর দেখতে গিয়েছিলাম।",
+      "en": "We saw the big building of old things in Shahbagh."
+     }
+    },
+    {
+     "id": "en-a2-u08-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "zoo",
+     "pron_bn": "জু",
+     "bn": "চিড়িয়াখানা",
+     "en": "a place where people can see wild animals",
+     "plural": "zoos",
+     "example": {
+      "target": "The children loved the zoo in Mirpur.",
+      "bn": "মিরপুরের চিড়িয়াখানা বাচ্চাদের খুব ভালো লেগেছিল।",
+      "en": "The kids enjoyed the animal park in Mirpur a lot."
+     }
+    },
+    {
+     "id": "en-a2-u08-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "stadium",
+     "pron_bn": "স্টেডিয়াম",
+     "bn": "স্টেডিয়াম",
+     "en": "a large place for sports with seats all around",
+     "plural": "stadiums",
+     "example": {
+      "target": "I have watched a match at the stadium.",
+      "bn": "আমি স্টেডিয়ামে একটা ম্যাচ দেখেছি।",
+      "en": "I have seen a game at the big sports ground."
+     }
+    },
+    {
+     "id": "en-a2-u08-n13",
+     "type": "word",
+     "pos": "noun",
+     "target": "horse",
+     "pron_bn": "হর্স",
+     "bn": "ঘোড়া",
+     "en": "a large animal that people ride",
+     "plural": "horses",
+     "forms": [
+      "ridden"
+     ],
+     "example": {
+      "target": "Have you ever ridden a horse?",
+      "bn": "তুমি কি কখনো ঘোড়ায় চড়েছ?",
+      "en": "Is a horse something you have sat on and ridden?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u08-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: অভিজ্ঞতা নিয়ে প্রশ্ন ও উত্তর",
+    "en": "Phrases: asking and answering about experiences"
+   },
+   "items": [
+    {
+     "id": "en-a2-u08-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Have you ever …?",
+     "pron_bn": "হ্যাভ ইউ এভার",
+     "bn": "আপনি কি কখনো … করেছেন?",
+     "en": "a question about your life up to now: Have you ever done it?",
+     "example": {
+      "target": "Have you ever eaten hilsa from the Padma?",
+      "bn": "আপনি কি কখনো পদ্মার ইলিশ খেয়েছেন?",
+      "en": "Is Padma hilsa a fish you have eaten?"
+     }
+    },
+    {
+     "id": "en-a2-u08-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Yes, I have. · No, I haven't.",
+     "pron_bn": "ইয়েস, আই হ্যাভ · নো, আই হ্যাভন্ট",
+     "bn": "হ্যাঁ, করেছি। · না, করিনি।",
+     "en": "short answers to Have you …?: yes or no",
+     "example": {
+      "target": "Have you seen the new metro? No, I haven't.",
+      "bn": "নতুন মেট্রো দেখেছ? না, দেখিনি।",
+      "en": "Is the new metro something you know? No, not yet."
+     }
+    },
+    {
+     "id": "en-a2-u08-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I've never …",
+     "pron_bn": "আইভ নেভার",
+     "bn": "আমি কখনো … করিনি",
+     "en": "at no time in my life have I …",
+     "example": {
+      "target": "I've never been abroad.",
+      "bn": "আমি কখনো বিদেশে যাইনি।",
+      "en": "At no time in my life have I visited another country."
+     }
+    },
+    {
+     "id": "en-a2-u08-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How many times?",
+     "pron_bn": "হাউ মেনি টাইমস",
+     "bn": "কতবার?",
+     "en": "What is the number of times?",
+     "example": {
+      "target": "You've been to Cox's Bazar? How many times?",
+      "bn": "তুমি কক্সবাজার গিয়েছ? কতবার?",
+      "en": "You have visited Cox's Bazar? On how many trips?"
+     }
+    },
+    {
+     "id": "en-a2-u08-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "When did you go?",
+     "pron_bn": "হোয়েন ডিড ইউ গো",
+     "bn": "কবে গিয়েছিলেন?",
+     "en": "At what time was your trip?",
+     "example": {
+      "target": "You've been to India? When did you go?",
+      "bn": "আপনি ভারতে গিয়েছেন? কবে গিয়েছিলেন?",
+      "en": "You have visited India? At what time was your trip?"
+     }
+    },
+    {
+     "id": "en-a2-u08-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How was it?",
+     "pron_bn": "হাউ ওয়াজ ইট",
+     "bn": "কেমন ছিল?",
+     "en": "Was it good or bad? Please describe it.",
+     "example": {
+      "target": "You went to the zoo? How was it?",
+      "bn": "তুমি চিড়িয়াখানায় গিয়েছিলে? কেমন ছিল?",
+      "en": "You visited the zoo? Was it good or bad?"
+     }
+    },
+    {
+     "id": "en-a2-u08-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "It was amazing!",
+     "pron_bn": "ইট ওয়াজ অ্যামেজিং",
+     "bn": "অসাধারণ ছিল!",
+     "en": "It was wonderful!",
+     "example": {
+      "target": "How was the boat trip? It was amazing!",
+      "bn": "নৌকাভ্রমণ কেমন ছিল? অসাধারণ ছিল!",
+      "en": "Did you like the boat trip? It was wonderful!"
+     }
+    },
+    {
+     "id": "en-a2-u08-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Not yet.",
+     "pron_bn": "নট ইয়েট",
+     "bn": "এখনো না।",
+     "en": "It has not happened up to now.",
+     "example": {
+      "target": "Have you tried the new restaurant? Not yet.",
+      "bn": "নতুন রেস্তোরাঁটা চেখে দেখেছ? এখনো না।",
+      "en": "Is the new restaurant a place you know? It has not happened up to now."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u08-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: আমার জীবনের অভিজ্ঞতা",
+    "en": "Sentences: experiences in my life"
+   },
+   "items": [
+    {
+     "id": "en-a2-u08-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I have been to Cox's Bazar twice.",
+     "pron_bn": "আই হ্যাভ বিন টু কক্স'স বাজার টোয়াইস",
+     "bn": "আমি দুবার কক্সবাজার গিয়েছি।",
+     "en": "I have visited Cox's Bazar on two trips.",
+     "example": {
+      "target": "I have been to Cox's Bazar twice, and I love it.",
+      "bn": "আমি দুবার কক্সবাজার গিয়েছি, আর জায়গাটা খুব ভালোবাসি।",
+      "en": "I have visited Cox's Bazar on two trips, and I love the place."
+     }
+    },
+    {
+     "id": "en-a2-u08-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "She has never flown in a plane.",
+     "pron_bn": "শি হ্যাজ নেভার ফ্লোন ইন আ প্লেন",
+     "bn": "সে কখনো বিমানে চড়েনি।",
+     "en": "A plane trip is something she has not done.",
+     "example": {
+      "target": "My grandmother is seventy, but she has never flown in a plane.",
+      "bn": "আমার নানির বয়স সত্তর, কিন্তু তিনি কখনো বিমানে চড়েননি।",
+      "en": "My grandmother is 70, but a plane trip is something she has not done."
+     }
+    },
+    {
+     "id": "en-a2-u08-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Have you ever met a famous person?",
+     "pron_bn": "হ্যাভ ইউ এভার মেট আ ফেমাস পার্সন",
+     "bn": "আপনি কি কখনো কোনো বিখ্যাত মানুষের সাথে দেখা করেছেন?",
+     "en": "Is there a well-known person you have met?",
+     "example": {
+      "target": "Tell me, have you ever met a famous person?",
+      "bn": "বলুন তো, আপনি কি কখনো কোনো বিখ্যাত মানুষের সাথে দেখা করেছেন?",
+      "en": "Tell me, is there a well-known person you have met?"
+     }
+    },
+    {
+     "id": "en-a2-u08-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We have lived in Dhaka for five years.",
+     "pron_bn": "উই হ্যাভ লিভড ইন ঢাকা ফর ফাইভ ইয়ার্স",
+     "bn": "আমরা পাঁচ বছর ধরে ঢাকায় থাকি।",
+     "en": "Our home has been in Dhaka for five years, and it still is.",
+     "example": {
+      "target": "We have lived in Dhaka for five years, in Mirpur.",
+      "bn": "আমরা পাঁচ বছর ধরে ঢাকার মিরপুরে থাকি।",
+      "en": "Our home has been in Mirpur, Dhaka, for five years, and it still is."
+     }
+    },
+    {
+     "id": "en-a2-u08-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I went to Sylhet in 2022.",
+     "pron_bn": "আই ওয়েন্ট টু সিলেট ইন টোয়েন্টি টোয়েন্টি-টু",
+     "bn": "আমি ২০২২ সালে সিলেট গিয়েছিলাম।",
+     "en": "My trip to Sylhet was in 2022.",
+     "example": {
+      "target": "I have been to Sylhet. I went there in 2022.",
+      "bn": "আমি সিলেট গিয়েছি। ২০২২ সালে গিয়েছিলাম।",
+      "en": "I have visited Sylhet. My trip was in 2022."
+     }
+    },
+    {
+     "id": "en-a2-u08-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "He has gone to the market.",
+     "pron_bn": "হি হ্যাজ গন টু দ্য মার্কেট",
+     "bn": "সে বাজারে গেছে (এখনো ফেরেনি)।",
+     "en": "He is at the market now and will come back later.",
+     "example": {
+      "target": "Karim isn't here. He has gone to the market.",
+      "bn": "করিম এখানে নেই। সে বাজারে গেছে।",
+      "en": "Karim is not in the house. He is at the market now and will come back later."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u08-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: present perfect — ever, never, been / gone",
+    "en": "Grammar: present perfect — ever, never, been / gone"
+   },
+   "explain": {
+    "bn": "১) জীবনের অভিজ্ঞতা (কবে, তা বলছি না): have / has + ক্রিয়ার তৃতীয় রূপ। I have visited Sylhet. She has eaten sushi। he/she/it-এর সাথে has।\n২) প্রশ্ন: Have you ever …? (কখনো …?) — Yes, I have. / No, I haven't। না-বাচক: I have never … বা I haven't …।\n৩) সময় বললেই past simple: I have been to Sylhet. I went there in 2022 (in 2022 / last year / two years ago-এর সাথে present perfect নয়)। 'I have visited Sylhet last year' ভুল।\n৪) been vs gone: He has been to Dhaka = ঢাকায় গিয়ে ফিরে এসেছে; He has gone to Dhaka = ঢাকায় গেছে, এখনো সেখানে।\n৫) for / since (এখনো চলছে): I have lived here for five years / since 2020।\n৬) সাধারণ ভুল: 'I have went' (ঠিক: I have gone/been), 'Did you ever …?' (ঠিক: Have you ever …?), 'She have seen' (ঠিক: She has seen)।",
+    "en": "1) Life experiences (we do not say when): have / has + the third form of the verb. I have visited Sylhet. She has eaten sushi. Use has with he/she/it.\n2) Questions: Have you ever …? — Yes, I have. / No, I haven't. Negative: I have never … or I haven't ….\n3) When you say the time, use the past simple: I have been to Sylhet. I went there in 2022 (no present perfect with in 2022 / last year / two years ago). 'I have visited Sylhet last year' is wrong.\n4) been vs gone: He has been to Dhaka = he went and came back; He has gone to Dhaka = he went and is still there.\n5) for / since (still true now): I have lived here for five years / since 2020.\n6) Common mistakes: 'I have went' (right: I have gone/been), 'Did you ever …?' (right: Have you ever …?), 'She have seen' (right: She has seen)."
+   },
+   "table": [
+    [
+     "experience",
+     "have/has + third form",
+     "I have visited Sylhet. She has flown to Dubai."
+    ],
+    [
+     "question",
+     "Have you ever + third form?",
+     "Have you ever eaten hilsa? Yes, I have."
+    ],
+    [
+     "with a time",
+     "past simple",
+     "I went there in 2022. We met last year."
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a2-u08-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I have visited · she has seen",
+     "pron_bn": "আই হ্যাভ ভিজিটেড · শি হ্যাজ সিন",
+     "bn": "have/has + তৃতীয় রূপ (করেছি, দেখেছে)",
+     "en": "have or has + the third form of the verb",
+     "example": {
+      "target": "She has seen the sea three times.",
+      "bn": "সে তিনবার সমুদ্র দেখেছে।",
+      "en": "She has visited the sea on three trips."
+     }
+    },
+    {
+     "id": "en-a2-u08-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I haven't · she hasn't",
+     "pron_bn": "আই হ্যাভন্ট · শি হ্যাজন্ট",
+     "bn": "না-বাচক: করিনি, করেনি",
+     "en": "the negative: have not, has not",
+     "example": {
+      "target": "I haven't tried hilsa.",
+      "bn": "আমি ইলিশ চেখে দেখিনি।",
+      "en": "Hilsa is not a food I have eaten."
+     }
+    },
+    {
+     "id": "en-a2-u08-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "has been to · has gone to",
+     "pron_bn": "হ্যাজ বিন টু · হ্যাজ গন টু",
+     "bn": "গিয়ে ফিরে এসেছে · গেছে (এখনো সেখানে)",
+     "en": "visited and came back, or went and is still there",
+     "example": {
+      "target": "Mina has gone to Khulna. She'll be back on Sunday.",
+      "bn": "মিনা খুলনা গেছে। রবিবার ফিরবে।",
+      "en": "Mina is in Khulna now. She'll return on Sunday."
+     }
+    },
+    {
+     "id": "en-a2-u08-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "for five years · since 2020",
+     "pron_bn": "ফর ফাইভ ইয়ার্স · সিন্স টোয়েন্টি টোয়েন্টি",
+     "bn": "পাঁচ বছর ধরে · ২০২০ থেকে",
+     "en": "for a length of time, since a starting point like 2020",
+     "example": {
+      "target": "I have worked here since 2020.",
+      "bn": "আমি ২০২০ থেকে এখানে কাজ করছি।",
+      "en": "My job here started in 2020 and goes on now."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u08-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "have বা has লিখুন।",
+      "en": "Write have or has."
+     },
+     "explain": {
+      "bn": "my brother = he → has।",
+      "en": "my brother = he → has."
+     },
+     "target": "My brother ___ never been abroad.",
+     "answer": [
+      "has"
+     ]
+    },
+    {
+     "id": "en-a2-u08-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "Have + ever + তৃতীয় রূপ eaten।",
+      "en": "Have + ever + third form eaten."
+     },
+     "options": [
+      "Did you ever eat hilsa?",
+      "Have you ever ate hilsa?",
+      "Have you ever eaten hilsa?"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a2-u08-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "last year থাকলে past simple।",
+      "en": "With last year use the past simple."
+     },
+     "options": [
+      "I visited Sylhet last year.",
+      "I have visited Sylhet last year.",
+      "I have visit Sylhet last year."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u08-g-x4",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "বন্ধনীর ক্রিয়ার তৃতীয় রূপ লিখুন: (write)",
+      "en": "Write the third form: (write)"
+     },
+     "explain": {
+      "bn": "write → wrote → written।",
+      "en": "write → wrote → written."
+     },
+     "target": "I have ___ three emails today.",
+     "answer": [
+      "written"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u08-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: অফিসের জরিপ — Have you ever …?",
+    "en": "Reading: an office survey — Have you ever …?"
+   },
+   "text": {
+    "target": "OUR OFFICE SURVEY: HAVE YOU EVER …?\nThis month we asked 40 people in our office about their experiences.\n- 31 people have been to Cox's Bazar, but only 9 have been to Saint Martin's Island.\n- 18 people have flown in a plane. 12 of them have travelled abroad, usually to India, Thailand or Saudi Arabia.\n- Only 5 people have never eaten hilsa from the Padma. Most people say it is the best fish in the world!\n- 22 people have watched a cricket match at the stadium in Mirpur.\n- Nobody has ridden a horse, but 3 people have ridden an elephant in Sylhet.\nOur manager, Mr Rahman, has done everything on the list. Last year he went to Nepal and climbed a mountain!",
+    "bn": "আমাদের অফিসের জরিপ: আপনি কি কখনো …?\nএই মাসে আমরা অফিসের ৪০ জনকে তাঁদের অভিজ্ঞতা নিয়ে জিজ্ঞেস করেছি।\n- ৩১ জন কক্সবাজার গিয়েছেন, কিন্তু মাত্র ৯ জন সেন্ট মার্টিন দ্বীপে গিয়েছেন।\n- ১৮ জন বিমানে চড়েছেন। তাঁদের ১২ জন বিদেশে গেছেন, সাধারণত ভারত, থাইল্যান্ড বা সৌদি আরবে।\n- মাত্র ৫ জন কখনো পদ্মার ইলিশ খাননি। বেশিরভাগ মানুষ বলেন এটা পৃথিবীর সবচেয়ে ভালো মাছ!\n- ২২ জন মিরপুর স্টেডিয়ামে ক্রিকেট ম্যাচ দেখেছেন।\n- কেউ ঘোড়ায় চড়েননি, কিন্তু ৩ জন সিলেটে হাতিতে চড়েছেন।\nআমাদের ম্যানেজার জনাব রহমান তালিকার সব কিছুই করেছেন। গত বছর তিনি নেপাল গিয়ে একটা পাহাড়ে উঠেছিলেন!",
+    "en": "An office survey of 40 people: 31 have been to Cox's Bazar, 18 have flown, 12 have been abroad, only 5 have never eaten Padma hilsa, 22 have watched cricket at Mirpur, nobody has ridden a horse, and the manager has done everything."
+   },
+   "items": [
+    {
+     "id": "en-a2-u08-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "survey",
+     "pron_bn": "সার্ভে",
+     "bn": "জরিপ",
+     "en": "a list of questions that you ask many people",
+     "plural": "surveys",
+     "example": {
+      "target": "We did a survey of our customers.",
+      "bn": "আমরা আমাদের ক্রেতাদের ওপর একটা জরিপ করেছিলাম।",
+      "en": "We asked our customers a list of questions."
+     }
+    },
+    {
+     "id": "en-a2-u08-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "hilsa",
+     "pron_bn": "হিলসা",
+     "bn": "ইলিশ মাছ",
+     "en": "the famous river fish of Bangladesh",
+     "plural": "-",
+     "example": {
+      "target": "Hilsa is expensive in the market this year.",
+      "bn": "এ বছর বাজারে ইলিশের দাম বেশি।",
+      "en": "The famous river fish costs a lot at the market this year."
+     }
+    },
+    {
+     "id": "en-a2-u08-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "mountain",
+     "pron_bn": "মাউন্টেন",
+     "bn": "পর্বত, বড় পাহাড়",
+     "en": "a very high hill",
+     "plural": "mountains",
+     "forms": [
+      "Nepal"
+     ],
+     "example": {
+      "target": "He has climbed a mountain in Nepal.",
+      "bn": "সে নেপালে একটা পর্বতে উঠেছে।",
+      "en": "He has gone up a very high hill in Nepal."
+     }
+    },
+    {
+     "id": "en-a2-u08-r04",
+     "type": "word",
+     "pos": "pron",
+     "target": "nobody",
+     "pron_bn": "নোবডি",
+     "bn": "কেউ না",
+     "en": "not one person",
+     "example": {
+      "target": "Nobody has ridden a horse.",
+      "bn": "কেউ ঘোড়ায় চড়েনি।",
+      "en": "Not one person has sat on a horse."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u08-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "অফিসের সবাই কক্সবাজার গিয়েছেন।",
+      "en": "Everyone in the office has been to Cox's Bazar."
+     },
+     "explain": {
+      "bn": "31 people have been to Cox's Bazar — ৪০ জনের মধ্যে ৩১ জন, সবাই নয়।",
+      "en": "31 of 40 people — not everyone."
+     },
+     "answer": false
+    },
+    {
+     "id": "en-a2-u08-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কতজন কখনো পদ্মার ইলিশ খাননি?",
+      "en": "How many people have never eaten Padma hilsa?"
+     },
+     "explain": {
+      "bn": "Only 5 people have never eaten hilsa।",
+      "en": "Only 5 people have never eaten hilsa."
+     },
+     "options": [
+      "9",
+      "5",
+      "18"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u08-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "গত বছর ম্যানেজার কী করেছিলেন?",
+      "en": "What did the manager do last year?"
+     },
+     "explain": {
+      "bn": "Last year he went to Nepal and climbed a mountain।",
+      "en": "Last year he went to Nepal and climbed a mountain."
+     },
+     "options": [
+      "He rode an elephant.",
+      "He went to Saint Martin's Island.",
+      "He climbed a mountain in Nepal."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u08-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: দুই বন্ধুর অভিজ্ঞতার গল্প",
+    "en": "Listening: two friends talk about experiences"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Ruma, have you ever been abroad?",
+     "bn": "রুমা, তুমি কি কখনো বিদেশে গিয়েছ?",
+     "en": "Ruma, have you visited another country?"
+    },
+    {
+     "spk": "B",
+     "text": "Yes, I have. I've been to India twice.",
+     "bn": "হ্যাঁ, গিয়েছি। দুবার ভারতে গিয়েছি।",
+     "en": "Yes. I have visited India on two trips."
+    },
+    {
+     "spk": "A",
+     "text": "Really? When did you go?",
+     "bn": "সত্যি? কবে গিয়েছিলে?",
+     "en": "Is that true? At what time were the trips?"
+    },
+    {
+     "spk": "B",
+     "text": "The first time was in 2019, with my parents. We went to Kolkata by train.",
+     "bn": "প্রথমবার ২০১৯ সালে, মা-বাবার সাথে। আমরা ট্রেনে কলকাতা গিয়েছিলাম।",
+     "en": "First in 2019 with my mother and father; we took the train to Kolkata."
+    },
+    {
+     "spk": "A",
+     "text": "Have you ever flown in a plane?",
+     "bn": "তুমি কি কখনো বিমানে চড়েছ?",
+     "en": "Is a plane trip something you have done?"
+    },
+    {
+     "spk": "B",
+     "text": "No, I haven't. I'm a bit scared! What about you, Habib?",
+     "bn": "না, চড়িনি। একটু ভয় পাই! আর তোমার কী খবর, হাবিব?",
+     "en": "Not yet. Flying makes me a little afraid! And you, Habib?"
+    },
+    {
+     "spk": "A",
+     "text": "I've never been abroad, but I've flown to Cox's Bazar. It was amazing!",
+     "bn": "আমি কখনো বিদেশে যাইনি, কিন্তু বিমানে কক্সবাজার গিয়েছি। অসাধারণ ছিল!",
+     "en": "Another country, not yet; but I have taken a plane to Cox's Bazar. It was wonderful!"
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a2-u08-h01",
+     "type": "word",
+     "pos": "adv",
+     "target": "really",
+     "pron_bn": "রিয়েলি",
+     "bn": "সত্যি; খুব",
+     "en": "in truth; also, very",
+     "example": {
+      "target": "Really? You've been to India?",
+      "bn": "সত্যি? তুমি ভারতে গিয়েছ?",
+      "en": "Is that true? You have visited India?"
+     }
+    },
+    {
+     "id": "en-a2-u08-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "the first time",
+     "pron_bn": "দ্য ফার্স্ট টাইম",
+     "bn": "প্রথমবার",
+     "en": "on the first occasion",
+     "example": {
+      "target": "The first time I saw the sea, I was ten.",
+      "bn": "প্রথমবার যখন সমুদ্র দেখি, আমার বয়স ছিল দশ।",
+      "en": "On the first occasion I saw the sea, I was ten."
+     }
+    },
+    {
+     "id": "en-a2-u08-h03",
+     "type": "word",
+     "pos": "adj",
+     "target": "scared",
+     "pron_bn": "স্কেয়ার্ড",
+     "bn": "ভীত, ভয় পাওয়া",
+     "en": "afraid",
+     "forms": [
+      "dark"
+     ],
+     "example": {
+      "target": "My little brother is scared of the dark.",
+      "bn": "আমার ছোট ভাই অন্ধকারে ভয় পায়।",
+      "en": "My little brother is afraid when the lights are off."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u08-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: রুমা কতবার ভারতে গিয়েছে?",
+      "en": "Listen: how many times has Ruma been to India?"
+     },
+     "explain": {
+      "bn": "I've been to India twice — দুবার।",
+      "en": "I've been to India twice."
+     },
+     "tts": "Yes, I have. I've been to India twice.",
+     "options": [
+      "twice",
+      "once",
+      "three times"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u08-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: রুমা প্রথমবার কবে গিয়েছিল?",
+      "en": "Listen: when did Ruma go the first time?"
+     },
+     "explain": {
+      "bn": "The first time was in 2019।",
+      "en": "The first time was in 2019."
+     },
+     "tts": "The first time was in 2019, with my parents. We went to Kolkata by train.",
+     "options": [
+      "in 2009",
+      "in 2019",
+      "in 2021"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u08-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: হাবিব বিমানে কোথায় গিয়েছে?",
+      "en": "Listen: where has Habib flown to?"
+     },
+     "explain": {
+      "bn": "I've flown to Cox's Bazar।",
+      "en": "I've flown to Cox's Bazar."
+     },
+     "tts": "I've never been abroad, but I've flown to Cox's Bazar. It was amazing!",
+     "options": [
+      "to India",
+      "to Sylhet",
+      "to Cox's Bazar"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u08-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: অনলাইন বন্ধুকে অভিজ্ঞতার কথা",
+    "en": "Writing: experiences for an online friend"
+   },
+   "task": {
+    "bn": "একজন অনলাইন বন্ধুকে একটা ছোট ই-মেইল লিখুন (প্রায় ৬০ শব্দ): দুটো জিনিস যা আপনি করেছেন (I have …), একটা যা কখনো করেননি (I've never …), একটা অভিজ্ঞতার সময় ও বিবরণ past simple-এ (I went … in …, It was …), আর বন্ধুকে একটা Have you ever …? প্রশ্ন।",
+    "en": "Write a short email to an online friend (about 60 words): two things you have done (I have …), one thing you have never done (I've never …), the time and details of one experience in the past simple (I went … in …, It was …), and a Have you ever …? question for your friend."
+   },
+   "min_words": 60,
+   "checks": [
+    {
+     "any": [
+      "i have ",
+      "i've "
+     ],
+     "bn": "have + তৃতীয় রূপ",
+     "en": "have + third form"
+    },
+    {
+     "any": [
+      "never"
+     ],
+     "bn": "কখনো করেননি এমন জিনিস",
+     "en": "Something you have never done"
+    },
+    {
+     "any": [
+      "in 20",
+      "last year",
+      "ago",
+      "last month"
+     ],
+     "bn": "একটা নির্দিষ্ট সময় (past simple)",
+     "en": "A time (past simple)"
+    },
+    {
+     "any": [
+      "it was",
+      "was amazing",
+      "was exciting",
+      "was beautiful"
+     ],
+     "bn": "কেমন ছিল লিখেছেন",
+     "en": "You said what it was like"
+    },
+    {
+     "any": [
+      "have you ever"
+     ],
+     "bn": "Have you ever …? প্রশ্ন",
+     "en": "A Have you ever …? question"
+    }
+   ],
+   "model": {
+    "target": "Hi Sara,\nThanks for your email! I have been to many places in Bangladesh. I have seen the tea gardens in Sylhet and I have swum in the sea at Cox's Bazar. I went to Cox's Bazar last year with my cousins. It was amazing! But I've never flown in a plane. Have you ever been to Asia? You should visit Bangladesh!\nBest wishes,\nNusrat",
+    "bn": "হাই সারা,\nতোমার ই-মেইলের জন্য ধন্যবাদ! আমি বাংলাদেশের অনেক জায়গায় গিয়েছি। সিলেটের চা-বাগান দেখেছি আর কক্সবাজারে সমুদ্রে সাঁতার কেটেছি। গত বছর কাজিনদের সাথে কক্সবাজার গিয়েছিলাম। অসাধারণ ছিল! কিন্তু আমি কখনো বিমানে চড়িনি। তুমি কি কখনো এশিয়ায় এসেছ? তোমার বাংলাদেশে আসা উচিত!\nশুভেচ্ছা,\nনুসরাত",
+    "en": "Nusrat tells Sara she has seen Sylhet's tea gardens and swum at Cox's Bazar (last year, amazing), has never flown, and asks whether Sara has been to Asia."
+   },
+   "items": [
+    {
+     "id": "en-a2-u08-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I have seen the tea gardens in Sylhet.",
+     "pron_bn": "আই হ্যাভ সিন দ্য টি গার্ডেনস ইন সিলেট",
+     "bn": "আমি সিলেটের চা-বাগান দেখেছি।",
+     "en": "The tea farms of Sylhet are a place I have visited.",
+     "example": {
+      "target": "I have seen the tea gardens in Sylhet, and they are beautiful.",
+      "bn": "আমি সিলেটের চা-বাগান দেখেছি, খুব সুন্দর।",
+      "en": "The tea farms of Sylhet are a place I have visited, and they are lovely."
+     }
+    },
+    {
+     "id": "en-a2-u08-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "You should visit Bangladesh!",
+     "pron_bn": "ইউ শুড ভিজিট বাংলাদেশ",
+     "bn": "তোমার বাংলাদেশে আসা উচিত!",
+     "en": "My advice: come and see Bangladesh!",
+     "example": {
+      "target": "You have never been to Asia? You should visit Bangladesh!",
+      "bn": "তুমি কখনো এশিয়ায় আসোনি? তোমার বাংলাদেশে আসা উচিত!",
+      "en": "You have never seen Asia? My advice: come and see Bangladesh!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u08-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: Have you ever …? খেলা",
+    "en": "Speaking: the Have you ever …? game"
+   },
+   "task": {
+    "bn": "জোরে বলুন: সঙ্গীকে চারটা Have you ever …? প্রশ্ন করুন (বিমানে চড়া, ইলিশ খাওয়া, চিড়িয়াখানা, বিখ্যাত মানুষ)। তারপর নিজের দুটো অভিজ্ঞতা বলুন — একটা হ্যাঁ (I have …) আর একটা না (I've never …) — আর হ্যাঁ-বাচকটার সময় ও কেমন ছিল past simple-এ বলুন।",
+    "en": "Say aloud: ask your partner four Have you ever …? questions (fly in a plane, eat hilsa, the zoo, a famous person). Then say two experiences of your own — one yes (I have …) and one no (I've never …) — and give the time and what it was like for the yes one in the past simple."
+   },
+   "checks": [
+    {
+     "any": [
+      "have you ever"
+     ],
+     "bn": "Have you ever …? প্রশ্ন",
+     "en": "Have you ever …? questions"
+    },
+    {
+     "any": [
+      "i have ",
+      "i've been",
+      "i've seen",
+      "i've eaten"
+     ],
+     "bn": "হ্যাঁ-বাচক অভিজ্ঞতা",
+     "en": "A yes experience"
+    },
+    {
+     "any": [
+      "never",
+      "haven't"
+     ],
+     "bn": "না-বাচক অভিজ্ঞতা",
+     "en": "A no experience"
+    },
+    {
+     "any": [
+      "in 20",
+      "last year",
+      "ago",
+      "when i was"
+     ],
+     "bn": "সময় বলেছেন (past simple)",
+     "en": "A time (past simple)"
+    },
+    {
+     "any": [
+      "it was",
+      "was amazing",
+      "was scary",
+      "was exciting"
+     ],
+     "bn": "কেমন ছিল বলেছেন",
+     "en": "What it was like"
+    }
+   ],
+   "model": {
+    "target": "Have you ever flown in a plane? Have you ever eaten hilsa? Have you ever been to the zoo? Have you ever met a famous person? I have been to the zoo in Mirpur. I went there two years ago with my nephew. It was exciting! But I've never met a famous person.",
+    "bn": "তুমি কি কখনো বিমানে চড়েছ? কখনো ইলিশ খেয়েছ? কখনো চিড়িয়াখানায় গিয়েছ? কখনো কোনো বিখ্যাত মানুষের সাথে দেখা হয়েছে? আমি মিরপুরের চিড়িয়াখানায় গিয়েছি। দুই বছর আগে ভাগ্নের সাথে গিয়েছিলাম। খুব মজার ছিল! কিন্তু কখনো কোনো বিখ্যাত মানুষের সাথে দেখা হয়নি।",
+    "en": "The speaker asks four Have you ever questions, says they have been to the zoo in Mirpur (two years ago, exciting) and have never met a famous person."
+   },
+   "items": [
+    {
+     "id": "en-a2-u08-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I went there two years ago.",
+     "pron_bn": "আই ওয়েন্ট দেয়ার টু ইয়ার্স অ্যাগো",
+     "bn": "আমি দুই বছর আগে সেখানে গিয়েছিলাম।",
+     "en": "My visit to that place was two years before now.",
+     "example": {
+      "target": "I've been to the zoo. I went there two years ago.",
+      "bn": "আমি চিড়িয়াখানায় গিয়েছি। দুই বছর আগে গিয়েছিলাম।",
+      "en": "I have visited the zoo. My visit was two years before now."
+     }
+    },
+    {
+     "id": "en-a2-u08-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I've never met a famous person.",
+     "pron_bn": "আইভ নেভার মেট আ ফেমাস পার্সন",
+     "bn": "আমার কখনো কোনো বিখ্যাত মানুষের সাথে দেখা হয়নি।",
+     "en": "A well-known person is someone I have not met at any time.",
+     "example": {
+      "target": "I've seen many cricket players on TV, but I've never met a famous person.",
+      "bn": "টিভিতে অনেক ক্রিকেটার দেখেছি, কিন্তু কখনো কোনো বিখ্যাত মানুষের সাথে দেখা হয়নি।",
+      "en": "Many cricket players were on my TV, but a well-known person is someone I have not met."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a2-u08-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'fly'-এর তৃতীয় রূপ কোনটা?",
+     "en": "What is the third form of 'fly'?"
+    },
+    "explain": {
+     "bn": "fly → flew → flown।",
+     "en": "fly → flew → flown."
+    },
+    "options": [
+     "flown",
+     "flied",
+     "flew"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u08-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'abroad' মানে কী?",
+     "en": "What does 'abroad' mean?"
+    },
+    "explain": {
+     "bn": "abroad = বিদেশে।",
+     "en": "abroad = in another country."
+    },
+    "options": [
+     "বাসায় / at home",
+     "বিদেশে / in another country",
+     "গ্রামে / in a village"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u08-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "যে জায়গায় পুরোনো বা আকর্ষণীয় জিনিস দেখা যায় …",
+     "en": "A building where you can see old or interesting things is a …"
+    },
+    "explain": {
+     "bn": "museum = জাদুঘর।",
+     "en": "museum."
+    },
+    "options": [
+     "stadium",
+     "zoo",
+     "museum"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u08-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "have বা has লিখুন।",
+     "en": "Write have or has."
+    },
+    "explain": {
+     "bn": "you → Have you ever …?",
+     "en": "you → Have you ever …?"
+    },
+    "target": "___ you ever ridden a horse?",
+    "answer": [
+     "Have"
+    ]
+   },
+   {
+    "id": "en-a2-u08-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বন্ধনীর ক্রিয়ার তৃতীয় রূপ লিখুন: (eat)",
+     "en": "Write the third form: (eat)"
+    },
+    "explain": {
+     "bn": "eat → ate → eaten।",
+     "en": "eat → ate → eaten."
+    },
+    "target": "I have never ___ sushi.",
+    "answer": [
+     "eaten"
+    ]
+   },
+   {
+    "id": "en-a2-u08-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "she → has + been।",
+     "en": "she → has + been."
+    },
+    "options": [
+     "She has been to India.",
+     "She have been to India.",
+     "She has went to India."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u08-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "yesterday থাকলে past simple।",
+     "en": "With yesterday use the past simple."
+    },
+    "options": [
+     "I have seen him yesterday.",
+     "I saw him yesterday.",
+     "I have see him yesterday."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u08-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: সে কতবার সিলেট গিয়েছে?",
+     "en": "Listen: how many times has she been to Sylhet?"
+    },
+    "explain": {
+     "bn": "three times — তিনবার।",
+     "en": "three times."
+    },
+    "tts": "I've been to Sylhet three times. I love the tea gardens.",
+    "options": [
+     "once",
+     "twice",
+     "three times"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u08-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটা কখনো কী করেনি?",
+     "en": "Listen: what has the man never done?"
+    },
+    "explain": {
+     "bn": "I've never flown — কখনো বিমানে চড়েনি।",
+     "en": "I've never flown."
+    },
+    "tts": "I've travelled a lot by train, but I've never flown.",
+    "options": [
+     "flown",
+     "travelled by train",
+     "seen the sea"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u08-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: করিম এখন কোথায়?",
+     "en": "Listen: where is Karim now?"
+    },
+    "explain": {
+     "bn": "He has gone to Chattogram — এখন সেখানে।",
+     "en": "He has gone to Chattogram — he is there now."
+    },
+    "tts": "Karim isn't at home. He has gone to Chattogram for work.",
+    "options": [
+     "at home",
+     "in Chattogram",
+     "back from Chattogram"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u08-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Tanvir has lived in Uttara since 2018.' — তানভীর এখনো উত্তরায় থাকে।",
+     "en": "Read: 'Tanvir has lived in Uttara since 2018.' — Tanvir still lives in Uttara."
+    },
+    "explain": {
+     "bn": "has lived … since 2018 — এখনো চলছে।",
+     "en": "has lived … since 2018 — still true now."
+    },
+    "answer": true
+   },
+   {
+    "id": "en-a2-u08-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'I've been to Rangamati. I went there in 2021 and took a boat on the lake.' — সে কবে রাঙামাটি গিয়েছিল?",
+     "en": "Read: 'I've been to Rangamati. I went there in 2021 and took a boat on the lake.' — When did he go to Rangamati?"
+    },
+    "explain": {
+     "bn": "I went there in 2021।",
+     "en": "I went there in 2021."
+    },
+    "options": [
+     "in 2012",
+     "last week",
+     "in 2021"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u08-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আমি কখনো বিদেশে যাইনি।'",
+     "en": "Write in English: 'At no time have I visited another country.' (start with I've never)"
+    },
+    "explain": {
+     "bn": "I've never been abroad।",
+     "en": "I've never been abroad."
+    },
+    "answer": [
+     "I've never been abroad.",
+     "I have never been abroad.",
+     "I've never been abroad"
+    ]
+   },
+   {
+    "id": "en-a2-u08-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+     "en": "Put the words in order to make a question."
+    },
+    "explain": {
+     "bn": "Have + you + ever + তৃতীয় রূপ?",
+     "en": "Have + you + ever + third form?"
+    },
+    "answer": [
+     "Have",
+     "you",
+     "ever",
+     "eaten",
+     "hilsa?"
+    ]
+   }
+  ]
+ }
+}

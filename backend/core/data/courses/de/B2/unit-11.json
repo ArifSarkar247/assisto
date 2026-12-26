@@ -1,0 +1,1787 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B2",
+ "unit": 11,
+ "id": "de-b2-u11",
+ "version": 1,
+ "title": {
+  "bn": "একসাথে বাস: অভিবাসন, ভাষা আর পরিচয়",
+  "en": "Living together: migration, language and identity"
+ },
+ "can_do": {
+  "bn": "অভিবাসন, বহুভাষিকতা, ঘর-বাড়ির টান আর পূর্বধারণা নিয়ে লেখা ও আলোচনা বুঝতে পারবেন; নিজের পরিচয় আর অভিজ্ঞতা নিয়ে বিস্তারিত বলতে পারবেন; মোডাল ক্রিয়া (muss, dürfte, könnte, soll, will) আর Futur II দিয়ে অনুমান আর অন্যের দাবি প্রকাশ করতে পারবেন।",
+  "en": "Understand texts and discussions about migration, multilingualism, home and prejudice; talk in detail about your identity and experiences; express assumptions and other people's claims with modal verbs (muss, dürfte, könnte, soll, will) and the Futur II."
+ },
+ "lessons": [
+  {
+   "id": "de-b2-u11-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: অভিবাসন আর পরিচয়",
+    "en": "Words: migration and identity"
+   },
+   "intro": {
+    "bn": "নতুন দেশে এলে প্রশ্ন জাগে: আমি কে, আমার ঘর কোথায়? এই ইউনিটে আপনি অভিবাসন, ভাষা আর পরিচয় নিয়ে সূক্ষ্মভাবে কথা বলবেন — আর অনুমান করতে শিখবেন: „সে নিশ্চয়ই অসুস্থ“, „শোনা যায় সে খুব ভালো রাঁধে“।",
+    "en": "When you come to a new country, questions arise: who am I, where is my home? In this unit you talk about migration, language and identity in a nuanced way — and learn to make assumptions: \"he must be ill\", \"he is said to cook very well\"."
+   },
+   "items": [
+    {
+     "id": "de-b2-u11-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Zuwanderung",
+     "pron_bn": "ডি ৎসুভান্ডেরুং",
+     "bn": "অভিবাসন (অন্য দেশ থেকে আসা)",
+     "en": "immigration",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Ohne Zuwanderung würden in vielen Berufen Menschen fehlen.",
+      "bn": "অভিবাসন ছাড়া অনেক পেশায় লোকের অভাব হতো।",
+      "en": "Without immigration many professions would be short of people."
+     }
+    },
+    {
+     "id": "de-b2-u11-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Herkunftsland",
+     "pron_bn": "ডাস হেয়ারকুনফটসলান্ট",
+     "bn": "নিজের দেশ (যেখান থেকে এসেছেন)",
+     "en": "country of origin",
+     "gender": "n",
+     "plural": "die Herkunftsländer",
+     "example": {
+      "target": "Mein Herkunftsland ist Bangladesch.",
+      "bn": "আমার নিজের দেশ বাংলাদেশ।",
+      "en": "My country of origin is Bangladesh."
+     }
+    },
+    {
+     "id": "de-b2-u11-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Identität",
+     "pron_bn": "ডি ইডেন্টিটেট",
+     "bn": "পরিচয়, আত্মপরিচয়",
+     "en": "identity",
+     "gender": "f",
+     "plural": "die Identitäten",
+     "example": {
+      "target": "Die Sprache ist ein wichtiger Teil der Identität.",
+      "bn": "ভাষা পরিচয়ের একটা গুরুত্বপূর্ণ অংশ।",
+      "en": "Language is an important part of identity."
+     }
+    },
+    {
+     "id": "de-b2-u11-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Gefühl",
+     "pron_bn": "ডাস গেফ্যুল",
+     "bn": "অনুভূতি",
+     "en": "feeling",
+     "gender": "n",
+     "plural": "die Gefühle",
+     "example": {
+      "target": "Am Anfang hatte ich oft ein Gefühl von Heimweh.",
+      "bn": "শুরুতে প্রায়ই আমার দেশের জন্য মন কেমন করার অনুভূতি হতো।",
+      "en": "At first I often had a feeling of homesickness."
+     }
+    },
+    {
+     "id": "de-b2-u11-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Zugehörigkeit",
+     "pron_bn": "ডি ৎসুগেহ্যোরিশকাইট",
+     "bn": "কোথাও আপন হওয়ার অনুভূতি",
+     "en": "sense of belonging",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Im Verein habe ich ein Gefühl der Zugehörigkeit gefunden.",
+      "bn": "সংগঠনে আমি আপন হওয়ার অনুভূতি পেয়েছি।",
+      "en": "I found a sense of belonging in the association."
+     }
+    },
+    {
+     "id": "de-b2-u11-v06",
+     "type": "word",
+     "pos": "adj",
+     "target": "zweisprachig",
+     "pron_bn": "ৎসভাইশপ্রাখিশ",
+     "bn": "দ্বিভাষিক, দুই ভাষা জানা",
+     "en": "bilingual",
+     "example": {
+      "target": "Unsere Kinder sind zweisprachig: Sie sprechen Bengalisch und Deutsch.",
+      "bn": "আমাদের বাচ্চারা দ্বিভাষিক: ওরা বাংলা আর জার্মান বলে।",
+      "en": "Our children are bilingual: they speak Bengali and German."
+     }
+    },
+    {
+     "id": "de-b2-u11-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Mehrsprachigkeit",
+     "pron_bn": "ডি মেয়ারশপ্রাখিশকাইট",
+     "bn": "বহু ভাষা জানা, বহুভাষিকতা",
+     "en": "multilingualism",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Mehrsprachigkeit ist ein großer Vorteil im Beruf.",
+      "bn": "কর্মজীবনে বহু ভাষা জানা একটা বড় সুবিধা।",
+      "en": "Multilingualism is a big advantage at work."
+     }
+    },
+    {
+     "id": "de-b2-u11-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Muttersprache",
+     "pron_bn": "ডি মুটারশপ্রাখে",
+     "bn": "মাতৃভাষা",
+     "en": "mother tongue",
+     "gender": "f",
+     "plural": "die Muttersprachen",
+     "example": {
+      "target": "Meine Muttersprache ist Bengalisch, aber ich träume oft auf Deutsch.",
+      "bn": "আমার মাতৃভাষা বাংলা, কিন্তু আমি প্রায়ই জার্মানে স্বপ্ন দেখি।",
+      "en": "My mother tongue is Bengali, but I often dream in German."
+     }
+    },
+    {
+     "id": "de-b2-u11-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Akzent",
+     "pron_bn": "ডের আকৎসেন্ট",
+     "bn": "উচ্চারণের টান",
+     "en": "accent",
+     "gender": "m",
+     "plural": "die Akzente",
+     "example": {
+      "target": "Man hört an meinem Akzent, dass ich aus Bangladesch komme.",
+      "bn": "আমার উচ্চারণের টান শুনেই বোঝা যায় আমি বাংলাদেশ থেকে এসেছি।",
+      "en": "You can hear from my accent that I come from Bangladesh."
+     }
+    },
+    {
+     "id": "de-b2-u11-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Klischee",
+     "pron_bn": "ডাস ক্লিশে",
+     "bn": "গতানুগতিক ধারণা",
+     "en": "cliché, stereotype",
+     "gender": "n",
+     "plural": "die Klischees",
+     "example": {
+      "target": "Alle Deutschen sind immer pünktlich? Das ist ein Klischee.",
+      "bn": "সব জার্মান সবসময় সময়ানুবর্তী? এটা একটা গতানুগতিক ধারণা।",
+      "en": "All Germans are always punctual? That's a cliché."
+     }
+    },
+    {
+     "id": "de-b2-u11-v11",
+     "type": "word",
+     "pos": "adj",
+     "target": "benachteiligt",
+     "pron_bn": "বেনাখটাইলিশট",
+     "bn": "বঞ্চিত, পিছিয়ে রাখা",
+     "en": "disadvantaged",
+     "example": {
+      "target": "Wer schlecht Deutsch spricht, ist im Beruf oft benachteiligt.",
+      "bn": "যে কম জার্মান জানে, কর্মজীবনে সে প্রায়ই পিছিয়ে থাকে।",
+      "en": "Anyone who speaks poor German is often disadvantaged at work."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u11-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: পাশাপাশি বাস আর প্রতিবেশী",
+    "en": "Words: living side by side and neighbours"
+   },
+   "items": [
+    {
+     "id": "de-b2-u11-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Integration",
+     "pron_bn": "ডি ইন্টেগ্রাৎসিওন",
+     "bn": "সমাজে মিশে যাওয়া, একীভবন",
+     "en": "integration",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Für die Integration ist die Sprache besonders wichtig.",
+      "bn": "সমাজে মিশে যাওয়ার জন্য ভাষা বিশেষভাবে জরুরি।",
+      "en": "Language is especially important for integration."
+     }
+    },
+    {
+     "id": "de-b2-u11-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Nachbarschaftshilfe",
+     "pron_bn": "ডি নাখবারশাফটসহিলফে",
+     "bn": "প্রতিবেশীদের পারস্পরিক সাহায্য",
+     "en": "neighbourly help",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Durch die Nachbarschaftshilfe bekommt Frau Weber jeden Tag Besuch.",
+      "bn": "প্রতিবেশীদের সাহায্যে ফ্রাউ ভেবারের কাছে প্রতিদিন কেউ না কেউ আসেন।",
+      "en": "Thanks to neighbourly help Mrs Weber gets a visit every day."
+     }
+    },
+    {
+     "id": "de-b2-u11-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Begegnung",
+     "pron_bn": "ডি বেগেগনুং",
+     "bn": "সাক্ষাৎ, মেলামেশা",
+     "en": "encounter, meeting",
+     "gender": "f",
+     "plural": "die Begegnungen",
+     "example": {
+      "target": "Beim Fest gab es viele schöne Begegnungen.",
+      "bn": "উৎসবে অনেক সুন্দর মেলামেশা হয়েছিল।",
+      "en": "There were many lovely encounters at the festival."
+     }
+    },
+    {
+     "id": "de-b2-u11-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Gemeinschaft",
+     "pron_bn": "ডি গেমাইনশাফট",
+     "bn": "একসাথে থাকা মানুষের দল, সম্প্রদায়",
+     "en": "community",
+     "gender": "f",
+     "plural": "die Gemeinschaften",
+     "example": {
+      "target": "Im Verein habe ich schnell eine Gemeinschaft gefunden.",
+      "bn": "সংগঠনে আমি তাড়াতাড়ি একটা আপন দল পেয়েছি।",
+      "en": "I quickly found a community in the association."
+     }
+    },
+    {
+     "id": "de-b2-u11-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Anpassung",
+     "pron_bn": "ডি আনপাসুং",
+     "bn": "মানিয়ে নেওয়া",
+     "en": "adaptation, adjustment",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Anpassung an das kalte Wetter war für mich schwer.",
+      "bn": "ঠান্ডা আবহাওয়ার সাথে মানিয়ে নেওয়া আমার জন্য কঠিন ছিল।",
+      "en": "Adjusting to the cold weather was hard for me."
+     }
+    },
+    {
+     "id": "de-b2-u11-n06",
+     "type": "word",
+     "pos": "adj",
+     "target": "neugierig",
+     "pron_bn": "নয়গীরিশ",
+     "bn": "কৌতূহলী",
+     "en": "curious",
+     "example": {
+      "target": "Meine Kollegen sind neugierig und fragen viel über Bangladesch.",
+      "bn": "আমার সহকর্মীরা কৌতূহলী, বাংলাদেশ নিয়ে অনেক প্রশ্ন করেন।",
+      "en": "My colleagues are curious and ask a lot about Bangladesh."
+     }
+    },
+    {
+     "id": "de-b2-u11-n07",
+     "type": "word",
+     "pos": "adj",
+     "target": "tolerant",
+     "pron_bn": "টোলেরান্ট",
+     "bn": "সহনশীল",
+     "en": "tolerant",
+     "example": {
+      "target": "Meine Nachbarn sind sehr tolerant und freundlich.",
+      "bn": "আমার প্রতিবেশীরা খুব সহনশীল আর বন্ধুসুলভ।",
+      "en": "My neighbours are very tolerant and friendly."
+     }
+    },
+    {
+     "id": "de-b2-u11-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Respekt",
+     "pron_bn": "ডের রেসপেক্ট",
+     "bn": "সম্মান, শ্রদ্ধা",
+     "en": "respect",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Respekt ist für mich im Zusammenleben sehr wichtig.",
+      "bn": "একসাথে থাকার ক্ষেত্রে সম্মান আমার কাছে খুব জরুরি।",
+      "en": "Respect is very important to me in living together."
+     }
+    },
+    {
+     "id": "de-b2-u11-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Zusammenleben",
+     "pron_bn": "ডাস ৎসুজামেনলেবেন",
+     "bn": "একসাথে থাকা, সহাবস্থান",
+     "en": "living together, coexistence",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Das Zusammenleben im Haus funktioniert gut, weil alle die Regeln kennen.",
+      "bn": "বাড়িতে একসাথে থাকা ভালোভাবে চলে, কারণ সবাই নিয়ম জানে।",
+      "en": "Living together in the building works well because everyone knows the rules."
+     }
+    },
+    {
+     "id": "de-b2-u11-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Rassismus",
+     "pron_bn": "ডের রাসিসমুস",
+     "bn": "বর্ণবাদ",
+     "en": "racism",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Gegen Rassismus muss man im Alltag etwas tun.",
+      "bn": "দৈনন্দিন জীবনে বর্ণবাদের বিরুদ্ধে কিছু করতে হবে।",
+      "en": "You have to do something against racism in everyday life."
+     }
+    },
+    {
+     "id": "de-b2-u11-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Generation",
+     "pron_bn": "ডি গেনেরাৎসিওন",
+     "bn": "প্রজন্ম",
+     "en": "generation",
+     "gender": "f",
+     "plural": "die Generationen",
+     "example": {
+      "target": "Die zweite Generation spricht oft besser Deutsch als Bengalisch.",
+      "bn": "দ্বিতীয় প্রজন্ম প্রায়ই বাংলার চেয়ে ভালো জার্মান বলে।",
+      "en": "The second generation often speaks German better than Bengali."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u11-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: বাধা আর ঘরের টান",
+    "en": "Words: obstacles and longing for home"
+   },
+   "items": [
+    {
+     "id": "de-b2-u11-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Sprachbarriere",
+     "pron_bn": "ডি শপ্রাখবারিয়েরে",
+     "bn": "ভাষার বাধা",
+     "en": "language barrier",
+     "gender": "f",
+     "plural": "die Sprachbarrieren",
+     "example": {
+      "target": "Am Anfang war die Sprachbarriere ein großes Problem.",
+      "bn": "শুরুতে ভাষার বাধা একটা বড় সমস্যা ছিল।",
+      "en": "At first the language barrier was a big problem."
+     }
+    },
+    {
+     "id": "de-b2-u11-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Hürde",
+     "pron_bn": "ডি হ্যুর্ডে",
+     "bn": "বাধা, প্রতিবন্ধকতা",
+     "en": "hurdle, obstacle",
+     "gender": "f",
+     "plural": "die Hürden",
+     "example": {
+      "target": "Die Anerkennung des Abschlusses ist für viele eine große Hürde.",
+      "bn": "ডিগ্রির স্বীকৃতি অনেকের জন্য একটা বড় বাধা।",
+      "en": "Getting a qualification recognised is a big hurdle for many."
+     }
+    },
+    {
+     "id": "de-b2-u11-e03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Sehnsucht",
+     "pron_bn": "ডি জেনজুখট",
+     "bn": "গভীর টান, আকুলতা",
+     "en": "longing",
+     "gender": "f",
+     "plural": "die Sehnsüchte",
+     "example": {
+      "target": "Manchmal habe ich große Sehnsucht nach meiner Familie.",
+      "bn": "মাঝে মাঝে পরিবারের জন্য আমার মন খুব টানে।",
+      "en": "Sometimes I have a great longing for my family."
+     }
+    },
+    {
+     "id": "de-b2-u11-e04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Wurzel",
+     "pron_bn": "ডি ভুর্ৎসেল",
+     "bn": "শিকড়",
+     "en": "root",
+     "gender": "f",
+     "plural": "die Wurzeln",
+     "example": {
+      "target": "Meine Wurzeln liegen in Sylhet.",
+      "bn": "আমার শিকড় সিলেটে।",
+      "en": "My roots are in Sylhet."
+     }
+    },
+    {
+     "id": "de-b2-u11-e05",
+     "type": "word",
+     "pos": "adj",
+     "target": "verwurzelt",
+     "pron_bn": "ফেয়ারভুর্ৎসেল্ট",
+     "bn": "শিকড় গাঁথা, গভীরভাবে যুক্ত",
+     "en": "rooted",
+     "example": {
+      "target": "Meine Eltern sind in ihrem Dorf verwurzelt.",
+      "bn": "আমার মা-বাবা তাঁদের গ্রামে শিকড় গেঁথে আছেন।",
+      "en": "My parents are rooted in their village."
+     }
+    },
+    {
+     "id": "de-b2-u11-e06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Einbürgerung",
+     "pron_bn": "ডি আইনব্যুর্গেরুং",
+     "bn": "নাগরিকত্ব পাওয়া",
+     "en": "naturalisation",
+     "gender": "f",
+     "plural": "die Einbürgerungen",
+     "example": {
+      "target": "Für die Einbürgerung braucht man gute Deutschkenntnisse.",
+      "bn": "নাগরিকত্বের জন্য ভালো জার্মান জ্ঞান দরকার।",
+      "en": "For naturalisation you need a good knowledge of German."
+     }
+    },
+    {
+     "id": "de-b2-u11-e07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Deutschkenntnisse",
+     "pron_bn": "ডি ডয়চকেন্টনিসে",
+     "bn": "জার্মান ভাষার জ্ঞান",
+     "en": "knowledge of German",
+     "gender": "f",
+     "plural": "die Deutschkenntnisse",
+     "plural_only": true,
+     "example": {
+      "target": "Meine Deutschkenntnisse sind in einem Jahr viel besser geworden.",
+      "bn": "এক বছরে আমার জার্মান জ্ঞান অনেক ভালো হয়েছে।",
+      "en": "My knowledge of German has got much better in a year."
+     }
+    },
+    {
+     "id": "de-b2-u11-e08",
+     "type": "word",
+     "pos": "adj",
+     "target": "vielfältig",
+     "pron_bn": "ফীলফেল্টিশ",
+     "bn": "বৈচিত্র্যময়",
+     "en": "diverse, varied",
+     "example": {
+      "target": "Das Essen in Berlin ist sehr vielfältig.",
+      "bn": "বার্লিনের খাবার খুব বৈচিত্র্যময়।",
+      "en": "The food in Berlin is very varied."
+     }
+    },
+    {
+     "id": "de-b2-u11-e09",
+     "type": "word",
+     "pos": "adj",
+     "target": "aufgeschlossen",
+     "pron_bn": "আউফগেশ্লসেন",
+     "bn": "খোলা মনের",
+     "en": "open-minded",
+     "example": {
+      "target": "Meine neuen Kollegen sind sehr aufgeschlossen.",
+      "bn": "আমার নতুন সহকর্মীরা খুব খোলা মনের।",
+      "en": "My new colleagues are very open-minded."
+     }
+    },
+    {
+     "id": "de-b2-u11-e10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Gastfreundschaft",
+     "pron_bn": "ডি গাস্টফ্রয়ন্টশাফট",
+     "bn": "আতিথেয়তা",
+     "en": "hospitality",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Gastfreundschaft in Bangladesch ist sehr groß.",
+      "bn": "বাংলাদেশের আতিথেয়তা অসাধারণ।",
+      "en": "Hospitality in Bangladesh is very great."
+     }
+    },
+    {
+     "id": "de-b2-u11-e11",
+     "type": "word",
+     "pos": "verb",
+     "target": "beurteilen",
+     "pron_bn": "বেউরটাইলেন",
+     "bn": "বিচার করা, মূল্যায়ন করা",
+     "en": "to judge",
+     "conj": {
+      "ich": "beurteile",
+      "du": "beurteilst",
+      "er": "beurteilt",
+      "wir": "beurteilen",
+      "ihr": "beurteilt",
+      "sie_pl": "beurteilen"
+     },
+     "forms": [
+      "beurteilt"
+     ],
+     "example": {
+      "target": "Man sollte Menschen nach ihrer Arbeit beurteilen.",
+      "bn": "মানুষকে তাঁর কাজ দিয়ে বিচার করা উচিত।",
+      "en": "People should be judged by their work."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u11-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: পরিচয় আর অনুভূতি নিয়ে কথা",
+    "en": "Phrases: talking about identity and feelings"
+   },
+   "items": [
+    {
+     "id": "de-b2-u11-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "zwischen zwei Kulturen",
+     "pron_bn": "ৎসভিশেন ৎসভাই কুল্টুরেন",
+     "bn": "দুই সংস্কৃতির মাঝখানে",
+     "en": "between two cultures",
+     "example": {
+      "target": "Viele junge Leute leben zwischen zwei Kulturen.",
+      "bn": "অনেক তরুণ দুই সংস্কৃতির মাঝখানে বাস করে।",
+      "en": "Many young people live between two cultures."
+     }
+    },
+    {
+     "id": "de-b2-u11-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das liegt wohl daran, dass …",
+     "pron_bn": "ডাস লীগট ভোল ডারান, ডাস …",
+     "bn": "সম্ভবত এর কারণ হলো …",
+     "en": "That's probably because …",
+     "example": {
+      "target": "Er spricht kaum Deutsch. Das liegt wohl daran, dass er erst seit März hier ist.",
+      "bn": "সে প্রায় জার্মান বলে না। সম্ভবত এর কারণ হলো সে মাত্র মার্চ থেকে এখানে আছে।",
+      "en": "He hardly speaks any German. That's probably because he has only been here since March."
+     }
+    },
+    {
+     "id": "de-b2-u11-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Man darf nicht alle über einen Kamm scheren.",
+     "pron_bn": "মান ডার্ফ নিশট আলে ঊবার আইনেন কাম শেরেন",
+     "bn": "সবাইকে এক পাল্লায় মাপা ঠিক নয়।",
+     "en": "You mustn't lump everyone together.",
+     "example": {
+      "target": "Nicht alle sind gleich. Man darf nicht alle über einen Kamm scheren.",
+      "bn": "সবাই এক রকম নয়। সবাইকে এক পাল্লায় মাপা ঠিক নয়।",
+      "en": "Not everyone is the same. You mustn't lump everyone together."
+     }
+    },
+    {
+     "id": "de-b2-u11-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Vorurteile abbauen",
+     "pron_bn": "ফোরউরটাইলে আপবাউয়েন",
+     "bn": "পূর্বধারণা দূর করা",
+     "en": "to break down prejudices",
+     "example": {
+      "target": "Durch Begegnungen kann man Vorurteile abbauen.",
+      "bn": "মেলামেশার মাধ্যমে পূর্বধারণা দূর করা যায়।",
+      "en": "Prejudices can be broken down through encounters."
+     }
+    },
+    {
+     "id": "de-b2-u11-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in beiden Welten zu Hause",
+     "pron_bn": "ইন বাইডেন ভেল্টেন ৎসু হাউজে",
+     "bn": "দুই জগতেই আপন",
+     "en": "at home in both worlds",
+     "example": {
+      "target": "Meine Tochter ist in beiden Welten zu Hause.",
+      "bn": "আমার মেয়ে দুই জগতেই আপন।",
+      "en": "My daughter is at home in both worlds."
+     }
+    },
+    {
+     "id": "de-b2-u11-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "auf jemanden zugehen",
+     "pron_bn": "আউফ য়েমান্ডেন ৎসুগেয়েন",
+     "bn": "নিজে থেকে কারও সাথে আলাপ করতে এগিয়ে যাওয়া",
+     "en": "to approach someone",
+     "example": {
+      "target": "Am Anfang muss man selbst auf die Nachbarn zugehen.",
+      "bn": "শুরুতে নিজেকেই প্রতিবেশীদের সাথে আলাপ করতে এগিয়ে যেতে হয়।",
+      "en": "At the beginning you have to approach the neighbours yourself."
+     }
+    },
+    {
+     "id": "de-b2-u11-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das kann ich gut nachvollziehen.",
+     "pron_bn": "ডাস কান ইশ গুট নাখফলৎসীয়েন",
+     "bn": "এটা আমি ভালোভাবে বুঝতে পারি।",
+     "en": "I can really understand that.",
+     "example": {
+      "target": "Du hast Heimweh? Das kann ich gut nachvollziehen.",
+      "bn": "তোমার দেশের জন্য মন কেমন করছে? এটা আমি ভালোভাবে বুঝতে পারি।",
+      "en": "You're homesick? I can really understand that."
+     }
+    },
+    {
+     "id": "de-b2-u11-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "gemischte Gefühle",
+     "pron_bn": "গেমিশটে গেফ্যুলে",
+     "bn": "মিশ্র অনুভূতি",
+     "en": "mixed feelings",
+     "example": {
+      "target": "Wenn ich an den Umzug denke, habe ich gemischte Gefühle.",
+      "bn": "বাসা বদলের কথা ভাবলে আমার মিশ্র অনুভূতি হয়।",
+      "en": "When I think about the move, I have mixed feelings."
+     }
+    },
+    {
+     "id": "de-b2-u11-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "eine Rolle spielen",
+     "pron_bn": "আইনে রোলে শপীলেন",
+     "bn": "ভূমিকা রাখা, গুরুত্বপূর্ণ হওয়া",
+     "en": "to play a role, to matter",
+     "example": {
+      "target": "Die Herkunft spielt in unserem Team keine Rolle.",
+      "bn": "আমাদের দলে কে কোথা থেকে এসেছে, তার কোনো ভূমিকা নেই।",
+      "en": "Background plays no role in our team."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u11-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: ঘর, ভাষা আর পরিচয়",
+    "en": "Sentences: home, language and identity"
+   },
+   "items": [
+    {
+     "id": "de-b2-u11-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Zweisprachige Kinder lernen oft leichter neue Sprachen.",
+     "pron_bn": "ৎসভাইশপ্রাখিগে কিন্ডার লের্নেন অফট লাইশটার নয়য়ে শপ্রাখেন",
+     "bn": "দ্বিভাষিক বাচ্চারা প্রায়ই সহজে নতুন ভাষা শেখে।",
+     "en": "Bilingual children often learn new languages more easily.",
+     "example": {
+      "target": "Zweisprachige Kinder lernen oft leichter neue Sprachen, weil sie früh zwei Sprachen hören.",
+      "bn": "দ্বিভাষিক বাচ্চারা প্রায়ই সহজে নতুন ভাষা শেখে, কারণ ওরা ছোটবেলা থেকেই দুটো ভাষা শোনে।",
+      "en": "Bilingual children often learn new languages more easily because they hear two languages from early on."
+     }
+    },
+    {
+     "id": "de-b2-u11-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Heimat ist für mich kein Ort, sondern ein Gefühl.",
+     "pron_bn": "হাইমাট ইস্ট ফ্যুর মিশ কাইন অর্ট, জন্ডার্ন আইন গেফ্যুল",
+     "bn": "আমার কাছে ঘর কোনো জায়গা নয়, একটা অনুভূতি।",
+     "en": "For me home is not a place but a feeling.",
+     "example": {
+      "target": "Heimat ist für mich kein Ort, sondern ein Gefühl: Ich bin da zu Hause, wo meine Familie ist.",
+      "bn": "আমার কাছে ঘর কোনো জায়গা নয়, একটা অনুভূতি: যেখানে আমার পরিবার, সেখানেই আমার ঘর।",
+      "en": "For me home is not a place but a feeling: I am at home where my family is."
+     }
+    },
+    {
+     "id": "de-b2-u11-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wer eine neue Sprache lernt, lernt auch eine neue Kultur kennen.",
+     "pron_bn": "ভের আইনে নয়য়ে শপ্রাখে লের্ন্ট, লের্ন্ট আউখ আইনে নয়য়ে কুল্টুর কেনেন",
+     "bn": "যে নতুন ভাষা শেখে, সে একটা নতুন সংস্কৃতিও চেনে।",
+     "en": "Whoever learns a new language also gets to know a new culture.",
+     "example": {
+      "target": "Wer eine neue Sprache lernt, lernt auch eine neue Kultur kennen und versteht die eigene Kultur besser.",
+      "bn": "যে নতুন ভাষা শেখে, সে একটা নতুন সংস্কৃতি চেনে আর নিজের সংস্কৃতিকেও ভালো বোঝে।",
+      "en": "Whoever learns a new language also gets to know a new culture and understands their own culture better."
+     }
+    },
+    {
+     "id": "de-b2-u11-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Viele Vorurteile entstehen, weil man sich nicht kennt.",
+     "pron_bn": "ফীলে ফোরউরটাইলে এন্টশটেয়েন, ভাইল মান জিশ নিশট কেন্ট",
+     "bn": "অনেক পূর্বধারণা তৈরি হয়, কারণ মানুষ একে অপরকে চেনে না।",
+     "en": "Many prejudices arise because people don't know each other.",
+     "example": {
+      "target": "Viele Vorurteile entstehen, weil man sich nicht kennt, deshalb sind Begegnungen so wichtig.",
+      "bn": "অনেক পূর্বধারণা তৈরি হয়, কারণ মানুষ একে অপরকে চেনে না, তাই মেলামেশা এত জরুরি।",
+      "en": "Many prejudices arise because people don't know each other, which is why encounters are so important."
+     }
+    },
+    {
+     "id": "de-b2-u11-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Im Verein habe ich mehr Deutsch gelernt als im Kurs.",
+     "pron_bn": "ইম ফেয়ারাইন হাবে ইশ মেয়ার ডয়চ গেলের্ন্ট আলস ইম কুর্স",
+     "bn": "কোর্সের চেয়ে সংগঠনে আমি বেশি জার্মান শিখেছি।",
+     "en": "I learned more German in the association than in the course.",
+     "example": {
+      "target": "Im Verein habe ich mehr Deutsch gelernt als im Kurs, weil ich jeden Tag sprechen musste.",
+      "bn": "কোর্সের চেয়ে সংগঠনে আমি বেশি জার্মান শিখেছি, কারণ প্রতিদিন কথা বলতে হতো।",
+      "en": "I learned more German in the association than in the course because I had to speak every day."
+     }
+    },
+    {
+     "id": "de-b2-u11-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Man sollte Menschen nicht nach ihrer Herkunft beurteilen.",
+     "pron_bn": "মান জল্টে মেনশেন নিশট নাখ ঈরার হেয়ারকুনফট বেউরটাইলেন",
+     "bn": "মানুষকে তাঁর পটভূমি দিয়ে বিচার করা উচিত নয়।",
+     "en": "People should not be judged by their background.",
+     "example": {
+      "target": "Man sollte Menschen nicht nach ihrer Herkunft beurteilen, sondern nach ihrer Arbeit.",
+      "bn": "মানুষকে তাঁর পটভূমি দিয়ে নয়, তাঁর কাজ দিয়ে বিচার করা উচিত।",
+      "en": "People should not be judged by their background but by their work."
+     }
+    },
+    {
+     "id": "de-b2-u11-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Meine Kinder sprechen mit mir Bengalisch und untereinander Deutsch.",
+     "pron_bn": "মাইনে কিন্ডার শপ্রেশেন মিট মীর বেঙ্গালিশ উন্ট উন্টারআইনান্ডার ডয়চ",
+     "bn": "আমার বাচ্চারা আমার সাথে বাংলা আর নিজেদের মধ্যে জার্মান বলে।",
+     "en": "My children speak Bengali with me and German with each other.",
+     "example": {
+      "target": "Meine Kinder sprechen mit mir Bengalisch und untereinander Deutsch, das finde ich ganz normal.",
+      "bn": "আমার বাচ্চারা আমার সাথে বাংলা আর নিজেদের মধ্যে জার্মান বলে, এটা আমার কাছে একেবারে স্বাভাবিক।",
+      "en": "My children speak Bengali with me and German with each other; I find that completely normal."
+     }
+    },
+    {
+     "id": "de-b2-u11-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ehrenamt ist für viele der beste Weg in die Gesellschaft.",
+     "pron_bn": "এরেনআমট ইস্ট ফ্যুর ফীলে ডের বেস্টে ভেগ ইন ডী গেজেলশাফট",
+     "bn": "অনেকের জন্য স্বেচ্ছাসেবা সমাজে মিশে যাওয়ার সবচেয়ে ভালো পথ।",
+     "en": "For many people volunteering is the best way into society.",
+     "example": {
+      "target": "Ehrenamt ist für viele der beste Weg in die Gesellschaft, denn man trifft Menschen und hilft auch.",
+      "bn": "অনেকের জন্য স্বেচ্ছাসেবা সমাজে মিশে যাওয়ার সবচেয়ে ভালো পথ, কারণ মানুষের সাথে দেখা হয় আর সাহায্যও করা হয়।",
+      "en": "For many people volunteering is the best way into society, because you meet people and help as well."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u11-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: অনুমানের মোডাল ক্রিয়া আর Futur II",
+    "en": "Grammar: Modal verbs for assumptions and Futur II"
+   },
+   "explain": {
+    "bn": "১) মোডাল ক্রিয়া দিয়ে অনুমান — কতটা নিশ্চিত: muss = প্রায় নিশ্চিত (নিশ্চয়ই): Er muss krank sein। dürfte = সম্ভবত: Das dürfte stimmen। könnte = হতে পারে: Sie könnte im Büro sein। kann nicht = অসম্ভব মনে হয়: Das kann nicht sein।\n২) অন্যের দাবি জানাতে: soll = শোনা যায় / অন্যরা বলে: Der Nachbar soll sehr gut kochen। will = সে নিজে দাবি করে (আমি নিশ্চিত নই): Er will alles allein gemacht haben।\n৩) অতীত নিয়ে অনুমান: মোডাল + Partizip II + haben/sein, শেষে: Sie muss den Bus verpasst haben। Er dürfte schon angekommen sein।\n৪) Futur II = werden + Partizip II + haben/sein। দুটো কাজ: (ক) ভবিষ্যতের কোনো সময়ের মধ্যে কাজটা শেষ হয়ে যাবে: Bis Juni werde ich die Prüfung bestanden haben। (খ) অতীত নিয়ে অনুমান: Er wird den Termin vergessen haben। (সম্ভবত ভুলে গেছে।)\n৫) বর্তমান নিয়ে অনুমানে প্রায়ই wird + wohl: Sie wird wohl noch schlafen। (সম্ভবত এখনো ঘুমাচ্ছে।)",
+    "en": "1) Modal verbs for assumptions — how certain: muss = almost certain (must): Er muss krank sein. dürfte = probably: Das dürfte stimmen. könnte = possibly: Sie könnte im Büro sein. kann nicht = seems impossible: Das kann nicht sein.\n2) Reporting other people's claims: soll = people say / it is said: Der Nachbar soll sehr gut kochen. will = he claims it himself (I'm not sure): Er will alles allein gemacht haben.\n3) Assumptions about the past: modal + past participle + haben/sein at the end: Sie muss den Bus verpasst haben. Er dürfte schon angekommen sein.\n4) Futur II = werden + past participle + haben/sein. Two uses: (a) something will be finished by a time in the future: Bis Juni werde ich die Prüfung bestanden haben. (b) an assumption about the past: Er wird den Termin vergessen haben. (He has probably forgotten.)\n5) For assumptions about the present wird + wohl is common: Sie wird wohl noch schlafen. (She is probably still asleep.)"
+   },
+   "table": [
+    [
+     "; এখন / present",
+     "অতীত / past"
+    ],
+    [
+     "প্রায় নিশ্চিত / almost certain",
+     "Er muss krank sein.",
+     "Er muss krank gewesen sein."
+    ],
+    [
+     "সম্ভবত / probably",
+     "Das dürfte stimmen.",
+     "Er dürfte angekommen sein."
+    ],
+    [
+     "হতে পারে / possibly",
+     "Sie könnte zu Hause sein.",
+     "Sie könnte es vergessen haben."
+    ],
+    [
+     "অন্যরা বলে / people say",
+     "Er soll reich sein.",
+     "Er soll reich gewesen sein."
+    ],
+    [
+     "Futur II",
+     "–",
+     "Er wird es vergessen haben."
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b2-u11-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "muss … sein (Vermutung)",
+     "pron_bn": "মুস … জাইন (ফেয়ারমুটুং)",
+     "bn": "নিশ্চয়ই … (প্রায় নিশ্চিত অনুমান)",
+     "en": "must be … (almost certain)",
+     "example": {
+      "target": "Das Licht ist an, Karim muss zu Hause sein.",
+      "bn": "বাতি জ্বলছে, করিম নিশ্চয়ই বাসায় আছে।",
+      "en": "The light is on, Karim must be at home."
+     }
+    },
+    {
+     "id": "de-b2-u11-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "dürfte",
+     "pron_bn": "ড্যুর্ফটে",
+     "bn": "সম্ভবত (বেশ নিশ্চিত অনুমান)",
+     "en": "probably (fairly sure)",
+     "example": {
+      "target": "Die Fahrt dürfte zwei Stunden dauern.",
+      "bn": "যাত্রায় সম্ভবত দুই ঘণ্টা লাগবে।",
+      "en": "The journey will probably take two hours."
+     }
+    },
+    {
+     "id": "de-b2-u11-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "könnte … haben",
+     "pron_bn": "ক্যোন্টে … হাবেন",
+     "bn": "হয়তো … করেছে (অতীত নিয়ে অনুমান)",
+     "en": "might have …",
+     "example": {
+      "target": "Sie könnte den Termin vergessen haben.",
+      "bn": "সে হয়তো অ্যাপয়েন্টমেন্টের কথা ভুলে গেছে।",
+      "en": "She might have forgotten the appointment."
+     }
+    },
+    {
+     "id": "de-b2-u11-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "soll … (man sagt)",
+     "pron_bn": "জল … (মান জাগট)",
+     "bn": "শোনা যায় …, বলা হয় …",
+     "en": "is said to …",
+     "example": {
+      "target": "Der neue Nachbar soll aus Indien kommen.",
+      "bn": "শোনা যায় নতুন প্রতিবেশী ভারত থেকে এসেছেন।",
+      "en": "The new neighbour is said to come from India."
+     }
+    },
+    {
+     "id": "de-b2-u11-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "will … haben",
+     "pron_bn": "ভিল … হাবেন",
+     "bn": "সে দাবি করে যে … করেছে",
+     "en": "claims to have …",
+     "example": {
+      "target": "Er will die Prüfung ohne Kurs bestanden haben.",
+      "bn": "সে দাবি করে, কোর্স ছাড়াই পরীক্ষায় পাস করেছে।",
+      "en": "He claims to have passed the exam without a course."
+     }
+    },
+    {
+     "id": "de-b2-u11-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "werde … bestanden haben",
+     "pron_bn": "ভের্ডে … বেশটান্ডেন হাবেন",
+     "bn": "… এর মধ্যে … হয়ে যাবে (Futur II)",
+     "en": "will have … (Futur II)",
+     "example": {
+      "target": "Bis Dezember werde ich die Prüfung bestanden haben.",
+      "bn": "ডিসেম্বরের মধ্যে আমি পরীক্ষায় পাস করে ফেলব।",
+      "en": "By December I will have passed the exam."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u11-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "প্রায় নিশ্চিত অনুমান: মোডালটা লিখুন।",
+      "en": "Almost certain assumption: write the modal."
+     },
+     "explain": {
+      "bn": "প্রায় নিশ্চিত → muss।",
+      "en": "Almost certain → muss."
+     },
+     "target": "Er ist heute nicht gekommen. Er ___ krank sein.",
+     "answer": "muss"
+    },
+    {
+     "id": "de-b2-u11-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Futur II সম্পূর্ণ করুন।",
+      "en": "Complete the Futur II."
+     },
+     "explain": {
+      "bn": "ich → werde … haben।",
+      "en": "ich → werde … haben."
+     },
+     "target": "Bis Juni ___ ich die Prüfung bestanden haben.",
+     "answer": "werde"
+    },
+    {
+     "id": "de-b2-u11-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'শোনা যায় তিনি খুব ভালো রাঁধেন' — কোনটা?",
+      "en": "'He is said to cook very well' — which one?"
+     },
+     "explain": {
+      "bn": "অন্যরা বলে → soll।",
+      "en": "Other people say it → soll."
+     },
+     "options": [
+      "Er muss sehr gut kochen.",
+      "Er soll sehr gut kochen.",
+      "Er will sehr gut kochen."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b2-u11-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "muss (২ নম্বর স্থানে), শেষে verpasst haben।",
+      "en": "muss in second position, verpasst haben at the end."
+     },
+     "answer": [
+      "Sie",
+      "muss",
+      "den",
+      "Bus",
+      "verpasst",
+      "haben."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u11-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: দুই জগতের মাঝে",
+    "en": "Reading: between two worlds"
+   },
+   "text": {
+    "target": "Zwischen Dhaka und Duisburg – ein Porträt\nNusrat ist 24 Jahre alt, studiert Soziale Arbeit und ist in Duisburg aufgewachsen. Ihre Eltern kamen vor 30 Jahren aus Bangladesch nach Deutschland. „Zu Hause haben wir immer Bengalisch gesprochen, in der Schule Deutsch – für mich war das selbstverständlich“, erzählt sie. Als Jugendliche hatte sie trotzdem oft das Gefühl, nirgends ganz dazuzugehören: In Deutschland wurde sie gefragt, woher sie „wirklich“ komme, und bei Besuchen in Dhaka lachten die Cousins über ihren Akzent. Heute sieht sie ihre Mehrsprachigkeit als Stärke. Sie arbeitet ehrenamtlich in einem Nachbarschaftszentrum und übersetzt bei Elternabenden. „Viele Eltern dürften mehr verstehen, als die Lehrer denken, aber sie trauen sich nicht zu sprechen“, sagt sie. Ihr Großvater soll früher in Dhaka Lehrer gewesen sein; vielleicht hat sie deshalb den Wunsch, mit Kindern zu arbeiten. Was ist für sie Heimat? „Heimat ist da, wo man mich versteht – und das ist in beiden Sprachen der Fall.“",
+    "bn": "ঢাকা আর ডুইসবুর্গের মাঝে – একটা প্রতিকৃতি\nনুসরাতের বয়স ২৪, সমাজকর্ম নিয়ে পড়েন আর ডুইসবুর্গে বড় হয়েছেন। তাঁর মা-বাবা ৩০ বছর আগে বাংলাদেশ থেকে জার্মানিতে এসেছিলেন। „বাসায় আমরা সবসময় বাংলা বলতাম, স্কুলে জার্মান – আমার কাছে এটা ছিল স্বাভাবিক ব্যাপার“, তিনি বলেন। তবুও কিশোরী বয়সে তাঁর প্রায়ই মনে হতো, তিনি কোথাও পুরোপুরি আপন নন: জার্মানিতে তাঁকে জিজ্ঞেস করা হতো তিনি „আসলে“ কোথা থেকে এসেছেন, আর ঢাকায় বেড়াতে গেলে চাচাতো-মামাতো ভাইবোনেরা তাঁর উচ্চারণের টান নিয়ে হাসত। আজ তিনি তাঁর বহুভাষিকতাকে শক্তি হিসেবে দেখেন। তিনি একটা পাড়ার কেন্দ্রে স্বেচ্ছাসেবী হিসেবে কাজ করেন আর অভিভাবক সভায় অনুবাদ করেন। „অনেক অভিভাবক সম্ভবত শিক্ষকেরা যা ভাবেন তার চেয়ে বেশি বোঝেন, কিন্তু কথা বলার সাহস পান না“, তিনি বলেন। শোনা যায় তাঁর দাদা একসময় ঢাকায় শিক্ষক ছিলেন; হয়তো সেজন্যই বাচ্চাদের সাথে কাজ করার ইচ্ছা তাঁর। তাঁর কাছে ঘর কী? „ঘর সেখানে, যেখানে মানুষ আমাকে বোঝে – আর সেটা দুই ভাষাতেই সত্যি।“",
+    "en": "Between Dhaka and Duisburg – a portrait\nNusrat is 24 years old, studies social work and grew up in Duisburg. Her parents came from Bangladesh to Germany 30 years ago. \"At home we always spoke Bengali, at school German – for me that was a matter of course,\" she says. As a teenager she nevertheless often had the feeling of not fully belonging anywhere: in Germany she was asked where she \"really\" came from, and on visits to Dhaka her cousins laughed at her accent. Today she sees her multilingualism as a strength. She volunteers at a neighbourhood centre and interprets at parents' evenings. \"Many parents probably understand more than the teachers think, but they don't dare to speak,\" she says. Her grandfather is said to have been a teacher in Dhaka; perhaps that is why she wants to work with children. What is home for her? \"Home is where people understand me – and that is the case in both languages.\""
+   },
+   "items": [
+    {
+     "id": "de-b2-u11-r01",
+     "type": "word",
+     "pos": "adj",
+     "target": "selbstverständlich",
+     "pron_bn": "জেল্পস্টফেয়ারশটেন্টলিশ",
+     "bn": "স্বাভাবিক, বলার অপেক্ষা রাখে না",
+     "en": "natural, a matter of course",
+     "example": {
+      "target": "Für meine Kinder ist es selbstverständlich, zwei Sprachen zu sprechen.",
+      "bn": "আমার বাচ্চাদের জন্য দুটো ভাষা বলা একেবারে স্বাভাবিক ব্যাপার।",
+      "en": "For my children speaking two languages is a matter of course."
+     }
+    },
+    {
+     "id": "de-b2-u11-r02",
+     "type": "word",
+     "pos": "adv",
+     "target": "nirgends",
+     "pron_bn": "নির্গেন্টস",
+     "bn": "কোথাও (না)",
+     "en": "nowhere",
+     "example": {
+      "target": "Ohne Freunde fühlt man sich nirgends zu Hause.",
+      "bn": "বন্ধু ছাড়া কোথাও নিজের ঘরের মতো লাগে না।",
+      "en": "Without friends you feel at home nowhere."
+     }
+    },
+    {
+     "id": "de-b2-u11-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich trauen",
+     "pron_bn": "জিশ ট্রাউয়েন",
+     "bn": "সাহস করা",
+     "en": "to dare",
+     "conj": {
+      "ich": "traue mich",
+      "du": "traust dich",
+      "er": "traut sich",
+      "wir": "trauen uns",
+      "ihr": "traut euch",
+      "sie_pl": "trauen sich"
+     },
+     "forms": [
+      "getraut"
+     ],
+     "example": {
+      "target": "Am Anfang habe ich mich nicht getraut, Deutsch zu sprechen.",
+      "bn": "শুরুতে আমি জার্মান বলার সাহস পাইনি।",
+      "en": "At first I didn't dare to speak German."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u11-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নুসরাতের জন্ম আর বেড়ে ওঠা ঢাকায়।",
+      "en": "Nusrat was born and grew up in Dhaka."
+     },
+     "explain": {
+      "bn": "ist in Duisburg aufgewachsen — ডুইসবুর্গে বড় হয়েছেন।",
+      "en": "She grew up in Duisburg."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-b2-u11-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কিশোরী বয়সে নুসরাতের কেমন লাগত?",
+      "en": "How did Nusrat feel as a teenager?"
+     },
+     "explain": {
+      "bn": "das Gefühl, nirgends ganz dazuzugehören — কোথাও পুরোপুরি আপন নন।",
+      "en": "The feeling of not fully belonging anywhere."
+     },
+     "options": [
+      "Sie hatte nie Probleme mit der Sprache.",
+      "Sie fühlte sich nirgends ganz zu Hause.",
+      "Sie wollte nur in Dhaka leben."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b2-u11-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "দাদার সম্পর্কে লেখায় কী বলা হয়েছে?",
+      "en": "What does the text say about her grandfather?"
+     },
+     "explain": {
+      "bn": "soll … gewesen sein = শোনা যায়, নিশ্চিত নয়।",
+      "en": "soll … gewesen sein = people say so, it is not certain."
+     },
+     "options": [
+      "Man sagt, dass er Lehrer war.",
+      "Er arbeitet heute als Lehrer.",
+      "Er ist sicher Lehrer gewesen."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u11-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: পাড়ার আন্তর্জাতিক নাশতা",
+    "en": "Listening: the international neighbourhood breakfast"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Hallo Imran, kommst du am Samstag zum internationalen Frühstück im Hof?",
+     "bn": "হ্যালো ইমরান, শনিবার উঠানে আন্তর্জাতিক নাশতায় আসছ?",
+     "en": "Hello Imran, are you coming to the international breakfast in the courtyard on Saturday?"
+    },
+    {
+     "spk": "B",
+     "text": "Na klar! Ich bringe Paratha und Halwa mit. Wie viele Leute kommen denn?",
+     "bn": "অবশ্যই! আমি পরোটা আর হালুয়া নিয়ে আসব। কতজন আসছে?",
+     "en": "Of course! I'll bring paratha and halwa. How many people are coming?"
+    },
+    {
+     "spk": "A",
+     "text": "Genau weiß ich es nicht, aber es dürften so dreißig Personen sein. Frau Klein soll sogar einen Kuchen für alle backen.",
+     "bn": "ঠিক জানি না, তবে সম্ভবত ত্রিশজনের মতো। শোনা যায় ফ্রাউ ক্লাইন সবার জন্য একটা কেকও বানাবেন।",
+     "en": "I don't know exactly, but there will probably be about thirty people. Mrs Klein is even said to be baking a cake for everyone."
+    },
+    {
+     "spk": "B",
+     "text": "Toll. Und die neue Familie aus dem dritten Stock? Die habe ich noch nie gesehen.",
+     "bn": "দারুণ। আর তিনতলার নতুন পরিবার? ওদের তো কখনো দেখিনি।",
+     "en": "Great. And the new family on the third floor? I've never seen them."
+    },
+    {
+     "spk": "A",
+     "text": "Die müssen gerade erst eingezogen sein. Ich habe ihnen eine Einladung in den Briefkasten gelegt. Sie könnten Arabisch sprechen, dann kann Omar übersetzen.",
+     "bn": "ওরা নিশ্চয়ই সবে উঠেছে। আমি ওদের ডাকবাক্সে একটা আমন্ত্রণ রেখে এসেছি। ওরা হয়তো আরবি বলে, তাহলে ওমর অনুবাদ করতে পারবে।",
+     "en": "They must have only just moved in. I put an invitation in their letterbox. They might speak Arabic; then Omar can translate."
+    },
+    {
+     "spk": "B",
+     "text": "Gute Idee. Bis Samstag werden sie die Einladung bestimmt gelesen haben. Ich klopfe morgen trotzdem mal bei ihnen.",
+     "bn": "ভালো বুদ্ধি। শনিবারের মধ্যে ওরা নিশ্চয়ই আমন্ত্রণটা পড়ে ফেলবে। তবুও আমি কাল একবার ওদের দরজায় টোকা দেব।",
+     "en": "Good idea. By Saturday they will certainly have read the invitation. I'll knock on their door tomorrow anyway."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b2-u11-h01",
+     "type": "word",
+     "pos": "adj",
+     "target": "international",
+     "pron_bn": "ইন্টারনাৎসিওনাল",
+     "bn": "আন্তর্জাতিক",
+     "en": "international",
+     "example": {
+      "target": "Am Samstag gibt es im Haus ein internationales Frühstück.",
+      "bn": "শনিবার বাড়িতে একটা আন্তর্জাতিক নাশতার আয়োজন আছে।",
+      "en": "On Saturday there is an international breakfast in the building."
+     }
+    },
+    {
+     "id": "de-b2-u11-h02",
+     "type": "word",
+     "pos": "verb",
+     "target": "einziehen",
+     "pron_bn": "আইনৎসীয়েন",
+     "bn": "নতুন বাসায় ওঠা",
+     "en": "to move in",
+     "conj": {
+      "ich": "ziehe ein",
+      "du": "ziehst ein",
+      "er": "zieht ein",
+      "wir": "ziehen ein",
+      "ihr": "zieht ein",
+      "sie_pl": "ziehen ein"
+     },
+     "forms": [
+      "eingezogen"
+     ],
+     "example": {
+      "target": "Die neue Familie ist letzte Woche eingezogen.",
+      "bn": "নতুন পরিবারটা গত সপ্তাহে উঠেছে।",
+      "en": "The new family moved in last week."
+     }
+    },
+    {
+     "id": "de-b2-u11-h03",
+     "type": "word",
+     "pos": "verb",
+     "target": "klopfen",
+     "pron_bn": "ক্লপফেন",
+     "bn": "(দরজায়) টোকা দেওয়া",
+     "en": "to knock",
+     "conj": {
+      "ich": "klopfe",
+      "du": "klopfst",
+      "er": "klopft",
+      "wir": "klopfen",
+      "ihr": "klopft",
+      "sie_pl": "klopfen"
+     },
+     "forms": [
+      "geklopft"
+     ],
+     "example": {
+      "target": "Ich habe bei den Nachbarn geklopft, aber niemand war da.",
+      "bn": "আমি প্রতিবেশীদের দরজায় টোকা দিয়েছিলাম, কিন্তু কেউ ছিল না।",
+      "en": "I knocked at the neighbours' door, but nobody was there."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u11-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ইমরান কী নিয়ে আসবেন?",
+      "en": "Listen: what will Imran bring?"
+     },
+     "explain": {
+      "bn": "Ich bringe Paratha und Halwa mit।",
+      "en": "I'll bring paratha and halwa."
+     },
+     "tts": "Na klar! Ich bringe Paratha und Halwa mit. Wie viele Leute kommen denn?",
+     "options": [
+      "Getränke",
+      "einen Kuchen",
+      "Paratha und Halwa"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b2-u11-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কতজন আসবে বলে মনে করা হচ্ছে?",
+      "en": "Listen: how many people are expected?"
+     },
+     "explain": {
+      "bn": "es dürften so dreißig Personen sein — সম্ভবত ত্রিশজন।",
+      "en": "probably about thirty people."
+     },
+     "tts": "Genau weiß ich es nicht, aber es dürften so dreißig Personen sein.",
+     "options": [
+      "ungefähr dreißig",
+      "genau dreihundert",
+      "ungefähr dreizehn"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b2-u11-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: নতুন পরিবার সম্পর্কে কী বলা হয়েছে?",
+      "en": "Listen: what is said about the new family?"
+     },
+     "explain": {
+      "bn": "Die müssen gerade erst eingezogen sein — সবে উঠেছে।",
+      "en": "They must have only just moved in."
+     },
+     "tts": "Die müssen gerade erst eingezogen sein. Ich habe ihnen eine Einladung in den Briefkasten gelegt.",
+     "options": [
+      "Sie haben abgesagt.",
+      "Sie sind wahrscheinlich gerade eingezogen.",
+      "Sie wohnen schon lange im Haus."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u11-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: শহর কর্তৃপক্ষকে প্রস্তাব — ভাষা ক্যাফে",
+    "en": "Writing: a proposal to the city — a language café"
+   },
+   "task": {
+    "bn": "আপনার পাড়ায় নতুন আসা মানুষ আর পুরোনো বাসিন্দাদের মধ্যে যোগাযোগ কম। শহর কর্তৃপক্ষের সামাজিক বিভাগকে একটা আনুষ্ঠানিক ইমেইল লিখুন (১০০–১৩০ শব্দ): (১) নিজের পরিচয় আর লেখার কারণ, (২) সমস্যাটা বর্ণনা করুন, (৩) একটা ভাষা ক্যাফের প্রস্তাব দিন (কখন, কোথায়, কারা), (৪) কী সাহায্য চান (জায়গা, সামান্য টাকা), (৫) আনুষ্ঠানিক সমাপ্তি।",
+    "en": "In your neighbourhood there is little contact between newcomers and long-time residents. Write a formal email to the social department of the city administration (100–130 words): (1) introduce yourself and say why you are writing, (2) describe the problem, (3) propose a language café (when, where, who), (4) say what support you need (a room, a little money), (5) formal closing."
+   },
+   "min_words": 100,
+   "checks": [
+    {
+     "any": [
+      "sehr geehrte",
+      "sehr geehrter"
+     ],
+     "bn": "আনুষ্ঠানিক সম্বোধন",
+     "en": "Formal greeting"
+    },
+    {
+     "any": [
+      "ich wende mich",
+      "ich schreibe ihnen",
+      "ich möchte ihnen"
+     ],
+     "bn": "লেখার কারণ বলেছেন",
+     "en": "You said why you are writing"
+    },
+    {
+     "any": [
+      "vorschlag",
+      "schlage vor",
+      "könnte man",
+      "wäre es möglich"
+     ],
+     "bn": "প্রস্তাব দিয়েছেন",
+     "en": "You made a proposal"
+    },
+    {
+     "any": [
+      "unterstützung",
+      "raum",
+      "finanzielle",
+      "hilfe"
+     ],
+     "bn": "কী সাহায্য চান বলেছেন",
+     "en": "You said what support you need"
+    },
+    {
+     "any": [
+      "mit freundlichen grüßen"
+     ],
+     "bn": "আনুষ্ঠানিক সমাপ্তি",
+     "en": "Formal closing"
+    }
+   ],
+   "model": {
+    "target": "Sehr geehrte Damen und Herren, ich heiße Rupa Akter und wohne seit sechs Jahren im Nordviertel. Ich wende mich an Sie, weil es in unserem Viertel kaum Kontakt zwischen neuen und alten Bewohnern gibt. Viele Zugezogene dürften sich einsam fühlen, und manche älteren Nachbarn haben Vorurteile, weil sie niemanden kennen. Deshalb schlage ich ein Sprachcafé vor: Jeden zweiten Freitag könnten sich Menschen im Gemeindehaus treffen, Tee trinken und in einfachem Deutsch miteinander sprechen. Mehrere Nachbarinnen und ich würden das Café ehrenamtlich organisieren. Wäre es möglich, dass die Stadt uns den Raum kostenlos zur Verfügung stellt und einen kleinen Betrag für Getränke übernimmt? Über eine Antwort würde ich mich sehr freuen. Mit freundlichen Grüßen, Rupa Akter",
+    "bn": "সম্মানিত মহোদয়/মহোদয়া, আমার নাম রুপা আক্তার, আমি ছয় বছর ধরে উত্তর পাড়ায় থাকি। আমি আপনাদের লিখছি, কারণ আমাদের পাড়ায় নতুন আর পুরোনো বাসিন্দাদের মধ্যে প্রায় কোনো যোগাযোগ নেই। নতুন আসা অনেকে সম্ভবত একা বোধ করেন, আর কিছু বয়স্ক প্রতিবেশীর পূর্বধারণা আছে, কারণ তাঁরা কাউকে চেনেন না। তাই আমি একটা ভাষা ক্যাফের প্রস্তাব দিচ্ছি: প্রতি দুই সপ্তাহে শুক্রবারে মানুষ কমিউনিটি হলে মিলিত হয়ে চা খেতে আর সহজ জার্মানে একে অপরের সাথে কথা বলতে পারেন। কয়েকজন প্রতিবেশী আর আমি স্বেচ্ছায় ক্যাফেটা আয়োজন করব। শহর কি আমাদের বিনা খরচে জায়গাটা দিতে আর পানীয়ের জন্য সামান্য টাকা দিতে পারে? উত্তর পেলে খুব খুশি হব। শুভেচ্ছাসহ, রুপা আক্তার",
+    "en": "Dear Sir or Madam, my name is Rupa Akter and I have lived in the north district for six years. I am writing to you because in our neighbourhood there is hardly any contact between new and long-time residents. Many newcomers probably feel lonely, and some older neighbours have prejudices because they don't know anyone. I therefore propose a language café: every other Friday people could meet in the community hall, drink tea and talk to each other in simple German. Several neighbours and I would organise the café as volunteers. Would it be possible for the city to provide the room free of charge and cover a small amount for drinks? I would be very pleased to receive an answer. Yours faithfully, Rupa Akter"
+   },
+   "items": [
+    {
+     "id": "de-b2-u11-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich wende mich an Sie, weil es kaum Kontakt zwischen den Nachbarn gibt.",
+     "pron_bn": "ইশ ভেন্ডে মিশ আন জী, ভাইল এস কাউম কন্টাক্ট ৎসভিশেন ডেন নাখবার্ন গিপট",
+     "bn": "আমি আপনাদের লিখছি, কারণ প্রতিবেশীদের মধ্যে প্রায় কোনো যোগাযোগ নেই।",
+     "en": "I am writing to you because there is hardly any contact between the neighbours.",
+     "example": {
+      "target": "Ich wende mich an Sie, weil es in unserem Viertel kaum Kontakt zwischen den Nachbarn gibt.",
+      "bn": "আমি আপনাদের লিখছি, কারণ আমাদের পাড়ায় প্রতিবেশীদের মধ্যে প্রায় কোনো যোগাযোগ নেই।",
+      "en": "I am writing to you because in our neighbourhood there is hardly any contact between the neighbours."
+     }
+    },
+    {
+     "id": "de-b2-u11-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wäre es möglich, dass die Stadt uns einen Raum gibt?",
+     "pron_bn": "ভেরে এস ম্যোগলিশ, ডাস ডী শটাট উন্স আইনেন রাউম গিপট",
+     "bn": "শহর কি আমাদের একটা ঘর দিতে পারে?",
+     "en": "Would it be possible for the city to give us a room?",
+     "example": {
+      "target": "Wäre es möglich, dass die Stadt uns jeden Freitag einen Raum gibt?",
+      "bn": "শহর কি প্রতি শুক্রবার আমাদের একটা ঘর দিতে পারে?",
+      "en": "Would it be possible for the city to give us a room every Friday?"
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u11-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: আলোচনা — জার্মান কোর্স কি সবার জন্য বিনা খরচে হওয়া উচিত?",
+    "en": "Speaking: discussion — should German courses be free for everyone?"
+   },
+   "task": {
+    "bn": "সঙ্গীর সাথে আলোচনা করুন (বা একা দুই পক্ষই বলুন): „নতুন আসা সবার জন্য জার্মান কোর্স কি বিনা খরচে হওয়া উচিত?“ (১) নিজের মত বলুন, (২) দুটো যুক্তি দিন, (৩) অন্যদের মত বা খবর উল্লেখ করুন (soll …, dürfte …), (৪) সঙ্গীর যুক্তিতে ভদ্রভাবে সাড়া দিন, (৫) একটা আপসের প্রস্তাব দিন।",
+    "en": "Discuss with a partner (or present both sides yourself): \"Should German courses be free for all newcomers?\" (1) give your opinion, (2) give two arguments, (3) mention other people's opinions or reports (soll …, dürfte …), (4) respond politely to your partner's arguments, (5) suggest a compromise."
+   },
+   "checks": [
+    {
+     "any": [
+      "meiner meinung nach",
+      "ich finde",
+      "ich bin der meinung"
+     ],
+     "bn": "নিজের মত বলেছেন",
+     "en": "You gave your opinion"
+    },
+    {
+     "any": [
+      "weil",
+      "denn",
+      "deshalb",
+      "außerdem"
+     ],
+     "bn": "যুক্তি দিয়েছেন",
+     "en": "You gave reasons"
+    },
+    {
+     "any": [
+      "soll",
+      "dürfte",
+      "könnte",
+      "muss"
+     ],
+     "bn": "অনুমান বা অন্যের দাবি বলেছেন",
+     "en": "You expressed an assumption or a claim"
+    },
+    {
+     "any": [
+      "das kann ich nachvollziehen",
+      "da haben sie recht",
+      "da hast du recht",
+      "aber"
+     ],
+     "bn": "সঙ্গীর কথায় সাড়া দিয়েছেন",
+     "en": "You responded to your partner"
+    },
+    {
+     "any": [
+      "kompromiss",
+      "wie wäre es",
+      "vielleicht könnte man"
+     ],
+     "bn": "আপসের প্রস্তাব দিয়েছেন",
+     "en": "You suggested a compromise"
+    }
+   ],
+   "model": {
+    "target": "Meiner Meinung nach sollten Deutschkurse für alle Neuen kostenlos sein. Die Sprache ist der Schlüssel zur Integration, denn ohne Deutsch findet man kaum Arbeit. Außerdem dürfte der Staat am Ende sparen, wenn mehr Menschen schnell arbeiten und Steuern zahlen. In einer Zeitung habe ich gelesen, dass viele Kurse sehr voll sein sollen. Du sagst, dass kostenlose Kurse weniger ernst genommen werden. Das kann ich gut nachvollziehen. Wie wäre es mit einem Kompromiss: Der Kurs ist kostenlos, aber wer ohne Grund oft fehlt, muss einen Teil bezahlen.",
+    "bn": "আমার মতে নতুন আসা সবার জন্য জার্মান কোর্স বিনা খরচে হওয়া উচিত। ভাষা সমাজে মিশে যাওয়ার চাবি, কারণ জার্মান ছাড়া কাজ প্রায় পাওয়া যায় না। তা ছাড়া শেষ পর্যন্ত রাষ্ট্রের সম্ভবত সাশ্রয়ই হবে, যদি বেশি মানুষ তাড়াতাড়ি কাজ করে আর কর দেয়। একটা পত্রিকায় পড়েছি, শোনা যায় অনেক কোর্সে খুব ভিড়। তুমি বলছ, বিনা খরচের কোর্সকে মানুষ কম গুরুত্ব দেয়। এটা আমি ভালোভাবে বুঝতে পারি। একটা আপস কেমন হয়: কোর্স বিনা খরচে, কিন্তু যে কারণ ছাড়া প্রায়ই অনুপস্থিত থাকে, তাকে খরচের একটা অংশ দিতে হবে।",
+    "en": "In my opinion German courses should be free for all newcomers. Language is the key to integration, because without German you hardly find work. Besides, the state would probably save money in the end if more people work quickly and pay taxes. I read in a newspaper that many courses are said to be very full. You say that free courses are taken less seriously. I can really understand that. How about a compromise: the course is free, but anyone who is often absent without a reason has to pay part of it."
+   },
+   "items": [
+    {
+     "id": "de-b2-u11-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Sprache ist der Schlüssel zur Integration.",
+     "pron_bn": "ডী শপ্রাখে ইস্ট ডের শ্ল্যুসেল ৎসুর ইন্টেগ্রাৎসিওন",
+     "bn": "ভাষা সমাজে মিশে যাওয়ার চাবি।",
+     "en": "Language is the key to integration.",
+     "example": {
+      "target": "Die Sprache ist der Schlüssel zur Integration, denn ohne Deutsch findet man kaum Arbeit.",
+      "bn": "ভাষা সমাজে মিশে যাওয়ার চাবি, কারণ জার্মান ছাড়া কাজ প্রায় পাওয়া যায় না।",
+      "en": "Language is the key to integration, because without German you hardly find work."
+     }
+    },
+    {
+     "id": "de-b2-u11-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Am Ende dürfte der Staat sogar sparen.",
+     "pron_bn": "আম এন্ডে ড্যুর্ফটে ডের শটাট জোগার শপারেন",
+     "bn": "শেষ পর্যন্ত রাষ্ট্রের সম্ভবত সাশ্রয়ই হবে।",
+     "en": "In the end the state would probably even save money.",
+     "example": {
+      "target": "Am Ende dürfte der Staat sogar sparen, wenn mehr Menschen schnell Arbeit finden.",
+      "bn": "বেশি মানুষ তাড়াতাড়ি কাজ পেলে শেষ পর্যন্ত রাষ্ট্রের সম্ভবত সাশ্রয়ই হবে।",
+      "en": "In the end the state would probably even save money if more people find work quickly."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b2-u11-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Herkunft' মানে কী?",
+     "en": "What does 'die Herkunft' mean?"
+    },
+    "explain": {
+     "bn": "Herkunft = কোথা থেকে এসেছেন, পটভূমি।",
+     "en": "Herkunft = origin, background."
+    },
+    "options": [
+     "ভবিষ্যৎ / future",
+     "আগমন / arrival",
+     "পটভূমি, উৎস / origin"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u11-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'zweisprachig' মানে কী?",
+     "en": "What does 'zweisprachig' mean?"
+    },
+    "explain": {
+     "bn": "zwei Sprachen = দুই ভাষা।",
+     "en": "zwei Sprachen = two languages."
+    },
+    "options": [
+     "ভাষাহীন / speechless",
+     "দুবার বলা / said twice",
+     "দ্বিভাষিক / bilingual"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u11-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'sich anpassen' মানে কী?",
+     "en": "What does 'sich anpassen' mean?"
+    },
+    "explain": {
+     "bn": "sich anpassen = মানিয়ে নেওয়া।",
+     "en": "sich anpassen = to adapt."
+    },
+    "options": [
+     "অভিযোগ করা / to complain",
+     "মানিয়ে নেওয়া / to adapt",
+     "পোশাক পরা / to get dressed"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u11-q04",
+    "type": "gap",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "সঠিক শব্দটি লিখুন।",
+     "en": "Write the correct word."
+    },
+    "explain": {
+     "bn": "Vorurteile abbauen = পূর্বধারণা দূর করা।",
+     "en": "Vorurteile abbauen = to break down prejudices."
+    },
+    "target": "Durch Begegnungen kann man Vorurteile ___.",
+    "answer": "abbauen"
+   },
+   {
+    "id": "de-b2-u11-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সম্ভবত (বেশ নিশ্চিত) — মোডালটা লিখুন।",
+     "en": "Probably (fairly sure) — write the modal."
+    },
+    "explain": {
+     "bn": "সম্ভবত → dürfte।",
+     "en": "Probably → dürfte."
+    },
+    "target": "Die Fahrt ___ zwei Stunden dauern.",
+    "answer": "dürfte"
+   },
+   {
+    "id": "de-b2-u11-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Futur II: সঠিক রূপ লিখুন।",
+     "en": "Futur II: write the correct form."
+    },
+    "explain": {
+     "bn": "er → wird … haben।",
+     "en": "er → wird … haben."
+    },
+    "target": "Er ___ den Termin vergessen haben.",
+    "answer": "wird"
+   },
+   {
+    "id": "de-b2-u11-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'সে দাবি করে যে সব একা করেছে' — কোনটা?",
+     "en": "'He claims to have done everything alone' — which one?"
+    },
+    "explain": {
+     "bn": "নিজের দাবি → will + Partizip + haben।",
+     "en": "His own claim → will + participle + haben."
+    },
+    "options": [
+     "Er muss alles allein machen.",
+     "Er soll alles allein gemacht haben.",
+     "Er will alles allein gemacht haben."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u11-q08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'Sie könnte krank sein.' — বক্তা কতটা নিশ্চিত?",
+     "en": "'Sie könnte krank sein.' — how sure is the speaker?"
+    },
+    "explain": {
+     "bn": "könnte = হতে পারে, নিশ্চিত নয়।",
+     "en": "könnte = possibly, not sure."
+    },
+    "options": [
+     "nicht sicher, es ist möglich",
+     "ganz sicher",
+     "fast sicher"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u11-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটা কতদিন ধরে জার্মানিতে আছেন?",
+     "en": "Listen: how long has the man been in Germany?"
+    },
+    "explain": {
+     "bn": "seit acht Jahren।",
+     "en": "for eight years."
+    },
+    "tts": "Ich lebe jetzt seit acht Jahren in Deutschland, aber mein Herz ist immer noch halb in Bangladesch.",
+    "options": [
+     "seit drei Jahren",
+     "seit acht Jahren",
+     "seit achtzehn Jahren"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u11-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মহিলা কোথায় স্বেচ্ছাসেবী হিসেবে কাজ করেন?",
+     "en": "Listen: where does the woman volunteer?"
+    },
+    "explain": {
+     "bn": "in der Hausaufgabenhilfe।",
+     "en": "in homework help."
+    },
+    "tts": "Zweimal pro Woche helfe ich ehrenamtlich in der Hausaufgabenhilfe für Kinder aus dem Viertel.",
+    "options": [
+     "in der Hausaufgabenhilfe",
+     "im Sportverein",
+     "im Krankenhaus"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u11-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Der neue Kollege soll fünf Sprachen sprechen.' — বক্তা নিশ্চিতভাবে জানেন সহকর্মী পাঁচটা ভাষা বলেন।",
+     "en": "Read: 'Der neue Kollege soll fünf Sprachen sprechen.' — The speaker knows for sure that the colleague speaks five languages."
+    },
+    "explain": {
+     "bn": "soll = শোনা যায়, নিশ্চিত নয়।",
+     "en": "soll = people say so, not certain."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-b2-u11-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Bis Ende des Jahres wird Ayesha ihren Integrationskurs abgeschlossen haben.' — এর মানে কী?",
+     "en": "Read: 'Bis Ende des Jahres wird Ayesha ihren Integrationskurs abgeschlossen haben.' — What does it mean?"
+    },
+    "explain": {
+     "bn": "Futur II = নির্দিষ্ট সময়ের মধ্যে শেষ হয়ে যাবে।",
+     "en": "Futur II = it will be finished by a certain time."
+    },
+    "options": [
+     "Ayesha hat den Kurs schon letztes Jahr beendet.",
+     "Ayesha beginnt den Kurs am Jahresende.",
+     "Am Jahresende ist der Kurs fertig."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u11-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'এটা আমি ভালোভাবে বুঝতে পারি।'",
+     "en": "Write in German: 'I can really understand that.'"
+    },
+    "explain": {
+     "bn": "nachvollziehen = বুঝতে পারা।",
+     "en": "nachvollziehen = to understand (someone's view)."
+    },
+    "answer": [
+     "Das kann ich gut nachvollziehen.",
+     "Das kann ich gut nachvollziehen",
+     "Ich kann das gut nachvollziehen."
+    ]
+   },
+   {
+    "id": "de-b2-u11-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "will (২ নম্বর স্থানে), শেষে bestanden haben।",
+     "en": "will in second position, bestanden haben at the end."
+    },
+    "answer": [
+     "Er",
+     "will",
+     "die",
+     "Prüfung",
+     "allein",
+     "bestanden",
+     "haben."
+    ]
+   }
+  ]
+ }
+}

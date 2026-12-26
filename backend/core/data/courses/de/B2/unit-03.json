@@ -1,0 +1,2026 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B2",
+ "unit": 3,
+ "id": "de-b2-u03",
+ "version": 1,
+ "title": {
+  "bn": "গণমাধ্যম আর মিডিয়া সাক্ষরতা: খবর যাচাই, ভুয়া খবর আর সামাজিক মাধ্যম",
+  "en": "Media and media literacy: checking news, false reports and social networks"
+ },
+ "can_do": {
+  "bn": "খবর, প্রতিবেদন আর মন্তব্যের মূল কথা ও লেখকের দৃষ্টিভঙ্গি বুঝতে পারবেন; একটা খবর বিশ্বাসযোগ্য কিনা উৎস দেখে যাচাই করতে পারবেন; অন্যের কথা পরোক্ষভাবে (Konjunktiv I: er sei, sie habe, es gebe) জানাতে পারবেন; সামাজিক মাধ্যম নিয়ে যুক্তি দিয়ে মত দিতে পারবেন।",
+  "en": "Understand the main points and the writer's point of view in news, reports and comments; check whether a report is credible by looking at the source; report what others said (Konjunktiv I: er sei, sie habe, es gebe); argue your opinion on social networks."
+ },
+ "lessons": [
+  {
+   "id": "de-b2-u03-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: গণমাধ্যম আর খবর",
+    "en": "Words: the media and the news"
+   },
+   "intro": {
+    "bn": "প্রতিদিন মোবাইলে শত শত খবর আসে — কোনটা সত্যি, কোনটা গুজব? জার্মান খবরে অন্যের কথা প্রায়ই Konjunktiv I-এ লেখা হয়: 'Der Minister sagte, er sei zufrieden.' এর মানে: সাংবাদিক শুধু কথাটা জানাচ্ছেন, নিজে দাবি করছেন না।",
+    "en": "Hundreds of news items reach your phone every day — which are true, which are rumours? German news often reports other people's words in Konjunktiv I: 'Der Minister sagte, er sei zufrieden.' This means: the journalist is only passing the words on, not claiming them."
+   },
+   "items": [
+    {
+     "id": "de-b2-u03-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Medien",
+     "pron_bn": "ডি মেডিয়েন",
+     "bn": "গণমাধ্যম",
+     "en": "the media",
+     "gender": "n",
+     "plural": "die Medien",
+     "plural_only": true,
+     "example": {
+      "target": "Die Medien berichten seit Tagen über das Thema.",
+      "bn": "গণমাধ্যম কয়েক দিন ধরে বিষয়টা নিয়ে খবর দিচ্ছে।",
+      "en": "The media have been reporting on the topic for days."
+     }
+    },
+    {
+     "id": "de-b2-u03-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Journalist",
+     "pron_bn": "ডের ইয়ুর্নালিস্ট",
+     "bn": "সাংবাদিক",
+     "en": "journalist",
+     "gender": "m",
+     "plural": "die Journalisten",
+     "example": {
+      "target": "Ein Journalist sollte jede Information genau prüfen.",
+      "bn": "একজন সাংবাদিকের প্রতিটি তথ্য ভালোভাবে যাচাই করা উচিত।",
+      "en": "A journalist should check every piece of information carefully."
+     }
+    },
+    {
+     "id": "de-b2-u03-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Meldung",
+     "pron_bn": "ডি মেল্ডুং",
+     "bn": "সংবাদ, খবর (ছোট)",
+     "en": "news item, report",
+     "gender": "f",
+     "plural": "die Meldungen",
+     "example": {
+      "target": "Die Meldung war zuerst nur im Internet.",
+      "bn": "খবরটা প্রথমে শুধু ইন্টারনেটে ছিল।",
+      "en": "The report was first only on the internet."
+     }
+    },
+    {
+     "id": "de-b2-u03-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Falschmeldung",
+     "pron_bn": "ডি ফালশমেল্ডুং",
+     "bn": "ভুয়া খবর",
+     "en": "false report, fake news",
+     "gender": "f",
+     "plural": "die Falschmeldungen",
+     "example": {
+      "target": "Die Falschmeldung wurde tausend Mal geteilt.",
+      "bn": "ভুয়া খবরটা হাজারবার শেয়ার হয়েছিল।",
+      "en": "The false report was shared thousands of times."
+     }
+    },
+    {
+     "id": "de-b2-u03-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Gerücht",
+     "pron_bn": "ডাস গেরুশট",
+     "bn": "গুজব",
+     "en": "rumour",
+     "gender": "n",
+     "plural": "die Gerüchte",
+     "example": {
+      "target": "Im Dorf hat sich schnell ein Gerücht verbreitet.",
+      "bn": "গ্রামে দ্রুত একটা গুজব ছড়িয়ে পড়েছে।",
+      "en": "A rumour has quickly spread in the village."
+     }
+    },
+    {
+     "id": "de-b2-u03-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kommentar",
+     "pron_bn": "ডের কমেন্টার",
+     "bn": "মন্তব্য, মতামত-লেখা",
+     "en": "comment, opinion piece",
+     "gender": "m",
+     "plural": "die Kommentare",
+     "example": {
+      "target": "Im Kommentar schreibt der Journalist seine eigene Meinung.",
+      "bn": "মতামত-লেখায় সাংবাদিক নিজের মত লেখেন।",
+      "en": "In the comment the journalist writes his own opinion."
+     }
+    },
+    {
+     "id": "de-b2-u03-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Überschrift",
+     "pron_bn": "ডি ঊবারশ্রিফট",
+     "bn": "শিরোনাম",
+     "en": "headline, heading",
+     "gender": "f",
+     "plural": "die Überschriften",
+     "example": {
+      "target": "Viele Leute lesen nur die Überschrift und nicht den ganzen Artikel.",
+      "bn": "অনেকে শুধু শিরোনাম পড়েন, পুরো লেখা নয়।",
+      "en": "Many people only read the headline and not the whole article."
+     }
+    },
+    {
+     "id": "de-b2-u03-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Reportage",
+     "pron_bn": "ডি রেপোর্টাজে",
+     "bn": "সরেজমিন প্রতিবেদন",
+     "en": "feature report, reportage",
+     "gender": "f",
+     "plural": "die Reportagen",
+     "example": {
+      "target": "Die Reportage zeigt das Leben auf dem Land in Bangladesch.",
+      "bn": "প্রতিবেদনটা বাংলাদেশের গ্রামের জীবন দেখায়।",
+      "en": "The reportage shows life in the countryside in Bangladesh."
+     }
+    },
+    {
+     "id": "de-b2-u03-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Interview",
+     "pron_bn": "ডাস ইন্টারভিউ",
+     "bn": "সাক্ষাৎকার",
+     "en": "interview",
+     "gender": "n",
+     "plural": "die Interviews",
+     "example": {
+      "target": "In einem Interview sagte die Ärztin, sie sei sehr zufrieden.",
+      "bn": "এক সাক্ষাৎকারে ডাক্তার বলেন, তিনি খুব সন্তুষ্ট।",
+      "en": "In an interview the doctor said she was very satisfied."
+     }
+    },
+    {
+     "id": "de-b2-u03-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Umfrage",
+     "pron_bn": "ডি উমফ্রাগে",
+     "bn": "জরিপ",
+     "en": "survey, poll",
+     "gender": "f",
+     "plural": "die Umfragen",
+     "example": {
+      "target": "Laut einer Umfrage lesen junge Leute kaum noch Zeitung.",
+      "bn": "একটা জরিপ অনুযায়ী তরুণেরা আর প্রায় সংবাদপত্র পড়ে না।",
+      "en": "According to a survey young people hardly read newspapers any more."
+     }
+    },
+    {
+     "id": "de-b2-u03-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Aussage",
+     "pron_bn": "ডি আউসজাগে",
+     "bn": "বক্তব্য",
+     "en": "statement",
+     "gender": "f",
+     "plural": "die Aussagen",
+     "example": {
+      "target": "Seine Aussage lässt sich leicht überprüfen.",
+      "bn": "তাঁর বক্তব্য সহজে যাচাই করা যায়।",
+      "en": "His statement is easy to check."
+     }
+    },
+    {
+     "id": "de-b2-u03-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Zitat",
+     "pron_bn": "ডাস ৎসিটাট",
+     "bn": "উদ্ধৃতি",
+     "en": "quotation",
+     "gender": "n",
+     "plural": "die Zitate",
+     "example": {
+      "target": "Das Zitat stammt nicht von dem Experten.",
+      "bn": "উদ্ধৃতিটা ওই বিশেষজ্ঞের নয়।",
+      "en": "The quotation is not from the expert."
+     }
+    },
+    {
+     "id": "de-b2-u03-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Experte",
+     "pron_bn": "ডের এক্সপের্টে",
+     "bn": "বিশেষজ্ঞ",
+     "en": "expert",
+     "gender": "m",
+     "plural": "die Experten",
+     "example": {
+      "target": "Der Experte sagt, das Wasser sei nicht gefährlich.",
+      "bn": "বিশেষজ্ঞ বলেন, পানি বিপজ্জনক নয়।",
+      "en": "The expert says the water is not dangerous."
+     }
+    },
+    {
+     "id": "de-b2-u03-v14",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Zeitschrift",
+     "pron_bn": "ডি ৎসাইটশ্রিফট",
+     "bn": "সাময়িকী, ম্যাগাজিন",
+     "en": "magazine",
+     "gender": "f",
+     "plural": "die Zeitschriften",
+     "example": {
+      "target": "Meine Mutter liest jede Woche eine Zeitschrift über Gesundheit.",
+      "bn": "আমার মা প্রতি সপ্তাহে স্বাস্থ্য নিয়ে একটা সাময়িকী পড়েন।",
+      "en": "My mother reads a magazine about health every week."
+     }
+    },
+    {
+     "id": "de-b2-u03-v15",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Leser",
+     "pron_bn": "ডের লেজার",
+     "bn": "পাঠক",
+     "en": "reader",
+     "gender": "m",
+     "plural": "die Leser",
+     "example": {
+      "target": "Viele Leser haben einen Kommentar geschrieben.",
+      "bn": "অনেক পাঠক মন্তব্য লিখেছেন।",
+      "en": "Many readers have written a comment."
+     }
+    },
+    {
+     "id": "de-b2-u03-v16",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Pressefreiheit",
+     "pron_bn": "ডি প্রেসেফ্রাইহাইট",
+     "bn": "সংবাদপত্রের স্বাধীনতা",
+     "en": "freedom of the press",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Pressefreiheit ist ein wichtiges Recht.",
+      "bn": "সংবাদপত্রের স্বাধীনতা একটা গুরুত্বপূর্ণ অধিকার।",
+      "en": "Freedom of the press is an important right."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u03-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: দাবি, ছড়ানো আর যাচাই",
+    "en": "Words: claims, spreading and checking"
+   },
+   "items": [
+    {
+     "id": "de-b2-u03-n01",
+     "type": "word",
+     "pos": "verb",
+     "target": "behaupten",
+     "pron_bn": "বেহাউপটেন",
+     "bn": "দাবি করা",
+     "en": "to claim",
+     "conj": {
+      "ich": "behaupte",
+      "du": "behauptest",
+      "er": "behauptet",
+      "wir": "behaupten",
+      "ihr": "behauptet",
+      "sie_pl": "behaupten"
+     },
+     "forms": [
+      "behauptet"
+     ],
+     "example": {
+      "target": "Er behauptet, er habe das Video selbst gemacht.",
+      "bn": "সে দাবি করে, ভিডিওটা সে নিজে বানিয়েছে।",
+      "en": "He claims he made the video himself."
+     }
+    },
+    {
+     "id": "de-b2-u03-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Behauptung",
+     "pron_bn": "ডি বেহাউপটুং",
+     "bn": "দাবি",
+     "en": "claim, assertion",
+     "gender": "f",
+     "plural": "die Behauptungen",
+     "example": {
+      "target": "Für diese Behauptung gibt es keinen Beweis.",
+      "bn": "এই দাবির পক্ষে কোনো প্রমাণ নেই।",
+      "en": "There is no proof for this claim."
+     }
+    },
+    {
+     "id": "de-b2-u03-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "verbreiten",
+     "pron_bn": "ফেয়ারব্রাইটেন",
+     "bn": "ছড়ানো",
+     "en": "to spread",
+     "conj": {
+      "ich": "verbreite",
+      "du": "verbreitest",
+      "er": "verbreitet",
+      "wir": "verbreiten",
+      "ihr": "verbreitet",
+      "sie_pl": "verbreiten"
+     },
+     "forms": [
+      "verbreitet"
+     ],
+     "example": {
+      "target": "Falsche Nachrichten verbreiten sich oft sehr schnell.",
+      "bn": "ভুল খবর প্রায়ই খুব দ্রুত ছড়ায়।",
+      "en": "False news often spreads very quickly."
+     }
+    },
+    {
+     "id": "de-b2-u03-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "zitieren",
+     "pron_bn": "ৎসিটীরেন",
+     "bn": "উদ্ধৃত করা",
+     "en": "to quote",
+     "conj": {
+      "ich": "zitiere",
+      "du": "zitierst",
+      "er": "zitiert",
+      "wir": "zitieren",
+      "ihr": "zitiert",
+      "sie_pl": "zitieren"
+     },
+     "forms": [
+      "zitiert"
+     ],
+     "example": {
+      "target": "Die Zeitung zitiert eine Ärztin aus dem Krankenhaus.",
+      "bn": "সংবাদপত্রটা হাসপাতালের একজন ডাক্তারকে উদ্ধৃত করেছে।",
+      "en": "The newspaper quotes a doctor from the hospital."
+     }
+    },
+    {
+     "id": "de-b2-u03-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "mitteilen",
+     "pron_bn": "মিটটাইলেন",
+     "bn": "জানানো (আনুষ্ঠানিকভাবে)",
+     "en": "to inform, to announce",
+     "conj": {
+      "ich": "teile mit",
+      "du": "teilst mit",
+      "er": "teilt mit",
+      "wir": "teilen mit",
+      "ihr": "teilt mit",
+      "sie_pl": "teilen mit"
+     },
+     "forms": [
+      "mitgeteilt"
+     ],
+     "example": {
+      "target": "Die Stadt hat mitgeteilt, dass die Straße bis Montag geschlossen bleibt.",
+      "bn": "শহর কর্তৃপক্ষ জানিয়েছে, রাস্তাটা সোমবার পর্যন্ত বন্ধ থাকবে।",
+      "en": "The city has announced that the road will stay closed until Monday."
+     }
+    },
+    {
+     "id": "de-b2-u03-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "fälschen",
+     "pron_bn": "ফেলশেন",
+     "bn": "জাল করা",
+     "en": "to fake, to forge",
+     "conj": {
+      "ich": "fälsche",
+      "du": "fälschst",
+      "er": "fälscht",
+      "wir": "fälschen",
+      "ihr": "fälscht",
+      "sie_pl": "fälschen"
+     },
+     "forms": [
+      "gefälscht"
+     ],
+     "example": {
+      "target": "Das Foto wurde mit einem Programm gefälscht.",
+      "bn": "ছবিটা একটা প্রোগ্রাম দিয়ে জাল করা হয়েছিল।",
+      "en": "The photo was faked with a program."
+     }
+    },
+    {
+     "id": "de-b2-u03-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "bearbeiten",
+     "pron_bn": "বেআরবাইটেন",
+     "bn": "সম্পাদনা করা, বদলানো",
+     "en": "to edit, to process",
+     "conj": {
+      "ich": "bearbeite",
+      "du": "bearbeitest",
+      "er": "bearbeitet",
+      "wir": "bearbeiten",
+      "ihr": "bearbeitet",
+      "sie_pl": "bearbeiten"
+     },
+     "forms": [
+      "bearbeitet"
+     ],
+     "example": {
+      "target": "Viele Fotos im Internet sind stark bearbeitet.",
+      "bn": "ইন্টারনেটের অনেক ছবি অনেকটা সম্পাদনা করা।",
+      "en": "Many photos on the internet are heavily edited."
+     }
+    },
+    {
+     "id": "de-b2-u03-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "manipulieren",
+     "pron_bn": "মানিপুলীরেন",
+     "bn": "কারসাজি করা",
+     "en": "to manipulate",
+     "conj": {
+      "ich": "manipuliere",
+      "du": "manipulierst",
+      "er": "manipuliert",
+      "wir": "manipulieren",
+      "ihr": "manipuliert",
+      "sie_pl": "manipulieren"
+     },
+     "forms": [
+      "manipuliert"
+     ],
+     "example": {
+      "target": "Das Video wurde manipuliert, damit die Leute es teilen.",
+      "bn": "মানুষ যাতে শেয়ার করে, সেজন্য ভিডিওটাতে কারসাজি করা হয়েছিল।",
+      "en": "The video was manipulated so that people would share it."
+     }
+    },
+    {
+     "id": "de-b2-u03-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Herkunft",
+     "pron_bn": "ডি হেয়ারকুনফট",
+     "bn": "উৎপত্তি, কোথা থেকে এসেছে",
+     "en": "origin",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Niemand kennt die Herkunft des Videos.",
+      "bn": "ভিডিওটা কোথা থেকে এসেছে, কেউ জানে না।",
+      "en": "Nobody knows the origin of the video."
+     }
+    },
+    {
+     "id": "de-b2-u03-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Tatsache",
+     "pron_bn": "ডি টাটজাখে",
+     "bn": "বাস্তব ঘটনা, তথ্য",
+     "en": "fact",
+     "gender": "f",
+     "plural": "die Tatsachen",
+     "example": {
+      "target": "Das ist keine Meinung, das ist eine Tatsache.",
+      "bn": "এটা কোনো মত নয়, এটা বাস্তব ঘটনা।",
+      "en": "That is not an opinion, that is a fact."
+     }
+    },
+    {
+     "id": "de-b2-u03-n11",
+     "type": "word",
+     "pos": "adj",
+     "target": "glaubwürdig",
+     "pron_bn": "গ্লাউপভ্যুর্ডিশ",
+     "bn": "বিশ্বাসযোগ্য",
+     "en": "credible",
+     "example": {
+      "target": "Ist diese Quelle glaubwürdig?",
+      "bn": "এই উৎসটা কি বিশ্বাসযোগ্য?",
+      "en": "Is this source credible?"
+     }
+    },
+    {
+     "id": "de-b2-u03-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "seriös",
+     "pron_bn": "জেরিয়্যোস",
+     "bn": "নির্ভরযোগ্য, গুরুগম্ভীর",
+     "en": "reputable, serious",
+     "example": {
+      "target": "Seriöse Zeitungen sagen immer, woher eine Information stammt.",
+      "bn": "নির্ভরযোগ্য সংবাদপত্র সবসময় জানায়, একটা তথ্য কোথা থেকে এসেছে।",
+      "en": "Reputable newspapers always say where a piece of information comes from."
+     }
+    },
+    {
+     "id": "de-b2-u03-n13",
+     "type": "word",
+     "pos": "adj",
+     "target": "einseitig",
+     "pron_bn": "আইনজাইটিশ",
+     "bn": "একপেশে",
+     "en": "one-sided",
+     "example": {
+      "target": "Der Bericht ist sehr einseitig, er zeigt nur eine Meinung.",
+      "bn": "প্রতিবেদনটা খুব একপেশে, এটা শুধু একটা মত দেখায়।",
+      "en": "The report is very one-sided; it shows only one opinion."
+     }
+    },
+    {
+     "id": "de-b2-u03-n14",
+     "type": "word",
+     "pos": "adj",
+     "target": "objektiv",
+     "pron_bn": "অপইয়েকটিফ",
+     "bn": "নিরপেক্ষ, বস্তুনিষ্ঠ",
+     "en": "objective",
+     "example": {
+      "target": "Eine Nachricht sollte objektiv sein, ein Kommentar muss das nicht.",
+      "bn": "খবর নিরপেক্ষ হওয়া উচিত, মন্তব্যের তা হতে হবে না।",
+      "en": "A news report should be objective; a comment does not have to be."
+     }
+    },
+    {
+     "id": "de-b2-u03-n15",
+     "type": "word",
+     "pos": "adv",
+     "target": "angeblich",
+     "pron_bn": "আনগেব্লিশ",
+     "bn": "কথিত, শোনা যায় যে",
+     "en": "allegedly",
+     "example": {
+      "target": "Angeblich soll das Fest in Dhaka stattfinden.",
+      "bn": "শোনা যায়, উৎসবটা ঢাকায় হবে।",
+      "en": "Allegedly the festival is going to take place in Dhaka."
+     }
+    },
+    {
+     "id": "de-b2-u03-n16",
+     "type": "word",
+     "pos": "adv",
+     "target": "vermutlich",
+     "pron_bn": "ফেয়ারমুটলিশ",
+     "bn": "সম্ভবত",
+     "en": "presumably, probably",
+     "example": {
+      "target": "Das Foto ist vermutlich schon zehn Jahre alt.",
+      "bn": "ছবিটা সম্ভবত দশ বছর পুরোনো।",
+      "en": "The photo is presumably ten years old."
+     }
+    },
+    {
+     "id": "de-b2-u03-n17",
+     "type": "word",
+     "pos": "adv",
+     "target": "tatsächlich",
+     "pron_bn": "টাটজেশলিশ",
+     "bn": "সত্যিই, আসলে",
+     "en": "actually, really",
+     "example": {
+      "target": "Ist das tatsächlich passiert, oder ist es nur ein Gerücht?",
+      "bn": "এটা কি সত্যিই ঘটেছে, নাকি শুধু গুজব?",
+      "en": "Did that actually happen, or is it just a rumour?"
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u03-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সামাজিক মাধ্যম",
+    "en": "Words: social networks"
+   },
+   "items": [
+    {
+     "id": "de-b2-u03-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Plattform",
+     "pron_bn": "ডি প্লাটফর্ম",
+     "bn": "প্ল্যাটফর্ম",
+     "en": "platform",
+     "gender": "f",
+     "plural": "die Plattformen",
+     "example": {
+      "target": "Auf dieser Plattform teilen Menschen Videos und Fotos.",
+      "bn": "এই প্ল্যাটফর্মে মানুষ ভিডিও আর ছবি শেয়ার করে।",
+      "en": "On this platform people share videos and photos."
+     }
+    },
+    {
+     "id": "de-b2-u03-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kanal",
+     "pron_bn": "ডের কানাল",
+     "bn": "চ্যানেল",
+     "en": "channel",
+     "gender": "m",
+     "plural": "die Kanäle",
+     "example": {
+      "target": "Ihr Kanal hat über 100.000 Abonnenten.",
+      "bn": "তাঁর চ্যানেলের ১,০০,০০০-এর বেশি গ্রাহক আছে।",
+      "en": "Her channel has over 100,000 subscribers."
+     }
+    },
+    {
+     "id": "de-b2-u03-e03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Abonnent",
+     "pron_bn": "ডের আবোনেন্ট",
+     "bn": "গ্রাহক (চ্যানেলের)",
+     "en": "subscriber, follower",
+     "gender": "m",
+     "plural": "die Abonnenten",
+     "example": {
+      "target": "Jeden Tag bekommt der Kanal neue Abonnenten.",
+      "bn": "প্রতিদিন চ্যানেলটা নতুন গ্রাহক পায়।",
+      "en": "Every day the channel gets new subscribers."
+     }
+    },
+    {
+     "id": "de-b2-u03-e04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Influencer",
+     "pron_bn": "ডের ইনফ্লুয়েন্সার",
+     "bn": "ইনফ্লুয়েন্সার",
+     "en": "influencer",
+     "gender": "m",
+     "plural": "die Influencer",
+     "example": {
+      "target": "Der Influencer macht Werbung für Kleidung und Schuhe.",
+      "bn": "ইনফ্লুয়েন্সার কাপড় আর জুতার বিজ্ঞাপন করেন।",
+      "en": "The influencer advertises clothes and shoes."
+     }
+    },
+    {
+     "id": "de-b2-u03-e05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Reichweite",
+     "pron_bn": "ডি রাইশভাইটে",
+     "bn": "পৌঁছানোর পরিধি",
+     "en": "reach",
+     "gender": "f",
+     "plural": "die Reichweiten",
+     "example": {
+      "target": "Mit großer Reichweite kommt auch große Verantwortung.",
+      "bn": "বড় পরিধির সাথে বড় দায়িত্বও আসে।",
+      "en": "With a big reach comes great responsibility."
+     }
+    },
+    {
+     "id": "de-b2-u03-e06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Öffentlichkeit",
+     "pron_bn": "ডি ওএফেন্টলিশকাইট",
+     "bn": "জনসাধারণ",
+     "en": "the public",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Öffentlichkeit hat ein Recht auf Information.",
+      "bn": "জনসাধারণের তথ্য পাওয়ার অধিকার আছে।",
+      "en": "The public has a right to information."
+     }
+    },
+    {
+     "id": "de-b2-u03-e07",
+     "type": "word",
+     "pos": "adj",
+     "target": "öffentlich",
+     "pron_bn": "ওএফেন্টলিশ",
+     "bn": "প্রকাশ্য, সবার জন্য",
+     "en": "public",
+     "example": {
+      "target": "Meine Fotos sind nicht öffentlich, nur Freunde sehen sie.",
+      "bn": "আমার ছবিগুলো সবার জন্য খোলা নয়, শুধু বন্ধুরা দেখে।",
+      "en": "My photos are not public; only friends see them."
+     }
+    },
+    {
+     "id": "de-b2-u03-e08",
+     "type": "word",
+     "pos": "adj",
+     "target": "anonym",
+     "pron_bn": "আনোনুম",
+     "bn": "নাম-পরিচয়হীন",
+     "en": "anonymous",
+     "example": {
+      "target": "Im Internet schreiben viele Menschen anonym.",
+      "bn": "ইন্টারনেটে অনেকে নাম-পরিচয় ছাড়াই লেখেন।",
+      "en": "On the internet many people write anonymously."
+     }
+    },
+    {
+     "id": "de-b2-u03-e09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Meinungsfreiheit",
+     "pron_bn": "ডি মাইনুংসফ্রাইহাইট",
+     "bn": "মত প্রকাশের স্বাধীনতা",
+     "en": "freedom of expression",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Meinungsfreiheit heißt nicht, dass man andere beleidigen darf.",
+      "bn": "মত প্রকাশের স্বাধীনতা মানে এই নয় যে অন্যকে অপমান করা যায়।",
+      "en": "Freedom of expression does not mean that you may insult others."
+     }
+    },
+    {
+     "id": "de-b2-u03-e10",
+     "type": "word",
+     "pos": "verb",
+     "target": "beleidigen",
+     "pron_bn": "বেলাইডিগেন",
+     "bn": "অপমান করা",
+     "en": "to insult",
+     "conj": {
+      "ich": "beleidige",
+      "du": "beleidigst",
+      "er": "beleidigt",
+      "wir": "beleidigen",
+      "ihr": "beleidigt",
+      "sie_pl": "beleidigen"
+     },
+     "forms": [
+      "beleidigt"
+     ],
+     "example": {
+      "target": "In den Kommentaren wurde der Journalist beleidigt.",
+      "bn": "মন্তব্যে সাংবাদিককে অপমান করা হয়েছিল।",
+      "en": "The journalist was insulted in the comments."
+     }
+    },
+    {
+     "id": "de-b2-u03-e11",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Hasskommentar",
+     "pron_bn": "ডের হাসকমেন্টার",
+     "bn": "ঘৃণাসূচক মন্তব্য",
+     "en": "hate comment",
+     "gender": "m",
+     "plural": "die Hasskommentare",
+     "example": {
+      "target": "Auf Hasskommentare sollte man nicht antworten.",
+      "bn": "ঘৃণাসূচক মন্তব্যের উত্তর দেওয়া উচিত নয়।",
+      "en": "You should not answer hate comments."
+     }
+    },
+    {
+     "id": "de-b2-u03-e12",
+     "type": "word",
+     "pos": "verb",
+     "target": "liken",
+     "pron_bn": "লাইকেন",
+     "bn": "লাইক দেওয়া",
+     "en": "to like (a post)",
+     "conj": {
+      "ich": "like",
+      "du": "likest",
+      "er": "likt",
+      "wir": "liken",
+      "ihr": "likt",
+      "sie_pl": "liken"
+     },
+     "forms": [
+      "gelikt"
+     ],
+     "example": {
+      "target": "Sie hat den Beitrag gelikt, ohne ihn zu lesen.",
+      "bn": "সে না পড়েই পোস্টটায় লাইক দিয়েছে।",
+      "en": "She liked the post without reading it."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u03-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: খবরের উৎস আর সন্দেহ",
+    "en": "Phrases: sources and doubts"
+   },
+   "items": [
+    {
+     "id": "de-b2-u03-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Dem Bericht zufolge …",
+     "pron_bn": "ডেম বেরিশট ৎসুফোলগে …",
+     "bn": "প্রতিবেদন অনুযায়ী …",
+     "en": "according to the report …",
+     "example": {
+      "target": "Dem Bericht zufolge gab es bei dem Unfall keine Verletzten.",
+      "bn": "প্রতিবেদন অনুযায়ী দুর্ঘটনায় কেউ আহত হননি।",
+      "en": "According to the report nobody was injured in the accident."
+     }
+    },
+    {
+     "id": "de-b2-u03-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Es heißt, dass …",
+     "pron_bn": "এস হাইস্ট, ডাস …",
+     "bn": "বলা হচ্ছে যে …",
+     "en": "it is said that …",
+     "example": {
+      "target": "Es heißt, dass die Preise im Sommer wieder steigen.",
+      "bn": "বলা হচ্ছে যে গরমে দাম আবার বাড়বে।",
+      "en": "It is said that prices will rise again in the summer."
+     }
+    },
+    {
+     "id": "de-b2-u03-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "nach Angaben von …",
+     "pron_bn": "নাখ আনগাবেন ফন …",
+     "bn": "… এর দেওয়া তথ্য অনুযায়ী",
+     "en": "according to information from …",
+     "example": {
+      "target": "Nach Angaben von der Stadt war die Straße drei Tage geschlossen.",
+      "bn": "শহর কর্তৃপক্ষের দেওয়া তথ্য অনুযায়ী রাস্তাটা তিন দিন বন্ধ ছিল।",
+      "en": "According to the city the road was closed for three days."
+     }
+    },
+    {
+     "id": "de-b2-u03-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Woher stammt diese Information?",
+     "pron_bn": "ভোহের শটাম্ট ডীজে ইনফর্মাৎসিওন?",
+     "bn": "এই তথ্য কোথা থেকে এসেছে?",
+     "en": "Where does this information come from?",
+     "example": {
+      "target": "Bevor du das teilst: Woher stammt diese Information eigentlich?",
+      "bn": "শেয়ার করার আগে: এই তথ্য আসলে কোথা থেকে এসেছে?",
+      "en": "Before you share that: where does this information actually come from?"
+     }
+    },
+    {
+     "id": "de-b2-u03-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das halte ich für unwahrscheinlich.",
+     "pron_bn": "ডাস হাল্টে ইশ ফ্যুর উনভারশাইনলিশ",
+     "bn": "আমার মনে হয় এটা সম্ভাব্য নয়।",
+     "en": "I think that is unlikely.",
+     "example": {
+      "target": "Ein Tee gegen alle Krankheiten? Das halte ich für unwahrscheinlich.",
+      "bn": "সব রোগের এক চা? আমার মনে হয় এটা সম্ভাব্য নয়।",
+      "en": "One tea against all diseases? I think that is unlikely."
+     }
+    },
+    {
+     "id": "de-b2-u03-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Man sollte nicht alles glauben, was …",
+     "pron_bn": "মান জোল্টে নিশট আলেস গ্লাউবেন, ভাস …",
+     "bn": "যা … সব বিশ্বাস করা উচিত নয়",
+     "en": "you shouldn't believe everything that …",
+     "example": {
+      "target": "Man sollte nicht alles glauben, was im Internet steht.",
+      "bn": "ইন্টারনেটে যা লেখা থাকে, সব বিশ্বাস করা উচিত নয়।",
+      "en": "You shouldn't believe everything that is on the internet."
+     }
+    },
+    {
+     "id": "de-b2-u03-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "aus dem Zusammenhang gerissen",
+     "pron_bn": "আউস ডেম ৎসুজামেনহাং গেরিসেন",
+     "bn": "প্রসঙ্গ থেকে বিচ্ছিন্ন করে",
+     "en": "taken out of context",
+     "example": {
+      "target": "Das Zitat wurde aus dem Zusammenhang gerissen.",
+      "bn": "উদ্ধৃতিটা প্রসঙ্গ থেকে বিচ্ছিন্ন করে দেওয়া হয়েছে।",
+      "en": "The quotation was taken out of context."
+     }
+    },
+    {
+     "id": "de-b2-u03-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Es ist nicht auszuschließen, dass …",
+     "pron_bn": "এস ইস্ট নিশট আউসৎসুশ্লীসেন, ডাস …",
+     "bn": "বাদ দেওয়া যায় না যে …",
+     "en": "it cannot be ruled out that …",
+     "example": {
+      "target": "Es ist nicht auszuschließen, dass das Foto bearbeitet wurde.",
+      "bn": "বাদ দেওয়া যায় না যে ছবিটা সম্পাদনা করা হয়েছে।",
+      "en": "It cannot be ruled out that the photo was edited."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u03-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: খবর যাচাই করা",
+    "en": "Sentences: checking the news"
+   },
+   "items": [
+    {
+     "id": "de-b2-u03-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich prüfe immer, wer hinter einer Nachricht steht.",
+     "pron_bn": "ইশ প্র্যুফে ইমার, ভের হিন্টার আইনার নাখরিশট শটেয়েট",
+     "bn": "আমি সবসময় যাচাই করি, একটা খবরের পেছনে কে আছে।",
+     "en": "I always check who is behind a news item.",
+     "example": {
+      "target": "Bevor ich etwas teile, prüfe ich immer, wer hinter einer Nachricht steht.",
+      "bn": "কিছু শেয়ার করার আগে আমি সবসময় যাচাই করি, একটা খবরের পেছনে কে আছে।",
+      "en": "Before I share something, I always check who is behind a news item."
+     }
+    },
+    {
+     "id": "de-b2-u03-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das Video ist schon mehrere Jahre alt.",
+     "pron_bn": "ডাস ভিডেও ইস্ট শোন মেরেরে ইয়ারে আল্ট",
+     "bn": "ভিডিওটা কয়েক বছর পুরোনো।",
+     "en": "The video is already several years old.",
+     "example": {
+      "target": "Das Video ist schon mehrere Jahre alt und stammt gar nicht aus Bangladesch.",
+      "bn": "ভিডিওটা কয়েক বছর পুরোনো আর আদৌ বাংলাদেশের নয়।",
+      "en": "The video is already several years old and does not come from Bangladesh at all."
+     }
+    },
+    {
+     "id": "de-b2-u03-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Seriöse Medien trennen Nachricht und Meinung.",
+     "pron_bn": "জেরিয়্যোজে মেডিয়েন ট্রেনেন নাখরিশট উন্ট মাইনুং",
+     "bn": "নির্ভরযোগ্য গণমাধ্যম খবর আর মত আলাদা রাখে।",
+     "en": "Reputable media keep news and opinion apart.",
+     "example": {
+      "target": "Seriöse Medien trennen Nachricht und Meinung immer.",
+      "bn": "নির্ভরযোগ্য গণমাধ্যম খবর আর মত সবসময় আলাদা রাখে।",
+      "en": "Reputable media always keep news and opinion apart."
+     }
+    },
+    {
+     "id": "de-b2-u03-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Überschrift verspricht mehr, als der Artikel hält.",
+     "pron_bn": "ডি ঊবারশ্রিফট ফেয়ারশপ্রিশট মের, আলস ডের আর্টিকেল হেল্ট",
+     "bn": "শিরোনাম যা প্রতিশ্রুতি দেয়, লেখায় তা থাকে না।",
+     "en": "The headline promises more than the article delivers.",
+     "example": {
+      "target": "Wie so oft verspricht die Überschrift mehr, als der Artikel hält.",
+      "bn": "প্রায়ই যেমন হয়, শিরোনাম যা প্রতিশ্রুতি দেয়, লেখায় তা থাকে না।",
+      "en": "As so often, the headline promises more than the article delivers."
+     }
+    },
+    {
+     "id": "de-b2-u03-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Niemand weiß genau, wer das Gerücht verbreitet hat.",
+     "pron_bn": "নীমান্ট ভাইস গেনাউ, ভের ডাস গেরুশট ফেয়ারব্রাইটেট হাট",
+     "bn": "কেউ ঠিক জানে না, গুজবটা কে ছড়িয়েছে।",
+     "en": "Nobody knows exactly who spread the rumour.",
+     "example": {
+      "target": "Niemand weiß genau, wer das Gerücht im Dorf zuerst verbreitet hat.",
+      "bn": "কেউ ঠিক জানে না, গ্রামে গুজবটা প্রথম কে ছড়িয়েছে।",
+      "en": "Nobody knows exactly who first spread the rumour in the village."
+     }
+    },
+    {
+     "id": "de-b2-u03-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ein einziges Foto beweist noch gar nichts.",
+     "pron_bn": "আইন আইনৎসিগেস ফোটো বেভাইস্ট নখ গার নিশটস",
+     "bn": "শুধু একটা ছবি এখনো কিছুই প্রমাণ করে না।",
+     "en": "A single photo doesn't prove anything yet.",
+     "example": {
+      "target": "Ein einziges Foto beweist noch gar nichts, es kann bearbeitet sein.",
+      "bn": "শুধু একটা ছবি এখনো কিছুই প্রমাণ করে না, এটা সম্পাদনা করা হতে পারে।",
+      "en": "A single photo doesn't prove anything yet; it may have been edited."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u03-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: পরোক্ষ উক্তি: Konjunktiv I",
+    "en": "Grammar: Reported speech: Konjunktiv I"
+   },
+   "explain": {
+    "bn": "১) খবরে অন্যের কথা জানাতে Konjunktiv I ব্যবহার হয়। এর মানে: \"উনি এটা বলেছেন\" — সাংবাদিক নিজে দাবি করছেন না। Der Minister sagt: „Ich bin zufrieden.“ → Der Minister sagt, er sei zufrieden।\n২) গঠন: ক্রিয়ার মূল + -e (er/sie/es রূপ সবচেয়ে বেশি দরকার): er habe, er komme, er könne, er müsse, er gebe, er werde। sein আলাদা: ich sei, er sei, wir seien, sie seien।\n৩) অতীত: habe/sei + Partizip: Sie sagte, sie habe den Brief geschrieben। Er sagte, er sei nach Hause gegangen। ভবিষ্যৎ: werde + Infinitiv: Sie sagte, sie werde morgen kommen।\n৪) Konjunktiv I যদি সাধারণ বর্তমানের মতো দেখায় (sie haben, sie kommen), তখন Konjunktiv II নিন: Die Bauern sagen, sie hätten kein Wasser। würde-ও চলে: sie würden kommen।\n৫) প্রশ্ন জানাতে ob বা প্রশ্নবোধক শব্দ: Er fragte, ob das stimme। Sie fragte, wann der Zug komme। দৈনন্দিন কথায় মানুষ প্রায়ই সাধারণ রূপ বলে (Er sagt, dass er müde ist) — কিন্তু খবর পড়তে Konjunktiv I চিনতেই হবে।",
+    "en": "1) News reports use Konjunktiv I to pass on what others said. It means: \"this is what he said\" — the journalist is not claiming it. Der Minister sagt: „Ich bin zufrieden.“ → Der Minister sagt, er sei zufrieden.\n2) Form: the verb stem + -e (the er/sie/es form is the one you need most): er habe, er komme, er könne, er müsse, er gebe, er werde. sein is special: ich sei, er sei, wir seien, sie seien.\n3) Past: habe/sei + participle: Sie sagte, sie habe den Brief geschrieben. Er sagte, er sei nach Hause gegangen. Future: werde + infinitive: Sie sagte, sie werde morgen kommen.\n4) When Konjunktiv I looks like the normal present (sie haben, sie kommen), use Konjunktiv II: Die Bauern sagen, sie hätten kein Wasser. würde is also possible: sie würden kommen.\n5) To report a question use ob or a question word: Er fragte, ob das stimme. Sie fragte, wann der Zug komme. In everyday speech people often use the normal form (Er sagt, dass er müde ist) — but to read the news you must recognise Konjunktiv I."
+   },
+   "table": [
+    [
+     "সাধারণ / indicative",
+     "Konjunktiv I",
+     "উদাহরণ / example"
+    ],
+    [
+     "er ist",
+     "er sei",
+     "Er sagt, er sei krank."
+    ],
+    [
+     "sie hat",
+     "sie habe",
+     "Sie sagt, sie habe keine Zeit."
+    ],
+    [
+     "es gibt",
+     "es gebe",
+     "Man sagt, es gebe ein Problem."
+    ],
+    [
+     "sie haben (Plural)",
+     "sie hätten (Konjunktiv II)",
+     "Sie sagen, sie hätten Hunger."
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b2-u03-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "er sei",
+     "pron_bn": "এর জাই",
+     "bn": "সে … (পরোক্ষ উক্তিতে sein)",
+     "en": "he is (reported)",
+     "example": {
+      "target": "Der Experte sagte, das Problem sei gelöst.",
+      "bn": "বিশেষজ্ঞ বললেন, সমস্যার সমাধান হয়েছে।",
+      "en": "The expert said the problem was solved."
+     }
+    },
+    {
+     "id": "de-b2-u03-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "sie habe",
+     "pron_bn": "জী হাবে",
+     "bn": "তার আছে / সে … করেছে (পরোক্ষ উক্তিতে haben)",
+     "en": "she has (reported)",
+     "example": {
+      "target": "Die Nachbarin behauptet, sie habe nichts gehört.",
+      "bn": "প্রতিবেশী দাবি করেন, তিনি কিছুই শোনেননি।",
+      "en": "The neighbour claims she heard nothing."
+     }
+    },
+    {
+     "id": "de-b2-u03-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "es gebe",
+     "pron_bn": "এস গেবে",
+     "bn": "আছে (পরোক্ষ উক্তিতে es gibt)",
+     "en": "there is (reported)",
+     "example": {
+      "target": "Die Firma hat mitgeteilt, es gebe keine Probleme mit den Daten.",
+      "bn": "প্রতিষ্ঠানটা জানাল, তথ্য নিয়ে কোনো সমস্যা নেই।",
+      "en": "The company announced there were no problems with the data."
+     }
+    },
+    {
+     "id": "de-b2-u03-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "er könne",
+     "pron_bn": "এর ক্যোনে",
+     "bn": "সে পারে (পরোক্ষ উক্তিতে können)",
+     "en": "he can (reported)",
+     "example": {
+      "target": "Der Arzt sagte, er könne erst morgen kommen.",
+      "bn": "ডাক্তার বললেন, তিনি কাল ছাড়া আসতে পারবেন না।",
+      "en": "The doctor said he could only come tomorrow."
+     }
+    },
+    {
+     "id": "de-b2-u03-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "sie werde",
+     "pron_bn": "জী ভের্ডে",
+     "bn": "সে … করবে (পরোক্ষ উক্তিতে werden)",
+     "en": "she will (reported)",
+     "example": {
+      "target": "Die Ärztin sagte, sie werde im Mai nach Berlin kommen.",
+      "bn": "ডাক্তার বললেন, তিনি মে মাসে বার্লিনে আসবেন।",
+      "en": "The doctor said she would come to Berlin in May."
+     }
+    },
+    {
+     "id": "de-b2-u03-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "sie hätten (Plural)",
+     "pron_bn": "জী হেটেন (প্লুরাল)",
+     "bn": "তাদের আছে (বহুবচনে Konjunktiv II)",
+     "en": "they have (reported, plural)",
+     "example": {
+      "target": "Die Bauern sagen, sie hätten seit Wochen kein Wasser.",
+      "bn": "কৃষকেরা বলেন, কয়েক সপ্তাহ ধরে তাদের পানি নেই।",
+      "en": "The farmers say they have had no water for weeks."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u03-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Konjunktiv I লিখুন (sein)।",
+      "en": "Write the Konjunktiv I (sein)."
+     },
+     "explain": {
+      "bn": "er ist → er sei।",
+      "en": "er ist → er sei."
+     },
+     "target": "Der Politiker sagt, er ___ mit dem Ergebnis zufrieden.",
+     "answer": "sei"
+    },
+    {
+     "id": "de-b2-u03-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Konjunktiv I লিখুন (haben)।",
+      "en": "Write the Konjunktiv I (haben)."
+     },
+     "explain": {
+      "bn": "sie hat → sie habe।",
+      "en": "sie hat → sie habe."
+     },
+     "target": "Die Zeugin sagt, sie ___ den Unfall gesehen.",
+     "answer": "habe"
+    },
+    {
+     "id": "de-b2-u03-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'Die Eltern sagen: „Wir haben keine Zeit.“' — পরোক্ষ উক্তি কোনটা ঠিক?",
+      "en": "'Die Eltern sagen: „Wir haben keine Zeit.“' — which reported form is correct?"
+     },
+     "explain": {
+      "bn": "sie haben (Konj. I) = সাধারণ রূপের মতো → Konjunktiv II hätten।",
+      "en": "sie haben (Konj. I) looks like the normal form → Konjunktiv II hätten."
+     },
+     "options": [
+      "Die Eltern sagen, sie hätten keine Zeit.",
+      "Die Eltern sagen, sie habe keine Zeit.",
+      "Die Eltern sagen, wir haben keine Zeit."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b2-u03-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "পরোক্ষ প্রশ্ন: ob + … + ক্রিয়া শেষে।",
+      "en": "Reported question: ob + … + verb at the end."
+     },
+     "answer": [
+      "Sie",
+      "fragte,",
+      "ob",
+      "die",
+      "Meldung",
+      "stimme."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u03-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: ভাইরাল ভিডিও আর একটা স্থানীয় সংবাদপত্রের যাচাই",
+    "en": "Reading: a viral video and a local newspaper's check"
+   },
+   "text": {
+    "target": "Brücke eingestürzt? Was hinter dem Video steckt\nAm Wochenende verbreitete sich in sozialen Netzwerken ein Video, das angeblich zeigt, wie die alte Brücke in unserer Stadt einstürzt. Innerhalb von zwölf Stunden wurde es über 30.000 Mal geteilt. Viele Nutzer schrieben, die Stadt habe die Bürger nicht gewarnt, und die Brücke sei seit Jahren gefährlich. Unsere Redaktion hat das Video überprüft. Das Ergebnis: Es stammt nicht aus unserer Stadt, sondern aus einem anderen Land und ist bereits sechs Jahre alt. Mit einer einfachen Bildersuche lässt sich das ursprüngliche Video schnell finden. Ein Sprecher der Stadt teilte mit, die Brücke sei erst im letzten Jahr kontrolliert worden und es gebe keinerlei Gefahr. Eine Medienpädagogin, mit der wir gesprochen haben, erklärt, warum solche Falschmeldungen so erfolgreich sind: Sie lösten starke Gefühle aus, vor allem Angst und Wut, und je stärker das Gefühl, desto schneller teile man einen Beitrag. Ihr Rat: Erst prüfen, dann teilen. Wer nicht sicher sei, solle lieber gar nichts weiterleiten.",
+    "bn": "সেতু ভেঙে পড়েছে? ভিডিওর পেছনের সত্য\nসপ্তাহান্তে সামাজিক মাধ্যমে একটা ভিডিও ছড়িয়ে পড়ে, যেটা নাকি দেখায় আমাদের শহরের পুরোনো সেতুটা ভেঙে পড়ছে। বারো ঘণ্টার মধ্যে এটা ৩০,০০০-এর বেশিবার শেয়ার হয়। অনেক ব্যবহারকারী লেখেন, শহর কর্তৃপক্ষ নাগরিকদের সতর্ক করেনি, আর সেতুটা বহু বছর ধরে বিপজ্জনক। আমাদের সম্পাদকীয় দল ভিডিওটা যাচাই করেছে। ফলাফল: এটা আমাদের শহরের নয়, অন্য একটা দেশের, আর ছয় বছর পুরোনো। একটা সাধারণ ছবি-খোঁজ দিয়েই আসল ভিডিওটা দ্রুত পাওয়া যায়। শহরের একজন মুখপাত্র জানান, সেতুটা গত বছরই পরীক্ষা করা হয়েছে আর কোনো বিপদই নেই। আমরা যে গণমাধ্যম-শিক্ষাবিদের সাথে কথা বলেছি, তিনি ব্যাখ্যা করেন এমন ভুয়া খবর কেন এত সফল হয়: এগুলো তীব্র অনুভূতি জাগায়, বিশেষ করে ভয় আর রাগ, আর অনুভূতি যত তীব্র, মানুষ তত দ্রুত পোস্ট শেয়ার করে। তাঁর পরামর্শ: আগে যাচাই, পরে শেয়ার। যে নিশ্চিত নয়, তার বরং কিছুই না পাঠানো ভালো।",
+    "en": "Bridge collapsed? What is behind the video\nAt the weekend a video spread on social networks that allegedly shows the old bridge in our town collapsing. Within twelve hours it was shared more than 30,000 times. Many users wrote that the town had not warned the citizens and that the bridge had been dangerous for years. Our editorial team checked the video. The result: it is not from our town but from another country, and it is already six years old. With a simple image search the original video can be found quickly. A spokesman for the town said the bridge had been inspected only last year and that there was no danger whatsoever. A media educator we spoke to explains why such false reports are so successful: they trigger strong feelings, above all fear and anger, and the stronger the feeling, the faster people share a post. Her advice: check first, then share. Anyone who is not sure should rather not forward anything at all."
+   },
+   "items": [
+    {
+     "id": "de-b2-u03-r01",
+     "type": "word",
+     "pos": "verb",
+     "target": "einstürzen",
+     "pron_bn": "আইনশট্যুর্ৎসেন",
+     "bn": "ভেঙে পড়া",
+     "en": "to collapse",
+     "conj": {
+      "ich": "stürze ein",
+      "du": "stürzt ein",
+      "er": "stürzt ein",
+      "wir": "stürzen ein",
+      "ihr": "stürzt ein",
+      "sie_pl": "stürzen ein"
+     },
+     "forms": [
+      "eingestürzt"
+     ],
+     "example": {
+      "target": "Das alte Haus ist nach dem starken Regen eingestürzt.",
+      "bn": "প্রবল বৃষ্টির পরে পুরোনো বাড়িটা ভেঙে পড়েছে।",
+      "en": "The old house collapsed after the heavy rain."
+     }
+    },
+    {
+     "id": "de-b2-u03-r02",
+     "type": "word",
+     "pos": "verb",
+     "target": "auslösen",
+     "pron_bn": "আউসল্যোজেন",
+     "bn": "জাগানো, সৃষ্টি করা",
+     "en": "to trigger",
+     "conj": {
+      "ich": "löse aus",
+      "du": "löst aus",
+      "er": "löst aus",
+      "wir": "lösen aus",
+      "ihr": "löst aus",
+      "sie_pl": "lösen aus"
+     },
+     "forms": [
+      "ausgelöst"
+     ],
+     "example": {
+      "target": "Das Video hat bei vielen Menschen Wut ausgelöst.",
+      "bn": "ভিডিওটা অনেক মানুষের মধ্যে রাগ জাগিয়েছে।",
+      "en": "The video triggered anger in many people."
+     }
+    },
+    {
+     "id": "de-b2-u03-r03",
+     "type": "word",
+     "pos": "adj",
+     "target": "ursprünglich",
+     "pron_bn": "উরশপ্র্যুংলিশ",
+     "bn": "আসল, মূল",
+     "en": "original",
+     "example": {
+      "target": "Das ursprüngliche Foto zeigt etwas ganz anderes.",
+      "bn": "আসল ছবিটা সম্পূর্ণ অন্য কিছু দেখায়।",
+      "en": "The original photo shows something completely different."
+     }
+    },
+    {
+     "id": "de-b2-u03-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Wut",
+     "pron_bn": "ডি ভুট",
+     "bn": "রাগ, ক্ষোভ",
+     "en": "anger, rage",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "In den Kommentaren sieht man viel Wut.",
+      "bn": "মন্তব্যগুলোতে অনেক রাগ দেখা যায়।",
+      "en": "You see a lot of anger in the comments."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u03-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ভিডিওটা আমাদের শহরের সেতুর।",
+      "en": "The video shows the bridge in our town."
+     },
+     "explain": {
+      "bn": "es stammt nicht aus unserer Stadt — অন্য দেশের।",
+      "en": "It is not from our town but from another country."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-b2-u03-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "শহরের মুখপাত্র কী বলেন?",
+      "en": "What does the town's spokesman say?"
+     },
+     "explain": {
+      "bn": "die Brücke sei kontrolliert worden, es gebe keine Gefahr।",
+      "en": "The bridge was inspected and there is no danger."
+     },
+     "options": [
+      "Die Brücke wurde kontrolliert und ist sicher.",
+      "Die Brücke wird bald geschlossen.",
+      "Die Brücke ist gefährlich."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b2-u03-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "শিক্ষাবিদের মতে ভুয়া খবর কেন এত দ্রুত ছড়ায়?",
+      "en": "According to the educator, why does false news spread so fast?"
+     },
+     "explain": {
+      "bn": "Sie lösten starke Gefühle aus — তীব্র অনুভূতি জাগায়।",
+      "en": "They trigger strong feelings."
+     },
+     "options": [
+      "weil sie starke Gefühle auslösen",
+      "weil Journalisten sie schreiben",
+      "weil sie lang sind"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u03-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: রেডিওতে সাক্ষাৎকার: শিশু আর সামাজিক মাধ্যম",
+    "en": "Listening: radio interview: children and social networks"
+   },
+   "script": [
+    {
+     "spk": "Moderator",
+     "text": "Frau Hartmann, Sie arbeiten als Medienpädagogin an Schulen. Ab welchem Alter sollten Kinder soziale Netzwerke nutzen?",
+     "bn": "মিসেস হার্টমান, আপনি স্কুলে গণমাধ্যম-শিক্ষাবিদ হিসেবে কাজ করেন। কোন বয়স থেকে বাচ্চাদের সামাজিক মাধ্যম ব্যবহার করা উচিত?",
+     "en": "Ms Hartmann, you work as a media educator in schools. From what age should children use social networks?"
+    },
+    {
+     "spk": "Frau Hartmann",
+     "text": "Ein festes Alter gibt es nicht. Viele Plattformen erlauben ein Konto erst ab dreizehn, aber wichtiger ist, ob die Eltern ihr Kind begleiten.",
+     "bn": "কোনো নির্দিষ্ট বয়স নেই। অনেক প্ল্যাটফর্ম তেরো বছর থেকে অ্যাকাউন্ট খুলতে দেয়, কিন্তু বেশি গুরুত্বপূর্ণ হলো বাবা-মা সন্তানের পাশে থাকেন কিনা।",
+     "en": "There is no fixed age. Many platforms only allow an account from thirteen, but what matters more is whether the parents accompany their child."
+    },
+    {
+     "spk": "Moderator",
+     "text": "Was erleben Sie in den Schulen?",
+     "bn": "স্কুলে আপনি কী দেখেন?",
+     "en": "What do you experience in schools?"
+    },
+    {
+     "spk": "Frau Hartmann",
+     "text": "Die Kinder sind technisch oft sehr fit, aber sie können kaum unterscheiden, ob ein Beitrag Werbung, Meinung oder Nachricht ist. Das muss man üben.",
+     "bn": "বাচ্চারা প্রযুক্তিতে প্রায়ই খুব দক্ষ, কিন্তু একটা পোস্ট বিজ্ঞাপন, মত না খবর, তা প্রায় আলাদা করতে পারে না। এটা অনুশীলন করতে হয়।",
+     "en": "The children are often very skilled technically, but they can hardly tell whether a post is advertising, opinion or news. That has to be practised."
+    },
+    {
+     "spk": "Moderator",
+     "text": "Sollte Medienkompetenz ein eigenes Schulfach werden?",
+     "bn": "মিডিয়া সাক্ষরতা কি আলাদা একটা বিষয় হওয়া উচিত?",
+     "en": "Should media literacy become a school subject of its own?"
+    },
+    {
+     "spk": "Frau Hartmann",
+     "text": "Ich finde, sie gehört in jedes Fach. In Geschichte kann man Quellen prüfen, in Deutsch Überschriften analysieren. Dann lernen Kinder nicht nur Technik, sondern auch kritisches Denken.",
+     "bn": "আমার মতে এটা প্রতিটি বিষয়ে থাকা উচিত। ইতিহাসে উৎস যাচাই করা যায়, জার্মানে শিরোনাম বিশ্লেষণ করা যায়। তাহলে বাচ্চারা শুধু প্রযুক্তি নয়, সমালোচনামূলক চিন্তাও শিখবে।",
+     "en": "I think it belongs in every subject. In history you can check sources, in German you can analyse headlines. Then children learn not only technology but also critical thinking."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b2-u03-h01",
+     "type": "word",
+     "pos": "verb",
+     "target": "unterscheiden",
+     "pron_bn": "উন্টারশাইডেন",
+     "bn": "পার্থক্য করা",
+     "en": "to distinguish, to tell apart",
+     "conj": {
+      "ich": "unterscheide",
+      "du": "unterscheidest",
+      "er": "unterscheidet",
+      "wir": "unterscheiden",
+      "ihr": "unterscheidet",
+      "sie_pl": "unterscheiden"
+     },
+     "forms": [
+      "unterschieden"
+     ],
+     "example": {
+      "target": "Kinder können oft nicht unterscheiden, ob etwas Werbung ist.",
+      "bn": "বাচ্চারা প্রায়ই পার্থক্য করতে পারে না, কিছু একটা বিজ্ঞাপন কিনা।",
+      "en": "Children often cannot tell whether something is advertising."
+     }
+    },
+    {
+     "id": "de-b2-u03-h02",
+     "type": "word",
+     "pos": "verb",
+     "target": "begleiten",
+     "pron_bn": "বেগ্লাইটেন",
+     "bn": "সঙ্গে থাকা, সঙ্গ দেওয়া",
+     "en": "to accompany",
+     "conj": {
+      "ich": "begleite",
+      "du": "begleitest",
+      "er": "begleitet",
+      "wir": "begleiten",
+      "ihr": "begleitet",
+      "sie_pl": "begleiten"
+     },
+     "forms": [
+      "begleitet"
+     ],
+     "example": {
+      "target": "Eltern sollten ihre Kinder im Internet begleiten.",
+      "bn": "বাবা-মার উচিত ইন্টারনেটে সন্তানের পাশে থাকা।",
+      "en": "Parents should accompany their children on the internet."
+     }
+    },
+    {
+     "id": "de-b2-u03-h03",
+     "type": "word",
+     "pos": "verb",
+     "target": "analysieren",
+     "pron_bn": "আনালুজীরেন",
+     "bn": "বিশ্লেষণ করা",
+     "en": "to analyse",
+     "conj": {
+      "ich": "analysiere",
+      "du": "analysierst",
+      "er": "analysiert",
+      "wir": "analysieren",
+      "ihr": "analysiert",
+      "sie_pl": "analysieren"
+     },
+     "forms": [
+      "analysiert"
+     ],
+     "example": {
+      "target": "Im Unterricht analysieren wir Überschriften aus der Zeitung.",
+      "bn": "ক্লাসে আমরা সংবাদপত্রের শিরোনাম বিশ্লেষণ করি।",
+      "en": "In class we analyse headlines from the newspaper."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u03-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: অনেক প্ল্যাটফর্মে কোন বয়স থেকে অ্যাকাউন্ট খোলা যায়?",
+      "en": "Listen: from what age do many platforms allow an account?"
+     },
+     "explain": {
+      "bn": "ab dreizehn = তেরো থেকে।",
+      "en": "ab dreizehn = from thirteen."
+     },
+     "tts": "Viele Plattformen erlauben ein Konto erst ab dreizehn.",
+     "options": [
+      "ab 13",
+      "ab 18",
+      "ab 10"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b2-u03-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: বাচ্চাদের কোন জিনিসটা কঠিন লাগে?",
+      "en": "Listen: what do the children find hard?"
+     },
+     "explain": {
+      "bn": "Werbung, Meinung oder Nachricht unterscheiden।",
+      "en": "Telling advertising, opinion and news apart."
+     },
+     "tts": "Die Kinder sind technisch oft sehr fit, aber sie können kaum unterscheiden, ob ein Beitrag Werbung, Meinung oder Nachricht ist.",
+     "options": [
+      "ein Konto öffnen",
+      "die Technik",
+      "Werbung und Nachricht unterscheiden"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b2-u03-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: মিডিয়া সাক্ষরতা নিয়ে মিসেস হার্টমানের মত কী?",
+      "en": "Listen: what is Ms Hartmann's view on media literacy?"
+     },
+     "explain": {
+      "bn": "sie gehört in jedes Fach — প্রতিটি বিষয়ে।",
+      "en": "It belongs in every subject."
+     },
+     "tts": "Ich finde, sie gehört in jedes Fach.",
+     "options": [
+      "nur zu Hause",
+      "ein eigenes Fach",
+      "in jedes Fach"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u03-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: ফোরামে মত: স্কুলে মিডিয়া সাক্ষরতা",
+    "en": "Writing: forum post: media literacy at school"
+   },
+   "task": {
+    "bn": "একটা শিক্ষা-ফোরামে প্রশ্ন: „Sollte Medienkompetenz ein Pflichtfach werden?“ আপনার মত লিখুন (১৫০ শব্দের মতো): নিজের মত বলুন, অন্তত দুটো যুক্তি আর একটা উদাহরণ দিন, ফোরামে কারও কথা পরোক্ষভাবে উল্লেখ করুন (Konjunktiv I: … schreibt, … sei / habe), আর শেষে সারকথা লিখুন।",
+    "en": "An education forum asks: „Sollte Medienkompetenz ein Pflichtfach werden?“ Write your opinion (about 150 words): state your view, give at least two arguments and an example, refer to someone in the forum in reported speech (Konjunktiv I: … schreibt, … sei / habe), and end with a conclusion."
+   },
+   "min_words": 130,
+   "checks": [
+    {
+     "any": [
+      "meiner meinung nach",
+      "ich bin der meinung",
+      "ich finde"
+     ],
+     "bn": "নিজের মত বলেছেন",
+     "en": "You stated your opinion"
+    },
+    {
+     "any": [
+      "sei",
+      "habe",
+      "gebe",
+      "könne",
+      "werde"
+     ],
+     "bn": "Konjunktiv I ব্যবহার করেছেন",
+     "en": "You used Konjunktiv I"
+    },
+    {
+     "any": [
+      "zum beispiel",
+      "beispielsweise",
+      "etwa"
+     ],
+     "bn": "উদাহরণ দিয়েছেন",
+     "en": "You gave an example"
+    },
+    {
+     "any": [
+      "zusammenfassend",
+      "insgesamt",
+      "deshalb",
+      "aus diesen gründen"
+     ],
+     "bn": "সারকথা লিখেছেন",
+     "en": "You wrote a conclusion"
+    }
+   ],
+   "model": {
+    "target": "Meiner Meinung nach sollte Medienkompetenz in allen Schulen unterrichtet werden, aber nicht unbedingt als eigenes Fach. Ein Nutzer schreibt hier, die Kinder lernten das ohnehin zu Hause. Das halte ich für unwahrscheinlich, denn viele Eltern wissen selbst nicht, wie man eine Falschmeldung erkennt. Ein Beispiel aus meiner Familie: Mein Onkel hat ein Video weitergeleitet, in dem es hieß, ein bestimmter Tee helfe gegen alle Krankheiten. Erst als meine Cousine ihm erklärte, woher das Video stammt, hat er es gelöscht. Zweitens ist die Technik nur ein Teil. Wichtiger ist kritisches Denken: Wer hat das geschrieben? Warum? Gibt es eine zweite Quelle? Solche Fragen lassen sich in Geschichte, Deutsch oder Biologie üben. Zusammenfassend finde ich, dass jede Lehrerin und jeder Lehrer Medienkompetenz in den eigenen Unterricht einbauen sollte. Ein zusätzliches Pflichtfach wäre nur die zweitbeste Lösung.",
+    "bn": "আমার মতে সব স্কুলে মিডিয়া সাক্ষরতা পড়ানো উচিত, তবে আলাদা বিষয় হিসেবে হতেই হবে এমন নয়। এখানে একজন ব্যবহারকারী লিখেছেন, বাচ্চারা এটা এমনিতেই বাসায় শেখে। আমার মনে হয় এটা সম্ভাব্য নয়, কারণ অনেক বাবা-মা নিজেরাই জানেন না কীভাবে ভুয়া খবর চিনতে হয়। আমার পরিবারের একটা উদাহরণ: আমার চাচা একটা ভিডিও ফরোয়ার্ড করেছিলেন, যেখানে বলা হয়েছিল একটা বিশেষ চা সব রোগে কাজ করে। আমার চাচাতো বোন যখন তাঁকে বোঝাল ভিডিওটা কোথা থেকে এসেছে, তখনই তিনি সেটা মুছে ফেললেন। দ্বিতীয়ত, প্রযুক্তি শুধু একটা অংশ। বেশি গুরুত্বপূর্ণ হলো সমালোচনামূলক চিন্তা: এটা কে লিখেছে? কেন? দ্বিতীয় কোনো উৎস আছে কি? এমন প্রশ্ন ইতিহাস, জার্মান বা জীববিজ্ঞানে অনুশীলন করা যায়। সারকথা, আমার মতে প্রত্যেক শিক্ষকের নিজের ক্লাসে মিডিয়া সাক্ষরতা যুক্ত করা উচিত। একটা বাড়তি বাধ্যতামূলক বিষয় হবে শুধু দ্বিতীয় সেরা সমাধান।",
+    "en": "In my opinion media literacy should be taught in all schools, but not necessarily as a subject of its own. One user writes here that children learn it at home anyway. I think that is unlikely, because many parents don't know themselves how to recognise a false report. An example from my family: my uncle forwarded a video which said that a certain tea helped against all diseases. Only when my cousin explained to him where the video came from did he delete it. Secondly, technology is only one part. Critical thinking is more important: who wrote this? Why? Is there a second source? Such questions can be practised in history, German or biology. In conclusion, I think that every teacher should build media literacy into their own lessons. An additional compulsory subject would only be the second-best solution."
+   },
+   "items": [
+    {
+     "id": "de-b2-u03-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ein Nutzer schreibt, das sei nicht nötig.",
+     "pron_bn": "আইন নুৎসার শ্রাইপট, ডাস জাই নিশট ন্যোটিশ",
+     "bn": "একজন ব্যবহারকারী লিখেছেন, এটা দরকারি নয়।",
+     "en": "One user writes that this is not necessary.",
+     "example": {
+      "target": "Ein Nutzer schreibt hier, das sei nicht nötig, weil Kinder es zu Hause lernen.",
+      "bn": "এখানে একজন ব্যবহারকারী লিখেছেন, এটা দরকারি নয়, কারণ বাচ্চারা বাসায় শেখে।",
+      "en": "One user writes here that this is not necessary because children learn it at home."
+     }
+    },
+    {
+     "id": "de-b2-u03-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Solche Fragen lassen sich in jedem Fach üben.",
+     "pron_bn": "জোলশে ফ্রাগেন লাসেন জিশ ইন ইয়েডেম ফাখ ঊবেন",
+     "bn": "এমন প্রশ্ন প্রতিটি বিষয়ে অনুশীলন করা যায়।",
+     "en": "Such questions can be practised in every subject.",
+     "example": {
+      "target": "Solche Fragen lassen sich in jedem Fach und in jeder Klasse üben.",
+      "bn": "এমন প্রশ্ন প্রতিটি বিষয়ে আর প্রতিটি শ্রেণিতে অনুশীলন করা যায়।",
+      "en": "Such questions can be practised in every subject and in every class."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u03-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: আলোচনা: সামাজিক মাধ্যম থেকে খবর",
+    "en": "Speaking: discussion: news from social networks"
+   },
+   "task": {
+    "bn": "মাইক চেপে বলুন (প্রায় দুই মিনিট), যেন একজন সঙ্গীর সাথে আলোচনা করছেন: „Kann man Nachrichten aus sozialen Netzwerken vertrauen?“ (১) নিজের মত দিন, (২) সঙ্গী বলেছেন „Alle Nachrichten im Internet sind falsch“ — তাঁর কথা পরোক্ষভাবে বলুন আর সাড়া দিন, (৩) খবর যাচাইয়ের দুটো উপায় বলুন, (৪) একটা সমঝোতায় পৌঁছান।",
+    "en": "Hold the mic and speak (about two minutes) as if discussing with a partner: „Kann man Nachrichten aus sozialen Netzwerken vertrauen?“ (1) give your opinion, (2) your partner said „Alle Nachrichten im Internet sind falsch“ — report it and respond, (3) name two ways to check news, (4) reach an agreement."
+   },
+   "checks": [
+    {
+     "any": [
+      "ich finde",
+      "meiner meinung nach",
+      "ich bin der meinung"
+     ],
+     "bn": "নিজের মত দিয়েছেন",
+     "en": "You gave your opinion"
+    },
+    {
+     "any": [
+      "du hast gesagt",
+      "sie sagt",
+      "er sagt",
+      "sei",
+      "seien"
+     ],
+     "bn": "সঙ্গীর কথা পরোক্ষভাবে বলেছেন",
+     "en": "You reported your partner's words"
+    },
+    {
+     "any": [
+      "quelle",
+      "prüfen",
+      "überprüfen",
+      "zweite"
+     ],
+     "bn": "খবর যাচাইয়ের উপায় বলেছেন",
+     "en": "You named ways to check news"
+    },
+    {
+     "any": [
+      "einverstanden",
+      "einigen",
+      "kompromiss",
+      "da hast du recht"
+     ],
+     "bn": "সমঝোতায় পৌঁছেছেন",
+     "en": "You reached an agreement"
+    }
+   ],
+   "model": {
+    "target": "Ich finde, man kann Nachrichten aus sozialen Netzwerken nur zum Teil vertrauen. Du hast gesagt, alle Nachrichten im Internet seien falsch. Das sehe ich etwas anders, denn auch seriöse Zeitungen haben Kanäle auf diesen Plattformen. Das Problem ist, dass man nicht sofort erkennt, wer hinter einem Beitrag steht. Deshalb prüfe ich zwei Dinge: Erstens schaue ich, ob die Quelle bekannt und glaubwürdig ist. Zweitens suche ich die Meldung in einer zweiten Quelle, zum Beispiel auf der Webseite einer Zeitung. Ich glaube, darauf können wir uns einigen: Soziale Netzwerke sind gut, um schnell etwas zu erfahren, aber nicht, um sich eine Meinung zu bilden.",
+    "bn": "আমার মনে হয়, সামাজিক মাধ্যমের খবরে শুধু আংশিক ভরসা করা যায়। তুমি বলেছ, ইন্টারনেটের সব খবর ভুল। আমি বিষয়টা একটু অন্যভাবে দেখি, কারণ নির্ভরযোগ্য সংবাদপত্রেরও এসব প্ল্যাটফর্মে চ্যানেল আছে। সমস্যা হলো, একটা পোস্টের পেছনে কে আছে তা সাথে সাথে বোঝা যায় না। তাই আমি দুটো জিনিস যাচাই করি: প্রথমত, দেখি উৎসটা পরিচিত আর বিশ্বাসযোগ্য কিনা। দ্বিতীয়ত, খবরটা আরেকটা উৎসে খুঁজি, যেমন কোনো সংবাদপত্রের ওয়েবসাইটে। আমার মনে হয় এ ব্যাপারে আমরা একমত হতে পারি: দ্রুত কিছু জানতে সামাজিক মাধ্যম ভালো, কিন্তু মত তৈরি করতে নয়।",
+    "en": "I think you can only partly trust news from social networks. You said that all news on the internet was false. I see that a little differently, because reputable newspapers also have channels on these platforms. The problem is that you can't see immediately who is behind a post. That is why I check two things: first, I look whether the source is known and credible. Second, I search for the report in a second source, for example on a newspaper's website. I think we can agree on this: social networks are good for finding something out quickly, but not for forming an opinion."
+   },
+   "items": [
+    {
+     "id": "de-b2-u03-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Du hast gesagt, alle Nachrichten seien falsch.",
+     "pron_bn": "ডু হাস্ট গেজাগট, আলে নাখরিশটেন জাইয়েন ফালশ",
+     "bn": "তুমি বলেছ, সব খবর ভুল।",
+     "en": "You said that all news was false.",
+     "example": {
+      "target": "Du hast gesagt, alle Nachrichten im Internet seien falsch, aber das stimmt so nicht.",
+      "bn": "তুমি বলেছ, ইন্টারনেটের সব খবর ভুল, কিন্তু কথাটা এভাবে ঠিক নয়।",
+      "en": "You said that all news on the internet was false, but that is not quite right."
+     }
+    },
+    {
+     "id": "de-b2-u03-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Darauf können wir uns einigen.",
+     "pron_bn": "ডারাউফ ক্যোনেন ভীর উন্স আইনিগেন",
+     "bn": "এ ব্যাপারে আমরা একমত হতে পারি।",
+     "en": "We can agree on that.",
+     "example": {
+      "target": "Ich glaube, darauf können wir uns einigen.",
+      "bn": "আমার মনে হয়, এ ব্যাপারে আমরা একমত হতে পারি।",
+      "en": "I think we can agree on that."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b2-u03-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Falschmeldung' মানে কী?",
+     "en": "What does 'die Falschmeldung' mean?"
+    },
+    "explain": {
+     "bn": "falsch + Meldung = ভুয়া খবর।",
+     "en": "falsch + Meldung = false report."
+    },
+    "options": [
+     "খবরের শিরোনাম / headline",
+     "সাক্ষাৎকার / interview",
+     "ভুয়া খবর / false report"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u03-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'glaubwürdig' মানে কী?",
+     "en": "What does 'glaubwürdig' mean?"
+    },
+    "explain": {
+     "bn": "glaubwürdig = বিশ্বাসযোগ্য।",
+     "en": "glaubwürdig = credible."
+    },
+    "options": [
+     "বিশ্বাসযোগ্য / credible",
+     "নাম-পরিচয়হীন / anonymous",
+     "একপেশে / one-sided"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u03-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'angeblich' মানে কী?",
+     "en": "What does 'angeblich' mean?"
+    },
+    "explain": {
+     "bn": "angeblich = শোনা যায়, কথিত।",
+     "en": "angeblich = allegedly."
+    },
+    "options": [
+     "অবশ্যই / certainly",
+     "কখনো না / never",
+     "কথিত / allegedly"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u03-q04",
+    "type": "gap",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "সঠিক শব্দ লিখুন।",
+     "en": "Write the correct word."
+    },
+    "explain": {
+     "bn": "verbreiten = ছড়ানো।",
+     "en": "verbreiten = to spread."
+    },
+    "target": "Falsche Nachrichten ___ sich oft sehr schnell.",
+    "answer": "verbreiten"
+   },
+   {
+    "id": "de-b2-u03-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Konjunktiv I লিখুন (geben)।",
+     "en": "Write the Konjunktiv I (geben)."
+    },
+    "explain": {
+     "bn": "es gibt → es gebe।",
+     "en": "es gibt → es gebe."
+    },
+    "target": "Der Sprecher sagt, es ___ keine Gefahr.",
+    "answer": "gebe"
+   },
+   {
+    "id": "de-b2-u03-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Konjunktiv I লিখুন (können)।",
+     "en": "Write the Konjunktiv I (können)."
+    },
+    "explain": {
+     "bn": "er kann → er könne।",
+     "en": "er kann → er könne."
+    },
+    "target": "Der Trainer sagt, er ___ am Samstag nicht spielen.",
+    "answer": "könne"
+   },
+   {
+    "id": "de-b2-u03-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'Sie sagte: „Ich bin nach Hause gegangen.“' — পরোক্ষ উক্তি কোনটা?",
+     "en": "'Sie sagte: „Ich bin nach Hause gegangen.“' — which is the reported form?"
+    },
+    "explain": {
+     "bn": "অতীত: sei + Partizip।",
+     "en": "Past: sei + participle."
+    },
+    "options": [
+     "Sie sagte, sie sei nach Hause gegangen.",
+     "Sie sagte, sie habe nach Hause gegangen.",
+     "Sie sagte, sie gehe nach Hause gegangen."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u03-q08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটি পরোক্ষ প্রশ্ন হিসেবে ঠিক?",
+     "en": "Which sentence is correct as a reported question?"
+    },
+    "explain": {
+     "bn": "ob + ক্রিয়া শেষে।",
+     "en": "ob + verb at the end."
+    },
+    "options": [
+     "Er fragte, ob stimme das.",
+     "Er fragte, ob das stimme.",
+     "Er fragte, stimmt das ob."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u03-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: খবর অনুযায়ী মন্ত্রী কী বলেছেন?",
+     "en": "Listen: according to the news, what did the minister say?"
+    },
+    "explain": {
+     "bn": "er sei zufrieden — তিনি সন্তুষ্ট।",
+     "en": "He said he was satisfied."
+    },
+    "tts": "Der Minister sagte, er sei mit dem Ergebnis der Gespräche zufrieden.",
+    "options": [
+     "er sei zufrieden",
+     "er wisse es nicht",
+     "er sei unzufrieden"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u03-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ভিডিওটা আসলে কত পুরোনো?",
+     "en": "Listen: how old is the video really?"
+    },
+    "explain": {
+     "bn": "acht Jahre = আট বছর।",
+     "en": "acht Jahre = eight years."
+    },
+    "tts": "Das Video ist nicht neu, es wurde schon vor acht Jahren in einem anderen Land aufgenommen.",
+    "options": [
+     "2 Jahre",
+     "8 Jahre",
+     "18 Jahre"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u03-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Die Polizei teilte mit, es habe bei dem Brand keine Verletzten gegeben.' — আগুনে কয়েকজন আহত হয়েছেন।",
+     "en": "Read: 'Die Polizei teilte mit, es habe bei dem Brand keine Verletzten gegeben.' — Several people were injured in the fire."
+    },
+    "explain": {
+     "bn": "keine Verletzten = কেউ আহত হননি।",
+     "en": "keine Verletzten = nobody was injured."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-b2-u03-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Im Kommentar schreibt die Autorin ihre persönliche Meinung.' — মন্তব্যে কী থাকে?",
+     "en": "Read: 'Im Kommentar schreibt die Autorin ihre persönliche Meinung.' — What is in a comment?"
+    },
+    "explain": {
+     "bn": "persönliche Meinung = ব্যক্তিগত মত।",
+     "en": "persönliche Meinung = personal opinion."
+    },
+    "options": [
+     "die Meinung der Autorin",
+     "nur Fakten",
+     "Werbung"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u03-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'এই তথ্য কোথা থেকে এসেছে?'",
+     "en": "Write in German: 'Where does this information come from?'"
+    },
+    "explain": {
+     "bn": "stammen = আসা (উৎস)।",
+     "en": "stammen = to come from (origin)."
+    },
+    "answer": [
+     "Woher stammt diese Information?",
+     "Woher stammt diese Information",
+     "Woher kommt diese Information?"
+    ]
+   },
+   {
+    "id": "de-b2-u03-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "Konjunktiv I: sagt, er sei …।",
+     "en": "Konjunktiv I: sagt, er sei …."
+    },
+    "answer": [
+     "Der",
+     "Arzt",
+     "sagt,",
+     "sie",
+     "sei",
+     "wieder",
+     "gesund."
+    ]
+   }
+  ]
+ }
+}

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../ads/ad_banner_slot.dart';
+import '../api.dart' show ApiClient;
 import '../l10n/app_localizations.dart';
 import '../services/error_kind.dart' show honestFailText;
 import '../state.dart';
@@ -17,6 +18,7 @@ import 'lp2/lp_data.dart';
 import 'lp2/lp_engine.dart' show bandText;
 import 'lp2/lp_life.dart';
 import 'lp2/lp_mock.dart';
+import 'lp2/teach/teach_api.dart' show TeachApi;
 import 'lp2/teach/teach_path_screen.dart' show TeachEntryScreen;
 import 'lp2/lp_track.dart';
 import 'lp2/lp_vocab.dart';
@@ -28,8 +30,27 @@ import 'lp2/lp_vocab.dart';
 /// flash-card decks are replaced by the vocabulary trainer (lp2/lp_vocab.dart).
 /// Life English and vocabulary are bundled (offline); mocks come from
 /// /lp/mocks (owner_actions/LANGUAGE_PARTNER_API.md).
+/// English course card (owner mockup 78 — YES, inbox 028): ON. Its own course
+/// card right under today's goal, so a beginner finds it first. A build can
+/// still switch it off with --dart-define=LP_EN_COURSE=false.
+const bool kLpEnglishCourseEntry = bool.fromEnvironment('LP_EN_COURSE', defaultValue: true);
+
+/// The English course card's level badge from the levels the server offers
+/// (live levels, in order): "A1", "A1–A2", … — "A1" when nothing is known yet.
+String lpCourseLevelBadge(List<String> levels) {
+  final l = levels.where((x) => x.trim().isNotEmpty).toList();
+  if (l.isEmpty) return 'A1';
+  return l.length == 1 ? l.first : '${l.first}–${l.last}';
+}
+
 class LanguagePartnerScreen extends StatefulWidget {
-  const LanguagePartnerScreen({super.key});
+  /// null = [kLpEnglishCourseEntry]; tests and the gallery can force it.
+  final bool? showEnglishCourse;
+
+  /// The English course's live levels; null = from the server (/lp/teach/catalog). Tests and the gallery can force it.
+  @visibleForTesting
+  final List<String>? enCourseLevels;
+  const LanguagePartnerScreen({super.key, this.showEnglishCourse, this.enCourseLevels});
   @override
   State<LanguagePartnerScreen> createState() => _LanguagePartnerScreenState();
 }
@@ -38,6 +59,7 @@ class _LanguagePartnerScreenState extends State<LanguagePartnerScreen> {
   LpProgress _p = LpProgress.empty;
   bool _loading = true;
   Object? _fail;
+  List<String>? _enLevels; // live English course levels from the teaching engine
 
   @override
   void initState() {
@@ -51,12 +73,28 @@ class _LanguagePartnerScreenState extends State<LanguagePartnerScreen> {
       _loading = true;
       _fail = null;
     });
+    final api = context.read<AppState>().api;
     try {
-      _p = await LpProgress.load(context.read<AppState>().api);
+      _p = await LpProgress.load(api);
     } catch (e) {
       _fail = e;
     }
+    if (widget.enCourseLevels == null) unawaited(_loadEnLevels(api));
     if (mounted) setState(() => _loading = false);
+  }
+
+  /// The English course badge ("A1", "A1–A2") from the live levels; never blocks
+  /// the screen and keeps "A1" on any error.
+  Future<void> _loadEnLevels(ApiClient api) async {
+    try {
+      final c = await TeachApi(api).catalog();
+      for (final x in (c['courses'] as List? ?? const [])) {
+        if (x is Map && x['lang'] == 'en') {
+          final levels = [for (final l in (x['levels'] as List? ?? const [])) if (l is Map) '${l['id']}'];
+          if (mounted) setState(() => _enLevels = levels);
+        }
+      }
+    } catch (_) {}
   }
 
   Future<void> _open(Widget w) async {
@@ -90,6 +128,25 @@ class _LanguagePartnerScreenState extends State<LanguagePartnerScreen> {
               ),
             _GoalCard(p: _p, onVocab: () => _open(const LpVocabScreen())),
             const SizedBox(height: Gap.md),
+            // English A1 course (teaching engine) — its own course card, mockup 78 (YES, inbox 028)
+            if (widget.showEnglishCourse ?? kLpEnglishCourseEntry) ...[
+              _BigCard(
+                key: const Key('lp2-en-course'),
+                icon: Icons.school_rounded,
+                colour: Brand.purple,
+                title: tr.lp2EnglishCourse,
+                badge: lpCourseLevelBadge(widget.enCourseLevels ?? _enLevels ?? const []),
+                body: tr.lp2EnglishCourseBody,
+                actions: [
+                  (
+                    tr.lp2LifeStart,
+                    Icons.play_arrow_rounded,
+                    () => _open(TeachEntryScreen(lang: 'en', title: tr.lp2EnglishCourse, fallbackTracks: const [])),
+                  ),
+                ],
+              ),
+              const SizedBox(height: Gap.md),
+            ],
             _BigCard(
               key: const Key('lp2-ielts'),
               icon: Icons.school_rounded,
@@ -212,6 +269,7 @@ class _BigCard extends StatelessWidget {
   final Color colour;
   final String title, body;
   final String? extra;
+  final String? badge; // level badge next to the title (e.g. "A1")
   final List<(String, IconData, VoidCallback)> actions;
   const _BigCard(
       {super.key,
@@ -220,6 +278,7 @@ class _BigCard extends StatelessWidget {
       required this.title,
       required this.body,
       this.extra,
+      this.badge,
       required this.actions});
   @override
   Widget build(BuildContext context) {
@@ -244,6 +303,17 @@ class _BigCard extends StatelessWidget {
                 child: Text(title,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
               ),
+              if (badge != null)
+                Container(
+                  key: const Key('lp2-level-badge'),
+                  padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.xs),
+                  decoration: BoxDecoration(
+                    color: colour.withValues(alpha: DsTokens.of(context).isDark ? 0.22 : 0.12),
+                    borderRadius: BorderRadius.circular(DsRadius.chip),
+                  ),
+                  child: Text(badge!,
+                      style: AType.labelLarge.copyWith(fontWeight: FontWeight.w800, color: Brand.onTint(context, colour))),
+                ),
             ]),
             const SizedBox(height: Gap.sm),
             Text(body, style: AType.bodyMedium.copyWith(color: scheme.ds.muted, height: 1.4)),

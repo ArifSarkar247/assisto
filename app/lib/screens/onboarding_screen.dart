@@ -8,6 +8,7 @@ import '../l10n/app_localizations.dart';
 import '../state.dart';
 import '../theme.dart';
 import '../widgets/onb_common.dart';
+import '../widgets/notif_models.dart' show notifLocalizeDigits; // design-1-6-55
 import '../widgets/onb_role.dart';
 import '../widgets/elderly_mode.dart' show EldersModeController; // famcare
 import '../widgets/onb_first_win.dart';
@@ -230,13 +231,32 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Scaffold(
       body: SafeArea(
         child: Column(children: [
-          Align(
-            alignment: AlignmentDirectional.topEnd,
-            child: Padding(
-              padding: const EdgeInsetsDirectional.only(end: Gap.sm, top: Gap.xs),
-              child: RoboId(id: 'tl_onb_skip',
+          // design-1-6-55 (row 55): ONE progress line at the top — a bar,
+          // "Step 1 of 8" (Bangla digits in Bangla) and Skip — instead of a
+          // lone Skip up here plus a step line and 8 dots at the bottom.
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(Gap.xl, Gap.xs, Gap.sm, 0),
+            child: Row(children: [
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    key: const ValueKey('onb_progress'),
+                    value: (_page + 1) / _steps,
+                    minHeight: 6,
+                    color: scheme.ds.primary,
+                    backgroundColor: scheme.ds.cardAlt,
+                  ),
+                ),
+              ),
+              const SizedBox(width: Gap.md),
+              Text(_stepLabel(t),
+                  style: AType.labelLarge.copyWith(
+                      color: scheme.ds.muted, fontWeight: FontWeight.w600)),
+              const SizedBox(width: Gap.xs),
+              RoboId(id: 'tl_onb_skip',
                   child: TextButton(onPressed: _finish, child: Text(t.skip))),
-            ),
+            ]),
           ),
           Expanded(
             child: PageView(
@@ -270,13 +290,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ],
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(bottom: Gap.sm),
-            child: Text(t.onbProgressStep(_page + 1, _steps),
-                style: AType.labelSmall.copyWith(color: scheme.ds.muted)),
-          ),
-          OnbDots(count: _steps, index: _page),
-          const SizedBox(height: Gap.lg),
+          const SizedBox(height: Gap.md),
           Padding(
             padding: const EdgeInsets.fromLTRB(Gap.xl, 0, Gap.xl, Gap.lg),
             child: _footer(t),
@@ -285,6 +299,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
     );
   }
+
+  /// "Step 1 of 8" — Bangla digits in Bangla (it showed ASCII digits).
+  String _stepLabel(AppLocalizations t) =>
+      notifLocalizeDigits(context, t.onbProgressStep(_page + 1, _steps));
 
   Widget _footer(AppLocalizations t) {
     // First-win and link-parent steps carry their own CTAs, so the footer there
@@ -312,11 +330,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(Gap.xl, Gap.lg, Gap.xl, Gap.lg),
       children: [
-        OnbHeader(
-          icon: Icons.auto_awesome_rounded,
-          title: t.onbWelcomeTitle,
-          subtitle: t.onbWelcomeSub,
+        // design-1-6-55: the real Assisto logo welcomes (was a generic
+        // sparkle icon)
+        Center(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(24),
+            child: Image.asset('assets/branding/new_logo.png',
+                width: 88, height: 88, cacheWidth: 264, fit: BoxFit.cover),
+          ),
         ),
+        const SizedBox(height: Gap.lg),
+        Text(t.onbWelcomeTitle,
+            textAlign: TextAlign.center,
+            style: Theme.of(context)
+                .textTheme
+                .headlineSmall
+                ?.copyWith(fontWeight: FontWeight.w800, color: scheme.ds.text)),
+        const SizedBox(height: Gap.sm),
+        Text(t.onbWelcomeSub,
+            textAlign: TextAlign.center,
+            style: AType.bodyMedium.copyWith(color: scheme.ds.muted, height: 1.5)),
         const SizedBox(height: Gap.xl),
         Text(t.onbLangStepTitle,
             style: AType.titleMedium.copyWith(fontWeight: FontWeight.w700)),

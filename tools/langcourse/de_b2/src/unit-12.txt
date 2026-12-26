@@ -1,0 +1,230 @@
+#U 12
+T আলোচনা, যুক্তি আর বিরোধ মেটানো | Discussing, arguing and resolving conflicts
+C আলোচনা আর বিতর্কে নিজের মত যুক্তি দিয়ে বলতে, অন্যের যুক্তি সংক্ষেপে বলতে আর ভদ্রভাবে দ্বিমত করতে পারবেন; অভিযোগ জানাতে আর আপসের পথ খুঁজতে পারবেন; während, wohingegen, indem, (an)statt … zu, ohne … zu আর sodass দিয়ে বৈপরীত্য, উপায় আর ফল প্রকাশ করতে পারবেন। | Give your opinion with reasons in discussions and debates, summarise other people's arguments and disagree politely; make complaints and look for compromises; express contrast, manner and result with während, wohingegen, indem, (an)statt … zu, ohne … zu and sodass.
+
+#L vocab
+T শব্দ: যুক্তি আর মত | Words: arguments and opinions
+I B2 স্তরে শুধু „আমার মনে হয়“ বললে চলে না — মতের পক্ষে যুক্তি দিতে হয়, অন্যের আপত্তি শুনতে হয়, আর রাগ না করে দ্বিমত করতে হয়। এই শেষ ইউনিটে আপনি অফিস, বাড়ি আর সমাজের আলোচনায় এই দক্ষতাগুলো অনুশীলন করবেন। | At B2 level "I think" is not enough — you have to back up your opinion, listen to objections and disagree without getting angry. In this last unit you practise these skills in discussions at work, at home and in society.
+n der Standpunkt | ডের শটান্টপুঙ্কট | অবস্থান, দৃষ্টিভঙ্গি | point of view, position | m | die Standpunkte
+= Ich verstehe Ihren Standpunkt, aber ich habe eine andere Meinung. | আমি আপনার অবস্থান বুঝি, কিন্তু আমার মত ভিন্ন। | I understand your point of view, but I have a different opinion.
+n der Einwand | ডের আইনভান্ট | আপত্তি | objection | m | die Einwände
+= Hat jemand einen Einwand gegen den Vorschlag? | প্রস্তাবটার বিরুদ্ধে কারও কোনো আপত্তি আছে? | Does anyone have an objection to the proposal?
+n das Gegenargument | ডাস গেগেনআর্গুমেন্ট | বিপক্ষের যুক্তি | counter-argument | n | die Gegenargumente
+= Für jedes Argument gibt es auch ein Gegenargument. | প্রতিটি যুক্তির বিপক্ষেও একটা যুক্তি আছে। | For every argument there is also a counter-argument.
+n die Begründung | ডি বেগ্র্যুন্ডুং | কারণ, যুক্তি | reason, justification | f | die Begründungen
+= Ohne Begründung überzeugt eine Meinung nicht. | যুক্তি ছাড়া কোনো মত মানুষকে বোঝাতে পারে না। | Without a justification an opinion does not convince.
+a überzeugend | ঊবারৎসয়গেন্ট | বিশ্বাসযোগ্য, মন জয় করার মতো | convincing
+= Ihr Argument war sehr überzeugend. | তাঁর যুক্তি খুব বিশ্বাসযোগ্য ছিল। | Her argument was very convincing.
+n die Ansicht | ডি আনজিশট | মত, ধারণা | view, opinion | f | die Ansichten
+= Ich bin der Ansicht, dass alle Kinder zwei Sprachen lernen sollten. | আমার মত হলো, সব বাচ্চার দুটো ভাষা শেখা উচিত। | I am of the view that all children should learn two languages.
+a sachlich | জাখলিশ | তথ্যভিত্তিক, আবেগহীন ও নিরপেক্ষ | objective, factual
+= Wir sollten sachlich bleiben und nicht laut werden. | আমাদের আবেগ বাদ দিয়ে তথ্যের ভিত্তিতে কথা বলা উচিত, চিৎকার নয়। | We should stay objective and not raise our voices.
+v abwägen | আপভেগেন | (পক্ষ-বিপক্ষ) মেপে দেখা, বিবেচনা করা | to weigh up | wäge ab, wägst ab, wägt ab, wägen ab, wägt ab, wägen ab | abgewogen abgewägt
+= Vor einer Entscheidung wäge ich immer die Vor- und Nachteile ab. | সিদ্ধান্তের আগে আমি সবসময় সুবিধা-অসুবিধা মেপে দেখি। | Before a decision I always weigh up the pros and cons.
+n der Aspekt | ডের আসপেক্ট | দিক | aspect | m | die Aspekte
+= Ein wichtiger Aspekt sind die Kosten. | একটা গুরুত্বপূর্ণ দিক হলো খরচ। | One important aspect is the cost.
+
+#L vocab
+T শব্দ: বিরোধ আর আবেগ | Words: conflict and emotions
+n der Konflikt | ডের কনফ্লিক্ট | বিরোধ, দ্বন্দ্ব | conflict | m | die Konflikte
+= Im Team gab es einen Konflikt über den Urlaub. | দলে ছুটি নিয়ে একটা বিরোধ হয়েছিল। | There was a conflict in the team about the holidays.
+n die Auseinandersetzung | ডি আউসআইনান্ডারজেৎসুং | তর্কাতর্কি, বিবাদ | argument, dispute | f | die Auseinandersetzungen
+= Nach der Auseinandersetzung haben wir lange nicht gesprochen. | তর্কাতর্কির পরে আমরা অনেক দিন কথা বলিনি। | After the argument we didn't talk for a long time.
+n der Vorwurf | ডের ফোরভুর্ফ | দোষারোপ, অভিযোগ | reproach, accusation | m | die Vorwürfe
+= Ich möchte dir keinen Vorwurf machen, aber das war nicht fair. | আমি তোমাকে দোষ দিতে চাই না, কিন্তু এটা ন্যায্য ছিল না। | I don't want to reproach you, but that wasn't fair.
+v vorwerfen | ফোরভের্ফেন | দোষারোপ করা | to accuse, to reproach | werfe vor, wirfst vor, wirft vor, werfen vor, werft vor, werfen vor | vorgeworfen
+= Mein Kollege wirft mir vor, dass ich nie zuhöre. | আমার সহকর্মী আমাকে দোষ দেন যে আমি কখনো মন দিয়ে শুনি না। | My colleague accuses me of never listening.
+v zuhören | ৎসুহ্যোরেন | মন দিয়ে শোনা | to listen | höre zu, hörst zu, hört zu, hören zu, hört zu, hören zu | zugehört
+= Mein Chef hört im Gespräch immer gut zu. | আমার বস আলোচনার সময় সবসময় মন দিয়ে শোনেন। | My boss always listens well in a conversation.
+v kritisieren | ক্রিটিজীরেন | সমালোচনা করা | to criticise | kritisiere, kritisierst, kritisiert, kritisieren, kritisiert, kritisieren | kritisiert
+= Die Anwohner kritisieren die Pläne der Stadt. | বাসিন্দারা শহরের পরিকল্পনার সমালোচনা করছেন। | The residents are criticising the city's plans.
+v unterbrechen | উন্টারব্রেশেন | (কথার মাঝে) থামিয়ে দেওয়া | to interrupt | unterbreche, unterbrichst, unterbricht, unterbrechen, unterbrecht, unterbrechen | unterbrochen
+= Entschuldigung, darf ich Sie kurz unterbrechen? | মাফ করবেন, আপনাকে একটু থামাতে পারি? | Excuse me, may I interrupt you for a moment?
+v sich beruhigen | জিশ বেরুইগেন | শান্ত হওয়া | to calm down | beruhige mich, beruhigst dich, beruhigt sich, beruhigen uns, beruhigt euch, beruhigen sich | beruhigt
+= Wir sprechen später, wenn du dich beruhigt hast. | তুমি শান্ত হলে আমরা পরে কথা বলব। | We'll talk later when you have calmed down.
+a emotional | এমোৎসিওনাল | আবেগপ্রবণ, আবেগের | emotional
+= Die Diskussion wurde am Ende sehr emotional. | শেষে আলোচনাটা খুব আবেগপ্রবণ হয়ে গেল। | In the end the discussion became very emotional.
+a höflich | হ্যোফলিশ | ভদ্র | polite
+= Auch in einer Diskussion sollte man höflich bleiben. | আলোচনার সময়ও ভদ্র থাকা উচিত। | You should stay polite in a discussion too.
+a respektvoll | রেসপেক্টফল | সম্মানের সাথে | respectful
+= In unserem Team sind alle respektvoll. | আমাদের দলে সবাই সম্মান দিয়ে কথা বলেন। | In our team everyone is respectful.
+v nachgeben | নাখগেবেন | ছাড় দেওয়া, মেনে নেওয়া | to give in | gebe nach, gibst nach, gibt nach, geben nach, gebt nach, geben nach | nachgegeben
+= Am Ende hat mein Bruder nachgegeben. | শেষে আমার ভাই মেনে নিল। | In the end my brother gave in.
+
+#L vocab
+T শব্দ: সমাধান আর সমঝোতা | Words: solutions and agreement
+n die Einigung | ডি আইনিগুং | সমঝোতা, ঐকমত্য | agreement | f | die Einigungen
+= Nach zwei Stunden haben wir endlich eine Einigung gefunden. | দুই ঘণ্টা পরে অবশেষে আমরা একটা সমঝোতায় পৌঁছালাম। | After two hours we finally reached an agreement.
+n der Lösungsvorschlag | ডের ল্যোজুংসফোরশ্লাগ | সমাধানের প্রস্তাব | proposed solution | m | die Lösungsvorschläge
+= Hat jemand einen Lösungsvorschlag? | কারও কাছে সমাধানের কোনো প্রস্তাব আছে? | Does anyone have a proposed solution?
+n das Zugeständnis | ডাস ৎসুগেশটেন্টনিস | ছাড় (আপসের জন্য) | concession | n | die Zugeständnisse
+= Beide Seiten mussten Zugeständnisse machen. | দুই পক্ষকেই ছাড় দিতে হয়েছে। | Both sides had to make concessions.
+n die Seite | ডি জাইটে | পক্ষ, দিক | side | f | die Seiten
+= Wir sollten auch die andere Seite hören. | আমাদের অন্য পক্ষের কথাও শোনা উচিত। | We should hear the other side too.
+v entgegenkommen | এন্টগেগেনকমেন | (আপসের জন্য) কিছুটা মেনে নেওয়া, এগিয়ে আসা | to meet halfway | komme entgegen, kommst entgegen, kommt entgegen, kommen entgegen, kommt entgegen, kommen entgegen | entgegengekommen
+= Der Vermieter ist uns bei der Miete entgegengekommen. | বাড়িওয়ালা ভাড়ার ব্যাপারে আমাদের কিছুটা ছাড় দিয়েছেন। | The landlord met us halfway on the rent.
+n die Abstimmung | ডি আপশটিমুং | ভোটাভুটি | vote | f | die Abstimmungen
+= Am Ende der Versammlung gibt es eine Abstimmung. | সভার শেষে একটা ভোটাভুটি হবে। | At the end of the meeting there will be a vote.
+n die Versammlung | ডি ফেয়ারজামলুং | সভা | meeting, assembly | f | die Versammlungen
+= Zur Versammlung sind alle Mieter eingeladen. | সভায় সব ভাড়াটেকে আমন্ত্রণ জানানো হয়েছে। | All tenants are invited to the meeting.
+v ablehnen | আপলেনেন | প্রত্যাখ্যান করা, রাজি না হওয়া | to reject, to turn down | lehne ab, lehnst ab, lehnt ab, lehnen ab, lehnt ab, lehnen ab | abgelehnt
+= Der Vorschlag wurde von der Mehrheit abgelehnt. | প্রস্তাবটা সংখ্যাগরিষ্ঠরা প্রত্যাখ্যান করেছেন। | The proposal was rejected by the majority.
+v zusammenfassen | ৎসুজামেনফাসেন | সংক্ষেপে বলা | to summarise | fasse zusammen, fasst zusammen, fasst zusammen, fassen zusammen, fasst zusammen, fassen zusammen | zusammengefasst
+= Ich fasse kurz zusammen, was wir besprochen haben. | আমরা যা আলোচনা করেছি, আমি সংক্ষেপে বলছি। | I'll briefly summarise what we have discussed.
+
+#L phrases
+T বাক্যাংশ: ভদ্রভাবে দ্বিমত আর আলোচনা পরিচালনা | Phrases: disagreeing politely and leading a discussion
+p Da muss ich Ihnen widersprechen. | ডা মুস ইশ ঈনেন ভীডারশপ্রেশেন | এখানে আমাকে আপনার সাথে দ্বিমত করতে হচ্ছে। | I have to disagree with you there.
+= Da muss ich Ihnen widersprechen: Die Zahlen zeigen etwas anderes. | এখানে আমাকে দ্বিমত করতে হচ্ছে: সংখ্যাগুলো অন্য কথা বলছে। | I have to disagree with you there: the figures show something different.
+p Darf ich bitte ausreden? | ডার্ফ ইশ বিটে আউসরেডেন | আমাকে কি কথাটা শেষ করতে দেবেন? | May I finish, please?
+= Moment, darf ich bitte ausreden? Dann können Sie gern antworten. | এক মিনিট, আমাকে কি কথাটা শেষ করতে দেবেন? তারপর আপনি উত্তর দিতে পারেন। | Just a moment, may I finish, please? Then you're welcome to reply.
+p Wenn ich Sie richtig verstehe, … | ভেন ইশ জী রিশটিশ ফেয়ারশটেয়ে … | আমি যদি আপনাকে ঠিক বুঝে থাকি … | If I understand you correctly, …
+= Wenn ich Sie richtig verstehe, sind Sie gegen den Plan. | আমি যদি আপনাকে ঠিক বুঝে থাকি, আপনি পরিকল্পনাটার বিপক্ষে। | If I understand you correctly, you are against the plan.
+p Ich gebe Ihnen recht, aber … | ইশ গেবে ঈনেন রেশট, আবার … | আমি আপনার সাথে একমত, তবে … | I agree with you, but …
+= Ich gebe Ihnen recht, aber wir müssen auch an die Kosten denken. | আমি আপনার সাথে একমত, তবে আমাদের খরচের কথাও ভাবতে হবে। | I agree with you, but we also have to think about the costs.
+p Das ist ein wichtiger Punkt, allerdings … | ডাস ইস্ট আইন ভিশটিগার পুঙ্কট, আলারডিংস … | এটা গুরুত্বপূর্ণ বিষয়, তবে … | That's an important point; however, …
+= Das ist ein wichtiger Punkt, allerdings gibt es dafür kein Geld. | এটা গুরুত্বপূর্ণ বিষয়, তবে এর জন্য টাকা নেই। | That's an important point; however, there is no money for it.
+p Lassen Sie uns sachlich bleiben. | লাসেন জী উন্স জাখলিশ ব্লাইবেন | চলুন আমরা আবেগ বাদ দিয়ে তথ্যের ভিত্তিতে কথা বলি। | Let's stay objective.
+= Bitte nicht so laut. Lassen Sie uns sachlich bleiben. | দয়া করে এত জোরে নয়। চলুন আমরা আবেগ বাদ দিয়ে কথা বলি। | Not so loud, please. Let's stay objective.
+p Worauf können wir uns einigen? | ভোরাউফ ক্যোনেন ভীর উন্স আইনিগেন | কোন বিষয়ে আমরা একমত হতে পারি? | What can we agree on?
+= Wir haben verschiedene Meinungen. Worauf können wir uns einigen? | আমাদের মত ভিন্ন ভিন্ন। কোন বিষয়ে আমরা একমত হতে পারি? | We have different opinions. What can we agree on?
+p Um es kurz zusammenzufassen: … | উম এস কুর্ৎস ৎসুজামেনৎসুফাসেন … | সংক্ষেপে বলতে গেলে: … | To sum up briefly: …
+= Um es kurz zusammenzufassen: Wir brauchen mehr Zeit und mehr Leute. | সংক্ষেপে বলতে গেলে: আমাদের আরও সময় আর আরও লোক দরকার। | To sum up briefly: we need more time and more people.
+p Ich bin ganz Ihrer Meinung. | ইশ বিন গান্ৎস ঈরার মাইনুং | আমি পুরোপুরি আপনার সাথে একমত। | I completely agree with you.
+= Ich bin ganz Ihrer Meinung: Wir sollten zuerst die Mieter fragen. | আমি পুরোপুরি আপনার সাথে একমত: আমাদের আগে ভাড়াটেদের জিজ্ঞেস করা উচিত। | I completely agree with you: we should ask the tenants first.
+p Ich möchte noch etwas ergänzen. | ইশ ম্যোশটে নখ এটভাস এয়ারগেন্ৎসেন | আমি আরও কিছু যোগ করতে চাই। | I'd like to add something.
+= Ich möchte noch etwas ergänzen: Auch die Kinder sollten gefragt werden. | আমি আরও কিছু যোগ করতে চাই: বাচ্চাদেরও জিজ্ঞেস করা উচিত। | I'd like to add something: the children should be asked too.
+
+#L sentences
+T বাক্য: বিরোধ মেটানোর পথ | Sentences: ways to resolve conflicts
+s Ein Konflikt ist nicht immer etwas Schlechtes. | আইন কনফ্লিক্ট ইস্ট নিশট ইমার এটভাস শ্লেশটেস | বিরোধ সবসময় খারাপ কিছু নয়। | A conflict is not always a bad thing.
+= Ein Konflikt ist nicht immer etwas Schlechtes, denn oft findet man dabei neue Lösungen. | বিরোধ সবসময় খারাপ কিছু নয়, কারণ প্রায়ই এর মধ্য দিয়ে নতুন সমাধান পাওয়া যায়। | A conflict is not always a bad thing, because you often find new solutions through it.
+s Wer laut wird, hat meistens keine guten Argumente. | ভের লাউট ভির্ট, হাট মাইস্টেন্স কাইনে গুটেন আর্গুমেন্টে | যে চিৎকার করে, তার সাধারণত ভালো যুক্তি থাকে না। | Whoever raises their voice usually has no good arguments.
+= Wer laut wird, hat meistens keine guten Argumente, sagt meine Großmutter. | যে চিৎকার করে, তার সাধারণত ভালো যুক্তি থাকে না, আমার দাদি বলেন। | Whoever raises their voice usually has no good arguments, my grandmother says.
+s Beide Seiten sollten ihre Wünsche offen sagen. | বাইডে জাইটেন জল্টেন ঈরে ভ্যুনশে অফেন জাগেন | দুই পক্ষেরই নিজেদের চাওয়া খোলাখুলি বলা উচিত। | Both sides should say openly what they want.
+= Beide Seiten sollten ihre Wünsche offen sagen, bevor man eine Lösung sucht. | সমাধান খোঁজার আগে দুই পক্ষেরই নিজেদের চাওয়া খোলাখুলি বলা উচিত। | Both sides should say openly what they want before looking for a solution.
+s Ein guter Kompromiss ist für alle fair. | আইন গুটার কম্প্রোমিস ইস্ট ফ্যুর আলে ফেয়ার | একটা ভালো আপস সবার জন্য ন্যায্য। | A good compromise is fair for everyone.
+= Ein guter Kompromiss ist für alle fair, auch wenn niemand ganz zufrieden ist. | একটা ভালো আপস সবার জন্য ন্যায্য, যদিও কেউই পুরোপুরি সন্তুষ্ট নয়। | A good compromise is fair for everyone, even if nobody is completely satisfied.
+s Ich habe mich über den Ton der E-Mail geärgert. | ইশ হাবে মিশ ঊবার ডেন টোন ডের ঈমেইল গেয়ের্গার্ট | ইমেইলের সুর আমাকে রাগিয়ে দিয়েছিল। | I was annoyed about the tone of the email.
+= Ich habe mich über den Ton der E-Mail geärgert, aber ich bin trotzdem höflich geblieben. | ইমেইলের সুর আমাকে রাগিয়ে দিয়েছিল, তবুও আমি ভদ্র থেকেছি। | I was annoyed about the tone of the email, but I still stayed polite.
+s Lass uns morgen in Ruhe darüber sprechen. | লাস উন্স মর্গেন ইন রুয়ে ডারঊবার শপ্রেশেন | চলো কাল শান্তভাবে এ নিয়ে কথা বলি। | Let's talk about it calmly tomorrow.
+= Wir sind beide müde. Lass uns morgen in Ruhe darüber sprechen. | আমরা দুজনেই ক্লান্ত। চলো কাল শান্তভাবে এ নিয়ে কথা বলি। | We're both tired. Let's talk about it calmly tomorrow.
+s Nach langer Diskussion wurde der Vorschlag angenommen. | নাখ লাঙার ডিসকুসিওন ভুর্ডে ডের ফোরশ্লাগ আঙেনমেন | দীর্ঘ আলোচনার পরে প্রস্তাবটা গৃহীত হলো। | After a long discussion the proposal was accepted.
+= Nach langer Diskussion wurde der Vorschlag von der Mehrheit angenommen. | দীর্ঘ আলোচনার পরে প্রস্তাবটা সংখ্যাগরিষ্ঠের ভোটে গৃহীত হলো। | After a long discussion the proposal was accepted by the majority.
+s Ich entschuldige mich, das war nicht so gemeint. | ইশ এন্টশুলডিগে মিশ, ডাস ভার নিশট জো গেমাইন্ট | আমি দুঃখিত, আমি ওভাবে বোঝাতে চাইনি। | I apologise, I didn't mean it like that.
+= Ich entschuldige mich, das war nicht so gemeint, ich war nur müde. | আমি দুঃখিত, আমি ওভাবে বোঝাতে চাইনি, আমি শুধু ক্লান্ত ছিলাম। | I apologise, I didn't mean it like that; I was just tired.
+
+#L grammar
+T ব্যাকরণ: বৈপরীত্য আর উপায়ের সংযোজক | Grammar: Connectors of contrast and manner: während, wohingegen, indem, (an)statt … zu, ohne … zu
+EB ১) während আর wohingegen = দুটো বিষয়ের বৈপরীত্য („অন্যদিকে“)। Während ich gern diskutiere, bleibt meine Frau lieber ruhig। wohingegen আরও আনুষ্ঠানিক আর সাধারণত দ্বিতীয় অংশে বসে: Ich arbeite lieber früh, wohingegen mein Kollege abends fit ist। দুটোতেই ক্রিয়া বাক্যের শেষে। (মনে রাখুন: während-এর আরেক অর্থ „যখন … চলছিল“।)
+EB ২) indem = … করার মাধ্যমে (প্রশ্ন: কীভাবে?): Man löst Konflikte, indem man zuhört। একই অর্থে dadurch, dass — মূলবাক্যে dadurch থাকে: Man löst Konflikte dadurch, dass man zuhört।
+EB ৩) (an)statt … zu = একটা না করে বরং আরেকটা: Statt zu schreien, sollte man ruhig sprechen। ohne … zu = যা হওয়ার কথা, তা না করেই: Er ging, ohne sich zu verabschieden। দুটো অংশের কর্তা এক হলে zu + মূল রূপ; কর্তা ভিন্ন হলে anstatt dass / ohne dass: Er hat entschieden, ohne dass wir gefragt wurden।
+EB ৪) sodass = যার ফলে: Er sprach sehr leise, sodass niemand ihn verstand। জোর দিতে so + বিশেষণ …, dass: Er war so müde, dass er sofort einschlief।
+EE 1) während and wohingegen = a contrast between two things ("whereas"). Während ich gern diskutiere, bleibt meine Frau lieber ruhig. wohingegen is more formal and usually comes in the second part: Ich arbeite lieber früh, wohingegen mein Kollege abends fit ist. In both the verb goes to the end. (Remember: während also means "while" in time.)
+EE 2) indem = by doing something (question: how?): Man löst Konflikte, indem man zuhört. dadurch, dass means the same, with dadurch in the main clause: Man löst Konflikte dadurch, dass man zuhört.
+EE 3) (an)statt … zu = instead of doing one thing, doing another: Statt zu schreien, sollte man ruhig sprechen. ohne … zu = without doing what was expected: Er ging, ohne sich zu verabschieden. If both parts have the same subject, use zu + infinitive; with different subjects use anstatt dass / ohne dass: Er hat entschieden, ohne dass wir gefragt wurden.
+EE 4) sodass = so that, with the result that: Er sprach sehr leise, sodass niemand ihn verstand. For emphasis so + adjective …, dass: Er war so müde, dass er sofort einschlief.
+TB সংযোজক / connector ; অর্থ / meaning ; উদাহরণ / example
+TB während, wohingegen ; বৈপরীত্য / contrast ; Ich bin ruhig, während er laut ist.
+TB indem, dadurch dass ; উপায় / manner, how ; Man löst es, indem man redet.
+TB (an)statt … zu ; বিকল্প / instead of ; Statt zu streiten, reden wir.
+TB ohne … zu ; যা হয়নি / without ; Er ging, ohne zu grüßen.
+TB sodass ; ফল / result ; Es war laut, sodass wir gingen.
+p während (Gegensatz) | ভেরেন্ট (গেগেনজাৎস) | অন্যদিকে, যেখানে (বৈপরীত্য), ক্রিয়া শেষে | whereas (contrast), verb at the end
+= Während ich gern diskutiere, bleibt meine Frau lieber ruhig. | আমি যেখানে তর্ক করতে ভালোবাসি, আমার স্ত্রী সেখানে চুপ থাকতে পছন্দ করেন। | Whereas I like to argue, my wife prefers to stay calm.
+p wohingegen | ভোহিনগেগেন | অন্যদিকে (আনুষ্ঠানিক), ক্রিয়া শেষে | whereas (formal), verb at the end
+= Mein Chef entscheidet schnell, wohingegen meine Kollegin viel Zeit braucht. | আমার বস দ্রুত সিদ্ধান্ত নেন, অন্যদিকে আমার সহকর্মী অনেক সময় নেন। | My boss decides quickly, whereas my colleague needs a lot of time.
+p indem | ইনডেম | … করার মাধ্যমে (কীভাবে?), ক্রিয়া শেষে | by …-ing (how?), verb at the end
+= Man kann viele Konflikte lösen, indem man zuerst zuhört. | আগে মন দিয়ে শোনার মাধ্যমে অনেক বিরোধ মেটানো যায়। | You can solve many conflicts by listening first.
+p anstatt … zu | আনশটাট … ৎসু | … না করে বরং | instead of …-ing
+= Anstatt zu streiten, sollten wir zusammen eine Lösung suchen. | ঝগড়া না করে বরং আমাদের একসাথে সমাধান খোঁজা উচিত। | Instead of arguing, we should look for a solution together.
+p ohne … zu + Infinitiv | ওনে … ৎসু + ইনফিনিটীফ | … না করেই | without …-ing
+= Er hat die Sitzung verlassen, ohne ein Wort zu sagen. | সে একটা কথাও না বলেই সভা ছেড়ে চলে গেল। | He left the meeting without saying a word.
+p sodass | জোডাস | যার ফলে, তাই | so that (result)
+= Die Diskussion wurde sehr laut, sodass wir eine Pause machen mussten. | আলোচনা খুব উত্তপ্ত হয়ে গেল, যার ফলে আমাদের বিরতি নিতে হলো। | The discussion got very loud, so that we had to take a break.
+X gap grammar | সঠিক সংযোজক লিখুন (কীভাবে?)। | Write the correct connector (how?). | কীভাবে? → indem। | How? → indem. | Wir haben den Streit gelöst, ___ wir offen miteinander gesprochen haben. | indem
+X gap grammar | সঠিক শব্দটি লিখুন। | Write the correct word. | না বলেই চলে গেল → ohne … zu। | Left without saying goodbye → ohne … zu. | Er ist gegangen, ___ sich zu verabschieden. | ohne
+X mcq grammar | 'ঝগড়া না করে বরং আমরা কথা বলি' — কোনটা? | 'Instead of arguing, we talk' — which one? | statt … zu = … না করে বরং। | statt … zu = instead of. |  | Statt zu streiten, reden wir. ;; Ohne zu streiten, reden wir. ;; Indem wir streiten, reden wir. | 0
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | indem-বাক্যে ক্রিয়া (reden) শেষে। | Verb (reden) at the end of the indem clause. | Wir lösen das Problem, indem wir miteinander reden.
+
+#L reading
+T পড়া: অফিসে ঝগড়া? সমঝোতার পাঁচটা ধাপ | Reading: a dispute at work? Five steps to agreement
+RT Streit im Büro? So finden Sie eine Einigung
+RT Konflikte am Arbeitsplatz sind normal. Problematisch werden sie erst, wenn niemand darüber spricht, sodass sich der Ärger wochenlang aufstaut. Eine erfahrene Mediatorin, die seit Jahren zwischen Kollegen vermittelt, empfiehlt fünf Schritte. Erstens: Sprechen Sie das Problem früh an, statt zu warten, bis die Stimmung explodiert. Zweitens: Benutzen Sie Ich-Botschaften. Sagen Sie „Ich fühle mich übergangen“ statt „Du ignorierst mich immer“. Drittens: Hören Sie zu, ohne den anderen zu unterbrechen, und fassen Sie seine Worte kurz zusammen. So zeigen Sie, dass Sie ihn ernst nehmen. Viertens: Suchen Sie hinter den Positionen die Bedürfnisse. Während der eine vielleicht mehr Ruhe braucht, wünscht sich der andere mehr Anerkennung. Fünftens: Sammeln Sie gemeinsam Lösungen und halten Sie die Einigung schriftlich fest. Manchmal hilft eine neutrale Person, etwa jemand aus einer anderen Abteilung. Wichtig ist vor allem eines: Man gewinnt einen Konflikt nicht, indem man den anderen besiegt, sondern indem beide mit dem Ergebnis leben können.
+RB অফিসে ঝগড়া? এভাবে সমঝোতায় পৌঁছান
+RB কর্মক্ষেত্রে বিরোধ স্বাভাবিক। সমস্যা হয় তখনই, যখন কেউ এ নিয়ে কথা বলে না, ফলে রাগ সপ্তাহের পর সপ্তাহ জমতে থাকে। একজন অভিজ্ঞ মধ্যস্থতাকারী, যিনি বহু বছর ধরে সহকর্মীদের মধ্যে মধ্যস্থতা করছেন, পাঁচটা ধাপের পরামর্শ দেন। প্রথমত: পরিবেশ বিস্ফোরিত হওয়া পর্যন্ত অপেক্ষা না করে সমস্যাটা আগেভাগে তুলুন। দ্বিতীয়ত: „আমি“-বার্তা ব্যবহার করুন। „তুমি সবসময় আমাকে উপেক্ষা করো“-র বদলে বলুন „আমার মনে হচ্ছে আমাকে বাদ দেওয়া হয়েছে“। তৃতীয়ত: অন্যজনকে না থামিয়ে মন দিয়ে শুনুন, আর তাঁর কথা সংক্ষেপে আবার বলুন। এভাবে বোঝান যে আপনি তাঁকে গুরুত্ব দিচ্ছেন। চতুর্থত: অবস্থানের পেছনের প্রয়োজনগুলো খুঁজুন। একজনের হয়তো বেশি শান্তি দরকার, অন্যদিকে আরেকজন চান বেশি স্বীকৃতি। পঞ্চমত: একসাথে সমাধান খুঁজুন আর সমঝোতাটা লিখে রাখুন। কখনো কখনো একজন নিরপেক্ষ মানুষ সাহায্য করেন, যেমন অন্য বিভাগের কেউ। সবচেয়ে জরুরি একটা কথা: অন্যকে হারিয়ে বিরোধে জেতা যায় না, জেতা যায় যখন দুজনেই ফলাফলটা মেনে নিয়ে চলতে পারেন।
+RE A dispute at the office? How to reach an agreement
+RE Conflicts at work are normal. They only become a problem when nobody talks about them, so that anger builds up for weeks. An experienced mediator who has been mediating between colleagues for years recommends five steps. First: raise the problem early instead of waiting until the atmosphere explodes. Second: use I-messages. Say "I feel left out" instead of "You always ignore me". Third: listen without interrupting the other person, and briefly summarise what they said. That way you show that you take them seriously. Fourth: look for the needs behind the positions. While one person may need more quiet, the other wants more recognition. Fifth: collect solutions together and put the agreement in writing. Sometimes a neutral person helps, for example someone from another department. Above all, one thing is important: you don't win a conflict by defeating the other person, but when both can live with the result.
+n das Bedürfnis | ডাস বেড্যুর্ফনিস | প্রয়োজন, চাহিদা (মনের বা শরীরের) | need | n | die Bedürfnisse
+= Kleine Kinder haben ein großes Bedürfnis nach Ruhe. | ছোট বাচ্চাদের শান্তির বড় প্রয়োজন। | Small children have a great need for quiet.
+n die Ich-Botschaft | ডি ইশবোটশাফট | „আমি“-বার্তা (নিজের অনুভূতি দিয়ে বলা কথা) | I-message | f | die Ich-Botschaften
+= Mit einer Ich-Botschaft klingt Kritik weniger hart. | „আমি“-বার্তা দিয়ে বললে সমালোচনা কম কঠোর শোনায়। | With an I-message criticism sounds less harsh.
+a neutral | নয়ট্রাল | নিরপেক্ষ | neutral
+= Bei einem Konflikt hilft oft ein neutraler Kollege. | বিরোধের সময় প্রায়ই একজন নিরপেক্ষ সহকর্মী সাহায্য করেন। | In a conflict a neutral colleague often helps.
+X tf reading | লেখা অনুযায়ী অফিসে বিরোধ হওয়া একটা খারাপ লক্ষণ। | According to the text, conflicts at work are a bad sign. | Konflikte am Arbeitsplatz sind normal — স্বাভাবিক। | Conflicts at work are normal. | false
+X mcq reading | কোন বাক্যটি „আমি“-বার্তা? | Which sentence is an I-message? | Ich-Botschaft = নিজের অনুভূতি দিয়ে বলা। | An I-message talks about your own feelings. |  | Du hörst nie zu. ;; Ich fühle mich nicht gehört. ;; Du bist immer so laut. | 1
+X mcq reading | লেখার শেষ বাক্য অনুযায়ী কীভাবে বিরোধে „জেতা“ যায়? | According to the last sentence, how do you "win" a conflict? | indem beide mit dem Ergebnis leben können — দুজনেই মেনে নিতে পারলে। | when both can live with the result. |  | indem man lauter spricht ;; indem man den Chef fragt ;; indem beide mit dem Ergebnis leben können | 2
+
+#L listening
+T শোনা: বাড়ির সভায় সাইকেল রাখার জায়গা নিয়ে বিরোধ | Listening: a dispute about bike storage at a tenants' meeting
+SL A | Guten Abend zusammen. Heute geht es um den Fahrradkeller. Herr Braun, Sie haben das Thema auf die Liste gesetzt. | সবাইকে শুভ সন্ধ্যা। আজকের বিষয় সাইকেল রাখার বেসমেন্ট। হের ব্রাউন, আপনি বিষয়টা তালিকায় তুলেছেন। | Good evening, everyone. Today it's about the bike cellar. Mr Braun, you put the topic on the list.
+SL B | Ja. Der Keller ist so voll, dass ich mein Fahrrad kaum noch hineinbekomme. Einige Räder stehen dort seit Jahren, ohne dass jemand sie benutzt. | হ্যাঁ। বেসমেন্ট এত ভরা যে আমি আমার সাইকেলটা প্রায় ঢোকাতেই পারি না। কিছু সাইকেল বছরের পর বছর পড়ে আছে, কেউ ব্যবহার করে না। | Yes. The cellar is so full that I can hardly get my bike in any more. Some bikes have been standing there for years without anyone using them.
+SL C | Moment, darf ich kurz etwas sagen? Das Lastenrad gehört uns, und wir brauchen es jeden Tag für die Kinder. Statt uns Vorwürfe zu machen, sollten wir gemeinsam eine Lösung suchen. | এক মিনিট, আমি একটু কিছু বলতে পারি? মালবাহী সাইকেলটা আমাদের, আর বাচ্চাদের জন্য আমাদের প্রতিদিন এটা লাগে। একে অপরকে দোষ না দিয়ে বরং আমাদের একসাথে সমাধান খোঁজা উচিত। | Just a moment, may I say something? The cargo bike is ours, and we need it every day for the children. Instead of reproaching each other, we should look for a solution together.
+SL A | Danke, Frau Hossain. Wenn ich Sie beide richtig verstehe, ist das eigentliche Problem der Platz, nicht das Lastenrad. Hat jemand einen Lösungsvorschlag? | ধন্যবাদ, ফ্রাউ হোসেন। আমি যদি আপনাদের দুজনকে ঠিক বুঝে থাকি, আসল সমস্যা জায়গা, মালবাহী সাইকেল নয়। কারও কাছে সমাধানের কোনো প্রস্তাব আছে? | Thank you, Mrs Hossain. If I understand you both correctly, the real problem is space, not the cargo bike. Does anyone have a proposed solution?
+SL B | Wir könnten alle Räder ohne Besitzer markieren. Wer sein Rad in vier Wochen nicht abholt, dessen Rad wird gespendet. | আমরা মালিকহীন সব সাইকেলে চিহ্ন দিতে পারি। চার সপ্তাহের মধ্যে যে নিজের সাইকেল নিয়ে না যাবে, তার সাইকেল দান করে দেওয়া হবে। | We could mark all the bikes without an owner. Anyone who doesn't collect their bike within four weeks will have it donated.
+SL C | Damit bin ich einverstanden. Und das Lastenrad stellen wir in Zukunft an die hintere Wand, sodass es niemanden stört. | এতে আমি রাজি। আর ভবিষ্যতে আমরা মালবাহী সাইকেলটা পেছনের দেয়ালের পাশে রাখব, যাতে কারও অসুবিধা না হয়। | I agree with that. And in future we'll put the cargo bike against the back wall so that it doesn't bother anyone.
+n der Fahrradkeller | ডের ফারাটকেলার | সাইকেল রাখার বেসমেন্ট | bike cellar | m | die Fahrradkeller
+= Im Fahrradkeller ist leider nie genug Platz. | সাইকেল রাখার বেসমেন্টে দুর্ভাগ্যবশত কখনো যথেষ্ট জায়গা থাকে না। | Unfortunately there is never enough room in the bike cellar.
+a einverstanden | আইনফেয়ারশটান্ডেন | রাজি, সম্মত | in agreement
+= Mit diesem Vorschlag bin ich einverstanden. | এই প্রস্তাবে আমি রাজি। | I agree with this proposal.
+n der Besitzer | ডের বেজিৎসার | মালিক | owner | m | die Besitzer
+= Der Besitzer des Fahrrads hat sich nicht gemeldet. | সাইকেলটার মালিক যোগাযোগ করেননি। | The owner of the bike has not come forward.
+X listen_mcq listening | শুনুন: হের ব্রাউনের সমস্যা কী? | Listen: what is Mr Braun's problem? | Der Keller ist so voll — বেসমেন্ট খুব ভরা। | The cellar is too full. | Der Keller ist so voll, dass ich mein Fahrrad kaum noch hineinbekomme. | Sein Fahrrad wurde gestohlen. ;; Der Keller ist zu voll. ;; Der Keller ist zu dunkel. | 1
+X listen_mcq listening | শুনুন: ফ্রাউ হোসেন কী চান? | Listen: what does Mrs Hossain want? | Statt uns Vorwürfe zu machen, sollten wir gemeinsam eine Lösung suchen। | Instead of reproaching each other, we should look for a solution together. | Statt uns Vorwürfe zu machen, sollten wir gemeinsam eine Lösung suchen. | gemeinsam eine Lösung finden ;; das Lastenrad verkaufen ;; einen neuen Keller bauen | 0
+X listen_mcq listening | শুনুন: মালিকহীন সাইকেলগুলোর কী হবে? | Listen: what will happen to the bikes without an owner? | in vier Wochen … wird gespendet — চার সপ্তাহ পরে দান। | after four weeks they will be donated. | Wer sein Rad in vier Wochen nicht abholt, dessen Rad wird gespendet. | Sie werden sofort weggeworfen. ;; Sie bleiben im Keller. ;; Nach vier Wochen werden sie gespendet. | 2
+
+#L writing
+T লেখা: আনুষ্ঠানিক অভিযোগ — ইন্টারনেট সংযোগ | Writing: a formal complaint — the internet connection
+K আপনার ইন্টারনেট সংযোগ তিন সপ্তাহ ধরে বারবার বন্ধ হয়ে যাচ্ছে, অথচ আপনি বাসা থেকে কাজ করেন। গ্রাহকসেবায় দুবার ফোন করেও সমাধান হয়নি। ইন্টারনেট সংস্থাকে একটা আনুষ্ঠানিক অভিযোগপত্র লিখুন (১২০–১৫০ শব্দ): (১) সমস্যাটা আর কবে থেকে, (২) এর ফলে আপনার কী অসুবিধা হচ্ছে, (৩) এ পর্যন্ত কী করেছেন, (৪) আপনি কী চান (মেরামত, টাকা ফেরত), সময়সীমাসহ, (৫) আনুষ্ঠানিক সমাপ্তি। | Your internet connection has kept dropping for three weeks, although you work from home. Calling customer service twice did not solve it. Write a formal letter of complaint to the internet company (120–150 words): (1) the problem and since when, (2) what difficulties it causes you, (3) what you have done so far, (4) what you want (repair, refund), with a deadline, (5) formal closing.
+M 120
+CK sehr geehrte; sehr geehrter | আনুষ্ঠানিক সম্বোধন | Formal greeting
+CK seit; wochen; problem | সমস্যা আর সময় বলেছেন | You described the problem and since when
+CK sodass; deshalb; dadurch; homeoffice | অসুবিধার কথা বলেছেন | You described the consequences
+CK erwarte; bitte sie; fordere; erstattung | দাবি জানিয়েছেন | You stated your demand
+CK bis zum; spätestens; frist | সময়সীমা দিয়েছেন | You set a deadline
+CK mit freundlichen grüßen | আনুষ্ঠানিক সমাপ্তি | Formal closing
+MO Sehr geehrte Damen und Herren, seit drei Wochen bricht meine Internetverbindung mehrmals am Tag ab, manchmal für mehrere Stunden. Da ich im Homeoffice arbeite, ist das für mich ein großes Problem: Gestern ist meine Verbindung mitten in einer Videokonferenz abgebrochen, sodass ich das Gespräch nicht beenden konnte. Ich habe bereits zweimal bei Ihrem Kundenservice angerufen. Man hat mir versprochen, dass sich ein Techniker meldet, aber bis heute ist nichts passiert, ohne dass ich eine Erklärung bekommen habe. Ich erwarte daher, dass Sie den Fehler bis spätestens zum 15. dieses Monats beheben. Außerdem bitte ich Sie, mir einen Teil der Monatsgebühr zu erstatten, da ich den Vertrag nicht wie vereinbart nutzen konnte. Sollte das Problem bis dahin nicht gelöst sein, werde ich den Vertrag kündigen. Mit freundlichen Grüßen, Habib Rahman | সম্মানিত মহোদয়/মহোদয়া, তিন সপ্তাহ ধরে আমার ইন্টারনেট সংযোগ দিনে কয়েকবার বিচ্ছিন্ন হয়ে যাচ্ছে, কখনো কয়েক ঘণ্টার জন্য। আমি বাসা থেকে কাজ করি বলে এটা আমার জন্য বড় সমস্যা: গতকাল একটা ভিডিও মিটিংয়ের মাঝখানে সংযোগ চলে যায়, ফলে আমি আলোচনাটা শেষ করতে পারিনি। আমি এর মধ্যে দুবার আপনাদের গ্রাহকসেবায় ফোন করেছি। আমাকে কথা দেওয়া হয়েছিল একজন টেকনিশিয়ান যোগাযোগ করবেন, কিন্তু আজ পর্যন্ত কিছুই হয়নি, কোনো ব্যাখ্যাও পাইনি। তাই আমি আশা করি, এই মাসের ১৫ তারিখের মধ্যে আপনারা ত্রুটিটা ঠিক করবেন। তা ছাড়া চুক্তিটা কথামতো ব্যবহার করতে না পারায় মাসিক ফির একটা অংশ ফেরত দেওয়ার অনুরোধ করছি। এর মধ্যে সমস্যার সমাধান না হলে আমি চুক্তি বাতিল করব। শুভেচ্ছাসহ, হাবিব রহমান | Dear Sir or Madam, for three weeks my internet connection has been dropping several times a day, sometimes for several hours. As I work from home, this is a big problem for me: yesterday my connection dropped in the middle of a video conference, so that I could not finish the conversation. I have already called your customer service twice. I was promised that a technician would contact me, but nothing has happened to this day, without my receiving any explanation. I therefore expect you to fix the fault by the 15th of this month at the latest. I also ask you to refund part of the monthly fee, as I was not able to use the contract as agreed. If the problem has not been solved by then, I will cancel the contract. Yours faithfully, Habib Rahman
+s Ich erwarte, dass Sie den Fehler schnell beheben. | ইশ এয়ারভার্টে, ডাস জী ডেন ফেলার শ্নেল বেহেবেন | আমি আশা করি, আপনারা দ্রুত ত্রুটিটা ঠিক করবেন। | I expect you to fix the fault quickly.
+= Ich erwarte, dass Sie den Fehler bis spätestens Freitag beheben. | আমি আশা করি, আপনারা সর্বোচ্চ শুক্রবারের মধ্যে ত্রুটিটা ঠিক করবেন। | I expect you to fix the fault by Friday at the latest.
+s Die Verbindung ist abgebrochen, sodass ich nicht arbeiten konnte. | ডী ফেয়ারবিন্ডুং ইস্ট আপগেব্রখেন, জোডাস ইশ নিশট আর্বাইটেন কন্টে | সংযোগ বিচ্ছিন্ন হয়ে গেল, ফলে আমি কাজ করতে পারিনি। | The connection dropped, so that I could not work.
+= Gestern ist die Verbindung abgebrochen, sodass ich zwei Stunden nicht arbeiten konnte. | গতকাল সংযোগ বিচ্ছিন্ন হয়ে গেল, ফলে আমি দুই ঘণ্টা কাজ করতে পারিনি। | Yesterday the connection dropped, so that I could not work for two hours.
+
+#L speaking
+T বলা: আলোচনা পরিচালনা — স্কুলে স্মার্টফোন কি নিষিদ্ধ হওয়া উচিত? | Speaking: leading a discussion — should smartphones be banned at school?
+K আপনি একটা অভিভাবক সভায় আলোচনা পরিচালনা করছেন: „স্কুলে কি স্মার্টফোন নিষিদ্ধ হওয়া উচিত?“ মাইক চেপে বলুন: (১) বিষয়টা পরিচয় করিয়ে দিন, (২) দুই পক্ষের একটা করে যুক্তি সংক্ষেপে বলুন (während …), (৩) নিজের মত যুক্তিসহ বলুন, (৪) কীভাবে সমাধান হতে পারে বলুন (indem …, statt … zu), (৫) সংক্ষেপে সারমর্ম টানুন। | You are leading a discussion at a parents' meeting: "Should smartphones be banned at school?" Hold the mic and: (1) introduce the topic, (2) briefly summarise one argument from each side (während …), (3) give your own opinion with reasons, (4) say how a solution could work (indem …, statt … zu), (5) sum up briefly.
+CK heute geht es um; thema; wir sprechen über | বিষয় পরিচয় করিয়েছেন | You introduced the topic
+CK während; wohingegen; einerseits | দুই পক্ষের বৈপরীত্য দেখিয়েছেন | You contrasted both sides
+CK meiner meinung nach; ich bin der ansicht; ich finde | নিজের মত বলেছেন | You gave your opinion
+CK indem; statt; anstatt; ohne | উপায়ের সংযোজক ব্যবহার করেছেন | You used a connector of manner
+CK zusammenfassen; zusammenfassend; zum schluss | সারমর্ম টেনেছেন | You summed up
+MO Heute geht es um die Frage, ob Smartphones in der Schule verboten werden sollten. Während einige Eltern sagen, dass das Handy die Kinder im Unterricht ablenkt, meinen andere, dass Kinder in Notfällen erreichbar sein müssen. Ich bin der Ansicht, dass ein komplettes Verbot nicht nötig ist. Wir könnten das Problem lösen, indem die Handys während des Unterrichts in einer Box bleiben und nur in den Pausen benutzt werden dürfen. Statt nur zu verbieten, sollte die Schule den Kindern auch zeigen, wie man das Handy sinnvoll nutzt. Um es kurz zusammenzufassen: Klare Regeln ja, ein totales Verbot nein. | আজকের প্রশ্ন হলো, স্কুলে স্মার্টফোন নিষিদ্ধ করা উচিত কিনা। কিছু অভিভাবক যেখানে বলেন যে ক্লাসে মোবাইল বাচ্চাদের মনোযোগ নষ্ট করে, অন্যরা সেখানে মনে করেন জরুরি অবস্থায় বাচ্চাদের সাথে যোগাযোগ করা যেতে হবে। আমার মত হলো, পুরোপুরি নিষেধাজ্ঞার দরকার নেই। ক্লাস চলার সময় মোবাইলগুলো একটা বাক্সে রেখে আর শুধু বিরতিতে ব্যবহার করতে দিয়ে আমরা সমস্যাটা মেটাতে পারি। শুধু নিষেধ না করে বরং স্কুলের উচিত বাচ্চাদের দেখানো কীভাবে মোবাইল কাজে লাগানো যায়। সংক্ষেপে বলতে গেলে: পরিষ্কার নিয়ম হ্যাঁ, পুরো নিষেধাজ্ঞা না। | Today the question is whether smartphones should be banned at school. While some parents say that the phone distracts the children in lessons, others think that children must be reachable in emergencies. I am of the view that a complete ban is not necessary. We could solve the problem by keeping the phones in a box during lessons and only allowing them to be used during breaks. Instead of just banning, the school should also show the children how to use the phone sensibly. To sum up briefly: clear rules yes, a total ban no.
+s Während einige Eltern für ein Verbot sind, sind andere dagegen. | ভেরেন্ট আইনিগে এল্টার্ন ফ্যুর আইন ফেয়ারবোট জিন্ড, জিন্ড আন্ডেরে ডাগেগেন | কিছু অভিভাবক যেখানে নিষেধাজ্ঞার পক্ষে, অন্যরা সেখানে বিপক্ষে। | While some parents are in favour of a ban, others are against it.
+= Während einige Eltern für ein Verbot sind, sind andere dagegen, weil Kinder erreichbar sein sollen. | কিছু অভিভাবক যেখানে নিষেধাজ্ঞার পক্ষে, অন্যরা সেখানে বিপক্ষে, কারণ বাচ্চাদের সাথে যোগাযোগ করা যাওয়া উচিত। | While some parents are in favour of a ban, others are against it because children should be reachable.
+s Wir könnten das Problem lösen, indem wir klare Regeln machen. | ভীর ক্যোন্টেন ডাস প্রোব্লেম ল্যোজেন, ইনডেম ভীর ক্লারে রেগেলন মাখেন | পরিষ্কার নিয়ম তৈরি করে আমরা সমস্যাটা মেটাতে পারি। | We could solve the problem by making clear rules.
+= Wir könnten das Problem lösen, indem wir zusammen klare Regeln machen. | একসাথে পরিষ্কার নিয়ম তৈরি করে আমরা সমস্যাটা মেটাতে পারি। | We could solve the problem by making clear rules together.
+
+#TEST
+X mcq vocab | 'der Einwand' মানে কী? | What does 'der Einwand' mean? | Einwand = আপত্তি। | Einwand = objection. |  | আপত্তি / objection ;; প্রবেশ / entrance ;; দেয়াল / wall | 0
+X mcq vocab | 'nachgeben' মানে কী? | What does 'nachgeben' mean? | nachgeben = ছাড় দেওয়া, মেনে নেওয়া। | nachgeben = to give in. |  | আবার দেওয়া / to give again ;; ছাড় দেওয়া / to give in ;; পিছু নেওয়া / to follow | 1
+X mcq vocab | 'sachlich' মানে কী? | What does 'sachlich' mean? | sachlich = তথ্যভিত্তিক, আবেগহীন। | sachlich = objective, factual. |  | আবেগপ্রবণ / emotional ;; অভদ্র / rude ;; তথ্যভিত্তিক / objective | 2
+X gap vocab | সঠিক শব্দটি লিখুন। | Write the correct word. | sich einigen = একমত হওয়া। | sich einigen = to agree. | Worauf können wir uns ___? | einigen
+X gap grammar | সঠিক সংযোজক লিখুন (বিকল্প)। | Write the correct connector (instead of). | … না করে বরং → statt (anstatt)। | Instead of → statt (anstatt). | ___ zu schreien, sollten wir ruhig sprechen. | Statt ;; Anstatt
+X gap grammar | সঠিক সংযোজক লিখুন (ফল)। | Write the correct connector (result). | যার ফলে → sodass। | With the result that → sodass. | Es war sehr laut, ___ niemand etwas verstand. | sodass
+X mcq grammar | কোন বাক্যটি ঠিক? | Which sentence is correct? | ohne … zu: zu ক্রিয়ার ঠিক আগে। | ohne … zu: zu right before the verb. |  | Er ging, ohne sich zu verabschieden. ;; Er ging, ohne zu sich verabschieden. ;; Er ging, ohne sich verabschieden zu hat. | 0
+X mcq grammar | 'আমি সকালে কাজ করি, অন্যদিকে আমার সহকর্মী রাতে' — কোনটা? | 'I work in the morning, whereas my colleague works at night' — which one? | বৈপরীত্য → wohingegen, ক্রিয়া শেষে। | Contrast → wohingegen, verb at the end. |  | Ich arbeite morgens, indem mein Kollege nachts arbeitet. ;; Ich arbeite morgens, wohingegen mein Kollege nachts arbeitet. ;; Ich arbeite morgens, sodass mein Kollege nachts arbeitet. | 1
+X listen_mcq listening | শুনুন: সভায় কী সিদ্ধান্ত হলো? | Listen: what was decided at the meeting? | ab März … jeden Monat abwechselnd — পালা করে। | from March, taking turns every month. | Wir haben uns geeinigt: Ab März putzt jede Familie abwechselnd einen Monat lang das Treppenhaus. | Eine Firma putzt das Treppenhaus. ;; Niemand putzt das Treppenhaus. ;; Jede Familie putzt abwechselnd. | 2
+X listen_mcq listening | শুনুন: মহিলা কেন রেগে আছেন? | Listen: why is the woman annoyed? | er hat sie unterbrochen — থামিয়ে দিয়েছেন। | he interrupted her. | Entschuldigung, aber Sie haben mich jetzt schon dreimal unterbrochen. Darf ich bitte ausreden? | Er hat sie unterbrochen. ;; Er ist zu spät gekommen. ;; Er hat nicht geantwortet. | 0
+X tf reading | পড়ুন: 'Statt den Vertrag zu kündigen, hat Herr Rahman mit dem Kundenservice eine Lösung gefunden.' — হের রহমান চুক্তি বাতিল করেছেন। | Read: 'Statt den Vertrag zu kündigen, hat Herr Rahman mit dem Kundenservice eine Lösung gefunden.' — Mr Rahman cancelled the contract. | statt … zu kündigen = বাতিল না করে। | statt … zu kündigen = instead of cancelling. | false
+X mcq reading | পড়ুন: 'Die Nachbarn haben den Streit beendet, indem sie einen Plan für den Hof gemacht haben.' — তাঁরা কীভাবে ঝগড়া মেটালেন? | Read: 'Die Nachbarn haben den Streit beendet, indem sie einen Plan für den Hof gemacht haben.' — How did they end the dispute? | indem = … করার মাধ্যমে। | indem = by doing something. |  | Sie sind umgezogen. ;; Sie haben einen Plan gemacht. ;; Sie haben die Polizei gerufen. | 1
+X type writing | জার্মানে লিখুন: 'আমাকে কি কথাটা শেষ করতে দেবেন?' | Write in German: 'May I finish, please?' | ausreden = কথা শেষ করা। | ausreden = to finish speaking. | Darf ich bitte ausreden? ;; Darf ich bitte ausreden ;; Darf ich ausreden?
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | ohne … zu: zu + ক্রিয়া শেষে। | ohne … zu: zu + verb at the end. | Er ist gegangen, ohne ein Wort zu sagen.

@@ -1,9 +1,9 @@
-// cctv-d (owner order 029, mockup 79): step-by-step "how to add your camera"
+// cctv-d (owner order 029, mockup 87): step-by-step "how to add your camera"
 // guides for the four brands people in Bangladesh buy most — Imou, EZVIZ,
 // Dahua (DoLynk / DMSS) and Hikvision. Plain brand names in text only: no
 // vendor logo, no vendor screenshot, no trademark art (our own icons).
 //
-// HIDDEN until the owner says yes to mockup 79: the entry points in
+// HIDDEN until the owner says yes to mockup 87: the entry points in
 // cctv_connect_screen.dart show only when [kCctvSetupGuides] is true
 // (build flag CCTV_SETUP_GUIDES) or a test / the gallery passes
 // `showGuides: true`.

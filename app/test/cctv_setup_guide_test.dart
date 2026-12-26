@@ -1,4 +1,4 @@
-// cctv-d (owner order 029, mockup 79): step-by-step "how to add your camera"
+// cctv-d (owner order 029, mockup 87): step-by-step "how to add your camera"
 // guides (Imou / EZVIZ / Dahua / Hikvision) — hidden until the owner's yes,
 // every guide renders in bn / en / dark / 200 % text without clipping, and
 // "Start adding" opens that brand's link sheet straight away (the guide

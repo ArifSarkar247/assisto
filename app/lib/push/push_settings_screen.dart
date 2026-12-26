@@ -12,6 +12,7 @@ import '../theme.dart';
 import 'push_api.dart';
 import 'push_notifier.dart';
 import 'push_service.dart';
+import '../widgets/notif_models.dart' show notifLocalizeDigits;
 
 /// Settings → Notifications & calls. States the push situation HONESTLY:
 /// whether this build has Firebase, whether the server has push keys, whether
@@ -80,32 +81,46 @@ class _PushSettingsScreenState extends State<PushSettingsScreen> {
             deliveryOk = true;
           }
           final ds = DsTokens.of(context);
+          final permOff = _permOn == false;
+          // design-1-6-55 (row 6): one answer first — "are my notifications
+          // working?" — then the two checks with an On/Off chip each, then
+          // the optional set-up (calls, battery, what you get) under its own
+          // heading. Every card and button of before is still here.
+          final issues = (deliveryOk ? 0 : 1) + (permOff ? 1 : 0);
           final perm = _Card(
-                icon: _permOn == false
+                icon: permOff
                     ? Icons.notifications_off_rounded
                     : Icons.check_circle_outline_rounded,
-                tint: _permOn == false ? ds.dangerInk : ds.successInk,
+                tint: permOff ? ds.dangerInk : ds.successInk,
                 title: t.pushSetPermTitle,
-                body: _permOn == false ? t.pushSetPermOff : t.pushSetPermOn,
-                action: _permOn == false
+                body: permOff ? t.pushSetPermOff : t.pushSetPermOn,
+                status: permOff ? t.pushSetStatusOff : t.pushSetStatusOn,
+                action: permOff
                     ? DsButton(onPressed: _allow, label: t.pushSetAllow)
                     : null,
               );
-          return ListView(
-            padding: const EdgeInsets.all(Gap.lg),
-            children: [
-              // designv2 page rule: a blocked permission is the urgent thing — first
-              if (_permOn == false) ...[perm, const SizedBox(height: Gap.md)],
-              _Card(
+          final delivery = _Card(
                 icon: deliveryOk
                     ? Icons.notifications_active_rounded
                     : Icons.notifications_paused_rounded,
                 tint: deliveryOk ? ds.successInk : Brand.warnInk(context),
                 title: t.pushSetDeliveryTitle,
                 body: deliveryBody,
-              ),
+                status: deliveryOk ? t.pushSetStatusOn : t.pushSetStatusOnOpen,
+              );
+          return ListView(
+            padding: const EdgeInsets.all(Gap.lg),
+            children: [
+              _Summary(issues: issues),
+              const SizedBox(height: Gap.lg),
+              DsSectionHeader(t.pushSetSectionStatus),
+              // designv2 page rule: a blocked permission is the urgent thing — first
+              if (permOff) ...[perm, const SizedBox(height: Gap.md)],
+              delivery,
               const SizedBox(height: Gap.md),
-              if (_permOn != false) ...[perm, const SizedBox(height: Gap.md)],
+              if (!permOff) ...[perm, const SizedBox(height: Gap.md)],
+              const SizedBox(height: Gap.sm),
+              DsSectionHeader(t.pushSetSectionMore),
               _Card(
                 icon: Icons.ring_volume_rounded,
                 tint: ds.primaryInk,
@@ -133,6 +148,7 @@ class _PushSettingsScreenState extends State<PushSettingsScreen> {
                       context,
                       MaterialPageRoute(
                           builder: (_) => const BatteryGuidanceScreen())),
+                  icon: Icons.battery_charging_full_rounded,
                   label: t.pushSetBatteryOpen,
                 ),
               ),
@@ -142,15 +158,65 @@ class _PushSettingsScreenState extends State<PushSettingsScreen> {
                 tint: ds.primaryInk,
                 title: t.pushSetChannelsTitle,
                 body: t.pushSetChannelsBody,
-                action: TextButton(
+                action: DsButton.secondary(
                   onPressed: () =>
                       widget.probe ? Notifications.openSettings() : null,
-                  child: Text(t.pushSetOpenSystem),
+                  icon: Icons.settings_rounded,
+                  label: t.pushSetOpenSystem,
                 ),
               ),
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// design-1-6-55: the one-line answer at the top of the page.
+class _Summary extends StatelessWidget {
+  const _Summary({required this.issues});
+  final int issues;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final ds = DsTokens.of(context);
+    final tx = Theme.of(context).textTheme;
+    final ok = issues == 0;
+    final ink = ok ? ds.successInk : Brand.warnInk(context);
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      child: Container(
+        key: const ValueKey('push_set_summary'),
+        padding: const EdgeInsets.all(Gap.lg),
+        decoration: BoxDecoration(
+          color: ok
+              ? ink.withValues(alpha: ds.isDark ? 0.16 : 0.10)
+              : Brand.warning.withValues(alpha: ds.isDark ? 0.14 : 0.16),
+          borderRadius: BorderRadius.circular(DsRadius.card),
+          border: Border.all(color: ink.withValues(alpha: 0.45)),
+        ),
+        child: Row(children: [
+          Icon(ok ? Icons.verified_rounded : Icons.info_rounded, color: ink, size: 36),
+          const SizedBox(width: Gap.md),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                ok
+                    ? t.pushSetSummaryOk
+                    : t.pushSetSummaryIssues(notifLocalizeDigits(context, '$issues')),
+                style: tx.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: ds.text),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                ok ? t.pushSetSummaryOkBody : t.pushSetSummaryIssuesBody,
+                style: tx.bodyMedium?.copyWith(color: ds.muted, height: 1.4),
+              ),
+            ]),
+          ),
+        ]),
       ),
     );
   }
@@ -163,7 +229,11 @@ class _Card extends StatelessWidget {
     required this.title,
     required this.body,
     this.action,
+    this.status,
   });
+
+  /// design-1-6-55: a short On / Off chip next to the title (null = none).
+  final String? status;
 
   final IconData icon;
   final Color tint;
@@ -188,11 +258,29 @@ class _Card extends StatelessWidget {
         const SizedBox(width: Gap.md),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700, color: ds.text)),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(
+                child: Text(title,
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w700, color: ds.text)),
+              ),
+              if (status != null) ...[
+                const SizedBox(width: Gap.sm),
+                Container(
+                  margin: const EdgeInsets.only(top: 2),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: tint.withValues(alpha: ds.isDark ? 0.24 : 0.12),
+                    borderRadius: BorderRadius.circular(DsRadius.chip),
+                  ),
+                  child: Text(status!,
+                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                          fontWeight: FontWeight.w700, color: tint)),
+                ),
+              ],
+            ]),
             const SizedBox(height: Gap.xs),
             Text(body,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: ds.muted, height: 1.4)),

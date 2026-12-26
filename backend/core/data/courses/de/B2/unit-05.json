@@ -1,0 +1,2013 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B2",
+ "unit": 5,
+ "id": "de-b2-u05",
+ "version": 1,
+ "title": {
+  "bn": "পরিবেশ আর জলবায়ু: সমস্যা আর সমাধান",
+  "en": "Environment and climate: problems and solutions"
+ },
+ "can_do": {
+  "bn": "জলবায়ু পরিবর্তন, জ্বালানি, বন্যা আর টেকসই ভোগ নিয়ে খবর, প্রতিবেদন আর আলোচনা বুঝতে পারবেন; কারণ, ফলাফল আর সমাধান নিয়ে যুক্তি দিয়ে কথা বলতে ও লিখতে পারবেন; বাড়ানো Partizipialattribut (die schnell steigenden Preise, das von uns gekaufte Auto) পড়ে বুঝতে আর নিজে লিখতে পারবেন।",
+  "en": "Understand news, reports and discussions about climate change, energy, floods and sustainable consumption; speak and write about causes, consequences and solutions with arguments; read and write extended participle attributes (die schnell steigenden Preise, das von uns gekaufte Auto)."
+ },
+ "lessons": [
+  {
+   "id": "de-b2-u05-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: জলবায়ু আর জ্বালানি",
+    "en": "Words: climate and energy"
+   },
+   "intro": {
+    "bn": "B1-এ আপনি পরিবেশের মৌলিক শব্দ শিখেছেন (Müll, Energie, Klimawandel)। B2-তে আপনি পত্রিকার মতো ভাষায় কারণ আর ফলাফল বুঝবেন — আর বাংলাদেশের মতো দেশের জন্য বিষয়টা কেন এত জরুরি, তা জার্মানে বোঝাতে পারবেন।",
+    "en": "At B1 you learned the basic environment words (Müll, Energie, Klimawandel). At B2 you understand causes and consequences in newspaper language — and you can explain in German why the topic is so urgent for a country like Bangladesh."
+   },
+   "items": [
+    {
+     "id": "de-b2-u05-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Erderwärmung",
+     "pron_bn": "ডি এয়ার্ডভের্মুং",
+     "bn": "পৃথিবীর উষ্ণতা বৃদ্ধি",
+     "en": "global warming",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Erderwärmung ist eine große Gefahr für unsere Zukunft.",
+      "bn": "পৃথিবীর উষ্ণতা বৃদ্ধি আমাদের ভবিষ্যতের জন্য বড় বিপদ।",
+      "en": "Global warming is a great danger for our future."
+     }
+    },
+    {
+     "id": "de-b2-u05-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Treibhausgas",
+     "pron_bn": "ডাস ট্রাইবহাউসগাস",
+     "bn": "গ্রিনহাউস গ্যাস",
+     "en": "greenhouse gas",
+     "gender": "n",
+     "plural": "die Treibhausgase",
+     "example": {
+      "target": "Durch Autos entstehen viele Treibhausgase.",
+      "bn": "গাড়ি থেকে অনেক গ্রিনহাউস গ্যাস তৈরি হয়।",
+      "en": "Cars produce a lot of greenhouse gases."
+     }
+    },
+    {
+     "id": "de-b2-u05-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Ausstoß",
+     "pron_bn": "ডের আউসশটোস",
+     "bn": "নির্গমন, বের হওয়া (গ্যাস ইত্যাদি)",
+     "en": "emissions, output",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Der Ausstoß von Treibhausgasen muss schnell sinken.",
+      "bn": "গ্রিনহাউস গ্যাসের নির্গমন দ্রুত কমাতে হবে।",
+      "en": "Greenhouse gas emissions must fall quickly."
+     }
+    },
+    {
+     "id": "de-b2-u05-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Solarenergie",
+     "pron_bn": "ডি জোলারএনের্গী",
+     "bn": "সৌরশক্তি",
+     "en": "solar energy",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Viele Familien in Bangladesch haben Strom aus Solarenergie.",
+      "bn": "বাংলাদেশে অনেক পরিবার সৌরশক্তি থেকে বিদ্যুৎ পায়।",
+      "en": "Many families in Bangladesh have electricity from solar energy."
+     }
+    },
+    {
+     "id": "de-b2-u05-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Windkraft",
+     "pron_bn": "ডি ভিন্টক্রাফট",
+     "bn": "বায়ুশক্তি",
+     "en": "wind power",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "An der Küste gibt es in Deutschland viel Windkraft.",
+      "bn": "জার্মানির উপকূলে অনেক বায়ুশক্তি ব্যবহার হয়।",
+      "en": "On the coast in Germany there is a lot of wind power."
+     }
+    },
+    {
+     "id": "de-b2-u05-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Verbrauch",
+     "pron_bn": "ডের ফেয়ারব্রাউখ",
+     "bn": "খরচ, ব্যবহার (বিদ্যুৎ, পানি ইত্যাদি)",
+     "en": "consumption",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Im Winter ist unser Verbrauch an Strom sehr hoch.",
+      "bn": "শীতে আমাদের বিদ্যুতের খরচ খুব বেশি।",
+      "en": "In winter our electricity consumption is very high."
+     }
+    },
+    {
+     "id": "de-b2-u05-v07",
+     "type": "word",
+     "pos": "verb",
+     "target": "verbrauchen",
+     "pron_bn": "ফেয়ারব্রাউখেন",
+     "bn": "খরচ করা, ব্যবহার করে শেষ করা",
+     "en": "to consume, to use up",
+     "conj": {
+      "ich": "verbrauche",
+      "du": "verbrauchst",
+      "er": "verbraucht",
+      "wir": "verbrauchen",
+      "ihr": "verbraucht",
+      "sie_pl": "verbrauchen"
+     },
+     "forms": [
+      "verbraucht",
+      "verbrauchte"
+     ],
+     "example": {
+      "target": "Ein alter Fernseher verbraucht sehr viel Strom.",
+      "bn": "একটা পুরোনো টিভি অনেক বিদ্যুৎ খরচ করে।",
+      "en": "An old TV uses a lot of electricity."
+     }
+    },
+    {
+     "id": "de-b2-u05-v08",
+     "type": "word",
+     "pos": "adj",
+     "target": "erneuerbar",
+     "pron_bn": "এয়ারনয়ারবার",
+     "bn": "নবায়নযোগ্য",
+     "en": "renewable",
+     "example": {
+      "target": "Wind und Sonne sind erneuerbare Energien.",
+      "bn": "বাতাস আর সূর্য নবায়নযোগ্য শক্তি।",
+      "en": "Wind and sun are renewable energies."
+     }
+    },
+    {
+     "id": "de-b2-u05-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Dürre",
+     "pron_bn": "ডি ড্যুরে",
+     "bn": "খরা",
+     "en": "drought",
+     "gender": "f",
+     "plural": "die Dürren",
+     "example": {
+      "target": "Nach der langen Dürre gab es kaum Wasser für die Felder.",
+      "bn": "লম্বা খরার পরে খেতের জন্য প্রায় পানি ছিল না।",
+      "en": "After the long drought there was hardly any water for the fields."
+     }
+    },
+    {
+     "id": "de-b2-u05-v10",
+     "type": "word",
+     "pos": "verb",
+     "target": "schmelzen",
+     "pron_bn": "শমেল্ৎসেন",
+     "bn": "গলে যাওয়া",
+     "en": "to melt",
+     "conj": {
+      "ich": "schmelze",
+      "du": "schmilzt",
+      "er": "schmilzt",
+      "wir": "schmelzen",
+      "ihr": "schmelzt",
+      "sie_pl": "schmelzen"
+     },
+     "forms": [
+      "geschmolzen",
+      "schmolz"
+     ],
+     "example": {
+      "target": "Wegen der Erderwärmung schmilzt das Eis in den Bergen.",
+      "bn": "উষ্ণতা বৃদ্ধির কারণে পাহাড়ের বরফ গলে যাচ্ছে।",
+      "en": "Because of global warming the ice in the mountains is melting."
+     }
+    },
+    {
+     "id": "de-b2-u05-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "verursachen",
+     "pron_bn": "ফেয়ারউরজাখেন",
+     "bn": "ঘটানো, কারণ হওয়া",
+     "en": "to cause",
+     "conj": {
+      "ich": "verursache",
+      "du": "verursachst",
+      "er": "verursacht",
+      "wir": "verursachen",
+      "ihr": "verursacht",
+      "sie_pl": "verursachen"
+     },
+     "forms": [
+      "verursacht",
+      "verursachte"
+     ],
+     "example": {
+      "target": "Der starke Regen hat große Schäden verursacht.",
+      "bn": "প্রবল বৃষ্টিতে অনেক ক্ষতি হয়েছে।",
+      "en": "The heavy rain caused great damage."
+     }
+    },
+    {
+     "id": "de-b2-u05-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Folge",
+     "pron_bn": "ডি ফোলগে",
+     "bn": "ফল, পরিণাম",
+     "en": "consequence",
+     "gender": "f",
+     "plural": "die Folgen",
+     "example": {
+      "target": "Die Folgen des Klimawandels sieht man schon heute.",
+      "bn": "জলবায়ু পরিবর্তনের পরিণাম আজই দেখা যায়।",
+      "en": "You can already see the consequences of climate change today."
+     }
+    },
+    {
+     "id": "de-b2-u05-v13",
+     "type": "word",
+     "pos": "verb",
+     "target": "sinken",
+     "pron_bn": "জিঙ্কেন",
+     "bn": "কমে যাওয়া, নেমে যাওয়া",
+     "en": "to fall, to sink",
+     "conj": {
+      "ich": "sinke",
+      "du": "sinkst",
+      "er": "sinkt",
+      "wir": "sinken",
+      "ihr": "sinkt",
+      "sie_pl": "sinken"
+     },
+     "forms": [
+      "gesunken",
+      "sank"
+     ],
+     "example": {
+      "target": "Im Sommer sinkt das Wasser im Fluss stark.",
+      "bn": "গ্রীষ্মে নদীর পানি অনেক নেমে যায়।",
+      "en": "In summer the water in the river falls a lot."
+     }
+    },
+    {
+     "id": "de-b2-u05-v14",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Hitzewelle",
+     "pron_bn": "ডি হিৎসেভেলে",
+     "bn": "দাবদাহ, তাপপ্রবাহ",
+     "en": "heatwave",
+     "gender": "f",
+     "plural": "die Hitzewellen",
+     "example": {
+      "target": "Während der Hitzewelle blieben viele Menschen zu Hause.",
+      "bn": "দাবদাহের সময় অনেক মানুষ বাসায় ছিলেন।",
+      "en": "During the heatwave many people stayed at home."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u05-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: বন্যা, ঘূর্ণিঝড় আর উপকূল",
+    "en": "Words: floods, cyclones and the coast"
+   },
+   "items": [
+    {
+     "id": "de-b2-u05-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Hochwasser",
+     "pron_bn": "ডাস হোখভাসার",
+     "bn": "বন্যা, পানি বেড়ে যাওয়া",
+     "en": "flood, high water",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Nach dem Hochwasser mussten viele Familien ihr Haus verlassen.",
+      "bn": "বন্যার পরে অনেক পরিবারকে বাড়ি ছাড়তে হয়েছিল।",
+      "en": "After the flood many families had to leave their homes."
+     }
+    },
+    {
+     "id": "de-b2-u05-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Zyklon",
+     "pron_bn": "ডের ৎসিক্লোন",
+     "bn": "ঘূর্ণিঝড়",
+     "en": "cyclone",
+     "gender": "m",
+     "plural": "die Zyklone",
+     "example": {
+      "target": "Der Zyklon kam in der Nacht an die Küste.",
+      "bn": "ঘূর্ণিঝড়টা রাতে উপকূলে এলো।",
+      "en": "The cyclone came to the coast at night."
+     }
+    },
+    {
+     "id": "de-b2-u05-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Küste",
+     "pron_bn": "ডি ক্যুস্টে",
+     "bn": "উপকূল",
+     "en": "coast",
+     "gender": "f",
+     "plural": "die Küsten",
+     "example": {
+      "target": "An der Küste leben viele Familien vom Fisch.",
+      "bn": "উপকূলে অনেক পরিবার মাছ ধরে জীবন চালায়।",
+      "en": "On the coast many families live from fish."
+     }
+    },
+    {
+     "id": "de-b2-u05-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Meeresspiegel",
+     "pron_bn": "ডের মেয়ারেসশপীগেল",
+     "bn": "সমুদ্রপৃষ্ঠের উচ্চতা",
+     "en": "sea level",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Wenn der Meeresspiegel steigt, kommt mehr Salzwasser auf die Felder.",
+      "bn": "সমুদ্রপৃষ্ঠ উঁচু হলে খেতে বেশি লোনা পানি ঢোকে।",
+      "en": "When the sea level rises, more salt water gets onto the fields."
+     }
+    },
+    {
+     "id": "de-b2-u05-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Feld",
+     "pron_bn": "ডাস ফেল্ট",
+     "bn": "খেত, মাঠ",
+     "en": "field",
+     "gender": "n",
+     "plural": "die Felder",
+     "example": {
+      "target": "Nach dem Hochwasser war viel Wasser auf den Feldern.",
+      "bn": "বন্যার পরে খেতে অনেক পানি ছিল।",
+      "en": "After the flood there was a lot of water on the fields."
+     }
+    },
+    {
+     "id": "de-b2-u05-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "zerstören",
+     "pron_bn": "ৎসেয়ারশট্যোরেন",
+     "bn": "ধ্বংস করা, নষ্ট করা",
+     "en": "to destroy",
+     "conj": {
+      "ich": "zerstöre",
+      "du": "zerstörst",
+      "er": "zerstört",
+      "wir": "zerstören",
+      "ihr": "zerstört",
+      "sie_pl": "zerstören"
+     },
+     "forms": [
+      "zerstört",
+      "zerstörte"
+     ],
+     "example": {
+      "target": "Der Zyklon hat viele Häuser zerstört.",
+      "bn": "ঘূর্ণিঝড় অনেক ঘরবাড়ি ধ্বংস করেছে।",
+      "en": "The cyclone destroyed many houses."
+     }
+    },
+    {
+     "id": "de-b2-u05-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Salzwasser",
+     "pron_bn": "ডাস জাল্ৎসভাসার",
+     "bn": "লোনা পানি",
+     "en": "salt water",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Reis wächst schlecht, wenn Salzwasser auf die Felder kommt.",
+      "bn": "খেতে লোনা পানি ঢুকলে ধান ভালো জন্মায় না।",
+      "en": "Rice grows badly when salt water gets onto the fields."
+     }
+    },
+    {
+     "id": "de-b2-u05-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Deich",
+     "pron_bn": "ডের ডাইশ",
+     "bn": "বাঁধ",
+     "en": "dyke, embankment",
+     "gender": "m",
+     "plural": "die Deiche",
+     "example": {
+      "target": "Der neue Deich schützt das Dorf vor dem Wasser.",
+      "bn": "নতুন বাঁধটা গ্রামকে পানি থেকে রক্ষা করে।",
+      "en": "The new embankment protects the village from the water."
+     }
+    },
+    {
+     "id": "de-b2-u05-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Katastrophe",
+     "pron_bn": "ডি কাটাস্ট্রোফে",
+     "bn": "দুর্যোগ, বিপর্যয়",
+     "en": "disaster",
+     "gender": "f",
+     "plural": "die Katastrophen",
+     "example": {
+      "target": "Nach der Katastrophe kam Hilfe aus dem ganzen Land.",
+      "bn": "দুর্যোগের পরে সারা দেশ থেকে সাহায্য এলো।",
+      "en": "After the disaster help came from the whole country."
+     }
+    },
+    {
+     "id": "de-b2-u05-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Warnung",
+     "pron_bn": "ডি ভার্নুং",
+     "bn": "সতর্কবার্তা",
+     "en": "warning",
+     "gender": "f",
+     "plural": "die Warnungen",
+     "example": {
+      "target": "Dank der frühen Warnung waren die Menschen in Sicherheit.",
+      "bn": "আগেভাগে সতর্কবার্তার কারণে মানুষ নিরাপদে ছিলেন।",
+      "en": "Thanks to the early warning people were safe."
+     }
+    },
+    {
+     "id": "de-b2-u05-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Schutzraum",
+     "pron_bn": "ডের শুৎসরাউম",
+     "bn": "আশ্রয়কেন্দ্র",
+     "en": "shelter",
+     "gender": "m",
+     "plural": "die Schutzräume",
+     "example": {
+      "target": "Bei einem Zyklon gehen die Familien in den Schutzraum.",
+      "bn": "ঘূর্ণিঝড় হলে পরিবারগুলো আশ্রয়কেন্দ্রে যায়।",
+      "en": "During a cyclone the families go to the shelter."
+     }
+    },
+    {
+     "id": "de-b2-u05-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ernte",
+     "pron_bn": "ডি এয়ার্নটে",
+     "bn": "ফসল, ফসল তোলা",
+     "en": "harvest",
+     "gender": "f",
+     "plural": "die Ernten",
+     "example": {
+      "target": "Das Hochwasser hat die ganze Ernte zerstört.",
+      "bn": "বন্যা পুরো ফসল নষ্ট করে দিয়েছে।",
+      "en": "The flood destroyed the whole harvest."
+     }
+    },
+    {
+     "id": "de-b2-u05-n13",
+     "type": "word",
+     "pos": "verb",
+     "target": "evakuieren",
+     "pron_bn": "এভাকুঈরেন",
+     "bn": "নিরাপদ জায়গায় সরিয়ে নেওয়া",
+     "en": "to evacuate",
+     "conj": {
+      "ich": "evakuiere",
+      "du": "evakuierst",
+      "er": "evakuiert",
+      "wir": "evakuieren",
+      "ihr": "evakuiert",
+      "sie_pl": "evakuieren"
+     },
+     "forms": [
+      "evakuiert",
+      "evakuierte"
+     ],
+     "example": {
+      "target": "Vor dem Zyklon wurden über 100 000 Menschen evakuiert.",
+      "bn": "ঘূর্ণিঝড়ের আগে ১০০ ০০০-এর বেশি মানুষকে সরিয়ে নেওয়া হয়েছিল।",
+      "en": "Before the cyclone over 100 000 people were evacuated."
+     }
+    },
+    {
+     "id": "de-b2-u05-n14",
+     "type": "word",
+     "pos": "verb",
+     "target": "retten",
+     "pron_bn": "রেটেন",
+     "bn": "উদ্ধার করা, বাঁচানো",
+     "en": "to rescue, to save",
+     "conj": {
+      "ich": "rette",
+      "du": "rettest",
+      "er": "rettet",
+      "wir": "retten",
+      "ihr": "rettet",
+      "sie_pl": "retten"
+     },
+     "forms": [
+      "gerettet",
+      "rettete"
+     ],
+     "example": {
+      "target": "Die Feuerwehr hat die Familie aus dem Wasser gerettet.",
+      "bn": "দমকল বাহিনী পরিবারটাকে পানি থেকে উদ্ধার করেছে।",
+      "en": "The fire brigade rescued the family from the water."
+     }
+    },
+    {
+     "id": "de-b2-u05-n15",
+     "type": "word",
+     "pos": "adj",
+     "target": "betroffen",
+     "pron_bn": "বেট্রফেন",
+     "bn": "ক্ষতিগ্রস্ত, আক্রান্ত",
+     "en": "affected",
+     "example": {
+      "target": "Die betroffenen Familien brauchen Wasser und Essen.",
+      "bn": "ক্ষতিগ্রস্ত পরিবারগুলোর পানি আর খাবার দরকার।",
+      "en": "The affected families need water and food."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u05-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: টেকসই ভোগ",
+    "en": "Words: sustainable consumption"
+   },
+   "items": [
+    {
+     "id": "de-b2-u05-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Konsum",
+     "pron_bn": "ডের কনজুম",
+     "bn": "ভোগ, কেনাকাটা ও ব্যবহার",
+     "en": "consumption (of goods)",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Unser Konsum ist ein großes Problem für die Umwelt.",
+      "bn": "আমাদের ভোগ পরিবেশের জন্য বড় সমস্যা।",
+      "en": "Our consumption is a big problem for the environment."
+     }
+    },
+    {
+     "id": "de-b2-u05-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ressource",
+     "pron_bn": "ডি রেসুর্সে",
+     "bn": "সম্পদ (প্রাকৃতিক)",
+     "en": "resource",
+     "gender": "f",
+     "plural": "die Ressourcen",
+     "example": {
+      "target": "Wasser ist eine wichtige Ressource.",
+      "bn": "পানি একটা গুরুত্বপূর্ণ সম্পদ।",
+      "en": "Water is an important resource."
+     }
+    },
+    {
+     "id": "de-b2-u05-e03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Verschwendung",
+     "pron_bn": "ডি ফেয়ারশভেন্ডুং",
+     "bn": "অপচয়",
+     "en": "waste (wasting)",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Essen wegzuwerfen ist eine große Verschwendung.",
+      "bn": "খাবার ফেলে দেওয়া বড় অপচয়।",
+      "en": "Throwing food away is a big waste."
+     }
+    },
+    {
+     "id": "de-b2-u05-e04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Abfall",
+     "pron_bn": "ডের আপফাল",
+     "bn": "বর্জ্য, আবর্জনা",
+     "en": "waste, rubbish",
+     "gender": "m",
+     "plural": "die Abfälle",
+     "example": {
+      "target": "In der Kantine entsteht jeden Tag viel Abfall.",
+      "bn": "ক্যান্টিনে প্রতিদিন অনেক বর্জ্য তৈরি হয়।",
+      "en": "A lot of waste is produced in the canteen every day."
+     }
+    },
+    {
+     "id": "de-b2-u05-e05",
+     "type": "word",
+     "pos": "verb",
+     "target": "entstehen",
+     "pron_bn": "এন্টশটেয়েন",
+     "bn": "তৈরি হওয়া, সৃষ্টি হওয়া",
+     "en": "to arise, to be produced",
+     "conj": {
+      "ich": "entstehe",
+      "du": "entstehst",
+      "er": "entsteht",
+      "wir": "entstehen",
+      "ihr": "entsteht",
+      "sie_pl": "entstehen"
+     },
+     "forms": [
+      "entstanden",
+      "entstand"
+     ],
+     "example": {
+      "target": "Beim Kochen entsteht viel Abfall.",
+      "bn": "রান্নার সময় অনেক বর্জ্য তৈরি হয়।",
+      "en": "A lot of waste is produced when cooking."
+     }
+    },
+    {
+     "id": "de-b2-u05-e06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Mehrwegflasche",
+     "pron_bn": "ডি মেয়ারভেগফ্লাশে",
+     "bn": "বারবার ব্যবহারযোগ্য বোতল",
+     "en": "returnable bottle",
+     "gender": "f",
+     "plural": "die Mehrwegflaschen",
+     "example": {
+      "target": "Mehrwegflaschen bringt man zurück in den Supermarkt.",
+      "bn": "বারবার ব্যবহারযোগ্য বোতল সুপারমার্কেটে ফেরত দেওয়া হয়।",
+      "en": "Returnable bottles are taken back to the supermarket."
+     }
+    },
+    {
+     "id": "de-b2-u05-e07",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Fußabdruck",
+     "pron_bn": "ডের ফুসআপড্রুক",
+     "bn": "পায়ের ছাপ; (পরিবেশের ওপর) প্রভাবের মাপ",
+     "en": "footprint",
+     "gender": "m",
+     "plural": "die Fußabdrücke",
+     "example": {
+      "target": "Wer weniger fliegt, macht seinen Fußabdruck kleiner.",
+      "bn": "যে কম বিমানে চড়ে, সে নিজের পরিবেশগত ছাপ ছোট করে।",
+      "en": "Whoever flies less makes their footprint smaller."
+     }
+    },
+    {
+     "id": "de-b2-u05-e08",
+     "type": "word",
+     "pos": "verb",
+     "target": "wegwerfen",
+     "pron_bn": "ভেগভের্ফেন",
+     "bn": "ফেলে দেওয়া",
+     "en": "to throw away",
+     "conj": {
+      "ich": "werfe weg",
+      "du": "wirfst weg",
+      "er": "wirft weg",
+      "wir": "werfen weg",
+      "ihr": "werft weg",
+      "sie_pl": "werfen weg"
+     },
+     "forms": [
+      "weggeworfen",
+      "warf",
+      "wegzuwerfen"
+     ],
+     "example": {
+      "target": "Alte Kleidung sollte man nicht wegwerfen, sondern Freunden geben.",
+      "bn": "পুরোনো কাপড় ফেলে না দিয়ে বন্ধুদের দিয়ে দেওয়া উচিত।",
+      "en": "You shouldn't throw old clothes away but give them to friends."
+     }
+    },
+    {
+     "id": "de-b2-u05-e09",
+     "type": "word",
+     "pos": "verb",
+     "target": "wiederverwenden",
+     "pron_bn": "ভীডারফেয়ারভেন্ডেন",
+     "bn": "আবার ব্যবহার করা",
+     "en": "to reuse",
+     "conj": {
+      "ich": "verwende wieder",
+      "du": "verwendest wieder",
+      "er": "verwendet wieder",
+      "wir": "verwenden wieder",
+      "ihr": "verwendet wieder",
+      "sie_pl": "verwenden wieder"
+     },
+     "forms": [
+      "wiederverwendet"
+     ],
+     "example": {
+      "target": "Flaschen kann man gut wiederverwenden.",
+      "bn": "বোতল ভালোভাবে আবার ব্যবহার করা যায়।",
+      "en": "Bottles can easily be reused."
+     }
+    },
+    {
+     "id": "de-b2-u05-e10",
+     "type": "word",
+     "pos": "adj",
+     "target": "umweltschädlich",
+     "pron_bn": "উমভেল্টশেডলিশ",
+     "bn": "পরিবেশের জন্য ক্ষতিকর",
+     "en": "harmful to the environment",
+     "example": {
+      "target": "Plastik ist sehr umweltschädlich.",
+      "bn": "প্লাস্টিক পরিবেশের জন্য খুব ক্ষতিকর।",
+      "en": "Plastic is very harmful to the environment."
+     }
+    },
+    {
+     "id": "de-b2-u05-e11",
+     "type": "word",
+     "pos": "adj",
+     "target": "klimafreundlich",
+     "pron_bn": "ক্লীমাফ্রয়ন্টলিশ",
+     "bn": "জলবায়ুর জন্য ভালো",
+     "en": "climate-friendly",
+     "example": {
+      "target": "Mit dem Fahrrad zur Arbeit zu fahren ist klimafreundlich.",
+      "bn": "সাইকেলে কাজে যাওয়া জলবায়ুর জন্য ভালো।",
+      "en": "Cycling to work is climate-friendly."
+     }
+    },
+    {
+     "id": "de-b2-u05-e12",
+     "type": "word",
+     "pos": "adj",
+     "target": "regional",
+     "pron_bn": "রেগিওনাল",
+     "bn": "স্থানীয়, আঞ্চলিক",
+     "en": "regional, local",
+     "example": {
+      "target": "Ich kaufe Obst und Gemüse lieber regional.",
+      "bn": "আমি ফল আর সবজি বরং স্থানীয়ভাবে কিনি।",
+      "en": "I prefer to buy fruit and vegetables locally."
+     }
+    },
+    {
+     "id": "de-b2-u05-e13",
+     "type": "word",
+     "pos": "adj",
+     "target": "saisonal",
+     "pron_bn": "জেজোনাল",
+     "bn": "মৌসুমি",
+     "en": "seasonal",
+     "example": {
+      "target": "Saisonales Gemüse ist oft billiger und frischer.",
+      "bn": "মৌসুমি সবজি প্রায়ই সস্তা আর বেশি টাটকা।",
+      "en": "Seasonal vegetables are often cheaper and fresher."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u05-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: কারণ, ফল আর সমাধান নিয়ে কথা",
+    "en": "Phrases: talking about causes, consequences and solutions"
+   },
+   "items": [
+    {
+     "id": "de-b2-u05-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Es ist höchste Zeit, dass …",
+     "pron_bn": "এস ইস্ট হ্যোশস্টে ৎসাইট, ডাস …",
+     "bn": "এখনই সময় যে … (আর দেরি নয়)",
+     "en": "It is high time that …",
+     "example": {
+      "target": "Es ist höchste Zeit, dass wir weniger Energie verbrauchen.",
+      "bn": "এখনই সময় আমাদের কম জ্বালানি খরচ করার।",
+      "en": "It is high time that we used less energy."
+     }
+    },
+    {
+     "id": "de-b2-u05-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wir dürfen keine Zeit verlieren.",
+     "pron_bn": "ভীর ড্যুর্ফেন কাইনে ৎসাইট ফেয়ারলীরেন",
+     "bn": "আমাদের আর সময় নষ্ট করা চলবে না।",
+     "en": "We must not lose any time.",
+     "example": {
+      "target": "Der Meeresspiegel steigt jedes Jahr, wir dürfen keine Zeit verlieren.",
+      "bn": "সমুদ্রপৃষ্ঠ প্রতি বছর বাড়ছে, আমাদের আর সময় নষ্ট করা চলবে না।",
+      "en": "The sea level rises every year; we must not lose any time."
+     }
+    },
+    {
+     "id": "de-b2-u05-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Jeder Einzelne kann etwas tun.",
+     "pron_bn": "ইয়েডার আইনৎসেলনে কান এটভাস টুন",
+     "bn": "প্রত্যেকে কিছু না কিছু করতে পারে।",
+     "en": "Every single person can do something.",
+     "example": {
+      "target": "Auch wenn die Politik viel tun muss, jeder Einzelne kann etwas tun.",
+      "bn": "রাজনীতির অনেক কিছু করার থাকলেও প্রত্যেকে কিছু না কিছু করতে পারে।",
+      "en": "Even if politics must do a lot, every single person can do something."
+     }
+    },
+    {
+     "id": "de-b2-u05-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist nur ein Tropfen auf den heißen Stein.",
+     "pron_bn": "ডাস ইস্ট নুর আইন ট্রপফেন আউফ ডেন হাইসেন শটাইন",
+     "bn": "এটা সমুদ্রে এক ফোঁটা পানি মাত্র (প্রয়োজনের তুলনায় খুব কম)।",
+     "en": "That is only a drop in the ocean.",
+     "example": {
+      "target": "Ein Tag ohne Auto ist gut, aber das ist nur ein Tropfen auf den heißen Stein.",
+      "bn": "গাড়ি ছাড়া একটা দিন ভালো, কিন্তু এটা সমুদ্রে এক ফোঁটা পানি মাত্র।",
+      "en": "A day without a car is good, but that is only a drop in the ocean."
+     }
+    },
+    {
+     "id": "de-b2-u05-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das führt dazu, dass …",
+     "pron_bn": "ডাস ফ্যুর্ট ডাৎসু, ডাস …",
+     "bn": "এর ফলে …",
+     "en": "This leads to …",
+     "example": {
+      "target": "Die Hitze führt dazu, dass die Ernte kleiner wird.",
+      "bn": "গরমের ফলে ফসল কম হয়।",
+      "en": "The heat leads to the harvest getting smaller."
+     }
+    },
+    {
+     "id": "de-b2-u05-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Eine mögliche Lösung wäre …",
+     "pron_bn": "আইনে ম্যোগলিশে ল্যোজুং ভেরে …",
+     "bn": "একটা সম্ভাব্য সমাধান হতে পারে …",
+     "en": "One possible solution would be …",
+     "example": {
+      "target": "Eine mögliche Lösung wäre ein billiges Ticket für Busse und Züge.",
+      "bn": "একটা সম্ভাব্য সমাধান হতে পারে বাস আর ট্রেনের জন্য একটা সস্তা টিকিট।",
+      "en": "One possible solution would be a cheap ticket for buses and trains."
+     }
+    },
+    {
+     "id": "de-b2-u05-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Man sollte bedenken, dass …",
+     "pron_bn": "মান জল্টে বেডেঙ্কেন, ডাস …",
+     "bn": "মনে রাখা উচিত যে …",
+     "en": "One should bear in mind that …",
+     "example": {
+      "target": "Man sollte bedenken, dass arme Länder am stärksten betroffen sind.",
+      "bn": "মনে রাখা উচিত যে গরিব দেশগুলোই সবচেয়ে বেশি ক্ষতিগ্রস্ত।",
+      "en": "One should bear in mind that poor countries are the most affected."
+     }
+    },
+    {
+     "id": "de-b2-u05-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "auf lange Sicht",
+     "pron_bn": "আউফ লাঙে জিশট",
+     "bn": "দীর্ঘমেয়াদে",
+     "en": "in the long run",
+     "example": {
+      "target": "Solarenergie ist teuer, aber auf lange Sicht spart man Geld.",
+      "bn": "সৌরশক্তি দামি, কিন্তু দীর্ঘমেয়াদে টাকা বাঁচে।",
+      "en": "Solar energy is expensive, but in the long run you save money."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u05-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: পরিবেশ বাঁচানোর কথা",
+    "en": "Sentences: talking about protecting the environment"
+   },
+   "items": [
+    {
+     "id": "de-b2-u05-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Bangladesch gehört zu den Ländern, die am stärksten vom Klimawandel betroffen sind.",
+     "pron_bn": "বাংলাডেশ গেহ্যোর্ট ৎসু ডেন লেন্ডার্ন, ডী আম শটের্কস্টেন ফম ক্লীমাভান্ডেল বেট্রফেন জিন্ড",
+     "bn": "বাংলাদেশ জলবায়ু পরিবর্তনে সবচেয়ে ক্ষতিগ্রস্ত দেশগুলোর একটা।",
+     "en": "Bangladesh is one of the countries most affected by climate change.",
+     "example": {
+      "target": "Bangladesch gehört zu den Ländern, die am stärksten vom Klimawandel betroffen sind, obwohl es wenig Treibhausgase verursacht.",
+      "bn": "বাংলাদেশ কম গ্রিনহাউস গ্যাস তৈরি করলেও জলবায়ু পরিবর্তনে সবচেয়ে ক্ষতিগ্রস্ত দেশগুলোর একটা।",
+      "en": "Bangladesh is one of the countries most affected by climate change, although it causes few greenhouse gases."
+     }
+    },
+    {
+     "id": "de-b2-u05-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich schalte das Licht aus, wenn ich den Raum verlasse.",
+     "pron_bn": "ইশ শাল্টে ডাস লিশট আউস, ভেন ইশ ডেন রাউম ফেয়ারলাসে",
+     "bn": "ঘর থেকে বের হলে আমি বাতি নিভিয়ে দিই।",
+     "en": "I switch off the light when I leave the room.",
+     "example": {
+      "target": "Um Strom zu sparen, schalte ich das Licht aus, wenn ich den Raum verlasse.",
+      "bn": "বিদ্যুৎ বাঁচাতে ঘর থেকে বের হলে আমি বাতি নিভিয়ে দিই।",
+      "en": "To save electricity, I switch off the light when I leave the room."
+     }
+    },
+    {
+     "id": "de-b2-u05-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wir nehmen zum Einkaufen immer eine eigene Tasche mit.",
+     "pron_bn": "ভীর নেমেন ৎসুম আইনকাউফেন ইমার আইনে আইগেনে টাশে মিট",
+     "bn": "কেনাকাটায় আমরা সবসময় নিজের ব্যাগ নিয়ে যাই।",
+     "en": "We always take our own bag when we go shopping.",
+     "example": {
+      "target": "Seit einem Jahr nehmen wir zum Einkaufen immer eine eigene Tasche mit.",
+      "bn": "এক বছর ধরে কেনাকাটায় আমরা সবসময় নিজের ব্যাগ নিয়ে যাই।",
+      "en": "For a year we have always taken our own bag when we go shopping."
+     }
+    },
+    {
+     "id": "de-b2-u05-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Regierung muss mehr in erneuerbare Energien investieren.",
+     "pron_bn": "ডী রেগীরুং মুস মেয়ার ইন এয়ারনয়ারবারে এনের্গীয়েন ইনভেস্টীরেন",
+     "bn": "সরকারকে নবায়নযোগ্য শক্তিতে আরও বিনিয়োগ করতে হবে।",
+     "en": "The government must invest more in renewable energies.",
+     "example": {
+      "target": "Meiner Ansicht nach muss die Regierung mehr in erneuerbare Energien investieren.",
+      "bn": "আমার মতে সরকারকে নবায়নযোগ্য শক্তিতে আরও বিনিয়োগ করতে হবে।",
+      "en": "In my view the government must invest more in renewable energies."
+     }
+    },
+    {
+     "id": "de-b2-u05-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Viele Bauern an der Küste können keinen Reis mehr anbauen.",
+     "pron_bn": "ফীলে বাউয়ার্ন আন ডের ক্যুস্টে ক্যোনেন কাইনেন রাইস মেয়ার আনবাউয়েন",
+     "bn": "উপকূলের অনেক কৃষক আর ধান চাষ করতে পারেন না।",
+     "en": "Many farmers on the coast can no longer grow rice.",
+     "example": {
+      "target": "Wegen des Salzwassers können viele Bauern an der Küste keinen Reis mehr anbauen.",
+      "bn": "লোনা পানির কারণে উপকূলের অনেক কৃষক আর ধান চাষ করতে পারেন না।",
+      "en": "Because of the salt water many farmers on the coast can no longer grow rice."
+     }
+    },
+    {
+     "id": "de-b2-u05-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Reparieren ist besser als wegwerfen.",
+     "pron_bn": "রেপারীরেন ইস্ট বেসার আলস ভেগভের্ফেন",
+     "bn": "ফেলে দেওয়ার চেয়ে মেরামত করা ভালো।",
+     "en": "Repairing is better than throwing away.",
+     "example": {
+      "target": "Mein Vater sagt immer: Reparieren ist besser als wegwerfen.",
+      "bn": "বাবা সবসময় বলেন: ফেলে দেওয়ার চেয়ে মেরামত করা ভালো।",
+      "en": "My father always says: repairing is better than throwing away."
+     }
+    },
+    {
+     "id": "de-b2-u05-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Hitzewellen werden immer häufiger.",
+     "pron_bn": "ডী হিৎসেভেলেন ভের্ডেন ইমার হয়ফিগার",
+     "bn": "দাবদাহ দিন দিন বেশি হচ্ছে।",
+     "en": "Heatwaves are becoming more and more frequent.",
+     "example": {
+      "target": "Auch in Deutschland werden die Hitzewellen immer häufiger.",
+      "bn": "জার্মানিতেও দাবদাহ দিন দিন বেশি হচ্ছে।",
+      "en": "In Germany too heatwaves are becoming more and more frequent."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u05-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: বাড়ানো Partizipialattribut",
+    "en": "Grammar: Extended participle attributes (Partizipialattribute)"
+   },
+   "explain": {
+    "bn": "১) পত্রিকা আর প্রতিবেদনে বিশেষ্যের আগে প্রায়ই একটা লম্বা বিশেষণ-অংশ থাকে, যার শেষে একটা Partizip: die schnell steigenden Preise (যে দাম দ্রুত বাড়ছে)। এটা আসলে একটা ছোট করা Relativsatz।\n২) Partizip I = ইনফিনিটিভ + d (steigen → steigend): কাজটা এখন চলছে, সক্রিয় অর্থে। die steigenden Preise = die Preise, die steigen।\n৩) Partizip II (gekauft, zerstört, betroffen): কাজটা হয়ে গেছে বা কর্মবাচ্য (Passiv) অর্থে। das gekaufte Auto = das Auto, das gekauft wurde।\n৪) Partizip-এর আগে আরও তথ্য বসতে পারে: das von uns gekaufte Auto (যে গাড়িটা আমরা কিনেছি), die vom Hochwasser betroffenen Familien (বন্যায় ক্ষতিগ্রস্ত পরিবারগুলো)। পড়ার নিয়ম: আর্টিকেল দেখুন → সোজা বিশেষ্যে চলে যান → তারপর মাঝের অংশ পড়ুন।\n৫) Partizip সাধারণ বিশেষণের মতোই শেষাংশ নেয় (-e, -en, -er, -es): ein steigender Meeresspiegel, mit den gesammelten Spenden।",
+    "en": "1) In newspapers and reports a long adjective group often stands before the noun, ending in a participle: die schnell steigenden Preise (the prices that are rising quickly). It is really a shortened relative clause.\n2) Partizip I = infinitive + d (steigen → steigend): the action is happening now, active meaning. die steigenden Preise = die Preise, die steigen.\n3) Partizip II (gekauft, zerstört, betroffen): the action is finished, or passive meaning. das gekaufte Auto = das Auto, das gekauft wurde.\n4) More information can stand before the participle: das von uns gekaufte Auto (the car we bought), die vom Hochwasser betroffenen Familien (the families affected by the flood). How to read it: see the article → jump to the noun → then read the middle part.\n5) The participle takes the normal adjective endings (-e, -en, -er, -es): ein steigender Meeresspiegel, mit den gesammelten Spenden."
+   },
+   "table": [
+    [
+     "Relativsatz / relative clause",
+     "Partizipialattribut / participle attribute"
+    ],
+    [
+     "die Preise, die schnell steigen",
+     "die schnell steigenden Preise"
+    ],
+    [
+     "das Auto, das von uns gekauft wurde",
+     "das von uns gekaufte Auto"
+    ],
+    [
+     "die Familien, die vom Hochwasser betroffen sind",
+     "die vom Hochwasser betroffenen Familien"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b2-u05-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "die schnell steigenden Preise",
+     "pron_bn": "ডী শনেল শটাইগেন্ডেন প্রাইজে",
+     "bn": "যে দাম দ্রুত বাড়ছে (Partizip I = চলমান)",
+     "en": "the quickly rising prices (Partizip I = ongoing)",
+     "example": {
+      "target": "Die schnell steigenden Preise für Strom machen vielen Familien Sorgen.",
+      "bn": "বিদ্যুতের দ্রুত বাড়তে থাকা দাম অনেক পরিবারকে চিন্তায় ফেলছে।",
+      "en": "The quickly rising electricity prices worry many families."
+     }
+    },
+    {
+     "id": "de-b2-u05-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "das von uns gekaufte Auto",
+     "pron_bn": "ডাস ফন উন্স গেকাউফটে আউটো",
+     "bn": "যে গাড়িটা আমরা কিনেছি (Partizip II = হয়ে গেছে)",
+     "en": "the car bought by us (Partizip II = finished)",
+     "example": {
+      "target": "Das von uns gekaufte Auto verbraucht nur wenig Strom.",
+      "bn": "আমাদের কেনা গাড়িটা খুব কম বিদ্যুৎ খরচ করে।",
+      "en": "The car we bought uses only a little electricity."
+     }
+    },
+    {
+     "id": "de-b2-u05-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "die vom Hochwasser betroffenen Familien",
+     "pron_bn": "ডী ফম হোখভাসার বেট্রফেনেন ফামীলিয়েন",
+     "bn": "বন্যায় ক্ষতিগ্রস্ত পরিবারগুলো",
+     "en": "the families affected by the flood",
+     "example": {
+      "target": "Die vom Hochwasser betroffenen Familien bekommen Hilfe von der Gemeinde.",
+      "bn": "বন্যায় ক্ষতিগ্রস্ত পরিবারগুলো স্থানীয় প্রশাসনের সাহায্য পায়।",
+      "en": "The families affected by the flood get help from the municipality."
+     }
+    },
+    {
+     "id": "de-b2-u05-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "der seit Jahren steigende Meeresspiegel",
+     "pron_bn": "ডের জাইট ইয়ারেন শটাইগেন্ডে মেয়ারেসশপীগেল",
+     "bn": "বহু বছর ধরে বাড়তে থাকা সমুদ্রপৃষ্ঠ",
+     "en": "the sea level that has been rising for years",
+     "example": {
+      "target": "Der seit Jahren steigende Meeresspiegel ist eine Gefahr für die Küste.",
+      "bn": "বহু বছর ধরে বাড়তে থাকা সমুদ্রপৃষ্ঠ উপকূলের জন্য বিপদ।",
+      "en": "The sea level that has been rising for years is a danger for the coast."
+     }
+    },
+    {
+     "id": "de-b2-u05-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "die im Supermarkt gekauften Lebensmittel",
+     "pron_bn": "ডী ইম জুপারমার্কট গেকাউফটেন লেবেন্সমিটেল",
+     "bn": "সুপারমার্কেট থেকে কেনা খাবার",
+     "en": "the food bought in the supermarket",
+     "example": {
+      "target": "Viele der im Supermarkt gekauften Lebensmittel landen im Müll.",
+      "bn": "সুপারমার্কেট থেকে কেনা অনেক খাবার শেষে ময়লায় যায়।",
+      "en": "A lot of the food bought in the supermarket ends up in the rubbish."
+     }
+    },
+    {
+     "id": "de-b2-u05-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ein gut funktionierendes System",
+     "pron_bn": "আইন গুট ফুঙ্কৎসিওনীরেন্ডেস সিস্টেম",
+     "bn": "ভালোভাবে চলা একটা ব্যবস্থা",
+     "en": "a well-functioning system",
+     "example": {
+      "target": "Deutschland hat ein gut funktionierendes System für Mehrwegflaschen.",
+      "bn": "জার্মানিতে বারবার ব্যবহারযোগ্য বোতলের একটা ভালোভাবে চলা ব্যবস্থা আছে।",
+      "en": "Germany has a well-functioning system for returnable bottles."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u05-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Partizip I লিখুন: steigen → die ___ Preise",
+      "en": "Write Partizip I: steigen → die ___ Preise"
+     },
+     "explain": {
+      "bn": "ইনফিনিটিভ + d + বিশেষণের শেষাংশ -en।",
+      "en": "Infinitive + d + adjective ending -en."
+     },
+     "target": "Die ___ Preise machen vielen Menschen Sorgen.",
+     "answer": "steigenden"
+    },
+    {
+     "id": "de-b2-u05-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'das Haus, das vom Zyklon zerstört wurde' — Partizipialattribut কোনটা?",
+      "en": "'das Haus, das vom Zyklon zerstört wurde' — which is the participle attribute?"
+     },
+     "explain": {
+      "bn": "Passiv/হয়ে গেছে → Partizip II: das vom Zyklon zerstörte Haus।",
+      "en": "Passive/finished → Partizip II: das vom Zyklon zerstörte Haus."
+     },
+     "options": [
+      "das vom Zyklon zerstörte Haus",
+      "das vom Zyklon zerstörende Haus",
+      "das zerstört vom Zyklon Haus"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b2-u05-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'die schnell wachsende Stadt' মানে কী?",
+      "en": "What does 'die schnell wachsende Stadt' mean?"
+     },
+     "explain": {
+      "bn": "Partizip I → চলমান: শহরটা এখন দ্রুত বাড়ছে।",
+      "en": "Partizip I → ongoing: the city is growing quickly now."
+     },
+     "options": [
+      "die Stadt, die man schnell baut",
+      "die Stadt, die schnell gewachsen ist",
+      "die Stadt, die schnell wächst"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b2-u05-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "আর্টিকেল die → মাঝের অংশ vom Hochwasser → Partizip betroffenen → বিশেষ্য Familien।",
+      "en": "Article die → middle part vom Hochwasser → participle betroffenen → noun Familien."
+     },
+     "answer": [
+      "Die",
+      "vom",
+      "Hochwasser",
+      "betroffenen",
+      "Familien",
+      "brauchen",
+      "Hilfe."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u05-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: উপকূলের একটা গ্রাম কীভাবে মানিয়ে নিচ্ছে",
+    "en": "Reading: how a coastal village is adapting"
+   },
+   "text": {
+    "target": "Schwimmende Gärten gegen das Salzwasser\nDas kleine Dorf liegt im Süden von Bangladesch, nur wenige Kilometer vom Meer entfernt. Früher bauten die Bauern hier vor allem Reis an. Doch durch den seit Jahren steigenden Meeresspiegel und die immer stärkeren Zyklone kommt immer mehr Salzwasser auf die Felder. „Vor zehn Jahren haben wir zwei Ernten im Jahr gehabt, heute ist es oft nur noch eine“, erzählt die Bäuerin Rupa Akter. Viele junge Leute sind deshalb in die großen Städte gezogen. Doch einige Familien haben eine alte Idee wiederentdeckt: schwimmende Gärten. Aus Wasserpflanzen bauen sie große Matten, die auf dem Wasser liegen. Darauf wachsen Gemüse und Kräuter, auch wenn das Land überflutet ist. Die so angebauten Lebensmittel reichen nicht nur für die eigene Familie, sondern werden auch auf dem Markt verkauft. Außerdem hat das Dorf einen neuen Schutzraum bekommen, in dem bei einem Zyklon bis zu 800 Menschen Platz finden. Rupa Akter ist trotzdem nicht nur optimistisch: „Wir können uns anpassen, aber die Ursachen des Problems liegen nicht bei uns. Die reichen Länder müssen ihren Ausstoß senken.“",
+    "bn": "লোনা পানির বিরুদ্ধে ভাসমান বাগান\nছোট গ্রামটা বাংলাদেশের দক্ষিণে, সমুদ্র থেকে মাত্র কয়েক কিলোমিটার দূরে। আগে এখানকার কৃষকরা মূলত ধান চাষ করতেন। কিন্তু বহু বছর ধরে বাড়তে থাকা সমুদ্রপৃষ্ঠ আর দিন দিন শক্তিশালী ঘূর্ণিঝড়ের কারণে খেতে আরও বেশি লোনা পানি ঢুকছে। „দশ বছর আগে আমরা বছরে দুবার ফসল পেতাম, এখন প্রায়ই মাত্র একবার“, বলেন কৃষক রুপা আক্তার। তাই অনেক তরুণ বড় শহরে চলে গেছেন। তবে কিছু পরিবার একটা পুরোনো ভাবনা আবার খুঁজে পেয়েছে: ভাসমান বাগান। জলজ উদ্ভিদ দিয়ে তাঁরা বড় বড় মাদুরের মতো ভেলা বানান, যা পানির ওপর ভাসে। তার ওপর সবজি আর ভেষজ জন্মায়, জমি ডুবে থাকলেও। এভাবে চাষ করা খাবার শুধু নিজের পরিবারের জন্যই যথেষ্ট নয়, বাজারেও বিক্রি হয়। তা ছাড়া গ্রামটা একটা নতুন আশ্রয়কেন্দ্র পেয়েছে, যেখানে ঘূর্ণিঝড়ের সময় ৮০০ জন পর্যন্ত মানুষ জায়গা পান। তবু রুপা আক্তার শুধু আশাবাদী নন: „আমরা মানিয়ে নিতে পারি, কিন্তু সমস্যার কারণ আমাদের কাছে নয়। ধনী দেশগুলোকে তাদের নির্গমন কমাতে হবে।“",
+    "en": "Floating gardens against the salt water\nThe small village lies in the south of Bangladesh, only a few kilometres from the sea. In the past the farmers here mainly grew rice. But because of the sea level that has been rising for years and ever stronger cyclones, more and more salt water gets onto the fields. \"Ten years ago we had two harvests a year, today it is often only one,\" says the farmer Rupa Akter. That is why many young people have moved to the big cities. But some families have rediscovered an old idea: floating gardens. From water plants they build large mats that lie on the water. Vegetables and herbs grow on them, even when the land is flooded. The food grown this way is not only enough for their own family but is also sold at the market. In addition, the village has got a new shelter in which up to 800 people find room during a cyclone. Even so, Rupa Akter is not only optimistic: \"We can adapt, but the causes of the problem do not lie with us. The rich countries must reduce their emissions.\""
+   },
+   "items": [
+    {
+     "id": "de-b2-u05-r01",
+     "type": "word",
+     "pos": "verb",
+     "target": "überfluten",
+     "pron_bn": "ঊবারফ্লুটেন",
+     "bn": "ডুবিয়ে দেওয়া, প্লাবিত করা",
+     "en": "to flood",
+     "conj": {
+      "ich": "überflute",
+      "du": "überflutest",
+      "er": "überflutet",
+      "wir": "überfluten",
+      "ihr": "überflutet",
+      "sie_pl": "überfluten"
+     },
+     "forms": [
+      "überflutet",
+      "überflutete"
+     ],
+     "example": {
+      "target": "Nach dem starken Regen war die ganze Straße überflutet.",
+      "bn": "প্রবল বৃষ্টির পরে পুরো রাস্তা ডুবে গিয়েছিল।",
+      "en": "After the heavy rain the whole street was flooded."
+     }
+    },
+    {
+     "id": "de-b2-u05-r02",
+     "type": "word",
+     "pos": "adj",
+     "target": "schwimmend",
+     "pron_bn": "শভিমেন্ট",
+     "bn": "ভাসমান",
+     "en": "floating",
+     "example": {
+      "target": "Auf den schwimmenden Gärten wächst Gemüse.",
+      "bn": "ভাসমান বাগানে সবজি জন্মায়।",
+      "en": "Vegetables grow on the floating gardens."
+     }
+    },
+    {
+     "id": "de-b2-u05-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "senken",
+     "pron_bn": "জেঙ্কেন",
+     "bn": "কমানো",
+     "en": "to reduce, to lower",
+     "conj": {
+      "ich": "senke",
+      "du": "senkst",
+      "er": "senkt",
+      "wir": "senken",
+      "ihr": "senkt",
+      "sie_pl": "senken"
+     },
+     "forms": [
+      "gesenkt",
+      "senkte"
+     ],
+     "example": {
+      "target": "Die Firma will ihren Verbrauch an Strom um 20 Prozent senken.",
+      "bn": "কোম্পানিটা তাদের বিদ্যুৎ খরচ ২০ শতাংশ কমাতে চায়।",
+      "en": "The company wants to reduce its electricity consumption by 20 per cent."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u05-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "আগে গ্রামের কৃষকরা বছরে দুবার ফসল পেতেন।",
+      "en": "In the past the village farmers had two harvests a year."
+     },
+     "explain": {
+      "bn": "Vor zehn Jahren haben wir zwei Ernten im Jahr gehabt।",
+      "en": "Vor zehn Jahren haben wir zwei Ernten im Jahr gehabt."
+     },
+     "answer": true
+    },
+    {
+     "id": "de-b2-u05-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ভাসমান বাগানের সুবিধা কী?",
+      "en": "What is the advantage of the floating gardens?"
+     },
+     "explain": {
+      "bn": "auch wenn das Land überflutet ist — জমি ডুবে থাকলেও সবজি জন্মায়।",
+      "en": "Vegetables grow even when the land is flooded."
+     },
+     "options": [
+      "Man braucht kein Wasser.",
+      "Gemüse wächst auch bei Überschwemmung.",
+      "Sie sind ein Schutzraum."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b2-u05-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "রুপা আক্তারের মতে কাদের নির্গমন কমাতে হবে?",
+      "en": "According to Rupa Akter, who must reduce their emissions?"
+     },
+     "explain": {
+      "bn": "Die reichen Länder müssen ihren Ausstoß senken।",
+      "en": "Die reichen Länder müssen ihren Ausstoß senken."
+     },
+     "options": [
+      "die Bauern im Dorf",
+      "die reichen Länder",
+      "die jungen Leute"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u05-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: বিদ্যুতের বিল নিয়ে কথা",
+    "en": "Listening: talking about the electricity bill"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Hast du die Stromrechnung gesehen? Wir müssen 240 Euro nachzahlen!",
+     "bn": "বিদ্যুতের বিলটা দেখেছ? আমাদের আরও ২৪০ ইউরো দিতে হবে!",
+     "en": "Have you seen the electricity bill? We have to pay an extra 240 euros!"
+    },
+    {
+     "spk": "B",
+     "text": "Was? Das kann nicht sein. Wir sind doch fast nie zu Hause.",
+     "bn": "কী? এটা হতে পারে না। আমরা তো প্রায় কখনো বাসায় থাকি না।",
+     "en": "What? That can't be. We're hardly ever at home."
+    },
+    {
+     "spk": "A",
+     "text": "Doch. Ich glaube, das liegt an dem alten Kühlschrank im Keller. Der läuft Tag und Nacht, obwohl fast nichts drin ist.",
+     "bn": "হ্যাঁ, হতে পারে। আমার মনে হয়, এর কারণ ভাঁড়ার ঘরের পুরোনো ফ্রিজটা। প্রায় কিছু না থাকলেও ওটা দিনরাত চলে।",
+     "en": "Yes, it can. I think it's because of the old fridge in the cellar. It runs day and night although there's almost nothing in it."
+    },
+    {
+     "spk": "B",
+     "text": "Stimmt. Und der Fernseher ist auch immer auf Standby. Das verbraucht auch Strom.",
+     "bn": "ঠিক। আর টিভিটাও সবসময় স্ট্যান্ডবাইয়ে থাকে। তাতেও বিদ্যুৎ খরচ হয়।",
+     "en": "True. And the TV is always on standby too. That uses electricity as well."
+    },
+    {
+     "spk": "A",
+     "text": "Lass uns den Kühlschrank im Keller abschalten und eine Steckdosenleiste mit Schalter kaufen. Dann sparen wir bestimmt 100 Euro im Jahr.",
+     "bn": "চলো ভাঁড়ার ঘরের ফ্রিজটা বন্ধ করে দিই আর সুইচসহ একটা মাল্টিপ্লাগ কিনি। তাহলে নিশ্চয়ই বছরে ১০০ ইউরো বাঁচবে।",
+     "en": "Let's switch off the fridge in the cellar and buy a power strip with a switch. Then we'll save 100 euros a year for sure."
+    },
+    {
+     "spk": "B",
+     "text": "Gute Idee. Und für die Umwelt ist es auch besser.",
+     "bn": "ভালো বুদ্ধি। আর পরিবেশের জন্যও এটা ভালো।",
+     "en": "Good idea. And it's better for the environment too."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b2-u05-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Stromrechnung",
+     "pron_bn": "ডি শট্রোমরেশনুং",
+     "bn": "বিদ্যুৎ বিল",
+     "en": "electricity bill",
+     "gender": "f",
+     "plural": "die Stromrechnungen",
+     "example": {
+      "target": "Die Stromrechnung ist dieses Jahr sehr hoch.",
+      "bn": "এ বছর বিদ্যুৎ বিল অনেক বেশি।",
+      "en": "The electricity bill is very high this year."
+     }
+    },
+    {
+     "id": "de-b2-u05-h02",
+     "type": "word",
+     "pos": "verb",
+     "target": "nachzahlen",
+     "pron_bn": "নাখৎসালেন",
+     "bn": "পরে বাড়তি টাকা দেওয়া",
+     "en": "to pay extra (afterwards)",
+     "conj": {
+      "ich": "zahle nach",
+      "du": "zahlst nach",
+      "er": "zahlt nach",
+      "wir": "zahlen nach",
+      "ihr": "zahlt nach",
+      "sie_pl": "zahlen nach"
+     },
+     "forms": [
+      "nachgezahlt",
+      "zahlte"
+     ],
+     "example": {
+      "target": "Wenn man zu viel Strom verbraucht, muss man am Ende des Jahres nachzahlen.",
+      "bn": "বেশি বিদ্যুৎ খরচ করলে বছর শেষে বাড়তি টাকা দিতে হয়।",
+      "en": "If you use too much electricity, you have to pay extra at the end of the year."
+     }
+    },
+    {
+     "id": "de-b2-u05-h03",
+     "type": "word",
+     "pos": "verb",
+     "target": "abschalten",
+     "pron_bn": "আপশাল্টেন",
+     "bn": "বন্ধ করে দেওয়া (যন্ত্র)",
+     "en": "to switch off",
+     "conj": {
+      "ich": "schalte ab",
+      "du": "schaltest ab",
+      "er": "schaltet ab",
+      "wir": "schalten ab",
+      "ihr": "schaltet ab",
+      "sie_pl": "schalten ab"
+     },
+     "forms": [
+      "abgeschaltet",
+      "schaltete"
+     ],
+     "example": {
+      "target": "Am Abend schalten wir den Fernseher immer ganz ab.",
+      "bn": "সন্ধ্যায় আমরা টিভিটা সবসময় পুরো বন্ধ করে দিই।",
+      "en": "In the evening we always switch the TV off completely."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u05-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: পরিবারটাকে কত টাকা বাড়তি দিতে হবে?",
+      "en": "Listen: how much extra does the family have to pay?"
+     },
+     "explain": {
+      "bn": "240 Euro নাখৎসালেন।",
+      "en": "240 euros extra."
+     },
+     "tts": "Hast du die Stromrechnung gesehen? Wir müssen 240 Euro nachzahlen!",
+     "options": [
+      "240 Euro",
+      "420 Euro",
+      "140 Euro"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b2-u05-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: বেশি খরচের একটা কারণ কী?",
+      "en": "Listen: what is one reason for the high bill?"
+     },
+     "explain": {
+      "bn": "der alte Kühlschrank im Keller।",
+      "en": "the old fridge in the cellar."
+     },
+     "tts": "Ich glaube, das liegt an dem alten Kühlschrank im Keller.",
+     "options": [
+      "die neue Waschmaschine",
+      "der alte Kühlschrank im Keller",
+      "die Heizung"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b2-u05-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তাঁরা বছরে কত টাকা বাঁচানোর আশা করেন?",
+      "en": "Listen: how much do they hope to save a year?"
+     },
+     "explain": {
+      "bn": "100 Euro im Jahr।",
+      "en": "100 euros a year."
+     },
+     "tts": "Dann sparen wir bestimmt 100 Euro im Jahr.",
+     "options": [
+      "1000 Euro",
+      "100 Euro",
+      "10 Euro"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u05-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: পত্রিকায় পাঠকের চিঠি",
+    "en": "Writing: a letter to the editor"
+   },
+   "task": {
+    "bn": "একটা পত্রিকায় লেখা: „শহরে প্লাস্টিকের ব্যাগ পুরো নিষিদ্ধ হবে।“ পাঠক হিসেবে প্রতিক্রিয়া লিখুন (১২০–১৫০ শব্দ): পরিকল্পনাটা সম্পর্কে আপনার মত, পরিবেশের জন্য একটা কারণ, দোকান বা ক্রেতার জন্য একটা সমস্যা, বাংলাদেশ বা অন্য দেশের অভিজ্ঞতা, আর একটা প্রস্তাব।",
+    "en": "A newspaper writes: \"Plastic bags will be completely banned in the city.\" Write a reaction as a reader (120–150 words): your opinion of the plan, one reason for the environment, one problem for shops or customers, experience from Bangladesh or another country, and a suggestion."
+   },
+   "min_words": 120,
+   "checks": [
+    {
+     "any": [
+      "sehr geehrte",
+      "liebe redaktion"
+     ],
+     "bn": "সম্বোধন",
+     "en": "Greeting"
+    },
+    {
+     "any": [
+      "meiner ansicht nach",
+      "ich finde",
+      "ich halte"
+     ],
+     "bn": "নিজের মত লিখেছেন",
+     "en": "You gave your opinion"
+    },
+    {
+     "any": [
+      "umwelt",
+      "plastik",
+      "müll",
+      "abfall"
+     ],
+     "bn": "পরিবেশের কারণ লিখেছেন",
+     "en": "You gave an environmental reason"
+    },
+    {
+     "any": [
+      "problem",
+      "nachteil",
+      "allerdings",
+      "aber"
+     ],
+     "bn": "একটা সমস্যা লিখেছেন",
+     "en": "You named a problem"
+    },
+    {
+     "any": [
+      "in bangladesch",
+      "zum beispiel",
+      "erfahrung"
+     ],
+     "bn": "অভিজ্ঞতা বা উদাহরণ দিয়েছেন",
+     "en": "You gave an experience or example"
+    },
+    {
+     "any": [
+      "vorschlag",
+      "schlage vor",
+      "lösung wäre",
+      "sollte"
+     ],
+     "bn": "প্রস্তাব দিয়েছেন",
+     "en": "You made a suggestion"
+    }
+   ],
+   "model": {
+    "target": "Sehr geehrte Damen und Herren, mit großem Interesse habe ich Ihren Artikel über das Verbot von Plastiktüten gelesen. Meiner Ansicht nach ist das Verbot ein richtiger Schritt. Plastiktüten werden oft nur wenige Minuten benutzt, aber sie bleiben hunderte Jahre in der Umwelt. In Bangladesch sind Plastiktüten schon seit über zwanzig Jahren verboten, weil sie bei starkem Regen die Abwasserkanäle verstopft und so Überschwemmungen verursacht haben. Allerdings sollte man auch an die kleinen Geschäfte denken. Für sie sind Papiertüten teurer, und manche Kunden vergessen ihre eigene Tasche. Eine mögliche Lösung wäre, dass die Stadt am Anfang günstige Stofftaschen verteilt. Außerdem sollten die Geschäfte genug Zeit für die Umstellung bekommen. Mit freundlichen Grüßen, Imran Hossain",
+    "bn": "মাননীয় সম্পাদক, প্লাস্টিকের ব্যাগ নিষিদ্ধ করা নিয়ে আপনাদের লেখাটা আমি খুব আগ্রহ নিয়ে পড়েছি। আমার মতে নিষেধাজ্ঞাটা সঠিক পদক্ষেপ। প্লাস্টিকের ব্যাগ প্রায়ই মাত্র কয়েক মিনিট ব্যবহার হয়, কিন্তু শত শত বছর পরিবেশে থেকে যায়। বাংলাদেশে বিশ বছরেরও বেশি আগে থেকে প্লাস্টিকের ব্যাগ নিষিদ্ধ, কারণ প্রবল বৃষ্টিতে এগুলো নর্দমা আটকে দিয়ে বন্যা ঘটিয়েছিল। তবে ছোট দোকানগুলোর কথাও ভাবা উচিত। তাদের জন্য কাগজের ব্যাগ বেশি দামি, আর কিছু ক্রেতা নিজের ব্যাগ আনতে ভুলে যান। একটা সম্ভাব্য সমাধান হতে পারে, শুরুতে শহর সস্তা কাপড়ের ব্যাগ বিতরণ করবে। তা ছাড়া দোকানগুলোকে পরিবর্তনের জন্য যথেষ্ট সময় দেওয়া উচিত। শুভেচ্ছাসহ, ইমরান হোসেন",
+    "en": "Dear Sir or Madam, I read your article about the ban on plastic bags with great interest. In my view the ban is a right step. Plastic bags are often used for only a few minutes, but they stay in the environment for hundreds of years. In Bangladesh plastic bags have been banned for over twenty years because in heavy rain they blocked the drains and so caused floods. However, one should also think of the small shops. For them paper bags are more expensive, and some customers forget their own bag. One possible solution would be for the city to hand out cheap cloth bags at the beginning. In addition, the shops should get enough time for the change. Yours faithfully, Imran Hossain"
+   },
+   "items": [
+    {
+     "id": "de-b2-u05-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mit großem Interesse habe ich Ihren Artikel gelesen.",
+     "pron_bn": "মিট গ্রোসেম ইন্টারেসে হাবে ইশ ঈরেন আর্টিকেল গেলেজেন",
+     "bn": "আমি খুব আগ্রহ নিয়ে আপনাদের লেখাটা পড়েছি।",
+     "en": "I read your article with great interest.",
+     "example": {
+      "target": "Mit großem Interesse habe ich Ihren Artikel über den Klimawandel gelesen.",
+      "bn": "আমি খুব আগ্রহ নিয়ে জলবায়ু পরিবর্তন নিয়ে আপনাদের লেখাটা পড়েছি।",
+      "en": "I read your article about climate change with great interest."
+     }
+    },
+    {
+     "id": "de-b2-u05-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Allerdings sollte man auch an die kleinen Geschäfte denken.",
+     "pron_bn": "আলার্ডিংস জল্টে মান আউখ আন ডী ক্লাইনেন গেশেফটে ডেঙ্কেন",
+     "bn": "তবে ছোট দোকানগুলোর কথাও ভাবা উচিত।",
+     "en": "However, one should also think of the small shops.",
+     "example": {
+      "target": "Das Verbot ist gut, allerdings sollte man auch an die kleinen Geschäfte denken.",
+      "bn": "নিষেধাজ্ঞাটা ভালো, তবে ছোট দোকানগুলোর কথাও ভাবা উচিত।",
+      "en": "The ban is good; however, one should also think of the small shops."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u05-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: বাংলাদেশে জলবায়ু পরিবর্তন — একটা ছোট উপস্থাপনা",
+    "en": "Speaking: climate change in Bangladesh — a short presentation"
+   },
+   "task": {
+    "bn": "মাইক চেপে প্রায় ২ মিনিট বলুন: „জলবায়ু পরিবর্তন বাংলাদেশকে কীভাবে ছুঁয়ে যায়?“ (১) বিষয়ের পরিচয়, (২) দুটো পরিণাম (যেমন বন্যা, লোনা পানি, দাবদাহ), (৩) মানুষ কীভাবে মানিয়ে নিচ্ছে, (৪) অন্য দেশগুলোর কী করা উচিত — আপনার মত।",
+    "en": "Hold the mic and speak for about 2 minutes: \"How does climate change affect Bangladesh?\" (1) introduce the topic, (2) two consequences (e.g. floods, salt water, heatwaves), (3) how people are adapting, (4) what other countries should do — your opinion."
+   },
+   "checks": [
+    {
+     "any": [
+      "mein thema",
+      "ich möchte über",
+      "heute spreche ich"
+     ],
+     "bn": "বিষয়ের পরিচয় দিয়েছেন",
+     "en": "You introduced the topic"
+    },
+    {
+     "any": [
+      "hochwasser",
+      "salzwasser",
+      "zyklon",
+      "hitze",
+      "überschwemmung"
+     ],
+     "bn": "পরিণাম বলেছেন",
+     "en": "You named consequences"
+    },
+    {
+     "any": [
+      "anpassen",
+      "schutzraum",
+      "deich",
+      "gärten"
+     ],
+     "bn": "মানিয়ে নেওয়ার কথা বলেছেন",
+     "en": "You talked about adapting"
+    },
+    {
+     "any": [
+      "meiner ansicht nach",
+      "sollten",
+      "müssen"
+     ],
+     "bn": "নিজের মত বলেছেন",
+     "en": "You gave your opinion"
+    }
+   ],
+   "model": {
+    "target": "Heute spreche ich über die Folgen des Klimawandels in Bangladesch. Bangladesch ist ein flaches Land mit vielen Flüssen, und ein großer Teil liegt nur wenig über dem Meer. Eine erste Folge sind die immer stärkeren Zyklone und Überschwemmungen. Eine zweite Folge ist das Salzwasser, das auf die Felder kommt, sodass die Bauern weniger Reis ernten. Die Menschen passen sich an: Es gibt mehr Schutzräume, neue Deiche und schwimmende Gärten, und dank früher Warnungen sterben heute viel weniger Menschen als früher. Meiner Ansicht nach müssen die reichen Länder ihren Ausstoß schneller senken und den betroffenen Ländern beim Schutz helfen.",
+    "bn": "আজ আমি বাংলাদেশে জলবায়ু পরিবর্তনের পরিণাম নিয়ে বলব। বাংলাদেশ অনেক নদীর একটা সমতল দেশ, আর এর বড় একটা অংশ সমুদ্রের চেয়ে সামান্য উঁচুতে। প্রথম পরিণাম হলো দিন দিন শক্তিশালী ঘূর্ণিঝড় আর বন্যা। দ্বিতীয় পরিণাম হলো খেতে ঢোকা লোনা পানি, যাতে কৃষকরা কম ধান পান। মানুষ মানিয়ে নিচ্ছেন: আরও আশ্রয়কেন্দ্র, নতুন বাঁধ আর ভাসমান বাগান আছে, আর আগেভাগে সতর্কবার্তার কারণে আজ আগের চেয়ে অনেক কম মানুষ মারা যান। আমার মতে ধনী দেশগুলোকে দ্রুত নির্গমন কমাতে হবে আর ক্ষতিগ্রস্ত দেশগুলোকে সুরক্ষায় সাহায্য করতে হবে।",
+    "en": "Today I'm talking about the consequences of climate change in Bangladesh. Bangladesh is a flat country with many rivers, and a large part lies only a little above the sea. A first consequence is the ever stronger cyclones and floods. A second consequence is the salt water that gets onto the fields, so that the farmers harvest less rice. People are adapting: there are more shelters, new embankments and floating gardens, and thanks to early warnings far fewer people die today than in the past. In my view the rich countries must reduce their emissions faster and help the affected countries with protection."
+   },
+   "items": [
+    {
+     "id": "de-b2-u05-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Dank früher Warnungen sterben heute viel weniger Menschen.",
+     "pron_bn": "ডাঙ্ক ফ্র্যুয়ার ভার্নুঙেন শটের্বেন হয়টে ফীল ভেনিগার মেনশেন",
+     "bn": "আগেভাগে সতর্কবার্তার কারণে আজ অনেক কম মানুষ মারা যান।",
+     "en": "Thanks to early warnings far fewer people die today.",
+     "example": {
+      "target": "Dank früher Warnungen sterben heute bei einem Zyklon viel weniger Menschen als früher.",
+      "bn": "আগেভাগে সতর্কবার্তার কারণে আজ ঘূর্ণিঝড়ে আগের চেয়ে অনেক কম মানুষ মারা যান।",
+      "en": "Thanks to early warnings far fewer people die in a cyclone today than in the past."
+     }
+    },
+    {
+     "id": "de-b2-u05-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die reichen Länder müssen ihren Ausstoß schneller senken.",
+     "pron_bn": "ডী রাইশেন লেন্ডার মুসেন ঈরেন আউসশটোস শনেলার জেঙ্কেন",
+     "bn": "ধনী দেশগুলোকে দ্রুত নির্গমন কমাতে হবে।",
+     "en": "The rich countries must reduce their emissions faster.",
+     "example": {
+      "target": "Meiner Ansicht nach müssen die reichen Länder ihren Ausstoß schneller senken.",
+      "bn": "আমার মতে ধনী দেশগুলোকে দ্রুত নির্গমন কমাতে হবে।",
+      "en": "In my view the rich countries must reduce their emissions faster."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b2-u05-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Dürre' মানে কী?",
+     "en": "What does 'die Dürre' mean?"
+    },
+    "explain": {
+     "bn": "Dürre = অনেক দিন বৃষ্টি নেই।",
+     "en": "Dürre = no rain for a long time."
+    },
+    "options": [
+     "বন্যা / flood",
+     "ঝড় / storm",
+     "খরা / drought"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u05-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'der Schutzraum' মানে কী?",
+     "en": "What does 'der Schutzraum' mean?"
+    },
+    "explain": {
+     "bn": "Schutzraum = বিপদের সময় নিরাপদ জায়গা।",
+     "en": "Schutzraum = a safe place in danger."
+    },
+    "options": [
+     "আশ্রয়কেন্দ্র / shelter",
+     "উপকূল / coast",
+     "বাঁধ / dyke"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u05-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'umweltschädlich'-এর উল্টো কোনটা?",
+     "en": "What is the opposite of 'umweltschädlich'?"
+    },
+    "explain": {
+     "bn": "klimafreundlich / umweltfreundlich = পরিবেশের জন্য ভালো।",
+     "en": "klimafreundlich / umweltfreundlich = good for the environment."
+    },
+    "options": [
+     "erneuerbar",
+     "klimafreundlich",
+     "betroffen"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u05-q04",
+    "type": "gap",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "সঠিক শব্দ লিখুন: অপচয় = die ___",
+     "en": "Write the right word: waste (wasting) = die ___"
+    },
+    "explain": {
+     "bn": "verschwenden → die Verschwendung।",
+     "en": "verschwenden → die Verschwendung."
+    },
+    "target": "Essen wegzuwerfen ist eine große ___.",
+    "answer": "Verschwendung"
+   },
+   {
+    "id": "de-b2-u05-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Partizip II লিখুন: kaufen → das von uns ___ Auto",
+     "en": "Write Partizip II: kaufen → das von uns ___ Auto"
+    },
+    "explain": {
+     "bn": "হয়ে গেছে/Passiv → Partizip II + -e।",
+     "en": "Finished/passive → Partizip II + -e."
+    },
+    "target": "Das von uns ___ Auto ist sehr klimafreundlich.",
+    "answer": "gekaufte"
+   },
+   {
+    "id": "de-b2-u05-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'die Familien, die vom Zyklon betroffen sind' — Partizipialattribut কোনটা?",
+     "en": "'die Familien, die vom Zyklon betroffen sind' — which is the participle attribute?"
+    },
+    "explain": {
+     "bn": "আর্টিকেল + মাঝের অংশ + Partizip + বিশেষ্য।",
+     "en": "Article + middle part + participle + noun."
+    },
+    "options": [
+     "die betroffen vom Zyklon Familien",
+     "die vom Zyklon betroffenen Familien",
+     "die Familien vom Zyklon betroffenen"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u05-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'der steigende Meeresspiegel' — Partizip I কী বোঝায়?",
+     "en": "'der steigende Meeresspiegel' — what does Partizip I show?"
+    },
+    "explain": {
+     "bn": "Partizip I = কাজটা এখন চলছে।",
+     "en": "Partizip I = the action is going on now."
+    },
+    "options": [
+     "etwas passiert morgen",
+     "etwas ist schon passiert",
+     "etwas passiert gerade"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u05-q08",
+    "type": "order",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "die → schnell steigenden → Preise, তারপর ক্রিয়া।",
+     "en": "die → schnell steigenden → Preise, then the verb."
+    },
+    "answer": [
+     "Die",
+     "schnell",
+     "steigenden",
+     "Preise",
+     "machen",
+     "uns",
+     "Sorgen."
+    ]
+   },
+   {
+    "id": "de-b2-u05-q09",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Seit 2002 sind Plastiktüten in Bangladesch verboten, weil sie bei Regen die Kanäle verstopft haben.' — বাংলাদেশে প্লাস্টিকের ব্যাগ এখনো অনুমোদিত।",
+     "en": "Read: 'Seit 2002 sind Plastiktüten in Bangladesch verboten, weil sie bei Regen die Kanäle verstopft haben.' — Plastic bags are still allowed in Bangladesh."
+    },
+    "explain": {
+     "bn": "verboten = নিষিদ্ধ।",
+     "en": "verboten = banned."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-b2-u05-q10",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Wegen der Hitzewelle bleiben die Schulen am Nachmittag geschlossen.' — স্কুল কেন বন্ধ?",
+     "en": "Read: 'Wegen der Hitzewelle bleiben die Schulen am Nachmittag geschlossen.' — Why are the schools closed?"
+    },
+    "explain": {
+     "bn": "Wegen der Hitzewelle = দাবদাহের কারণে।",
+     "en": "Because of the heatwave."
+    },
+    "options": [
+     "wegen der Ferien",
+     "wegen eines Zyklons",
+     "wegen der Hitze"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u05-q11",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ঘূর্ণিঝড়ের আগে কতজনকে সরিয়ে নেওয়া হয়েছিল?",
+     "en": "Listen: how many people were evacuated before the cyclone?"
+    },
+    "explain": {
+     "bn": "50 000 Menschen।",
+     "en": "50 000 people."
+    },
+    "tts": "Vor dem Zyklon wurden an der Küste rund 50 000 Menschen evakuiert.",
+    "options": [
+     "50 000",
+     "500 000",
+     "15 000"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u05-q12",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটা কেন সাইকেলে কাজে যান?",
+     "en": "Listen: why does the man cycle to work?"
+    },
+    "explain": {
+     "bn": "weil es klimafreundlich ist und er Geld spart।",
+     "en": "because it is climate-friendly and he saves money."
+    },
+    "tts": "Ich fahre mit dem Fahrrad zur Arbeit, weil es klimafreundlich ist und ich Geld spare.",
+    "options": [
+     "weil er kein Auto hat",
+     "weil es klimafreundlich und billig ist",
+     "weil der Bus zu voll ist"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u05-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'এটা আমাদের সবার বিষয়।'",
+     "en": "Write in German: 'That concerns all of us.'"
+    },
+    "explain": {
+     "bn": "angehen: Das geht uns alle an.",
+     "en": "angehen: Das geht uns alle an."
+    },
+    "answer": [
+     "Das geht uns alle an.",
+     "Das geht uns alle an"
+    ]
+   },
+   {
+    "id": "de-b2-u05-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "Es ist höchste Zeit, তারপর dass-বাক্য, ক্রিয়া শেষে।",
+     "en": "Es ist höchste Zeit, then the dass clause with the verb at the end."
+    },
+    "answer": [
+     "Es",
+     "ist",
+     "höchste",
+     "Zeit,",
+     "dass",
+     "wir",
+     "handeln."
+    ]
+   }
+  ]
+ }
+}

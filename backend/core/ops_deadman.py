@@ -278,10 +278,10 @@ def write_summary(line, path=None):
     try:
         from . import ops_health
         p = path or os.path.join(ops_health.LOGS, "ops_line.txt")
-        tmp = p + ".tmp"
-        with open(tmp, "w") as fh:
-            fh.write(line + "\n")
-        os.replace(tmp, p)
+        # core.atomic_file: a unique temp per writer (a shared "<p>.tmp" let
+        # two writers at once move each other's temp away — 26 Dec race)
+        from .atomic_file import atomic_write
+        atomic_write(p, line + "\n", mode=0o644)
         return p
     except Exception as e:  # noqa: BLE001
         log.warning("ops_deadman: summary not written (%s)", type(e).__name__)

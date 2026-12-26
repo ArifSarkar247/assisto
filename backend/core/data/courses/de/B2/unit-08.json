@@ -1,0 +1,2264 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B2",
+ "unit": 8,
+ "id": "de-b2-u08",
+ "version": 1,
+ "title": {
+  "bn": "সংস্কৃতি, শিল্প আর সাহিত্য",
+  "en": "Culture, art and literature"
+ },
+ "can_do": {
+  "bn": "বই, সিনেমা, গান, নাটক আর প্রদর্শনী নিয়ে বিস্তারিত মত দিতে আর সমালোচনা লিখতে পারবেন; বাংলাদেশের সংস্কৃতির কোনো দিক জার্মানদের সামনে উপস্থাপন করতে পারবেন; কথ্য জার্মানের Modalpartikel (ja, doch, mal, eben, halt, wohl, eigentlich, denn, schon) বুঝতে ও ব্যবহার করতে পারবেন।",
+  "en": "Give a detailed opinion on books, films, songs, plays and exhibitions and write a review; present an aspect of Bangladeshi culture to Germans; understand and use the modal particles of spoken German (ja, doch, mal, eben, halt, wohl, eigentlich, denn, schon)."
+ },
+ "lessons": [
+  {
+   "id": "de-b2-u08-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সাহিত্য আর পড়া",
+    "en": "Words: literature and reading"
+   },
+   "intro": {
+    "bn": "B2-তে আপনি শুধু 'বইটা ভালো' বলবেন না — কেন ভালো, গল্পটা কী নিয়ে, কাকে পড়তে বলবেন, সেটাও বলবেন। এই ইউনিটে শিল্প-সাহিত্যের শব্দ আর কথ্য জার্মানের ছোট ছোট শব্দ (ja, doch, mal …) শিখবেন, যেগুলো কথাকে স্বাভাবিক করে।",
+    "en": "At B2 you don't just say 'the book is good' — you say why, what the story is about and whom you would recommend it to. In this unit you learn words for art and literature and the little words of spoken German (ja, doch, mal …) that make speech sound natural."
+   },
+   "items": [
+    {
+     "id": "de-b2-u08-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Literatur",
+     "pron_bn": "ডি লিটেরাটুর",
+     "bn": "সাহিত্য",
+     "en": "literature",
+     "gender": "f",
+     "plural": "die Literaturen",
+     "example": {
+      "target": "Ich interessiere mich sehr für die Literatur aus Bangladesch.",
+      "bn": "বাংলাদেশের সাহিত্যে আমার অনেক আগ্রহ।",
+      "en": "I am very interested in literature from Bangladesh."
+     }
+    },
+    {
+     "id": "de-b2-u08-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Roman",
+     "pron_bn": "ডের রোমান",
+     "bn": "উপন্যাস",
+     "en": "novel",
+     "gender": "m",
+     "plural": "die Romane",
+     "example": {
+      "target": "Den Roman habe ich in einer Woche gelesen.",
+      "bn": "উপন্যাসটা আমি এক সপ্তাহে পড়ে ফেলেছি।",
+      "en": "I read the novel in one week."
+     }
+    },
+    {
+     "id": "de-b2-u08-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Autor",
+     "pron_bn": "ডের আউটোর",
+     "bn": "লেখক",
+     "en": "author",
+     "gender": "m",
+     "plural": "die Autoren",
+     "example": {
+      "target": "Der Autor kommt aus einem kleinen Dorf in Bangladesch.",
+      "bn": "লেখক বাংলাদেশের একটা ছোট গ্রাম থেকে এসেছেন।",
+      "en": "The author comes from a small village in Bangladesh."
+     }
+    },
+    {
+     "id": "de-b2-u08-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Schriftsteller",
+     "pron_bn": "ডের শ্রিফটশটেলার",
+     "bn": "সাহিত্যিক, লেখক",
+     "en": "writer",
+     "gender": "m",
+     "plural": "die Schriftsteller",
+     "example": {
+      "target": "Der Schriftsteller lebt seit vielen Jahren in Berlin.",
+      "bn": "সাহিত্যিক বহু বছর ধরে বার্লিনে থাকেন।",
+      "en": "The writer has lived in Berlin for many years."
+     }
+    },
+    {
+     "id": "de-b2-u08-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Gedicht",
+     "pron_bn": "ডাস গেডিখট",
+     "bn": "কবিতা",
+     "en": "poem",
+     "gender": "n",
+     "plural": "die Gedichte",
+     "example": {
+      "target": "In der Schule haben wir viele Gedichte auswendig gelernt.",
+      "bn": "স্কুলে আমরা অনেক কবিতা মুখস্থ করেছি।",
+      "en": "At school we learned many poems by heart."
+     }
+    },
+    {
+     "id": "de-b2-u08-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Dichter",
+     "pron_bn": "ডের ডিখটার",
+     "bn": "কবি",
+     "en": "poet",
+     "gender": "m",
+     "plural": "die Dichter",
+     "example": {
+      "target": "Der Dichter hat auch viele Lieder geschrieben.",
+      "bn": "কবি অনেক গানও লিখেছেন।",
+      "en": "The poet also wrote many songs."
+     }
+    },
+    {
+     "id": "de-b2-u08-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Geschichte",
+     "pron_bn": "ডি গেশিখটে",
+     "bn": "গল্প; ইতিহাস",
+     "en": "story; history",
+     "gender": "f",
+     "plural": "die Geschichten",
+     "example": {
+      "target": "Meine Großmutter hat mir jeden Abend eine Geschichte erzählt.",
+      "bn": "আমার দাদি প্রতি সন্ধ্যায় আমাকে একটা গল্প শোনাতেন।",
+      "en": "My grandmother told me a story every evening."
+     }
+    },
+    {
+     "id": "de-b2-u08-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Handlung",
+     "pron_bn": "ডি হান্ডলুং",
+     "bn": "কাহিনি, ঘটনাপ্রবাহ",
+     "en": "plot",
+     "gender": "f",
+     "plural": "die Handlungen",
+     "example": {
+      "target": "Die Handlung des Films ist sehr spannend.",
+      "bn": "সিনেমাটার কাহিনি খুব রোমাঞ্চকর।",
+      "en": "The plot of the film is very exciting."
+     }
+    },
+    {
+     "id": "de-b2-u08-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Hauptfigur",
+     "pron_bn": "ডি হাউপ্টফিগুর",
+     "bn": "প্রধান চরিত্র",
+     "en": "main character",
+     "gender": "f",
+     "plural": "die Hauptfiguren",
+     "example": {
+      "target": "Die Hauptfigur ist eine junge Ärztin aus Sylhet.",
+      "bn": "প্রধান চরিত্র সিলেটের একজন তরুণ ডাক্তার।",
+      "en": "The main character is a young doctor from Sylhet."
+     }
+    },
+    {
+     "id": "de-b2-u08-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Werk",
+     "pron_bn": "ডাস ভের্ক",
+     "bn": "রচনা, শিল্পকর্ম",
+     "en": "work (of art)",
+     "gender": "n",
+     "plural": "die Werke",
+     "example": {
+      "target": "Seine Werke wurden in viele Sprachen übersetzt.",
+      "bn": "তাঁর রচনা অনেক ভাষায় অনূদিত হয়েছে।",
+      "en": "His works have been translated into many languages."
+     }
+    },
+    {
+     "id": "de-b2-u08-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "übersetzen",
+     "pron_bn": "ঊবারজেৎসেন",
+     "bn": "অনুবাদ করা",
+     "en": "to translate",
+     "conj": {
+      "ich": "übersetze",
+      "du": "übersetzt",
+      "er": "übersetzt",
+      "wir": "übersetzen",
+      "ihr": "übersetzt",
+      "sie_pl": "übersetzen"
+     },
+     "forms": [
+      "übersetzt"
+     ],
+     "example": {
+      "target": "Kannst du mir den Brief ins Deutsche übersetzen?",
+      "bn": "তুমি কি চিঠিটা আমাকে জার্মানে অনুবাদ করে দিতে পারবে?",
+      "en": "Can you translate the letter into German for me?"
+     }
+    },
+    {
+     "id": "de-b2-u08-v12",
+     "type": "word",
+     "pos": "verb",
+     "target": "erscheinen",
+     "pron_bn": "এয়ারশাইনেন",
+     "bn": "প্রকাশিত হওয়া",
+     "en": "to be published, to appear",
+     "conj": {
+      "ich": "erscheine",
+      "du": "erscheinst",
+      "er": "erscheint",
+      "wir": "erscheinen",
+      "ihr": "erscheint",
+      "sie_pl": "erscheinen"
+     },
+     "forms": [
+      "erschienen",
+      "erschien"
+     ],
+     "example": {
+      "target": "Das Buch ist letztes Jahr auf Deutsch erschienen.",
+      "bn": "বইটা গত বছর জার্মান ভাষায় প্রকাশিত হয়েছে।",
+      "en": "The book was published in German last year."
+     }
+    },
+    {
+     "id": "de-b2-u08-v13",
+     "type": "word",
+     "pos": "verb",
+     "target": "veröffentlichen",
+     "pron_bn": "ফেয়ারঅ্যোফেন্টলিশেন",
+     "bn": "প্রকাশ করা",
+     "en": "to publish",
+     "conj": {
+      "ich": "veröffentliche",
+      "du": "veröffentlichst",
+      "er": "veröffentlicht",
+      "wir": "veröffentlichen",
+      "ihr": "veröffentlicht",
+      "sie_pl": "veröffentlichen"
+     },
+     "forms": [
+      "veröffentlicht"
+     ],
+     "example": {
+      "target": "Sie hat ihre Gedichte im Internet veröffentlicht.",
+      "bn": "সে তার কবিতাগুলো ইন্টারনেটে প্রকাশ করেছে।",
+      "en": "She published her poems on the internet."
+     }
+    },
+    {
+     "id": "de-b2-u08-v14",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Lesung",
+     "pron_bn": "ডি লেজুং",
+     "bn": "লেখকের পাঠ-অনুষ্ঠান",
+     "en": "(author's) reading",
+     "gender": "f",
+     "plural": "die Lesungen",
+     "example": {
+      "target": "Am Freitag gibt es eine Lesung mit dem Autor.",
+      "bn": "শুক্রবার লেখকের একটা পাঠ-অনুষ্ঠান আছে।",
+      "en": "On Friday there is a reading with the author."
+     }
+    },
+    {
+     "id": "de-b2-u08-v15",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Bibliothek",
+     "pron_bn": "ডি বিব্লিওটেক",
+     "bn": "গ্রন্থাগার, লাইব্রেরি",
+     "en": "library",
+     "gender": "f",
+     "plural": "die Bibliotheken",
+     "example": {
+      "target": "In der Bibliothek kann man kostenlos lesen und lernen.",
+      "bn": "লাইব্রেরিতে বিনা খরচে পড়া আর শেখা যায়।",
+      "en": "In the library you can read and study free of charge."
+     }
+    },
+    {
+     "id": "de-b2-u08-v16",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Jahrhundert",
+     "pron_bn": "ডাস ইয়ারহুন্ডার্ট",
+     "bn": "শতাব্দী",
+     "en": "century",
+     "gender": "n",
+     "plural": "die Jahrhunderte",
+     "example": {
+      "target": "Das Gedicht ist mehr als hundert Jahre alt, es kommt aus dem letzten Jahrhundert.",
+      "bn": "কবিতাটা একশো বছরেরও বেশি পুরোনো, গত শতাব্দীর।",
+      "en": "The poem is more than a hundred years old; it comes from the last century."
+     }
+    },
+    {
+     "id": "de-b2-u08-v17",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Fantasie",
+     "pron_bn": "ডি ফান্টাজী",
+     "bn": "কল্পনা",
+     "en": "imagination",
+     "gender": "f",
+     "plural": "die Fantasien",
+     "example": {
+      "target": "Kinder haben sehr viel Fantasie.",
+      "bn": "শিশুদের অনেক কল্পনাশক্তি থাকে।",
+      "en": "Children have a lot of imagination."
+     }
+    },
+    {
+     "id": "de-b2-u08-v18",
+     "type": "word",
+     "pos": "adj",
+     "target": "traurig",
+     "pron_bn": "ট্রাউরিশ",
+     "bn": "দুঃখের, মন খারাপ করা",
+     "en": "sad",
+     "example": {
+      "target": "Das Ende des Romans ist sehr traurig.",
+      "bn": "উপন্যাসের শেষটা খুব দুঃখের।",
+      "en": "The end of the novel is very sad."
+     }
+    },
+    {
+     "id": "de-b2-u08-v19",
+     "type": "word",
+     "pos": "adj",
+     "target": "beliebt",
+     "pron_bn": "বেলীপ্ট",
+     "bn": "জনপ্রিয়",
+     "en": "popular",
+     "example": {
+      "target": "Die Lieder des Dichters sind in ganz Bangladesch beliebt.",
+      "bn": "কবির গান সারা বাংলাদেশে জনপ্রিয়।",
+      "en": "The poet's songs are popular all over Bangladesh."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u08-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: শিল্প, মঞ্চ আর গান",
+    "en": "Words: art, stage and music"
+   },
+   "items": [
+    {
+     "id": "de-b2-u08-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kunst",
+     "pron_bn": "ডি কুন্স্ট",
+     "bn": "শিল্প, শিল্পকলা",
+     "en": "art",
+     "gender": "f",
+     "plural": "die Künste",
+     "example": {
+      "target": "Moderne Kunst verstehe ich nicht immer.",
+      "bn": "আধুনিক শিল্প আমি সবসময় বুঝি না।",
+      "en": "I don't always understand modern art."
+     }
+    },
+    {
+     "id": "de-b2-u08-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Künstler",
+     "pron_bn": "ডের ক্যুন্সটলার",
+     "bn": "শিল্পী",
+     "en": "artist",
+     "gender": "m",
+     "plural": "die Künstler",
+     "example": {
+      "target": "Viele junge Künstler leben in Berlin.",
+      "bn": "অনেক তরুণ শিল্পী বার্লিনে থাকেন।",
+      "en": "Many young artists live in Berlin."
+     }
+    },
+    {
+     "id": "de-b2-u08-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ausstellung",
+     "pron_bn": "ডি আউসশটেলুং",
+     "bn": "প্রদর্শনী",
+     "en": "exhibition",
+     "gender": "f",
+     "plural": "die Ausstellungen",
+     "example": {
+      "target": "Die Ausstellung im Museum gibt es noch bis Ende Mai.",
+      "bn": "জাদুঘরের প্রদর্শনী মে মাসের শেষ পর্যন্ত চলবে।",
+      "en": "The exhibition in the museum is on until the end of May."
+     }
+    },
+    {
+     "id": "de-b2-u08-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Gemälde",
+     "pron_bn": "ডাস গেমেল্ডে",
+     "bn": "চিত্রকর্ম, আঁকা ছবি",
+     "en": "painting",
+     "gender": "n",
+     "plural": "die Gemälde",
+     "example": {
+      "target": "Das Gemälde zeigt einen Fluss am Abend.",
+      "bn": "চিত্রকর্মটায় সন্ধ্যার একটা নদী দেখানো হয়েছে।",
+      "en": "The painting shows a river in the evening."
+     }
+    },
+    {
+     "id": "de-b2-u08-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Theater",
+     "pron_bn": "ডাস টেয়াটার",
+     "bn": "থিয়েটার, নাট্যশালা",
+     "en": "theatre",
+     "gender": "n",
+     "plural": "die Theater",
+     "example": {
+      "target": "Am Samstag gehen wir ins Theater.",
+      "bn": "শনিবার আমরা থিয়েটারে যাচ্ছি।",
+      "en": "On Saturday we are going to the theatre."
+     }
+    },
+    {
+     "id": "de-b2-u08-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Bühne",
+     "pron_bn": "ডি ব্যুনে",
+     "bn": "মঞ্চ",
+     "en": "stage",
+     "gender": "f",
+     "plural": "die Bühnen",
+     "example": {
+      "target": "Auf der Bühne stehen heute nur zwei Personen.",
+      "bn": "আজ মঞ্চে মাত্র দুজন মানুষ।",
+      "en": "Today there are only two people on stage."
+     }
+    },
+    {
+     "id": "de-b2-u08-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Publikum",
+     "pron_bn": "ডাস পুব্লিকুম",
+     "bn": "দর্শক-শ্রোতা",
+     "en": "audience",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Das Publikum war begeistert und hat lange geklatscht.",
+      "bn": "দর্শকরা মুগ্ধ ছিলেন আর অনেকক্ষণ হাততালি দিয়েছেন।",
+      "en": "The audience was thrilled and clapped for a long time."
+     }
+    },
+    {
+     "id": "de-b2-u08-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "klatschen",
+     "pron_bn": "ক্লাচেন",
+     "bn": "হাততালি দেওয়া",
+     "en": "to clap",
+     "conj": {
+      "ich": "klatsche",
+      "du": "klatschst",
+      "er": "klatscht",
+      "wir": "klatschen",
+      "ihr": "klatscht",
+      "sie_pl": "klatschen"
+     },
+     "forms": [
+      "geklatscht"
+     ],
+     "example": {
+      "target": "Am Ende des Konzerts klatschen alle.",
+      "bn": "কনসার্টের শেষে সবাই হাততালি দেয়।",
+      "en": "At the end of the concert everyone claps."
+     }
+    },
+    {
+     "id": "de-b2-u08-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Aufführung",
+     "pron_bn": "ডি আউফফ্যুরুং",
+     "bn": "মঞ্চায়ন, পরিবেশনা",
+     "en": "performance",
+     "gender": "f",
+     "plural": "die Aufführungen",
+     "example": {
+      "target": "Die Aufführung dauert zwei Stunden mit einer Pause.",
+      "bn": "পরিবেশনাটা বিরতিসহ দুই ঘণ্টা চলে।",
+      "en": "The performance lasts two hours with an interval."
+     }
+    },
+    {
+     "id": "de-b2-u08-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Schauspieler",
+     "pron_bn": "ডের শাউশপীলার",
+     "bn": "অভিনেতা",
+     "en": "actor",
+     "gender": "m",
+     "plural": "die Schauspieler",
+     "example": {
+      "target": "Der Schauspieler spielt die Rolle sehr gut.",
+      "bn": "অভিনেতা চরিত্রটা খুব ভালো করছেন।",
+      "en": "The actor plays the role very well."
+     }
+    },
+    {
+     "id": "de-b2-u08-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Rolle",
+     "pron_bn": "ডি রোলে",
+     "bn": "চরিত্র, ভূমিকা",
+     "en": "role",
+     "gender": "f",
+     "plural": "die Rollen",
+     "example": {
+      "target": "In dem Film spielt sie die Rolle einer Lehrerin.",
+      "bn": "সিনেমাটায় সে একজন শিক্ষিকার চরিত্রে অভিনয় করছে।",
+      "en": "In the film she plays the role of a teacher."
+     }
+    },
+    {
+     "id": "de-b2-u08-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Szene",
+     "pron_bn": "ডি স্ৎসেনে",
+     "bn": "দৃশ্য",
+     "en": "scene",
+     "gender": "f",
+     "plural": "die Szenen",
+     "example": {
+      "target": "Die letzte Szene hat mich sehr berührt.",
+      "bn": "শেষ দৃশ্যটা আমাকে খুব ছুঁয়ে গেছে।",
+      "en": "The last scene really moved me."
+     }
+    },
+    {
+     "id": "de-b2-u08-n13",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Untertitel",
+     "pron_bn": "ডের উন্টারটিটেল",
+     "bn": "সাবটাইটেল",
+     "en": "subtitle",
+     "gender": "m",
+     "plural": "die Untertitel",
+     "example": {
+      "target": "Ich sehe deutsche Filme am liebsten mit Untertiteln.",
+      "bn": "আমি জার্মান সিনেমা সাবটাইটেলসহ দেখতে সবচেয়ে বেশি পছন্দ করি।",
+      "en": "I like watching German films best with subtitles."
+     }
+    },
+    {
+     "id": "de-b2-u08-n14",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Konzert",
+     "pron_bn": "ডাস কন্ৎসের্ট",
+     "bn": "কনসার্ট, সংগীতানুষ্ঠান",
+     "en": "concert",
+     "gender": "n",
+     "plural": "die Konzerte",
+     "example": {
+      "target": "Das Konzert findet im Park statt.",
+      "bn": "কনসার্টটা পার্কে হবে।",
+      "en": "The concert takes place in the park."
+     }
+    },
+    {
+     "id": "de-b2-u08-n15",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Lied",
+     "pron_bn": "ডাস লীট",
+     "bn": "গান",
+     "en": "song",
+     "gender": "n",
+     "plural": "die Lieder",
+     "example": {
+      "target": "Dieses Lied singt man in Bangladesch an vielen Feiertagen.",
+      "bn": "এই গানটা বাংলাদেশে অনেক ছুটির দিনে গাওয়া হয়।",
+      "en": "This song is sung in Bangladesh on many public holidays."
+     }
+    },
+    {
+     "id": "de-b2-u08-n16",
+     "type": "word",
+     "pos": "verb",
+     "target": "singen",
+     "pron_bn": "জিঙেন",
+     "bn": "গান গাওয়া",
+     "en": "to sing",
+     "conj": {
+      "ich": "singe",
+      "du": "singst",
+      "er": "singt",
+      "wir": "singen",
+      "ihr": "singt",
+      "sie_pl": "singen"
+     },
+     "forms": [
+      "gesungen",
+      "sang"
+     ],
+     "example": {
+      "target": "Meine Schwester singt in einem Chor.",
+      "bn": "আমার বোন একটা গানের দলে গান গায়।",
+      "en": "My sister sings in a choir."
+     }
+    },
+    {
+     "id": "de-b2-u08-n17",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Chor",
+     "pron_bn": "ডের কোর",
+     "bn": "গানের দল, কোরাস",
+     "en": "choir",
+     "gender": "m",
+     "plural": "die Chöre",
+     "example": {
+      "target": "Der Chor hat Lieder aus vielen Ländern gesungen.",
+      "bn": "গানের দলটা অনেক দেশের গান গেয়েছে।",
+      "en": "The choir sang songs from many countries."
+     }
+    },
+    {
+     "id": "de-b2-u08-n18",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Instrument",
+     "pron_bn": "ডাস ইন্সট্রুমেন্ট",
+     "bn": "বাদ্যযন্ত্র",
+     "en": "instrument",
+     "gender": "n",
+     "plural": "die Instrumente",
+     "example": {
+      "target": "Spielst du ein Instrument?",
+      "bn": "তুমি কি কোনো বাদ্যযন্ত্র বাজাও?",
+      "en": "Do you play an instrument?"
+     }
+    },
+    {
+     "id": "de-b2-u08-n19",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Eintrittskarte",
+     "pron_bn": "ডি আইনট্রিটসকার্টে",
+     "bn": "প্রবেশের টিকিট",
+     "en": "ticket (for entry)",
+     "gender": "f",
+     "plural": "die Eintrittskarten",
+     "example": {
+      "target": "Die Eintrittskarten für das Konzert sind schon ausverkauft.",
+      "bn": "কনসার্টের টিকিট এর মধ্যেই সব বিক্রি হয়ে গেছে।",
+      "en": "The tickets for the concert are already sold out."
+     }
+    },
+    {
+     "id": "de-b2-u08-n20",
+     "type": "word",
+     "pos": "adj",
+     "target": "ausverkauft",
+     "pron_bn": "আউসফেয়ারকাউফট",
+     "bn": "সব বিক্রি হয়ে গেছে",
+     "en": "sold out",
+     "example": {
+      "target": "Leider ist die Aufführung heute ausverkauft.",
+      "bn": "দুঃখের বিষয়, আজকের পরিবেশনার সব টিকিট বিক্রি হয়ে গেছে।",
+      "en": "Unfortunately today's performance is sold out."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u08-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সমালোচনা আর মূল্যায়ন",
+    "en": "Words: reviews and judgements"
+   },
+   "items": [
+    {
+     "id": "de-b2-u08-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kritik",
+     "pron_bn": "ডি ক্রিটীক",
+     "bn": "সমালোচনা",
+     "en": "criticism, review",
+     "gender": "f",
+     "plural": "die Kritiken",
+     "example": {
+      "target": "Der Film hat in der Zeitung eine gute Kritik bekommen.",
+      "bn": "সিনেমাটা পত্রিকায় ভালো সমালোচনা পেয়েছে।",
+      "en": "The film got a good review in the newspaper."
+     }
+    },
+    {
+     "id": "de-b2-u08-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Rezension",
+     "pron_bn": "ডি রেৎসেনজিওন",
+     "bn": "বই/সিনেমার পর্যালোচনা",
+     "en": "review (written)",
+     "gender": "f",
+     "plural": "die Rezensionen",
+     "example": {
+      "target": "Bevor ich ein Buch kaufe, lese ich gern ein paar Rezensionen.",
+      "bn": "বই কেনার আগে আমি কয়েকটা পর্যালোচনা পড়তে পছন্দ করি।",
+      "en": "Before I buy a book, I like reading a few reviews."
+     }
+    },
+    {
+     "id": "de-b2-u08-e03",
+     "type": "word",
+     "pos": "adj",
+     "target": "interessant",
+     "pron_bn": "ইন্টেরেসান্ট",
+     "bn": "আকর্ষণীয়, মজার",
+     "en": "interesting",
+     "example": {
+      "target": "Die Geschichte ist interessant, aber ein bisschen lang.",
+      "bn": "গল্পটা আকর্ষণীয়, তবে একটু লম্বা।",
+      "en": "The story is interesting, but a bit long."
+     }
+    },
+    {
+     "id": "de-b2-u08-e04",
+     "type": "word",
+     "pos": "adj",
+     "target": "beeindruckend",
+     "pron_bn": "বেআইনড্রুকেন্ট",
+     "bn": "মনে দাগ কাটার মতো, চমৎকার",
+     "en": "impressive",
+     "example": {
+      "target": "Die Bilder in der Ausstellung sind wirklich beeindruckend.",
+      "bn": "প্রদর্শনীর ছবিগুলো সত্যিই চমৎকার।",
+      "en": "The pictures in the exhibition are really impressive."
+     }
+    },
+    {
+     "id": "de-b2-u08-e05",
+     "type": "word",
+     "pos": "verb",
+     "target": "berühren",
+     "pron_bn": "বের্যুরেন",
+     "bn": "(মন) ছুঁয়ে যাওয়া",
+     "en": "to move, to touch",
+     "conj": {
+      "ich": "berühre",
+      "du": "berührst",
+      "er": "berührt",
+      "wir": "berühren",
+      "ihr": "berührt",
+      "sie_pl": "berühren"
+     },
+     "forms": [
+      "berührt"
+     ],
+     "example": {
+      "target": "Die Geschichte der Mutter berührt mich jedes Mal.",
+      "bn": "মায়ের গল্পটা আমাকে প্রতিবার ছুঁয়ে যায়।",
+      "en": "The mother's story moves me every time."
+     }
+    },
+    {
+     "id": "de-b2-u08-e06",
+     "type": "word",
+     "pos": "verb",
+     "target": "darstellen",
+     "pron_bn": "ডারশটেলেন",
+     "bn": "তুলে ধরা, ফুটিয়ে তোলা",
+     "en": "to portray, to depict",
+     "conj": {
+      "ich": "stelle dar",
+      "du": "stellst dar",
+      "er": "stellt dar",
+      "wir": "stellen dar",
+      "ihr": "stellt dar",
+      "sie_pl": "stellen dar"
+     },
+     "forms": [
+      "dargestellt"
+     ],
+     "example": {
+      "target": "Der Film stellt das Leben in einem Dorf sehr realistisch dar.",
+      "bn": "সিনেমাটা একটা গ্রামের জীবন খুব বাস্তবভাবে তুলে ধরে।",
+      "en": "The film portrays life in a village very realistically."
+     }
+    },
+    {
+     "id": "de-b2-u08-e07",
+     "type": "word",
+     "pos": "adj",
+     "target": "realistisch",
+     "pron_bn": "রেয়ালিস্টিশ",
+     "bn": "বাস্তবসম্মত",
+     "en": "realistic(ally)",
+     "example": {
+      "target": "Die Figuren im Roman wirken sehr realistisch.",
+      "bn": "উপন্যাসের চরিত্রগুলো খুব বাস্তব মনে হয়।",
+      "en": "The characters in the novel seem very realistic."
+     }
+    },
+    {
+     "id": "de-b2-u08-e08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Figur",
+     "pron_bn": "ডি ফিগুর",
+     "bn": "চরিত্র (গল্পের)",
+     "en": "character (in a story)",
+     "gender": "f",
+     "plural": "die Figuren",
+     "example": {
+      "target": "Im Buch gibt es viele Figuren, aber der alte Fischer gefällt mir am besten.",
+      "bn": "বইয়ে অনেক চরিত্র আছে, কিন্তু বুড়ো জেলেকে আমার সবচেয়ে ভালো লাগে।",
+      "en": "There are many characters in the book, but I like the old fisherman best."
+     }
+    },
+    {
+     "id": "de-b2-u08-e09",
+     "type": "word",
+     "pos": "adj",
+     "target": "anspruchsvoll",
+     "pron_bn": "আনশপ্রুখসফল",
+     "bn": "কঠিন, গভীর (বুঝতে মনোযোগ লাগে)",
+     "en": "demanding, sophisticated",
+     "example": {
+      "target": "Der Roman ist anspruchsvoll, man muss langsam lesen.",
+      "bn": "উপন্যাসটা কঠিন, ধীরে পড়তে হয়।",
+      "en": "The novel is demanding; you have to read slowly."
+     }
+    },
+    {
+     "id": "de-b2-u08-e10",
+     "type": "word",
+     "pos": "adj",
+     "target": "unterhaltsam",
+     "pron_bn": "উন্টারহাল্টজাম",
+     "bn": "বিনোদনমূলক",
+     "en": "entertaining",
+     "example": {
+      "target": "Der Film ist nicht sehr anspruchsvoll, aber unterhaltsam.",
+      "bn": "সিনেমাটা খুব গভীর নয়, তবে বিনোদনমূলক।",
+      "en": "The film isn't very demanding, but entertaining."
+     }
+    },
+    {
+     "id": "de-b2-u08-e11",
+     "type": "word",
+     "pos": "adj",
+     "target": "kitschig",
+     "pron_bn": "কিচিশ",
+     "bn": "অতিরিক্ত আবেগময়, সস্তা",
+     "en": "cheesy, kitschy",
+     "example": {
+      "target": "Das Ende war mir zu kitschig.",
+      "bn": "শেষটা আমার কাছে খুব বেশি সস্তা আবেগের মনে হয়েছে।",
+      "en": "I found the ending too cheesy."
+     }
+    },
+    {
+     "id": "de-b2-u08-e12",
+     "type": "word",
+     "pos": "adj",
+     "target": "übertrieben",
+     "pron_bn": "ঊবারট্রীবেন",
+     "bn": "বাড়াবাড়ি",
+     "en": "exaggerated, over the top",
+     "example": {
+      "target": "Die Schauspieler spielen manchmal etwas übertrieben.",
+      "bn": "অভিনেতারা মাঝে মাঝে একটু বাড়াবাড়ি অভিনয় করেন।",
+      "en": "The actors sometimes act a bit over the top."
+     }
+    },
+    {
+     "id": "de-b2-u08-e13",
+     "type": "word",
+     "pos": "adj",
+     "target": "gelungen",
+     "pron_bn": "গেলুঙেন",
+     "bn": "সফল, ভালোভাবে করা",
+     "en": "successful, well done",
+     "example": {
+      "target": "Die Aufführung war sehr gelungen.",
+      "bn": "পরিবেশনাটা খুব সফল হয়েছিল।",
+      "en": "The performance was very successful."
+     }
+    },
+    {
+     "id": "de-b2-u08-e14",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Atmosphäre",
+     "pron_bn": "ডি আটমোসফেরে",
+     "bn": "পরিবেশ, আবহ",
+     "en": "atmosphere",
+     "gender": "f",
+     "plural": "die Atmosphären",
+     "example": {
+      "target": "Im Konzert war die Atmosphäre sehr schön.",
+      "bn": "কনসার্টে পরিবেশটা খুব সুন্দর ছিল।",
+      "en": "The atmosphere at the concert was very nice."
+     }
+    },
+    {
+     "id": "de-b2-u08-e15",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Botschaft",
+     "pron_bn": "ডি বোটশাফট",
+     "bn": "বার্তা (গল্প/শিল্পের)",
+     "en": "message",
+     "gender": "f",
+     "plural": "die Botschaften",
+     "example": {
+      "target": "Die Botschaft des Films ist: Familie ist wichtiger als Geld.",
+      "bn": "সিনেমার বার্তা হলো: টাকার চেয়ে পরিবার বেশি জরুরি।",
+      "en": "The film's message is: family is more important than money."
+     }
+    },
+    {
+     "id": "de-b2-u08-e16",
+     "type": "word",
+     "pos": "adj",
+     "target": "nachdenklich",
+     "pron_bn": "নাখডেঙ্কলিশ",
+     "bn": "ভাবনায় পড়া, চিন্তামগ্ন",
+     "en": "thoughtful, pensive",
+     "example": {
+      "target": "Nach dem Film war ich lange nachdenklich.",
+      "bn": "সিনেমার পরে আমি অনেকক্ষণ ভাবনায় ডুবে ছিলাম।",
+      "en": "After the film I was pensive for a long time."
+     }
+    },
+    {
+     "id": "de-b2-u08-e17",
+     "type": "word",
+     "pos": "adj",
+     "target": "empfehlenswert",
+     "pron_bn": "এম্প্ফেলেন্সভের্ট",
+     "bn": "দেখার/পড়ার মতো, সুপারিশযোগ্য",
+     "en": "worth recommending",
+     "example": {
+      "target": "Das Buch ist für alle, die Bangladesch kennenlernen wollen, sehr empfehlenswert.",
+      "bn": "যাঁরা বাংলাদেশকে জানতে চান, তাঁদের জন্য বইটা খুব পড়ার মতো।",
+      "en": "The book is highly recommended for everyone who wants to get to know Bangladesh."
+     }
+    },
+    {
+     "id": "de-b2-u08-e18",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Geschmack",
+     "pron_bn": "ডের গেশমাক",
+     "bn": "রুচি; স্বাদ",
+     "en": "taste",
+     "gender": "m",
+     "plural": "die Geschmäcker",
+     "example": {
+      "target": "Über Geschmack kann man nicht streiten.",
+      "bn": "রুচি নিয়ে তর্ক চলে না।",
+      "en": "There's no arguing about taste."
+     }
+    },
+    {
+     "id": "de-b2-u08-e19",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Kulturerbe",
+     "pron_bn": "ডাস কুল্টুরএয়ারবে",
+     "bn": "সাংস্কৃতিক ঐতিহ্য",
+     "en": "cultural heritage",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Die alten Lieder sind ein wichtiges Kulturerbe.",
+      "bn": "পুরোনো গানগুলো একটা গুরুত্বপূর্ণ সাংস্কৃতিক ঐতিহ্য।",
+      "en": "The old songs are an important cultural heritage."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u08-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: শিল্প নিয়ে মত",
+    "en": "Phrases: talking about art"
+   },
+   "items": [
+    {
+     "id": "de-b2-u08-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Es geht um …",
+     "pron_bn": "এস গেট উম …",
+     "bn": "এটা … নিয়ে",
+     "en": "It is about …",
+     "example": {
+      "target": "In dem Roman geht es um eine Familie, die nach Deutschland zieht.",
+      "bn": "উপন্যাসটা এমন একটা পরিবার নিয়ে, যারা জার্মানিতে চলে আসে।",
+      "en": "The novel is about a family that moves to Germany."
+     }
+    },
+    {
+     "id": "de-b2-u08-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was mir besonders gut gefallen hat, war …",
+     "pron_bn": "ভাস মীর বেজোন্ডার্স গুট গেফালেন হাট, ভার …",
+     "bn": "আমার বিশেষ করে যা ভালো লেগেছে, তা হলো …",
+     "en": "What I particularly liked was …",
+     "example": {
+      "target": "Was mir besonders gut gefallen hat, war die Musik.",
+      "bn": "আমার বিশেষ করে যা ভালো লেগেছে, তা হলো গানগুলো।",
+      "en": "What I particularly liked was the music."
+     }
+    },
+    {
+     "id": "de-b2-u08-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich fand es schade, dass …",
+     "pron_bn": "ইশ ফান্ট এস শাডে, ডাস …",
+     "bn": "আমার খারাপ লেগেছে যে …",
+     "en": "I found it a pity that …",
+     "example": {
+      "target": "Ich fand es schade, dass der Film so kurz war.",
+      "bn": "আমার খারাপ লেগেছে যে সিনেমাটা এত ছোট ছিল।",
+      "en": "I found it a pity that the film was so short."
+     }
+    },
+    {
+     "id": "de-b2-u08-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das hat mich nicht überzeugt.",
+     "pron_bn": "ডাস হাট মিশ নিশট ঊবারৎসয়ক্ট",
+     "bn": "এটা আমাকে বিশ্বাসযোগ্য মনে হয়নি।",
+     "en": "That didn't convince me.",
+     "example": {
+      "target": "Die Geschichte war spannend, aber das Ende hat mich nicht überzeugt.",
+      "bn": "গল্পটা রোমাঞ্চকর ছিল, কিন্তু শেষটা আমাকে বিশ্বাসযোগ্য মনে হয়নি।",
+      "en": "The story was exciting, but the ending didn't convince me."
+     }
+    },
+    {
+     "id": "de-b2-u08-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich kann das Buch nur empfehlen.",
+     "pron_bn": "ইশ কান ডাস বুখ নুর এম্প্ফেলেন",
+     "bn": "বইটা আমি অবশ্যই পড়তে বলব।",
+     "en": "I can only recommend the book.",
+     "example": {
+      "target": "Wer gern Geschichten über Familien liest, dem kann ich das Buch nur empfehlen.",
+      "bn": "যারা পরিবার নিয়ে গল্প পড়তে ভালোবাসেন, তাঁদের বইটা আমি অবশ্যই পড়তে বলব।",
+      "en": "Anyone who likes reading stories about families — I can only recommend the book to them."
+     }
+    },
+    {
+     "id": "de-b2-u08-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist Geschmackssache.",
+     "pron_bn": "ডাস ইস্ট গেশমাকসজাখে",
+     "bn": "এটা রুচির ব্যাপার।",
+     "en": "That's a matter of taste.",
+     "example": {
+      "target": "Ob man moderne Kunst schön findet, ist Geschmackssache.",
+      "bn": "আধুনিক শিল্প সুন্দর লাগে কিনা, এটা রুচির ব্যাপার।",
+      "en": "Whether you find modern art beautiful is a matter of taste."
+     }
+    },
+    {
+     "id": "de-b2-u08-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Es lohnt sich, … zu …",
+     "pron_bn": "এস লোন্ট জিশ, … ৎসু …",
+     "bn": "… করা সার্থক, … করার মতো",
+     "en": "It's worth …",
+     "example": {
+      "target": "Es lohnt sich, das Museum am Abend zu besuchen.",
+      "bn": "সন্ধ্যায় জাদুঘরে যাওয়ার মতো।",
+      "en": "It's worth visiting the museum in the evening."
+     }
+    },
+    {
+     "id": "de-b2-u08-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist nicht mein Fall.",
+     "pron_bn": "ডাস ইস্ট নিশট মাইন ফাল",
+     "bn": "এটা আমার পছন্দের জিনিস নয়।",
+     "en": "That's not my thing.",
+     "example": {
+      "target": "Laute Musik ist nicht mein Fall, ich höre lieber ruhige Lieder.",
+      "bn": "জোরালো গান আমার পছন্দের জিনিস নয়, আমি বরং শান্ত গান শুনি।",
+      "en": "Loud music is not my thing; I prefer listening to quiet songs."
+     }
+    },
+    {
+     "id": "de-b2-u08-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin ein großer Fan von …",
+     "pron_bn": "ইশ বিন আইন গ্রোসার ফেন ফন …",
+     "bn": "আমি … এর বড় ভক্ত",
+     "en": "I am a big fan of …",
+     "example": {
+      "target": "Ich bin ein großer Fan von alten Filmen aus Bangladesch.",
+      "bn": "আমি বাংলাদেশের পুরোনো সিনেমার বড় ভক্ত।",
+      "en": "I am a big fan of old films from Bangladesh."
+     }
+    },
+    {
+     "id": "de-b2-u08-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Hast du Lust mitzukommen?",
+     "pron_bn": "হাস্ট ডু লুস্ট মিটৎসুকমেন?",
+     "bn": "তুমি কি সাথে আসতে চাও?",
+     "en": "Do you feel like coming along?",
+     "example": {
+      "target": "Wir gehen heute Abend ins Konzert. Hast du Lust mitzukommen?",
+      "bn": "আমরা আজ সন্ধ্যায় কনসার্টে যাচ্ছি। তুমি কি সাথে আসতে চাও?",
+      "en": "We are going to a concert tonight. Do you feel like coming along?"
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u08-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: শিল্প নিয়ে বিস্তারিত বলা",
+    "en": "Sentences: talking about art in detail"
+   },
+   "items": [
+    {
+     "id": "de-b2-u08-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der Roman spielt im Dhaka der siebziger Jahre.",
+     "pron_bn": "ডের রোমান শপীল্ট ইম ঢাকা ডের জীবৎসিগার ইয়ারে",
+     "bn": "উপন্যাসটার ঘটনা সত্তরের দশকের ঢাকায়।",
+     "en": "The novel is set in the Dhaka of the seventies.",
+     "example": {
+      "target": "Der Roman spielt im Dhaka der siebziger Jahre und erzählt von drei Freunden.",
+      "bn": "উপন্যাসটার ঘটনা সত্তরের দশকের ঢাকায়, আর এটা তিন বন্ধুর গল্প বলে।",
+      "en": "The novel is set in the Dhaka of the seventies and tells the story of three friends."
+     }
+    },
+    {
+     "id": "de-b2-u08-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Schauspieler waren hervorragend.",
+     "pron_bn": "ডি শাউশপীলার ভারেন হেয়ারফোররাগেন্ট",
+     "bn": "অভিনেতারা অসাধারণ ছিলেন।",
+     "en": "The actors were outstanding.",
+     "example": {
+      "target": "Die Handlung war nicht neu, aber die Schauspieler waren hervorragend.",
+      "bn": "কাহিনি নতুন ছিল না, কিন্তু অভিনেতারা অসাধারণ ছিলেন।",
+      "en": "The plot wasn't new, but the actors were outstanding."
+     }
+    },
+    {
+     "id": "de-b2-u08-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Ausstellung zeigt Werke von Künstlern aus Südasien.",
+     "pron_bn": "ডি আউসশটেলুং ৎসাইক্ট ভের্কে ফন ক্যুন্সটলার্ন আউস জ্যুটআজিয়েন",
+     "bn": "প্রদর্শনীতে দক্ষিণ এশিয়ার শিল্পীদের কাজ দেখানো হচ্ছে।",
+     "en": "The exhibition shows works by artists from South Asia.",
+     "example": {
+      "target": "Die Ausstellung zeigt Werke von Künstlern aus Südasien, auch aus Bangladesch.",
+      "bn": "প্রদর্শনীতে দক্ষিণ এশিয়ার শিল্পীদের কাজ দেখানো হচ্ছে, বাংলাদেশেরও।",
+      "en": "The exhibition shows works by artists from South Asia, including Bangladesh."
+     }
+    },
+    {
+     "id": "de-b2-u08-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das Buch wurde in mehr als zwanzig Sprachen übersetzt.",
+     "pron_bn": "ডাস বুখ ভুর্ডে ইন মের আলস ৎসভানৎসিশ শপ্রাখেন ঊবারজেৎস্ট",
+     "bn": "বইটা বিশটারও বেশি ভাষায় অনূদিত হয়েছে।",
+     "en": "The book has been translated into more than twenty languages.",
+     "example": {
+      "target": "Das Buch wurde in mehr als zwanzig Sprachen übersetzt, auch ins Deutsche.",
+      "bn": "বইটা বিশটারও বেশি ভাষায় অনূদিত হয়েছে, জার্মানেও।",
+      "en": "The book has been translated into more than twenty languages, including German."
+     }
+    },
+    {
+     "id": "de-b2-u08-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Kultur verbindet Menschen aus verschiedenen Ländern.",
+     "pron_bn": "কুল্টুর ফেয়ারবিন্ডেট মেনশেন আউস ফেয়ারশীডেনেন লেন্ডার্ন",
+     "bn": "সংস্কৃতি বিভিন্ন দেশের মানুষকে কাছে আনে।",
+     "en": "Culture brings together people from different countries.",
+     "example": {
+      "target": "Kultur verbindet Menschen aus verschiedenen Ländern, auch wenn sie verschiedene Sprachen sprechen.",
+      "bn": "সংস্কৃতি বিভিন্ন দেশের মানুষকে কাছে আনে, এমনকি তারা ভিন্ন ভিন্ন ভাষায় কথা বললেও।",
+      "en": "Culture brings together people from different countries, even if they speak different languages."
+     }
+    },
+    {
+     "id": "de-b2-u08-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der Film regt zum Nachdenken an.",
+     "pron_bn": "ডের ফিল্ম রেক্ট ৎসুম নাখডেঙ্কেন আন",
+     "bn": "সিনেমাটা ভাবতে বাধ্য করে।",
+     "en": "The film makes you think.",
+     "example": {
+      "target": "Der Film ist nicht leicht, aber er regt zum Nachdenken an.",
+      "bn": "সিনেমাটা সহজ নয়, কিন্তু এটা ভাবতে বাধ্য করে।",
+      "en": "The film is not easy, but it makes you think."
+     }
+    },
+    {
+     "id": "de-b2-u08-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich gehe lieber ins Kino, als zu Hause Filme zu streamen.",
+     "pron_bn": "ইশ গেয়ে লীবার ইন্স কীনো, আলস ৎসু হাউজে ফিলমে ৎসু স্ট্রীমেন",
+     "bn": "বাসায় সিনেমা স্ট্রিম করার চেয়ে আমি সিনেমা হলে যেতে বেশি পছন্দ করি।",
+     "en": "I prefer going to the cinema to streaming films at home.",
+     "example": {
+      "target": "Ich gehe lieber ins Kino, als zu Hause Filme zu streamen, weil die Atmosphäre besser ist.",
+      "bn": "বাসায় সিনেমা স্ট্রিম করার চেয়ে আমি সিনেমা হলে যেতে বেশি পছন্দ করি, কারণ পরিবেশটা ভালো।",
+      "en": "I prefer going to the cinema to streaming films at home because the atmosphere is better."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u08-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: Modalpartikel (ja, doch, mal, eben, halt, wohl, eigentlich, denn, schon)",
+    "en": "Grammar: modal particles (ja, doch, mal, eben, halt, wohl, eigentlich, denn, schon)"
+   },
+   "explain": {
+    "bn": "১) Modalpartikel হলো ছোট শব্দ, যা বাক্যের তথ্য বদলায় না, কিন্তু বক্তার মনোভাব দেখায় — অবাক হওয়া, বন্ধুত্ব, অধৈর্য বা নরম অনুরোধ। এগুলো কথ্য জার্মানে খুব বেশি শোনা যায়, তাই না বুঝলে কথার সুর ভুল বোঝা যায়। এরা সাধারণত ক্রিয়ার পরে, বাক্যের মাঝখানে বসে, কখনো বাক্যের শুরুতে নয়।\n২) ja = দুজনেই জানে বা অবাক হওয়া: Das ist ja toll! Du weißt ja, dass … । doch = অনুরোধ নরম বা জোরালো করা, বা আপত্তি: Komm doch mit! Das habe ich doch gesagt!\n৩) mal = অনুরোধ হালকা করা: Schau mal! Kannst du mal kommen? । denn = প্রশ্নে আগ্রহ বা অবাক: Was machst du denn hier? । eigentlich = আসলে, প্রসঙ্গ বদলানো: Wie heißt du eigentlich?\n৪) eben / halt = বদলানো যায় না, এমনই: Das ist eben so. Das ist halt so (halt বেশি কথ্য, দক্ষিণ জার্মানিতে)। wohl = অনুমান: Er ist wohl krank (সম্ভবত)। schon = আশ্বাস: Das schaffst du schon!\n৫) লেখায় (আনুষ্ঠানিক চিঠি, প্রতিবেদন) এগুলো কম ব্যবহার করুন; কথায়, মেসেজে আর বন্ধুদের ইমেইলে এগুলো ভাষাকে স্বাভাবিক আর বন্ধুসুলভ করে।",
+    "en": "1) Modal particles are small words that do not change the information of a sentence but show the speaker's attitude — surprise, friendliness, impatience or a softer request. They are very frequent in spoken German, so if you don't understand them you can misread the tone. They usually stand after the verb, in the middle of the sentence, never at the very start.\n2) ja = both know it, or surprise: Das ist ja toll! Du weißt ja, dass …. doch = softens or strengthens a request, or contradicts: Komm doch mit! Das habe ich doch gesagt!\n3) mal = makes a request lighter: Schau mal! Kannst du mal kommen? denn = interest or surprise in questions: Was machst du denn hier? eigentlich = actually, changing the subject: Wie heißt du eigentlich?\n4) eben / halt = can't be changed, that's how it is: Das ist eben so. Das ist halt so (halt is more colloquial, southern Germany). wohl = assumption: Er ist wohl krank (probably). schon = reassurance: Das schaffst du schon!\n5) Use them less in writing (formal letters, reports); in speech, messages and emails to friends they make your German sound natural and friendly."
+   },
+   "table": [
+    [
+     "Partikel",
+     "মনোভাব / attitude",
+     "উদাহরণ / example"
+    ],
+    [
+     "ja",
+     "অবাক, জানা কথা / surprise, shared knowledge",
+     "Das ist ja toll!"
+    ],
+    [
+     "doch",
+     "নরম অনুরোধ, আপত্তি / soft request, contradiction",
+     "Komm doch mit!"
+    ],
+    [
+     "mal",
+     "হালকা অনুরোধ / light request",
+     "Schau mal!"
+    ],
+    [
+     "denn",
+     "প্রশ্নে আগ্রহ / interest in a question",
+     "Was ist denn los?"
+    ],
+    [
+     "eben / halt",
+     "এমনই / that's how it is",
+     "Das ist eben so."
+    ],
+    [
+     "wohl",
+     "অনুমান / assumption",
+     "Er ist wohl krank."
+    ],
+    [
+     "schon",
+     "আশ্বাস / reassurance",
+     "Das schaffst du schon."
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b2-u08-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist ja toll!",
+     "pron_bn": "ডাস ইস্ট ইয়া টল",
+     "bn": "এ তো দারুণ!",
+     "en": "That's great!",
+     "example": {
+      "target": "Du hast Eintrittskarten für das Konzert? Das ist ja toll!",
+      "bn": "তোমার কাছে কনসার্টের টিকিট আছে? এ তো দারুণ!",
+      "en": "You have tickets for the concert? That's great!"
+     }
+    },
+    {
+     "id": "de-b2-u08-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Komm doch mit!",
+     "pron_bn": "কম ডখ মিট",
+     "bn": "চলো না, সাথে এসো!",
+     "en": "Do come along!",
+     "example": {
+      "target": "Wir gehen ins Theater. Komm doch mit!",
+      "bn": "আমরা থিয়েটারে যাচ্ছি। চলো না, সাথে এসো!",
+      "en": "We are going to the theatre. Do come along!"
+     }
+    },
+    {
+     "id": "de-b2-u08-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Schau mal!",
+     "pron_bn": "শাউ মাল",
+     "bn": "একটু দেখো!",
+     "en": "Have a look!",
+     "example": {
+      "target": "Schau mal, das Gemälde da ist sehr schön!",
+      "bn": "একটু দেখো, ওই চিত্রকর্মটা খুব সুন্দর!",
+      "en": "Have a look, that painting there is very beautiful!"
+     }
+    },
+    {
+     "id": "de-b2-u08-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was ist denn los?",
+     "pron_bn": "ভাস ইস্ট ডেন লোস?",
+     "bn": "কী হয়েছে বলো তো?",
+     "en": "What's the matter, then?",
+     "example": {
+      "target": "Du siehst so traurig aus. Was ist denn los?",
+      "bn": "তোমাকে খুব মন খারাপ দেখাচ্ছে। কী হয়েছে বলো তো?",
+      "en": "You look so sad. What's the matter, then?"
+     }
+    },
+    {
+     "id": "de-b2-u08-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist eben so.",
+     "pron_bn": "ডাস ইস্ট এবেন জো",
+     "bn": "এটা এমনই, কিছু করার নেই।",
+     "en": "That's just the way it is.",
+     "example": {
+      "target": "Die Eintrittskarten sind teuer, aber das ist eben so.",
+      "bn": "টিকিটের দাম বেশি, কিন্তু এটা এমনই, কিছু করার নেই।",
+      "en": "The tickets are expensive, but that's just the way it is."
+     }
+    },
+    {
+     "id": "de-b2-u08-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Er ist wohl krank.",
+     "pron_bn": "এয়ার ইস্ট ভোল ক্রাঙ্ক",
+     "bn": "সে সম্ভবত অসুস্থ।",
+     "en": "He is probably ill.",
+     "example": {
+      "target": "Rafi ist heute nicht zur Arbeit gekommen, er ist wohl krank.",
+      "bn": "রাফি আজ কাজে আসেনি, সে সম্ভবত অসুস্থ।",
+      "en": "Rafi didn't come to work today; he is probably ill."
+     }
+    },
+    {
+     "id": "de-b2-u08-g07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das schaffst du schon!",
+     "pron_bn": "ডাস শাফস্ট ডু শোন",
+     "bn": "তুমি ঠিকই পারবে!",
+     "en": "You'll manage it!",
+     "example": {
+      "target": "Morgen singst du zum ersten Mal auf der Bühne? Das schaffst du schon!",
+      "bn": "কাল তুমি প্রথমবার মঞ্চে গাইবে? তুমি ঠিকই পারবে!",
+      "en": "Tomorrow you are singing on stage for the first time? You'll manage it!"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u08-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "মানানসই Modalpartikel লিখুন (অবাক হয়ে প্রশ্ন)।",
+      "en": "Write the fitting modal particle (surprised question)."
+     },
+     "explain": {
+      "bn": "প্রশ্নে আগ্রহ বা অবাক → denn।",
+      "en": "Interest or surprise in a question → denn."
+     },
+     "target": "Was machst du ___ hier?",
+     "answer": "denn"
+    },
+    {
+     "id": "de-b2-u08-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "মানানসই Modalpartikel লিখুন (হালকা অনুরোধ)।",
+      "en": "Write the fitting modal particle (light request)."
+     },
+     "explain": {
+      "bn": "হালকা অনুরোধ → mal।",
+      "en": "A light request → mal."
+     },
+     "target": "Kannst du ___ kurz helfen?",
+     "answer": [
+      "mal",
+      "doch mal"
+     ]
+    },
+    {
+     "id": "de-b2-u08-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'সে সম্ভবত বাসায় নেই' — কোন Partikel?",
+      "en": "'He is probably not at home' — which particle?"
+     },
+     "explain": {
+      "bn": "অনুমান → wohl।",
+      "en": "Assumption → wohl."
+     },
+     "options": [
+      "Er ist mal nicht zu Hause.",
+      "Er ist denn nicht zu Hause.",
+      "Er ist wohl nicht zu Hause."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b2-u08-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "doch ক্রিয়ার পরে বসে।",
+      "en": "doch comes after the verb."
+     },
+     "answer": [
+      "Komm",
+      "doch",
+      "heute",
+      "Abend",
+      "mit!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u08-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: একটা উপন্যাসের পর্যালোচনা",
+    "en": "Reading: a review of a novel"
+   },
+   "text": {
+    "target": "„Der Fluss vor unserem Haus“ – eine Rezension\nEs kommt nicht oft vor, dass ein Roman aus Bangladesch auf Deutsch erscheint. Umso schöner ist es, dass „Der Fluss vor unserem Haus“ von Shirin Akter jetzt in einer gelungenen Übersetzung vorliegt. Die Handlung ist schnell erzählt: Die junge Lehrerin Rupa kehrt nach zwanzig Jahren in Hamburg in ihr Heimatdorf am Fluss zurück, weil ihre Mutter krank ist. Dort muss sie sich entscheiden, ob sie bleibt oder wieder geht. Was den Roman besonders macht, ist nicht die Geschichte selbst, sondern die Sprache. Akter beschreibt den Fluss, den Regen und die Menschen so genau, dass man beim Lesen fast die nasse Erde riecht. Die Figuren wirken realistisch; besonders die Mutter, die viel weiß, aber wenig sagt, hat mich berührt. Kritisch sehe ich allein den Mittelteil, der etwas zu lang geraten ist. Trotzdem: Wer sich für Familiengeschichten und für das Leben zwischen zwei Kulturen interessiert, dem kann ich dieses Buch nur empfehlen.",
+    "bn": "„আমাদের বাড়ির সামনের নদী“ – একটা পর্যালোচনা\nবাংলাদেশের কোনো উপন্যাস জার্মানে প্রকাশিত হওয়া প্রায়ই ঘটে না। তাই আরও আনন্দের যে শিরিন আক্তারের „আমাদের বাড়ির সামনের নদী“ এখন একটা সফল অনুবাদে পাওয়া যাচ্ছে। কাহিনি অল্প কথায় বলা যায়: তরুণ শিক্ষিকা রূপা হামবুর্গে বিশ বছর কাটানোর পর নদীর ধারে নিজের গ্রামে ফিরে আসেন, কারণ তাঁর মা অসুস্থ। সেখানে তাঁকে ঠিক করতে হয় — থাকবেন, নাকি আবার চলে যাবেন। উপন্যাসটাকে যা বিশেষ করে তোলে, তা গল্পটা নিজে নয়, বরং ভাষা। আক্তার নদী, বৃষ্টি আর মানুষকে এত নিখুঁতভাবে বর্ণনা করেন যে পড়তে পড়তে প্রায় ভেজা মাটির গন্ধ পাওয়া যায়। চরিত্রগুলো বাস্তব মনে হয়; বিশেষ করে মা, যিনি অনেক জানেন কিন্তু কম বলেন, আমাকে ছুঁয়ে গেছেন। সমালোচনার চোখে দেখি শুধু মাঝের অংশটা, যা একটু বেশি লম্বা হয়ে গেছে। তবুও: যিনি পারিবারিক গল্প আর দুই সংস্কৃতির মাঝের জীবন নিয়ে আগ্রহী, তাঁকে আমি এই বইটা অবশ্যই পড়তে বলব।",
+    "en": "\"The River in Front of Our House\" – a review\nIt doesn't happen often that a novel from Bangladesh is published in German. All the nicer, then, that \"The River in Front of Our House\" by Shirin Akter is now available in a successful translation. The plot is quickly told: the young teacher Rupa returns after twenty years in Hamburg to her home village by the river because her mother is ill. There she has to decide whether to stay or to leave again. What makes the novel special is not the story itself but the language. Akter describes the river, the rain and the people so precisely that while reading you can almost smell the wet earth. The characters seem realistic; the mother in particular, who knows a lot but says little, moved me. The only thing I see critically is the middle part, which has turned out a little too long. Nevertheless: anyone interested in family stories and in life between two cultures — I can only recommend this book to them."
+   },
+   "items": [
+    {
+     "id": "de-b2-u08-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Mittelteil",
+     "pron_bn": "ডের মিটেলটাইল",
+     "bn": "মাঝের অংশ",
+     "en": "middle part",
+     "gender": "m",
+     "plural": "die Mittelteile",
+     "example": {
+      "target": "Der Mittelteil des Films ist etwas zu lang.",
+      "bn": "সিনেমার মাঝের অংশটা একটু বেশি লম্বা।",
+      "en": "The middle part of the film is a bit too long."
+     }
+    },
+    {
+     "id": "de-b2-u08-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Original",
+     "pron_bn": "ডাস অরিগিনাল",
+     "bn": "মূল (লেখা/কাজ)",
+     "en": "original",
+     "gender": "n",
+     "plural": "die Originale",
+     "example": {
+      "target": "Ich möchte den Roman irgendwann im Original lesen.",
+      "bn": "আমি একদিন উপন্যাসটা মূল ভাষায় পড়তে চাই।",
+      "en": "One day I'd like to read the novel in the original."
+     }
+    },
+    {
+     "id": "de-b2-u08-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "beschreiben",
+     "pron_bn": "বেশ্রাইবেন",
+     "bn": "বর্ণনা করা",
+     "en": "to describe",
+     "conj": {
+      "ich": "beschreibe",
+      "du": "beschreibst",
+      "er": "beschreibt",
+      "wir": "beschreiben",
+      "ihr": "beschreibt",
+      "sie_pl": "beschreiben"
+     },
+     "forms": [
+      "beschrieben"
+     ],
+     "example": {
+      "target": "Der Autor beschreibt das Leben am Fluss sehr genau.",
+      "bn": "লেখক নদীর ধারের জীবন খুব নিখুঁতভাবে বর্ণনা করেন।",
+      "en": "The author describes life by the river very precisely."
+     }
+    },
+    {
+     "id": "de-b2-u08-r04",
+     "type": "word",
+     "pos": "adv",
+     "target": "umso",
+     "pron_bn": "উমজো",
+     "bn": "তাই আরও",
+     "en": "all the more",
+     "example": {
+      "target": "Der Film war lang, umso schöner war das Ende.",
+      "bn": "সিনেমাটা লম্বা ছিল, তাই শেষটা আরও সুন্দর লেগেছে।",
+      "en": "The film was long, so the ending was all the nicer."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u08-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "রূপা হামবুর্গে বিশ বছর থেকেছেন।",
+      "en": "Rupa lived in Hamburg for twenty years."
+     },
+     "explain": {
+      "bn": "nach zwanzig Jahren in Hamburg — হ্যাঁ।",
+      "en": "nach zwanzig Jahren in Hamburg — yes."
+     },
+     "answer": true
+    },
+    {
+     "id": "de-b2-u08-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সমালোচকের মতে উপন্যাসের বিশেষত্ব কী?",
+      "en": "According to the reviewer, what is special about the novel?"
+     },
+     "explain": {
+      "bn": "nicht die Geschichte selbst, sondern die Sprache।",
+      "en": "Not the story itself but the language."
+     },
+     "options": [
+      "die Sprache",
+      "das kurze Ende",
+      "die spannende Handlung"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b2-u08-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সমালোচক কোন অংশের সমালোচনা করেছেন?",
+      "en": "Which part does the reviewer criticise?"
+     },
+     "explain": {
+      "bn": "den Mittelteil, der etwas zu lang ist।",
+      "en": "The middle part, which is a bit too long."
+     },
+     "options": [
+      "die Übersetzung",
+      "den Anfang",
+      "den Mittelteil"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u08-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: নাটকের পরে দুই বন্ধু",
+    "en": "Listening: two friends after a play"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Na, wie fandest du das Stück? Du sagst ja gar nichts.",
+     "bn": "তো, নাটকটা কেমন লাগল? তুমি তো কিছুই বলছ না।",
+     "en": "So, what did you think of the play? You're not saying anything."
+    },
+    {
+     "spk": "B",
+     "text": "Ich bin eben noch ein bisschen nachdenklich. Die letzte Szene mit dem Vater hat mich wirklich berührt.",
+     "bn": "আমি আসলে এখনো একটু ভাবনায় ডুবে আছি। বাবার সাথে শেষ দৃশ্যটা আমাকে সত্যিই ছুঁয়ে গেছে।",
+     "en": "I'm just still a bit thoughtful. The last scene with the father really moved me."
+    },
+    {
+     "spk": "A",
+     "text": "Mir hat die Musik am besten gefallen. Aber die Schauspieler haben manchmal etwas übertrieben, oder?",
+     "bn": "আমার সবচেয়ে ভালো লেগেছে গানগুলো। কিন্তু অভিনেতারা মাঝে মাঝে একটু বাড়াবাড়ি করেছেন, না?",
+     "en": "I liked the music best. But the actors sometimes went a bit over the top, didn't they?"
+    },
+    {
+     "spk": "B",
+     "text": "Das ist wohl Geschmackssache. Ich fand sie eigentlich sehr gut, besonders die junge Frau in der Hauptrolle.",
+     "bn": "এটা সম্ভবত রুচির ব্যাপার। আমার কাছে তাঁরা আসলে খুব ভালো লেগেছে, বিশেষ করে প্রধান চরিত্রের তরুণীকে।",
+     "en": "That's probably a matter of taste. Actually I found them very good, especially the young woman in the lead role."
+    },
+    {
+     "spk": "A",
+     "text": "Stimmt, die war toll. Sag mal, nächsten Monat gibt es hier ein Konzert mit Musik aus Südasien. Hast du Lust?",
+     "bn": "ঠিক, উনি দারুণ ছিলেন। আচ্ছা বলো, আগামী মাসে এখানে দক্ষিণ এশিয়ার গানের একটা কনসার্ট আছে। যাবে?",
+     "en": "True, she was great. Tell me, next month there's a concert here with music from South Asia. Do you fancy it?"
+    },
+    {
+     "spk": "B",
+     "text": "Na klar! Dann kaufen wir die Karten aber gleich morgen, sonst ist es wieder ausverkauft.",
+     "bn": "অবশ্যই! তাহলে টিকিট কালই কিনে ফেলি, নইলে আবার সব বিক্রি হয়ে যাবে।",
+     "en": "Of course! But then let's buy the tickets first thing tomorrow, otherwise it'll be sold out again."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b2-u08-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Stück",
+     "pron_bn": "ডাস শট্যুক",
+     "bn": "নাটক; টুকরা",
+     "en": "play; piece",
+     "gender": "n",
+     "plural": "die Stücke",
+     "example": {
+      "target": "Das Stück läuft seit einem Jahr im Theater.",
+      "bn": "নাটকটা এক বছর ধরে থিয়েটারে চলছে।",
+      "en": "The play has been running at the theatre for a year."
+     }
+    },
+    {
+     "id": "de-b2-u08-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Hauptrolle",
+     "pron_bn": "ডি হাউপ্টরোলে",
+     "bn": "প্রধান চরিত্র (অভিনয়ে)",
+     "en": "lead role",
+     "gender": "f",
+     "plural": "die Hauptrollen",
+     "example": {
+      "target": "In der Hauptrolle spielt eine junge Schauspielerin aus Köln.",
+      "bn": "প্রধান চরিত্রে অভিনয় করছেন কোলনের এক তরুণ অভিনেত্রী।",
+      "en": "A young actress from Cologne plays the lead role."
+     }
+    },
+    {
+     "id": "de-b2-u08-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Schauspielerin",
+     "pron_bn": "ডি শাউশপীলেরিন",
+     "bn": "অভিনেত্রী",
+     "en": "actress",
+     "gender": "f",
+     "plural": "die Schauspielerinnen",
+     "example": {
+      "target": "Die Schauspielerin hat für die Rolle Bengalisch gelernt.",
+      "bn": "অভিনেত্রী চরিত্রটার জন্য বাংলা শিখেছেন।",
+      "en": "The actress learned Bengali for the role."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u08-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: দ্বিতীয় বন্ধু চুপ কেন?",
+      "en": "Listen: why is the second friend quiet?"
+     },
+     "explain": {
+      "bn": "ich bin noch nachdenklich — শেষ দৃশ্য তাঁকে ছুঁয়ে গেছে।",
+      "en": "She is still thoughtful — the last scene moved her."
+     },
+     "tts": "Ich bin eben noch ein bisschen nachdenklich. Die letzte Szene mit dem Vater hat mich wirklich berührt.",
+     "options": [
+      "Sie ist müde.",
+      "Die letzte Szene hat sie berührt.",
+      "Ihr hat das Stück nicht gefallen."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b2-u08-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: প্রথম বন্ধুর সবচেয়ে ভালো লেগেছে কী?",
+      "en": "Listen: what did the first friend like best?"
+     },
+     "explain": {
+      "bn": "die Musik = গান।",
+      "en": "the music."
+     },
+     "tts": "Mir hat die Musik am besten gefallen.",
+     "options": [
+      "die Schauspieler",
+      "die Musik",
+      "das Ende"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b2-u08-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: টিকিট কখন কিনবে?",
+      "en": "Listen: when will they buy the tickets?"
+     },
+     "explain": {
+      "bn": "gleich morgen = কালই।",
+      "en": "first thing tomorrow."
+     },
+     "tts": "Dann kaufen wir die Karten aber gleich morgen, sonst ist es wieder ausverkauft.",
+     "options": [
+      "nächsten Monat",
+      "heute Abend",
+      "gleich morgen"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u08-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: একটা সিনেমা বা বইয়ের পর্যালোচনা",
+    "en": "Writing: a review of a film or book"
+   },
+   "task": {
+    "bn": "একটা সাংস্কৃতিক ওয়েবসাইটের জন্য আপনার প্রিয় একটা বই, সিনেমা বা নাটকের পর্যালোচনা লিখুন (১৫০ শব্দের মতো): এটা কী নিয়ে (Es geht um …), কী ভালো লেগেছে আর কেন, একটা দুর্বল দিক, আর শেষে কাকে আপনি এটা দেখতে/পড়তে বলবেন।",
+    "en": "Write a review of a favourite book, film or play for a culture website (about 150 words): what it is about (Es geht um …), what you liked and why, one weak point, and finally who you would recommend it to."
+   },
+   "min_words": 130,
+   "checks": [
+    {
+     "any": [
+      "es geht um",
+      "handelt von",
+      "erzählt"
+     ],
+     "bn": "কাহিনি বলেছেন",
+     "en": "You described the plot"
+    },
+    {
+     "any": [
+      "gefallen",
+      "beeindruckend",
+      "berührt",
+      "hervorragend",
+      "gelungen"
+     ],
+     "bn": "কী ভালো লেগেছে বলেছেন",
+     "en": "You said what you liked"
+    },
+    {
+     "any": [
+      "schade",
+      "allerdings",
+      "nicht überzeugt",
+      "zu lang",
+      "kitschig"
+     ],
+     "bn": "একটা দুর্বল দিক বলেছেন",
+     "en": "You named a weak point"
+    },
+    {
+     "any": [
+      "empfehlen",
+      "empfehlenswert",
+      "wer gern"
+     ],
+     "bn": "কাকে সুপারিশ করবেন বলেছেন",
+     "en": "You said who you would recommend it to"
+    }
+   ],
+   "model": {
+    "target": "In dem Film „Ein Haus in Sylhet“ geht es um eine Frau, die nach dreißig Jahren in Deutschland in das Haus ihrer Kindheit zurückkehrt. Dort trifft sie ihren Bruder wieder, mit dem sie seit Langem keinen Kontakt hatte. Was mir besonders gut gefallen hat, sind die Bilder: Die grünen Teegärten und der Regen sind wunderschön gefilmt. Auch die Schauspieler sind hervorragend, vor allem die Hauptdarstellerin, deren Blicke oft mehr sagen als Worte. Ich fand es allerdings schade, dass das Ende so schnell kommt; man hätte gern mehr über die Geschwister erfahren. Trotzdem regt der Film zum Nachdenken an: Wo ist eigentlich unser Zuhause? Wer gern ruhige Filme über Familien sieht, dem kann ich ihn nur empfehlen.",
+    "bn": "„সিলেটের একটা বাড়ি“ সিনেমাটা এক নারীকে নিয়ে, যিনি জার্মানিতে ত্রিশ বছর কাটিয়ে ছোটবেলার বাড়িতে ফিরে আসেন। সেখানে আবার দেখা হয় তাঁর ভাইয়ের সাথে, যার সাথে অনেক দিন কোনো যোগাযোগ ছিল না। আমার বিশেষ করে যা ভালো লেগেছে, তা হলো দৃশ্যগুলো: সবুজ চা-বাগান আর বৃষ্টি অপূর্বভাবে চিত্রায়িত। অভিনেতারাও অসাধারণ, বিশেষ করে প্রধান অভিনেত্রী, যাঁর চাহনি প্রায়ই কথার চেয়ে বেশি বলে। তবে আমার খারাপ লেগেছে যে শেষটা এত তাড়াতাড়ি আসে; ভাইবোনের কথা আরও জানতে ইচ্ছে করছিল। তবুও সিনেমাটা ভাবায়: আসলে আমাদের বাড়ি কোথায়? যাঁরা পরিবার নিয়ে শান্ত সিনেমা দেখতে ভালোবাসেন, তাঁদের আমি এটা অবশ্যই দেখতে বলব।",
+    "en": "The film \"A House in Sylhet\" is about a woman who returns to her childhood home after thirty years in Germany. There she meets her brother again, with whom she has had no contact for a long time. What I particularly liked are the images: the green tea gardens and the rain are beautifully filmed. The actors are outstanding too, above all the leading actress, whose looks often say more than words. However, I found it a pity that the ending comes so quickly; you would have liked to learn more about the siblings. Nevertheless the film makes you think: where actually is our home? If you like quiet films about families, I can only recommend it."
+   },
+   "items": [
+    {
+     "id": "de-b2-u08-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In dem Film geht es um eine Frau, die zurückkehrt.",
+     "pron_bn": "ইন ডেম ফিল্ম গেট এস উম আইনে ফ্রাউ, ডি ৎসুর্যুককেয়ার্ট",
+     "bn": "সিনেমাটা এক নারীকে নিয়ে, যিনি ফিরে আসেন।",
+     "en": "The film is about a woman who returns.",
+     "example": {
+      "target": "In dem Film geht es um eine Frau, die nach dreißig Jahren in ihr Dorf zurückkehrt.",
+      "bn": "সিনেমাটা এক নারীকে নিয়ে, যিনি ত্রিশ বছর পরে নিজের গ্রামে ফিরে আসেন।",
+      "en": "The film is about a woman who returns to her village after thirty years."
+     }
+    },
+    {
+     "id": "de-b2-u08-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wer gern ruhige Filme sieht, dem kann ich ihn nur empfehlen.",
+     "pron_bn": "ভের গের্ন রুইগে ফিলমে জীট, ডেম কান ইশ ঈন নুর এম্প্ফেলেন",
+     "bn": "যাঁরা শান্ত সিনেমা দেখতে ভালোবাসেন, তাঁদের আমি এটা অবশ্যই দেখতে বলব।",
+     "en": "If you like quiet films, I can only recommend it.",
+     "example": {
+      "target": "Wer gern ruhige Filme über Familien sieht, dem kann ich ihn nur empfehlen.",
+      "bn": "যাঁরা পরিবার নিয়ে শান্ত সিনেমা দেখতে ভালোবাসেন, তাঁদের আমি এটা অবশ্যই দেখতে বলব।",
+      "en": "If you like quiet films about families, I can only recommend it."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u08-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: বাংলাদেশের সংস্কৃতির একটা দিক উপস্থাপন",
+    "en": "Speaking: presenting an aspect of Bangladeshi culture"
+   },
+   "task": {
+    "bn": "মাইক চেপে প্রায় ৩ মিনিট উপস্থাপন করুন: বাংলাদেশের সংস্কৃতির একটা দিক (যেমন বাউল গান, নকশিকাঁথা, রবীন্দ্রসংগীত, জামদানি, পহেলা বৈশাখের মেলা)। (১) এটা কী আর কোথা থেকে এসেছে, (২) মানুষের জীবনে এর ভূমিকা, (৩) আপনার নিজের অভিজ্ঞতা, (৪) জার্মানির সাথে একটা তুলনা, (৫) শ্রোতাদের জন্য একটা পরামর্শ। দু-একটা Modalpartikel ব্যবহার করুন।",
+    "en": "Hold the mic and give a presentation of about 3 minutes on an aspect of Bangladeshi culture (e.g. Baul songs, nakshi kantha, Tagore songs, jamdani, the Pohela Boishakh fair): (1) what it is and where it comes from, (2) its role in people's lives, (3) your own experience, (4) a comparison with Germany, (5) a tip for the listeners. Use one or two modal particles."
+   },
+   "checks": [
+    {
+     "any": [
+      "es geht um",
+      "ich möchte euch",
+      "ich möchte ihnen",
+      "heute stelle ich"
+     ],
+     "bn": "বিষয়ের পরিচয় দিয়েছেন",
+     "en": "You introduced the topic"
+    },
+    {
+     "any": [
+      "tradition",
+      "jahrhundert",
+      "kulturerbe",
+      "seit"
+     ],
+     "bn": "ইতিহাস বা ঐতিহ্যের কথা বলেছেন",
+     "en": "You talked about history or tradition"
+    },
+    {
+     "any": [
+      "ich",
+      "meine",
+      "erinnere"
+     ],
+     "bn": "নিজের অভিজ্ঞতা বলেছেন",
+     "en": "You told your own experience"
+    },
+    {
+     "any": [
+      "in deutschland",
+      "im vergleich",
+      "ähnlich",
+      "anders"
+     ],
+     "bn": "জার্মানির সাথে তুলনা করেছেন",
+     "en": "You compared it with Germany"
+    },
+    {
+     "any": [
+      "ja",
+      "doch",
+      "mal",
+      "eben",
+      "eigentlich",
+      "schon"
+     ],
+     "bn": "Modalpartikel ব্যবহার করেছেন",
+     "en": "You used modal particles"
+    }
+   ],
+   "model": {
+    "target": "Heute möchte ich euch etwas über Nakshi Kantha erzählen. Das sind bestickte Decken, die Frauen in Bangladesch seit Jahrhunderten aus alten Saris nähen. Jede Decke erzählt eigentlich eine Geschichte: Man sieht Fische, Blumen, Boote und manchmal das ganze Leben eines Dorfes. Früher hat man sie für die Familie gemacht, heute sind sie ein wichtiges Kulturerbe und werden auch verkauft. Meine Großmutter hat mir zur Hochzeit eine Kantha geschenkt, an der sie fast ein Jahr gearbeitet hat. In Deutschland gibt es ja auch alte Traditionen mit Handarbeit, zum Beispiel Quilts, aber die Muster sind ganz anders. Mein Tipp: Wenn ihr mal in Dhaka seid, schaut euch doch die Kanthas im Museum an – es lohnt sich wirklich!",
+    "bn": "আজ আমি তোমাদের নকশিকাঁথা নিয়ে কিছু বলতে চাই। এগুলো সূচিকর্ম করা কাঁথা, যা বাংলাদেশের নারীরা শত শত বছর ধরে পুরোনো শাড়ি দিয়ে সেলাই করেন। প্রতিটি কাঁথা আসলে একটা গল্প বলে: এতে দেখা যায় মাছ, ফুল, নৌকা আর কখনো কখনো একটা গ্রামের পুরো জীবন। আগে এগুলো পরিবারের জন্য বানানো হতো, আজ এগুলো একটা গুরুত্বপূর্ণ সাংস্কৃতিক ঐতিহ্য আর বিক্রিও হয়। আমার বিয়েতে দাদি আমাকে একটা কাঁথা উপহার দিয়েছিলেন, যাতে তিনি প্রায় এক বছর কাজ করেছিলেন। জার্মানিতেও তো হাতের কাজের পুরোনো ঐতিহ্য আছে, যেমন কুইল্ট, কিন্তু নকশাগুলো একেবারে আলাদা। আমার পরামর্শ: তোমরা কখনো ঢাকায় গেলে জাদুঘরে কাঁথাগুলো দেখে নিয়ো — সত্যিই দেখার মতো!",
+    "en": "Today I'd like to tell you something about nakshi kantha. These are embroidered quilts that women in Bangladesh have sewn from old saris for centuries. Each quilt actually tells a story: you see fish, flowers, boats and sometimes the whole life of a village. In the past they were made for the family; today they are an important cultural heritage and are also sold. For my wedding my grandmother gave me a kantha she had worked on for almost a year. In Germany there are of course old traditions of handicraft too, quilts for example, but the patterns are completely different. My tip: if you are ever in Dhaka, do have a look at the kanthas in the museum — it's really worth it!"
+   },
+   "items": [
+    {
+     "id": "de-b2-u08-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Jede Decke erzählt eigentlich eine Geschichte.",
+     "pron_bn": "ইয়েডে ডেকে এয়ারৎসেল্ট আইগেন্টলিশ আইনে গেশিখটে",
+     "bn": "প্রতিটি কাঁথা আসলে একটা গল্প বলে।",
+     "en": "Each quilt actually tells a story.",
+     "example": {
+      "target": "Jede Decke erzählt eigentlich eine Geschichte aus dem Leben im Dorf.",
+      "bn": "প্রতিটি কাঁথা আসলে গ্রামের জীবনের একটা গল্প বলে।",
+      "en": "Each quilt actually tells a story from village life."
+     }
+    },
+    {
+     "id": "de-b2-u08-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wenn ihr mal in Dhaka seid, besucht doch das Museum.",
+     "pron_bn": "ভেন ঈর মাল ইন ঢাকা জাইট, বেজুখট ডখ ডাস মুজেউম",
+     "bn": "তোমরা কখনো ঢাকায় গেলে জাদুঘরটা ঘুরে এসো।",
+     "en": "If you are ever in Dhaka, do visit the museum.",
+     "example": {
+      "target": "Wenn ihr mal in Dhaka seid, besucht doch das Museum, es lohnt sich wirklich.",
+      "bn": "তোমরা কখনো ঢাকায় গেলে জাদুঘরটা ঘুরে এসো, সত্যিই যাওয়ার মতো।",
+      "en": "If you are ever in Dhaka, do visit the museum; it's really worth it."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b2-u08-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Handlung' (সিনেমায়) মানে কী?",
+     "en": "What does 'die Handlung' (of a film) mean?"
+    },
+    "explain": {
+     "bn": "Handlung = কাহিনি, ঘটনাপ্রবাহ।",
+     "en": "Handlung = plot."
+    },
+    "options": [
+     "টিকিট / ticket",
+     "কাহিনি / plot",
+     "দোকান / shop"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u08-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'ausverkauft' মানে কী?",
+     "en": "What does 'ausverkauft' mean?"
+    },
+    "explain": {
+     "bn": "ausverkauft = সব টিকিট বিক্রি হয়ে গেছে।",
+     "en": "ausverkauft = sold out."
+    },
+    "options": [
+     "বাতিল / cancelled",
+     "বিনা খরচে / free",
+     "সব বিক্রি হয়ে গেছে / sold out"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u08-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'kitschig' মানে কী?",
+     "en": "What does 'kitschig' mean?"
+    },
+    "explain": {
+     "bn": "kitschig = অতিরিক্ত আবেগময়, সস্তা।",
+     "en": "kitschig = cheesy."
+    },
+    "options": [
+     "অতিরিক্ত আবেগময় / cheesy",
+     "দামি / expensive",
+     "রোমাঞ্চকর / exciting"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u08-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "মানানসই Modalpartikel লিখুন (আশ্বাস)।",
+     "en": "Write the fitting modal particle (reassurance)."
+    },
+    "explain": {
+     "bn": "আশ্বাস → schon।",
+     "en": "Reassurance → schon."
+    },
+    "target": "Keine Angst, das schaffst du ___!",
+    "answer": "schon"
+   },
+   {
+    "id": "de-b2-u08-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "মানানসই Modalpartikel লিখুন (অবাক হওয়া)।",
+     "en": "Write the fitting modal particle (surprise)."
+    },
+    "explain": {
+     "bn": "অবাক হওয়া → ja।",
+     "en": "Surprise → ja."
+    },
+    "target": "Du hast Karten bekommen? Das ist ___ toll!",
+    "answer": "ja"
+   },
+   {
+    "id": "de-b2-u08-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'এটা এমনই, কিছু করার নেই' — কোনটা?",
+     "en": "'That's just how it is' — which one?"
+    },
+    "explain": {
+     "bn": "বদলানো যায় না → eben / halt।",
+     "en": "Can't be changed → eben / halt."
+    },
+    "options": [
+     "Das ist mal so.",
+     "Das ist denn so.",
+     "Das ist eben so."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u08-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটা সবচেয়ে নরম অনুরোধ?",
+     "en": "Which sentence is the softest request?"
+    },
+    "explain": {
+     "bn": "doch mal অনুরোধকে নরম করে।",
+     "en": "doch mal softens a request."
+    },
+    "options": [
+     "Komm doch mal mit!",
+     "Du kommst mit.",
+     "Komm mit!"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u08-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: প্রদর্শনী কত দিন খোলা?",
+     "en": "Listen: how long is the exhibition open?"
+    },
+    "explain": {
+     "bn": "bis Ende Mai = মে মাসের শেষ পর্যন্ত।",
+     "en": "until the end of May."
+    },
+    "tts": "Die Ausstellung im Museum ist noch bis Ende Mai geöffnet.",
+    "options": [
+     "bis Ende März",
+     "bis Ende Mai",
+     "bis Ende Juli"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u08-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: বইটা কতগুলো ভাষায় অনূদিত?",
+     "en": "Listen: into how many languages has the book been translated?"
+    },
+    "explain": {
+     "bn": "mehr als zwanzig = বিশটারও বেশি।",
+     "en": "more than twenty."
+    },
+    "tts": "Das Buch wurde in mehr als zwanzig Sprachen übersetzt, auch ins Deutsche.",
+    "options": [
+     "fast hundert",
+     "mehr als zwanzig",
+     "genau zwölf",
+     "nur zwei"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u08-q10",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Die Lesung beginnt um 19 Uhr, der Eintritt ist frei.' — পাঠ-অনুষ্ঠানে ঢুকতে টাকা লাগে।",
+     "en": "Read: 'Die Lesung beginnt um 19 Uhr, der Eintritt ist frei.' — You have to pay to get into the reading."
+    },
+    "explain": {
+     "bn": "der Eintritt ist frei = প্রবেশ বিনা খরচে।",
+     "en": "der Eintritt ist frei = entry is free."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-b2-u08-q11",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Die Schauspieler sind hervorragend, nur das Ende ist etwas kitschig.' — লেখকের কোনটা পছন্দ হয়নি?",
+     "en": "Read: 'Die Schauspieler sind hervorragend, nur das Ende ist etwas kitschig.' — What did the writer not like?"
+    },
+    "explain": {
+     "bn": "nur das Ende ist kitschig।",
+     "en": "Only the ending is cheesy."
+    },
+    "options": [
+     "das Ende",
+     "die Musik",
+     "die Schauspieler"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u08-q12",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'এটা রুচির ব্যাপার।'",
+     "en": "Write in German: 'That's a matter of taste.'"
+    },
+    "explain": {
+     "bn": "Geschmack + Sache = Geschmackssache।",
+     "en": "Geschmack + Sache = Geschmackssache."
+    },
+    "answer": [
+     "Das ist Geschmackssache.",
+     "Das ist Geschmackssache",
+     "Das ist Geschmacksache."
+    ]
+   },
+   {
+    "id": "de-b2-u08-q13",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "es geht um + বিষয়।",
+     "en": "es geht um + topic."
+    },
+    "answer": [
+     "In",
+     "dem",
+     "Roman",
+     "geht",
+     "es",
+     "um",
+     "eine",
+     "Familie."
+    ]
+   },
+   {
+    "id": "de-b2-u08-q14",
+    "type": "mcq",
+    "skill": "speaking",
+    "prompt": {
+     "bn": "বন্ধুকে কনসার্টে ডাকতে কী বলবেন?",
+     "en": "How do you invite a friend to a concert?"
+    },
+    "explain": {
+     "bn": "Hast du Lust mitzukommen? = তুমি কি সাথে আসতে চাও?",
+     "en": "Hast du Lust mitzukommen? = Do you feel like coming along?"
+    },
+    "options": [
+     "Hast du Lust mitzukommen?",
+     "Das ist nicht mein Fall.",
+     "Das hat mich nicht überzeugt."
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

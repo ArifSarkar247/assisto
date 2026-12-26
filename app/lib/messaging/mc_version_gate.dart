@@ -7,6 +7,7 @@ import '../l10n/app_localizations.dart';
 import '../screens/app_update_screen.dart';
 import '../theme.dart';
 import 'date_separators.dart' show localDigits;
+import '../widgets/robo_id.dart';
 
 /// t1-ticks — My Circle minimum-version gate.
 ///
@@ -132,9 +133,12 @@ class McUpdateScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: Gap.sm),
-                TextButton(
-                  onPressed: () => Navigator.of(context).maybePop(),
-                  child: Text(t.t1UpdateLater),
+                RoboId(id: 'tl_mc_update_later', // tl2: Test Lab Robo target
+                  child: TextButton(
+                    key: const Key('t1-update-later'),
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    child: Text(t.t1UpdateLater),
+                  ),
                 ),
               ],
             ),

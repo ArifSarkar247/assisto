@@ -108,6 +108,10 @@ class NotifReminder {
   final String? module;
   final bool done;
 
+  /// design-1-6-55: the server's `source_module` (medicine, subscription,
+  /// meeting …) — only picks the card's icon; [module] is unchanged.
+  final String? source;
+
   NotifReminder({
     required this.id,
     this.title,
@@ -115,6 +119,7 @@ class NotifReminder {
     this.route,
     this.module,
     this.done = false,
+    this.source,
   });
 
   factory NotifReminder.fromJson(Map m) => NotifReminder(
@@ -124,6 +129,7 @@ class NotifReminder {
         route: m['route'] as String?,
         module: m['module'] as String?,
         done: m['done'] == true,
+        source: (m['source_module'] ?? m['module']) as String?,
       );
 
   Map<String, dynamic> toJson() => {

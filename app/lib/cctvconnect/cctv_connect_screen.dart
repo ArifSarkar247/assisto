@@ -39,7 +39,7 @@ class CctvConnectScreen extends StatefulWidget {
   /// Opens the vendor's own consent page (tests inject a fake).
   final Future<bool> Function(Uri url)? openUrl;
 
-  /// cctv-d (mockup 79): the step-by-step "how to add your camera" guides.
+  /// cctv-d (mockup 87): the step-by-step "how to add your camera" guides.
   /// null = the build flag [kCctvSetupGuides] (off until the owner's yes);
   /// tests and the gallery pass true.
   final bool? showGuides;

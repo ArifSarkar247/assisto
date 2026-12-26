@@ -1,0 +1,2143 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A1",
+ "unit": 1,
+ "id": "en-a1-u01",
+ "version": 1,
+ "title": {
+  "bn": "হ্যালো! ইংরেজি ধ্বনি, সম্ভাষণ ও পরিচয়",
+  "en": "Hello! English sounds, greetings and introductions"
+ },
+ "can_do": {
+  "bn": "কঠিন ইংরেজি ধ্বনি (v, w, f, z, th, sh, st) আলাদা করে বলতে পারবেন, ইংরেজি অক্ষরের নাম দিয়ে নিজের নাম বানান করতে পারবেন, সম্ভাষণ করতে পারবেন, নিজের নাম, দেশ, শহর, পেশা ও ভাষা বলতে পারবেন এবং অন্যকে এসব জিজ্ঞেস করতে পারবেন।",
+  "en": "Say the hard English sounds (v, w, f, z, th, sh, st) clearly, spell your name with English letter names, greet people, say your name, country, city, job and languages, and ask others the same."
+ },
+ "lessons": [
+  {
+   "id": "en-a1-u01-l01",
+   "kind": "letters",
+   "title": {
+    "bn": "ধ্বনি ১: v, b, w, f",
+    "en": "Sounds 1: v, b, w, f"
+   },
+   "intro": {
+    "bn": "বাংলায় 'ভ' আর 'ব' কাছাকাছি, তাই অনেকে very-কে 'ভেরি' বা 'বেরি' বলেন, water-কে 'ভাটার'। ইংরেজিতে v, b, w আর f চারটা আলাদা ধ্বনি — ভুল বললে শব্দের মানেই বদলে যায় (vest আর best)। প্রতিটি শব্দ শুনুন, ধীরে বলুন, লিখুন।",
+    "en": "Bangla 'ভ' and 'ব' are close, so many learners say 'bery' for very or 'vater' for water. In English v, b, w and f are four different sounds — a wrong sound changes the word (vest and best). Listen, say slowly, write."
+   },
+   "items": [
+    {
+     "id": "en-a1-u01-a01",
+     "type": "sound",
+     "pos": "sound",
+     "target": "v: van",
+     "pron_bn": "ভ্যান",
+     "bn": "v-এর ধ্বনি: নিচের ঠোঁট ওপরের দাঁতে হালকা ছুঁয়ে গলায় কম্পন — van (ভ্যান গাড়ি)",
+     "en": "the v sound: lower lip on the upper teeth, with voice — van",
+     "say": "van",
+     "write": "van",
+     "example": {
+      "target": "The van is very big.",
+      "bn": "ভ্যানটা খুব বড়।",
+      "en": "The vehicle is large."
+     }
+    },
+    {
+     "id": "en-a1-u01-a02",
+     "type": "sound",
+     "pos": "sound",
+     "target": "v: seven",
+     "pron_bn": "সেভেন",
+     "bn": "শব্দের মাঝেও একই v: seven (সাত) — 'সেবেন' নয়",
+     "en": "the same v in the middle of a word: seven",
+     "say": "seven",
+     "write": "seven",
+     "example": {
+      "target": "My bus is number seven.",
+      "bn": "আমার বাস সাত নম্বর।",
+      "en": "I take bus number seven."
+     }
+    },
+    {
+     "id": "en-a1-u01-a03",
+     "type": "sound",
+     "pos": "sound",
+     "target": "b: bus",
+     "pron_bn": "বাস",
+     "bn": "b-এর ধ্বনি: দুই ঠোঁট বন্ধ করে হঠাৎ খুলুন — bus (বাস)",
+     "en": "the b sound: close both lips, then open them — bus",
+     "say": "bus",
+     "write": "bus",
+     "example": {
+      "target": "The bus is late.",
+      "bn": "বাসটা দেরি করছে।",
+      "en": "The bus is behind schedule."
+     }
+    },
+    {
+     "id": "en-a1-u01-a04",
+     "type": "sound",
+     "pos": "sound",
+     "target": "v or b: vest, best",
+     "pron_bn": "ভেস্ট, বেস্ট",
+     "bn": "v আর b আলাদা শব্দ বানায়: vest (গেঞ্জি) আর best (সবচেয়ে ভালো)",
+     "en": "v and b make different words: vest and best",
+     "say": "vest, best",
+     "write": "vest, best",
+     "example": {
+      "target": "This vest is the best.",
+      "bn": "এই গেঞ্জিটাই সবচেয়ে ভালো।",
+      "en": "This vest is better than all the others."
+     }
+    },
+    {
+     "id": "en-a1-u01-a05",
+     "type": "sound",
+     "pos": "sound",
+     "target": "w: water",
+     "pron_bn": "ওয়াটার",
+     "bn": "w-এর ধ্বনি: ঠোঁট গোল করে 'উ' দিয়ে শুরু, দাঁত ঠোঁট ছোঁবে না — water (পানি)",
+     "en": "the w sound: round your lips and start like 'oo' — water",
+     "say": "water",
+     "write": "water",
+     "example": {
+      "target": "Water, please.",
+      "bn": "পানি দিন, দয়া করে।",
+      "en": "Can I have some water?"
+     }
+    },
+    {
+     "id": "en-a1-u01-a06",
+     "type": "sound",
+     "pos": "sound",
+     "target": "w: work",
+     "pron_bn": "ওয়ার্ক",
+     "bn": "w দিয়ে শুরু: work (কাজ) — 'ভার্ক' নয়",
+     "en": "a word that starts with w: work",
+     "say": "work",
+     "write": "work",
+     "example": {
+      "target": "I work in Dhaka.",
+      "bn": "আমি ঢাকায় কাজ করি।",
+      "en": "My job is in Dhaka."
+     }
+    },
+    {
+     "id": "en-a1-u01-a07",
+     "type": "sound",
+     "pos": "sound",
+     "target": "v or w: vest, west",
+     "pron_bn": "ভেস্ট, ওয়েস্ট",
+     "bn": "v-তে দাঁত ঠোঁট ছোঁয়, w-তে ঠোঁট গোল: vest আর west (পশ্চিম)",
+     "en": "v uses the teeth on the lip, w uses round lips: vest and west",
+     "say": "vest, west",
+     "write": "vest, west",
+     "example": {
+      "target": "The sun goes down in the west.",
+      "bn": "সূর্য পশ্চিমে ডোবে।",
+      "en": "Evening comes from the west side."
+     }
+    },
+    {
+     "id": "en-a1-u01-a08",
+     "type": "sound",
+     "pos": "sound",
+     "target": "f: five",
+     "pron_bn": "ফাইভ",
+     "bn": "f-এর ধ্বনি: নিচের ঠোঁট ওপরের দাঁতে, শুধু বাতাস — five (পাঁচ); বাংলা 'ফ'-এর মতো প+হ নয়",
+     "en": "the f sound: lip on the teeth, only air — five",
+     "say": "five",
+     "write": "five",
+     "example": {
+      "target": "I have five friends.",
+      "bn": "আমার পাঁচজন বন্ধু আছে।",
+      "en": "I know five good people."
+     }
+    },
+    {
+     "id": "en-a1-u01-a09",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ph: phone",
+     "pron_bn": "ফোন",
+     "bn": "ph পড়া হয় f-এর মতো — phone (ফোন)",
+     "en": "ph sounds like f — phone",
+     "say": "phone",
+     "write": "phone",
+     "example": {
+      "target": "My phone is new.",
+      "bn": "আমার ফোনটা নতুন।",
+      "en": "I got my mobile recently."
+     }
+    },
+    {
+     "id": "en-a1-u01-a10",
+     "type": "sound",
+     "pos": "sound",
+     "target": "f or p: fan, pan",
+     "pron_bn": "ফ্যান, প্যান",
+     "bn": "f-এ ঠোঁট দাঁতে, p-তে দুই ঠোঁট: fan (পাখা) আর pan (কড়াই)",
+     "en": "f: lip on the teeth; p: both lips — fan and pan",
+     "say": "fan, pan",
+     "write": "fan, pan",
+     "example": {
+      "target": "Please turn on the fan.",
+      "bn": "দয়া করে পাখাটা চালু করুন।",
+      "en": "Switch the fan on, please."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u01-l02",
+   "kind": "letters",
+   "title": {
+    "bn": "ধ্বনি ২: z, j, th, s, sh, st",
+    "en": "Sounds 2: z, j, th, s, sh, st"
+   },
+   "intro": {
+    "bn": "বাংলায় z আর th নেই, আর স/শ অনেক সময় মিশে যায়। school-কে 'ইস্কুল', station-কে 'ইস্টিশন' বলাও খুব সাধারণ ভুল। এই পাঠে জিভ আর দাঁতের জায়গা ঠিক করুন।",
+    "en": "Bangla has no z and no th, and s/sh often mix. Saying 'ischool' for school or 'istation' for station is a very common mistake. In this lesson you fix where your tongue and teeth go."
+   },
+   "items": [
+    {
+     "id": "en-a1-u01-b01",
+     "type": "sound",
+     "pos": "sound",
+     "target": "z: zero",
+     "pron_bn": "জিরো",
+     "bn": "z-এর ধ্বনি: স-এর মতো কিন্তু গলায় গুনগুন কম্পন, জিভ দাঁতের পেছনে — zero (শূন্য)",
+     "en": "the z sound: a buzzing s, tongue behind the teeth — zero",
+     "say": "zero",
+     "write": "zero",
+     "example": {
+      "target": "My number starts with zero.",
+      "bn": "আমার নম্বর শূন্য দিয়ে শুরু।",
+      "en": "The first digit of my number is zero."
+     }
+    },
+    {
+     "id": "en-a1-u01-b02",
+     "type": "sound",
+     "pos": "sound",
+     "target": "z: zoo",
+     "pron_bn": "জু",
+     "bn": "z দিয়ে শুরু: zoo (চিড়িয়াখানা) — বাংলা 'জ'-এর মতো ধাক্কা নয়, টানা গুনগুন",
+     "en": "a word that starts with z: zoo — a long buzz, unlike a short j",
+     "say": "zoo",
+     "write": "zoo",
+     "example": {
+      "target": "We go to the zoo in Mirpur.",
+      "bn": "আমরা মিরপুরের চিড়িয়াখানায় যাই।",
+      "en": "We visit the animal park in Mirpur."
+     }
+    },
+    {
+     "id": "en-a1-u01-b03",
+     "type": "sound",
+     "pos": "sound",
+     "target": "j: job",
+     "pron_bn": "জব",
+     "bn": "j = বাংলা 'জ' — job (চাকরি); z-এর সাথে গুলিয়ে ফেলবেন না",
+     "en": "j sounds the same as the Bangla j sound — job",
+     "say": "job",
+     "write": "job",
+     "example": {
+      "target": "I have a new job.",
+      "bn": "আমার একটা নতুন চাকরি হয়েছে।",
+      "en": "I started work at a new place."
+     }
+    },
+    {
+     "id": "en-a1-u01-b04",
+     "type": "sound",
+     "pos": "sound",
+     "target": "s as z: is, busy",
+     "pron_bn": "ইজ, বিজি",
+     "bn": "অনেক শব্দে s পড়া হয় z-এর মতো: is, busy (ব্যস্ত), please",
+     "en": "s often sounds like z: is, busy, please",
+     "say": "is, busy",
+     "write": "is, busy",
+     "example": {
+      "target": "She is busy.",
+      "bn": "সে ব্যস্ত।",
+      "en": "She has a lot to do."
+     }
+    },
+    {
+     "id": "en-a1-u01-b05",
+     "type": "sound",
+     "pos": "sound",
+     "target": "th: three",
+     "pron_bn": "থ্রি",
+     "bn": "th (শুধু বাতাস): জিভের ডগা দুই দাঁতের মাঝে — three (তিন), thank; 'ট্রি' বা 'থ্রী' নয়",
+     "en": "th with air only: the tip of the tongue between the teeth — three",
+     "say": "three",
+     "write": "three",
+     "example": {
+      "target": "I have three sisters.",
+      "bn": "আমার তিন বোন আছে।",
+      "en": "There are three girls in my family besides me."
+     }
+    },
+    {
+     "id": "en-a1-u01-b06",
+     "type": "sound",
+     "pos": "sound",
+     "target": "th: this",
+     "pron_bn": "দিস",
+     "bn": "th (গলায় কম্পন): জিভ দাঁতের মাঝে রেখে 'দ' — this, the, mother",
+     "en": "th with voice: tongue between the teeth — this, the, mother",
+     "say": "this",
+     "write": "this",
+     "example": {
+      "target": "This is my mother.",
+      "bn": "ইনি আমার মা।",
+      "en": "Let me introduce my mother."
+     }
+    },
+    {
+     "id": "en-a1-u01-b07",
+     "type": "sound",
+     "pos": "sound",
+     "target": "s or sh: see, she",
+     "pron_bn": "সি, শি",
+     "bn": "s = 'স', sh = 'শ': see (দেখা) আর she (সে, মেয়েদের জন্য)",
+     "en": "s and sh make different words: see and she",
+     "say": "see, she",
+     "write": "see, she",
+     "example": {
+      "target": "She can see the bus.",
+      "bn": "সে বাসটা দেখতে পাচ্ছে।",
+      "en": "The bus is in front of her eyes."
+     }
+    },
+    {
+     "id": "en-a1-u01-b08",
+     "type": "sound",
+     "pos": "sound",
+     "target": "sh: shop",
+     "pron_bn": "শপ",
+     "bn": "sh দিয়ে শুরু: shop (দোকান)",
+     "en": "a word that starts with sh: shop",
+     "say": "shop",
+     "write": "shop",
+     "example": {
+      "target": "The shop is open.",
+      "bn": "দোকানটা খোলা।",
+      "en": "You can buy things there now."
+     }
+    },
+    {
+     "id": "en-a1-u01-b09",
+     "type": "sound",
+     "pos": "sound",
+     "target": "st: station",
+     "pron_bn": "স্টেশন",
+     "bn": "st শুরুতে আগে 'ই' লাগাবেন না — station (স্টেশন), student; 'ইস্টিশন' নয়",
+     "en": "st at the start: begin straight with s + t — station",
+     "say": "station",
+     "write": "station",
+     "example": {
+      "target": "Kamalapur station is big.",
+      "bn": "কমলাপুর স্টেশন বড়।",
+      "en": "Kamalapur railway station is large."
+     }
+    },
+    {
+     "id": "en-a1-u01-b10",
+     "type": "sound",
+     "pos": "sound",
+     "target": "sc: school",
+     "pron_bn": "স্কুল",
+     "bn": "sc/sk শুরুতে সরাসরি 'স্ক' — school (স্কুল), 'ইস্কুল' নয়",
+     "en": "sc at the start: say 'sk' straight away — school",
+     "say": "school",
+     "write": "school",
+     "example": {
+      "target": "My school is near my house.",
+      "bn": "আমার স্কুল বাসার কাছে।",
+      "en": "I can walk from home to school."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u01-l03",
+   "kind": "letters",
+   "title": {
+    "bn": "অক্ষরের নাম: নিজের নাম বানান করুন",
+    "en": "Letter names: spell your name"
+   },
+   "intro": {
+    "bn": "ফোনে, অফিসে বা ফর্মে প্রায়ই শুনবেন: 'Can you spell your name?' তখন অক্ষরের ইংরেজি নাম বলতে হয়। এই দশটা অক্ষরে বাংলাভাষীরা বেশি ভুল করেন: E আর I, G আর J, A আর R, H, W, Y, Z।",
+    "en": "On the phone, at an office or on a form you will often hear: 'Can you spell your name?' Then you say the English letter names. Bangla speakers often mix these ten: E and I, G and J, A and R, H, W, Y, Z."
+   },
+   "items": [
+    {
+     "id": "en-a1-u01-c01",
+     "type": "letter",
+     "pos": "letter",
+     "target": "A a",
+     "pron_bn": "এই",
+     "bn": "অক্ষর A — নাম 'এই' (বাংলা 'এ' নয়)",
+     "en": "Letter A — its name rhymes with 'day'",
+     "say": "apple",
+     "write": "A",
+     "example": {
+      "target": "A as in apple.",
+      "bn": "A, যেমন apple (আপেল)।",
+      "en": "Apple starts with A."
+     }
+    },
+    {
+     "id": "en-a1-u01-c02",
+     "type": "letter",
+     "pos": "letter",
+     "target": "E e",
+     "pron_bn": "ই",
+     "bn": "অক্ষর E — নাম 'ই' (অনেকে ভুল করে 'এ' বলেন)",
+     "en": "Letter E — its name sounds like 'ee'",
+     "say": "email",
+     "write": "E",
+     "example": {
+      "target": "E as in email.",
+      "bn": "E, যেমন email (ই-মেইল)।",
+      "en": "Email starts with E."
+     }
+    },
+    {
+     "id": "en-a1-u01-c03",
+     "type": "letter",
+     "pos": "letter",
+     "target": "I i",
+     "pron_bn": "আই",
+     "bn": "অক্ষর I — নাম 'আই' (চোখের eye-এর মতো)",
+     "en": "Letter I — its name sounds like 'eye'",
+     "say": "ice",
+     "write": "I",
+     "example": {
+      "target": "I as in ice.",
+      "bn": "I, যেমন ice (বরফ)।",
+      "en": "Ice starts with I."
+     }
+    },
+    {
+     "id": "en-a1-u01-c04",
+     "type": "letter",
+     "pos": "letter",
+     "target": "G g",
+     "pron_bn": "জি",
+     "bn": "অক্ষর G — নাম 'জি'",
+     "en": "Letter G — its name sounds like 'jee'",
+     "say": "garden",
+     "write": "G",
+     "example": {
+      "target": "G as in garden.",
+      "bn": "G, যেমন garden (বাগান)।",
+      "en": "Garden starts with G."
+     }
+    },
+    {
+     "id": "en-a1-u01-c05",
+     "type": "letter",
+     "pos": "letter",
+     "target": "J j",
+     "pron_bn": "জে",
+     "bn": "অক্ষর J — নাম 'জে' (G-এর 'জি' থেকে আলাদা)",
+     "en": "Letter J — its name rhymes with 'day'",
+     "say": "juice",
+     "write": "J",
+     "example": {
+      "target": "J as in juice.",
+      "bn": "J, যেমন juice (জুস)।",
+      "en": "Juice starts with J."
+     }
+    },
+    {
+     "id": "en-a1-u01-c06",
+     "type": "letter",
+     "pos": "letter",
+     "target": "H h",
+     "pron_bn": "এইচ",
+     "bn": "অক্ষর H — নাম 'এইচ'",
+     "en": "Letter H — its name is 'aitch'",
+     "say": "house",
+     "write": "H",
+     "example": {
+      "target": "H as in house.",
+      "bn": "H, যেমন house (বাড়ি)।",
+      "en": "House starts with H."
+     }
+    },
+    {
+     "id": "en-a1-u01-c07",
+     "type": "letter",
+     "pos": "letter",
+     "target": "R r",
+     "pron_bn": "আর",
+     "bn": "অক্ষর R — নাম 'আর' (লম্বা 'আ')",
+     "en": "Letter R — its name sounds like 'are'",
+     "say": "rice",
+     "write": "R",
+     "example": {
+      "target": "R as in rice.",
+      "bn": "R, যেমন rice (ভাত, চাল)।",
+      "en": "Rice starts with R."
+     }
+    },
+    {
+     "id": "en-a1-u01-c08",
+     "type": "letter",
+     "pos": "letter",
+     "target": "W w",
+     "pron_bn": "ডাবলিউ",
+     "bn": "অক্ষর W — নাম 'ডাবলিউ' (দুটো U)",
+     "en": "Letter W — its name is 'double u'",
+     "say": "window",
+     "write": "W",
+     "example": {
+      "target": "W as in window.",
+      "bn": "W, যেমন window (জানালা)।",
+      "en": "Window starts with W."
+     }
+    },
+    {
+     "id": "en-a1-u01-c09",
+     "type": "letter",
+     "pos": "letter",
+     "target": "Y y",
+     "pron_bn": "ওয়াই",
+     "bn": "অক্ষর Y — নাম 'ওয়াই'",
+     "en": "Letter Y — its name sounds like 'why'",
+     "say": "yellow",
+     "write": "Y",
+     "example": {
+      "target": "Y as in yellow.",
+      "bn": "Y, যেমন yellow (হলুদ)।",
+      "en": "Yellow starts with Y."
+     }
+    },
+    {
+     "id": "en-a1-u01-c10",
+     "type": "letter",
+     "pos": "letter",
+     "target": "Z z",
+     "pron_bn": "জেড",
+     "bn": "অক্ষর Z — ব্রিটিশ নাম 'জেড' (আমেরিকায় 'জি')",
+     "en": "Letter Z — its British name is 'zed'",
+     "say": "zero",
+     "write": "Z",
+     "example": {
+      "target": "Z as in zero.",
+      "bn": "Z, যেমন zero (শূন্য)।",
+      "en": "Zero starts with Z."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u01-l04",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সম্ভাষণ ও ভদ্রতা",
+    "en": "Words: greetings and polite words"
+   },
+   "intro": {
+    "bn": "ইংরেজিতে দিনের সময় অনুযায়ী সম্ভাষণ বদলায়। খেয়াল করুন: 'Good night' দেখা হলে বলা হয় না — শুধু বিদায় বা ঘুমানোর সময়।",
+    "en": "English greetings change with the time of day. Note: 'Good night' is not a hello — it is only for leaving or bedtime."
+   },
+   "items": [
+    {
+     "id": "en-a1-u01-v01",
+     "type": "word",
+     "pos": "interj",
+     "target": "Hello!",
+     "pron_bn": "হ্যালো",
+     "bn": "হ্যালো! (যেকোনো সময়ের সম্ভাষণ)",
+     "en": "a greeting you can use at any time",
+     "example": {
+      "target": "Hello, I am Rafi.",
+      "bn": "হ্যালো, আমি রাফি।",
+      "en": "Hi, my name is Rafi."
+     }
+    },
+    {
+     "id": "en-a1-u01-v02",
+     "type": "word",
+     "pos": "interj",
+     "target": "Hi!",
+     "pron_bn": "হাই",
+     "bn": "হাই! (বন্ধুদের সাথে, ঘরোয়া)",
+     "en": "a short, friendly greeting",
+     "example": {
+      "target": "Hi, Mina! How are you?",
+      "bn": "হাই মিনা! কেমন আছ?",
+      "en": "Hello, Mina! Are you well?"
+     }
+    },
+    {
+     "id": "en-a1-u01-v03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Good morning!",
+     "pron_bn": "গুড মর্নিং",
+     "bn": "শুভ সকাল! (দুপুর ১২টার আগে)",
+     "en": "a greeting before 12 noon",
+     "example": {
+      "target": "Good morning, Mr Rahman!",
+      "bn": "শুভ সকাল, জনাব রহমান!",
+      "en": "Hello, Mr Rahman (in the morning)!"
+     }
+    },
+    {
+     "id": "en-a1-u01-v04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Good afternoon!",
+     "pron_bn": "গুড আফটারনুন",
+     "bn": "শুভ অপরাহ্ন! (দুপুর ১২টা থেকে বিকেল পর্যন্ত)",
+     "en": "a greeting from noon until about 5 pm",
+     "example": {
+      "target": "Good afternoon, Ms Das!",
+      "bn": "শুভ অপরাহ্ন, মিস দাস!",
+      "en": "Hello, Ms Das (after lunch)!"
+     }
+    },
+    {
+     "id": "en-a1-u01-v05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Good evening!",
+     "pron_bn": "গুড ইভনিং",
+     "bn": "শুভ সন্ধ্যা! (সন্ধ্যায় দেখা হলে)",
+     "en": "a greeting when you meet someone in the evening",
+     "example": {
+      "target": "Good evening, Dr Ahmed!",
+      "bn": "শুভ সন্ধ্যা, ডা. আহমেদ!",
+      "en": "Hello, Dr Ahmed (in the evening)!"
+     }
+    },
+    {
+     "id": "en-a1-u01-v06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Good night!",
+     "pron_bn": "গুড নাইট",
+     "bn": "শুভ রাত্রি! (বিদায় বা ঘুমাতে যাওয়ার সময় — দেখা হলে নয়)",
+     "en": "said when you leave at night or go to bed, unlike a hello",
+     "example": {
+      "target": "Good night, see you tomorrow!",
+      "bn": "শুভ রাত্রি, কাল দেখা হবে!",
+      "en": "Sleep well, we will meet the next day!"
+     }
+    },
+    {
+     "id": "en-a1-u01-v07",
+     "type": "word",
+     "pos": "interj",
+     "target": "Goodbye!",
+     "pron_bn": "গুডবাই",
+     "bn": "বিদায়!",
+     "en": "said when you leave someone",
+     "example": {
+      "target": "Goodbye, Mr Hossain!",
+      "bn": "বিদায়, জনাব হোসেন!",
+      "en": "See you later, Mr Hossain!"
+     }
+    },
+    {
+     "id": "en-a1-u01-v08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "See you tomorrow!",
+     "pron_bn": "সি ইউ টুমরো",
+     "bn": "কাল দেখা হবে!",
+     "en": "we will meet again the next day",
+     "example": {
+      "target": "Bye, Nadia! See you tomorrow!",
+      "bn": "বাই নাদিয়া! কাল দেখা হবে!",
+      "en": "Goodbye, Nadia, until the next day!"
+     }
+    },
+    {
+     "id": "en-a1-u01-v09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Thank you.",
+     "pron_bn": "থ্যাংক ইউ",
+     "bn": "ধন্যবাদ।",
+     "en": "words that show you are grateful",
+     "example": {
+      "target": "Thank you, Mr Rahman.",
+      "bn": "ধন্যবাদ, জনাব রহমান।",
+      "en": "Thanks a lot, Mr Rahman."
+     }
+    },
+    {
+     "id": "en-a1-u01-v10",
+     "type": "word",
+     "pos": "adv",
+     "target": "please",
+     "pron_bn": "প্লিজ",
+     "bn": "দয়া করে",
+     "en": "a polite word you add when you ask for something",
+     "example": {
+      "target": "Two teas, please.",
+      "bn": "দুই কাপ চা, দয়া করে।",
+      "en": "Can I have two cups of tea?"
+     }
+    },
+    {
+     "id": "en-a1-u01-v11",
+     "type": "word",
+     "pos": "interj",
+     "target": "Sorry!",
+     "pron_bn": "সরি",
+     "bn": "দুঃখিত!",
+     "en": "a word that says you feel bad about a mistake",
+     "example": {
+      "target": "Sorry, I am late.",
+      "bn": "দুঃখিত, আমার দেরি হয়ে গেছে।",
+      "en": "I apologise for coming late."
+     }
+    },
+    {
+     "id": "en-a1-u01-v12",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Excuse me.",
+     "pron_bn": "এক্সকিউজ মি",
+     "bn": "শুনছেন? মাফ করবেন। (কারো মনোযোগ চাইতে)",
+     "en": "polite words to get someone's attention",
+     "example": {
+      "target": "Excuse me, where is the bank?",
+      "bn": "শুনছেন, ব্যাংকটা কোথায়?",
+      "en": "Sorry to bother you — which way is the bank?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u01-l05",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: মানুষ, দেশ, শহর ও ভাষা",
+    "en": "Words: people, countries, cities and languages"
+   },
+   "items": [
+    {
+     "id": "en-a1-u01-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "name",
+     "pron_bn": "নেম",
+     "bn": "নাম",
+     "en": "the word people call you",
+     "plural": "names",
+     "example": {
+      "target": "My name is Nadia.",
+      "bn": "আমার নাম নাদিয়া।",
+      "en": "People call me Nadia."
+     }
+    },
+    {
+     "id": "en-a1-u01-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "country",
+     "pron_bn": "কান্ট্রি",
+     "bn": "দেশ",
+     "en": "a nation, like Bangladesh or India",
+     "plural": "countries",
+     "example": {
+      "target": "My country is Bangladesh.",
+      "bn": "আমার দেশ বাংলাদেশ।",
+      "en": "I am from Bangladesh."
+     }
+    },
+    {
+     "id": "en-a1-u01-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "city",
+     "pron_bn": "সিটি",
+     "bn": "শহর",
+     "en": "a big town",
+     "plural": "cities",
+     "example": {
+      "target": "Dhaka is a big city.",
+      "bn": "ঢাকা একটা বড় শহর।",
+      "en": "Dhaka is a large town."
+     }
+    },
+    {
+     "id": "en-a1-u01-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "live",
+     "pron_bn": "লিভ",
+     "bn": "থাকা, বাস করা",
+     "en": "to have your home in a place",
+     "conj": {
+      "base": "live",
+      "s3": "lives",
+      "ing": "living",
+      "past": "lived"
+     },
+     "example": {
+      "target": "I live in Mirpur.",
+      "bn": "আমি মিরপুরে থাকি।",
+      "en": "My home is in Mirpur."
+     }
+    },
+    {
+     "id": "en-a1-u01-n05",
+     "type": "word",
+     "pos": "prep",
+     "target": "from",
+     "pron_bn": "ফ্রম",
+     "bn": "থেকে",
+     "en": "shows where someone or something comes from",
+     "example": {
+      "target": "I am from Sylhet.",
+      "bn": "আমি সিলেট থেকে এসেছি।",
+      "en": "Sylhet is my home town."
+     }
+    },
+    {
+     "id": "en-a1-u01-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "student",
+     "pron_bn": "স্টুডেন্ট",
+     "bn": "ছাত্র, ছাত্রী",
+     "en": "a person who studies at a school or university",
+     "plural": "students",
+     "example": {
+      "target": "I am a student.",
+      "bn": "আমি একজন ছাত্র।",
+      "en": "I study at a school."
+     }
+    },
+    {
+     "id": "en-a1-u01-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "teacher",
+     "pron_bn": "টিচার",
+     "bn": "শিক্ষক, শিক্ষিকা",
+     "en": "a person whose job is teaching",
+     "plural": "teachers",
+     "example": {
+      "target": "She is a teacher.",
+      "bn": "তিনি একজন শিক্ষিকা।",
+      "en": "Her job is teaching."
+     }
+    },
+    {
+     "id": "en-a1-u01-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "doctor",
+     "pron_bn": "ডক্টর",
+     "bn": "ডাক্তার",
+     "en": "a person who helps sick people get well",
+     "plural": "doctors",
+     "example": {
+      "target": "He is a doctor.",
+      "bn": "তিনি একজন ডাক্তার।",
+      "en": "He treats sick people."
+     }
+    },
+    {
+     "id": "en-a1-u01-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "friend",
+     "pron_bn": "ফ্রেন্ড",
+     "bn": "বন্ধু",
+     "en": "a person you know well and like",
+     "plural": "friends",
+     "example": {
+      "target": "Rafi is my friend.",
+      "bn": "রাফি আমার বন্ধু।",
+      "en": "Rafi and I are close."
+     }
+    },
+    {
+     "id": "en-a1-u01-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "man",
+     "pron_bn": "ম্যান",
+     "bn": "পুরুষ, লোক",
+     "en": "an adult male person",
+     "plural": "men",
+     "example": {
+      "target": "The man is from Khulna.",
+      "bn": "লোকটা খুলনা থেকে এসেছে।",
+      "en": "That man's home town is Khulna."
+     }
+    },
+    {
+     "id": "en-a1-u01-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "woman",
+     "pron_bn": "উওম্যান",
+     "bn": "নারী, মহিলা",
+     "en": "an adult female person",
+     "plural": "women",
+     "example": {
+      "target": "The woman is a doctor.",
+      "bn": "মহিলাটি একজন ডাক্তার।",
+      "en": "That lady works as a doctor."
+     }
+    },
+    {
+     "id": "en-a1-u01-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "language",
+     "pron_bn": "ল্যাংগুয়েজ",
+     "bn": "ভাষা",
+     "en": "a way of speaking, like Bangla or English",
+     "plural": "languages",
+     "example": {
+      "target": "I speak two languages.",
+      "bn": "আমি দুটো ভাষা বলি।",
+      "en": "I can talk in two languages."
+     }
+    },
+    {
+     "id": "en-a1-u01-n13",
+     "type": "word",
+     "pos": "adj",
+     "target": "Bangladeshi",
+     "pron_bn": "বাংলাদেশি",
+     "bn": "বাংলাদেশি",
+     "en": "from Bangladesh or about Bangladesh",
+     "example": {
+      "target": "I am Bangladeshi.",
+      "bn": "আমি বাংলাদেশি।",
+      "en": "My nationality is Bangladeshi."
+     }
+    },
+    {
+     "id": "en-a1-u01-n14",
+     "type": "word",
+     "pos": "verb",
+     "target": "speak",
+     "pron_bn": "স্পিক",
+     "bn": "বলা (কোনো ভাষা)",
+     "en": "to talk, to use a language",
+     "conj": {
+      "base": "speak",
+      "s3": "speaks",
+      "ing": "speaking",
+      "past": "spoke"
+     },
+     "example": {
+      "target": "I speak Bangla and English.",
+      "bn": "আমি বাংলা আর ইংরেজি বলি।",
+      "en": "I can talk in Bangla and English."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u01-l06",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: পরিচয়ের প্রশ্ন ও উত্তর",
+    "en": "Phrases: introduction questions and answers"
+   },
+   "items": [
+    {
+     "id": "en-a1-u01-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What is your name?",
+     "pron_bn": "হোয়াট ইজ ইওর নেম",
+     "bn": "আপনার নাম কী?",
+     "en": "Can you tell me your name?",
+     "example": {
+      "target": "Hello! What is your name?",
+      "bn": "হ্যালো! আপনার নাম কী?",
+      "en": "Hi! Can you tell me your name?"
+     }
+    },
+    {
+     "id": "en-a1-u01-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "My name is Rafi.",
+     "pron_bn": "মাই নেম ইজ রাফি",
+     "bn": "আমার নাম রাফি।",
+     "en": "People call me Rafi.",
+     "example": {
+      "target": "Hello, my name is Rafi.",
+      "bn": "হ্যালো, আমার নাম রাফি।",
+      "en": "Hi, I am called Rafi."
+     }
+    },
+    {
+     "id": "en-a1-u01-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How are you?",
+     "pron_bn": "হাউ আর ইউ",
+     "bn": "আপনি কেমন আছেন?",
+     "en": "Are you well? (a friendly question)",
+     "example": {
+      "target": "Good morning, Mina! How are you?",
+      "bn": "শুভ সকাল মিনা! কেমন আছ?",
+      "en": "Morning, Mina! Are you well?"
+     }
+    },
+    {
+     "id": "en-a1-u01-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I am fine, thank you.",
+     "pron_bn": "আই অ্যাম ফাইন, থ্যাংক ইউ",
+     "bn": "আমি ভালো আছি, ধন্যবাদ।",
+     "en": "I am well, thanks.",
+     "example": {
+      "target": "I am fine, thank you. And you?",
+      "bn": "আমি ভালো আছি, ধন্যবাদ। আর আপনি?",
+      "en": "I am well, thanks. How about you?"
+     }
+    },
+    {
+     "id": "en-a1-u01-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "And you?",
+     "pron_bn": "অ্যান্ড ইউ",
+     "bn": "আর আপনি?",
+     "en": "How about you?",
+     "example": {
+      "target": "I am fine. And you?",
+      "bn": "আমি ভালো আছি। আর আপনি?",
+      "en": "I am well. How about you?"
+     }
+    },
+    {
+     "id": "en-a1-u01-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Where are you from?",
+     "pron_bn": "হোয়্যার আর ইউ ফ্রম",
+     "bn": "আপনি কোথা থেকে এসেছেন?",
+     "en": "Which country or city is your home?",
+     "example": {
+      "target": "Nice to meet you. Where are you from?",
+      "bn": "পরিচিত হয়ে ভালো লাগল। আপনি কোথা থেকে এসেছেন?",
+      "en": "Glad to know you. Which place is your home?"
+     }
+    },
+    {
+     "id": "en-a1-u01-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I am from Bangladesh.",
+     "pron_bn": "আই অ্যাম ফ্রম বাংলাদেশ",
+     "bn": "আমি বাংলাদেশ থেকে এসেছি।",
+     "en": "My country is Bangladesh.",
+     "example": {
+      "target": "I am from Bangladesh, from Dhaka.",
+      "bn": "আমি বাংলাদেশ থেকে এসেছি, ঢাকা থেকে।",
+      "en": "My country is Bangladesh and my city is Dhaka."
+     }
+    },
+    {
+     "id": "en-a1-u01-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Nice to meet you.",
+     "pron_bn": "নাইস টু মিট ইউ",
+     "bn": "আপনার সাথে পরিচিত হয়ে ভালো লাগল।",
+     "en": "I am glad to know you (said at a first meeting).",
+     "example": {
+      "target": "Hello, Karim. Nice to meet you.",
+      "bn": "হ্যালো করিম। পরিচিত হয়ে ভালো লাগল।",
+      "en": "Hi, Karim. I am glad to know you."
+     }
+    },
+    {
+     "id": "en-a1-u01-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Where do you live?",
+     "pron_bn": "হোয়্যার ডু ইউ লিভ",
+     "bn": "আপনি কোথায় থাকেন?",
+     "en": "Where is your home?",
+     "example": {
+      "target": "Where do you live, Tania?",
+      "bn": "তানিয়া, তুমি কোথায় থাকো?",
+      "en": "Tania, where is your home?"
+     }
+    },
+    {
+     "id": "en-a1-u01-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Do you speak English?",
+     "pron_bn": "ডু ইউ স্পিক ইংলিশ",
+     "bn": "আপনি কি ইংরেজি বলেন?",
+     "en": "Can you talk in English?",
+     "example": {
+      "target": "Excuse me, do you speak English?",
+      "bn": "শুনছেন, আপনি কি ইংরেজি বলেন?",
+      "en": "Sorry to bother you, can you talk in English?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u01-l07",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: নিজের ও অন্যের পরিচয়",
+    "en": "Sentences: about me and others"
+   },
+   "items": [
+    {
+     "id": "en-a1-u01-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My name is Tania Akter.",
+     "pron_bn": "মাই নেম ইজ তানিয়া আক্তার",
+     "bn": "আমার নাম তানিয়া আক্তার।",
+     "en": "Tania Akter is my full name.",
+     "example": {
+      "target": "My name is Tania Akter and I am a student.",
+      "bn": "আমার নাম তানিয়া আক্তার, আমি একজন ছাত্রী।",
+      "en": "I am Tania Akter and I study."
+     }
+    },
+    {
+     "id": "en-a1-u01-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I am from Chattogram.",
+     "pron_bn": "আই অ্যাম ফ্রম চট্টগ্রাম",
+     "bn": "আমি চট্টগ্রাম থেকে এসেছি।",
+     "en": "My home town is Chattogram.",
+     "example": {
+      "target": "I am from Chattogram, but I live in Dhaka.",
+      "bn": "আমি চট্টগ্রাম থেকে এসেছি, কিন্তু ঢাকায় থাকি।",
+      "en": "My home town is Chattogram; my home now is in Dhaka."
+     }
+    },
+    {
+     "id": "en-a1-u01-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I live in Dhaka now.",
+     "pron_bn": "আই লিভ ইন ঢাকা নাউ",
+     "bn": "আমি এখন ঢাকায় থাকি।",
+     "en": "At present my home is in Dhaka.",
+     "example": {
+      "target": "I live in Dhaka now, in Uttara.",
+      "bn": "আমি এখন ঢাকায় থাকি, উত্তরায়।",
+      "en": "At present my home is in Uttara, Dhaka."
+     }
+    },
+    {
+     "id": "en-a1-u01-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "She is my friend Nadia.",
+     "pron_bn": "শি ইজ মাই ফ্রেন্ড নাদিয়া",
+     "bn": "ও আমার বন্ধু নাদিয়া।",
+     "en": "Nadia is a friend of mine.",
+     "example": {
+      "target": "She is my friend Nadia. She is from Khulna.",
+      "bn": "ও আমার বন্ধু নাদিয়া। সে খুলনা থেকে এসেছে।",
+      "en": "This is Nadia, a friend of mine from Khulna."
+     }
+    },
+    {
+     "id": "en-a1-u01-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "He is a teacher.",
+     "pron_bn": "হি ইজ আ টিচার",
+     "bn": "তিনি একজন শিক্ষক।",
+     "en": "His job is teaching.",
+     "example": {
+      "target": "Mr Hossain is my father. He is a teacher.",
+      "bn": "জনাব হোসেন আমার বাবা। তিনি একজন শিক্ষক।",
+      "en": "My father, Mr Hossain, teaches."
+     }
+    },
+    {
+     "id": "en-a1-u01-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We are students.",
+     "pron_bn": "উই আর স্টুডেন্টস",
+     "bn": "আমরা ছাত্রছাত্রী।",
+     "en": "We all study at school.",
+     "example": {
+      "target": "Rafi and I are friends. We are students.",
+      "bn": "রাফি আর আমি বন্ধু। আমরা ছাত্র।",
+      "en": "Rafi and I are friends, and we both study."
+     }
+    },
+    {
+     "id": "en-a1-u01-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "They are from Sylhet.",
+     "pron_bn": "দে আর ফ্রম সিলেট",
+     "bn": "তারা সিলেট থেকে এসেছে।",
+     "en": "Their home town is Sylhet.",
+     "example": {
+      "target": "Ruma and Liton are my friends. They are from Sylhet.",
+      "bn": "রুমা আর লিটন আমার বন্ধু। তারা সিলেট থেকে এসেছে।",
+      "en": "My friends Ruma and Liton have their homes in Sylhet."
+     }
+    },
+    {
+     "id": "en-a1-u01-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I speak Bangla and a little English.",
+     "pron_bn": "আই স্পিক বাংলা অ্যান্ড আ লিটল ইংলিশ",
+     "bn": "আমি বাংলা আর একটু ইংরেজি বলি।",
+     "en": "Bangla is my language and my English is basic.",
+     "example": {
+      "target": "I speak Bangla and a little English, but I am learning.",
+      "bn": "আমি বাংলা আর একটু ইংরেজি বলি, তবে শিখছি।",
+      "en": "My English is basic now, but it is getting better."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u01-l08",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: be — am, is, are",
+    "en": "Grammar: be — am, is, are"
+   },
+   "explain": {
+    "bn": "১) বাংলায় আমরা বলি 'আমি ছাত্র' — মাঝে কোনো ক্রিয়া নেই। ইংরেজিতে মাঝে be-এর একটি রূপ লাগবেই: I am a student। 'I student' বা 'I a student' ভুল।\n২) কর্তা অনুযায়ী রূপ: I-এর সাথে am; he, she, it ও একজন মানুষ/একটা জিনিসের সাথে is; you, we, they ও একাধিকের সাথে are। যেমন: I am Rafi. Mina is a teacher. We are students.\n৩) বাংলা 'সে' ছেলে-মেয়ে দুজনের জন্যই, কিন্তু ইংরেজিতে আলাদা: ছেলে = he, মেয়ে = she, জিনিস = it। 'My mother, he is a doctor' ভুল — My mother, she is… বা শুধু My mother is a doctor।\n৪) কথায় ছোট রূপ: I'm, you're, he's, she's, it's, we're, they're।\n৫) না-বোধক: be-এর পরে not — I am not, he is not (isn't), they are not (aren't)।\n৬) প্রশ্ন: be কর্তার আগে চলে যায় — You are a student. → Are you a student? She is from Dhaka. → Is she from Dhaka?",
+    "en": "1) Bangla says 'ami chhatro' (I student) with no verb. English always needs a form of be: I am a student. 'I student' and 'I a student' are wrong.\n2) The form depends on the subject: am with I; is with he, she, it and one person or thing; are with you, we, they and more than one. Example: I am Rafi. Mina is a teacher. We are students.\n3) Bangla 'she' (সে) is for a man or a woman, but English has he (man), she (woman) and it (thing). 'My mother, he is a doctor' is wrong — say My mother is a doctor.\n4) Short forms in speech: I'm, you're, he's, she's, it's, we're, they're.\n5) Negative: not after be — I am not, he is not (isn't), they are not (aren't).\n6) Questions: be moves before the subject — You are a student. → Are you a student? She is from Dhaka. → Is she from Dhaka?"
+   },
+   "table": [
+    [
+     "I",
+     "am",
+     "I'm",
+     "I am not"
+    ],
+    [
+     "you",
+     "are",
+     "you're",
+     "you aren't"
+    ],
+    [
+     "he / she / it",
+     "is",
+     "he's / she's / it's",
+     "he isn't"
+    ],
+    [
+     "we",
+     "are",
+     "we're",
+     "we aren't"
+    ],
+    [
+     "they",
+     "are",
+     "they're",
+     "they aren't"
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a1-u01-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I am · you are",
+     "pron_bn": "আই অ্যাম · ইউ আর",
+     "bn": "আমি … · তুমি / আপনি …",
+     "en": "be with I and with you: am and are",
+     "example": {
+      "target": "I am Rafi and you are Mina.",
+      "bn": "আমি রাফি আর তুমি মিনা।",
+      "en": "My name is Rafi and your name is Mina."
+     }
+    },
+    {
+     "id": "en-a1-u01-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "he is · she is · it is",
+     "pron_bn": "হি ইজ · শি ইজ · ইট ইজ",
+     "bn": "সে (ছেলে) … · সে (মেয়ে) … · এটা …",
+     "en": "be with one person or one thing: is",
+     "example": {
+      "target": "He is my brother and she is my sister.",
+      "bn": "ও আমার ভাই আর ও আমার বোন।",
+      "en": "That boy is my brother and that girl is my sister."
+     }
+    },
+    {
+     "id": "en-a1-u01-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "we are · they are",
+     "pron_bn": "উই আর · দে আর",
+     "bn": "আমরা … · তারা …",
+     "en": "be with more than one: are",
+     "example": {
+      "target": "We are students and they are teachers.",
+      "bn": "আমরা ছাত্র আর তাঁরা শিক্ষক।",
+      "en": "We study and they teach."
+     }
+    },
+    {
+     "id": "en-a1-u01-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'm · you're · he's · she's",
+     "pron_bn": "আইম · ইউআর · হিজ · শিজ",
+     "bn": "ছোট রূপ, কথা বলার সময়: I am = I'm",
+     "en": "short forms used when speaking: I'm = I am",
+     "example": {
+      "target": "I'm Rafi. She's my friend.",
+      "bn": "আমি রাফি। ও আমার বন্ধু।",
+      "en": "My name is Rafi and that girl is my friend."
+     }
+    },
+    {
+     "id": "en-a1-u01-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I am not · he isn't · they aren't",
+     "pron_bn": "আই অ্যাম নট · হি ইজন্ট · দে আরন্ট",
+     "bn": "না-বোধক রূপ: আমি নই, সে নয়, তারা নয় — am not, isn't, aren't",
+     "en": "be with not: am not, is not, are not",
+     "example": {
+      "target": "I am not a doctor. He isn't a teacher.",
+      "bn": "আমি ডাক্তার না। সে শিক্ষক না।",
+      "en": "I do not work as a doctor and he does not teach."
+     }
+    },
+    {
+     "id": "en-a1-u01-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Are you …? · Is she …?",
+     "pron_bn": "আর ইউ · ইজ শি",
+     "bn": "প্রশ্ন: be আগে আসে — Are you …? Is she …?",
+     "en": "questions: be comes first — Are you a student?",
+     "example": {
+      "target": "Are you a student? Is she from Dhaka?",
+      "bn": "তুমি কি ছাত্র? সে কি ঢাকা থেকে এসেছে?",
+      "en": "Do you study? Is Dhaka her home town?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u01-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "be-এর সঠিক রূপ লিখুন।",
+      "en": "Write the correct form of be."
+     },
+     "explain": {
+      "bn": "she (একজন মেয়ে) — তাই is: She is a doctor.",
+      "en": "she is one person, so is: She is a doctor."
+     },
+     "target": "She ___ a doctor.",
+     "answer": [
+      "is"
+     ]
+    },
+    {
+     "id": "en-a1-u01-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "I-এর সাথে সবসময় am।",
+      "en": "I always takes am."
+     },
+     "options": [
+      "I are a student.",
+      "I is a student.",
+      "I am a student."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a1-u01-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "বাংলা 'আমি ডাক্তার' — ইংরেজিতে কোনটা ঠিক?",
+      "en": "Bangla 'ami daktar' — which English is correct?"
+     },
+     "explain": {
+      "bn": "be (am) লাগবে, আর একজন ডাক্তার = a doctor।",
+      "en": "You need be (am), and one doctor = a doctor."
+     },
+     "options": [
+      "I doctor.",
+      "I am doctor.",
+      "I am a doctor."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a1-u01-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+      "en": "Put the words in order to make a question."
+     },
+     "explain": {
+      "bn": "প্রশ্নে be (Are) প্রথমে, তারপর কর্তা (you)।",
+      "en": "In a question be (Are) comes first, then the subject (you)."
+     },
+     "answer": [
+      "Are",
+      "you",
+      "a",
+      "teacher?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u01-l09",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: সুমির পরিচয়",
+    "en": "Reading: Sumi introduces herself"
+   },
+   "text": {
+    "target": "Hello! My name is Sumi Rahman. I am from Rajshahi, but now I live in Dhaka. I am a student at Dhaka University. My friend Rupa is from Khulna. She is a student too. We are in the same class. Our teacher is Mr Hossain. He is very kind. We speak Bangla at home, and we speak English in class.",
+    "bn": "হ্যালো! আমার নাম সুমি রহমান। আমি রাজশাহী থেকে এসেছি, কিন্তু এখন ঢাকায় থাকি। আমি ঢাকা বিশ্ববিদ্যালয়ের ছাত্রী। আমার বন্ধু রুপা খুলনা থেকে এসেছে। সে-ও ছাত্রী। আমরা একই ক্লাসে পড়ি। আমাদের শিক্ষক জনাব হোসেন। তিনি খুব দয়ালু। আমরা বাসায় বাংলা বলি, আর ক্লাসে ইংরেজি বলি।",
+    "en": "Sumi Rahman is from Rajshahi and studies at Dhaka University. Her friend Rupa, from Khulna, is in the same class. Their kind teacher is Mr Hossain. They use Bangla at home and English in class."
+   },
+   "items": [
+    {
+     "id": "en-a1-u01-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "university",
+     "pron_bn": "ইউনিভার্সিটি",
+     "bn": "বিশ্ববিদ্যালয়",
+     "en": "a place for study after college",
+     "plural": "universities",
+     "example": {
+      "target": "I am a student at a university.",
+      "bn": "আমি একটা বিশ্ববিদ্যালয়ের ছাত্র।",
+      "en": "I study at a university."
+     }
+    },
+    {
+     "id": "en-a1-u01-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "class",
+     "pron_bn": "ক্লাস",
+     "bn": "ক্লাস, শ্রেণি",
+     "en": "a group of students who learn together",
+     "plural": "classes",
+     "example": {
+      "target": "We are in the same class.",
+      "bn": "আমরা একই ক্লাসে পড়ি।",
+      "en": "We study in one group."
+     }
+    },
+    {
+     "id": "en-a1-u01-r03",
+     "type": "word",
+     "pos": "adj",
+     "target": "kind",
+     "pron_bn": "কাইন্ড",
+     "bn": "দয়ালু, ভালো মনের",
+     "en": "nice and helpful to other people",
+     "example": {
+      "target": "My teacher is very kind.",
+      "bn": "আমার শিক্ষক খুব দয়ালু।",
+      "en": "My teacher is nice to everyone."
+     }
+    },
+    {
+     "id": "en-a1-u01-r04",
+     "type": "word",
+     "pos": "adv",
+     "target": "too",
+     "pron_bn": "টু",
+     "bn": "-ও (আমিও, সে-ও)",
+     "en": "also, as well",
+     "example": {
+      "target": "She is a student too.",
+      "bn": "সে-ও ছাত্রী।",
+      "en": "She also studies."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u01-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সুমি এখন রাজশাহীতে থাকে।",
+      "en": "Sumi lives in Rajshahi now."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: now I live in Dhaka — এখন সে ঢাকায় থাকে।",
+      "en": "The text says: now I live in Dhaka."
+     },
+     "answer": false
+    },
+    {
+     "id": "en-a1-u01-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "রুপা কোথা থেকে এসেছে?",
+      "en": "Where is Rupa from?"
+     },
+     "explain": {
+      "bn": "My friend Rupa is from Khulna।",
+      "en": "My friend Rupa is from Khulna."
+     },
+     "options": [
+      "Rajshahi",
+      "Dhaka",
+      "Khulna"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a1-u01-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "জনাব হোসেন একজন শিক্ষক।",
+      "en": "Mr Hossain is a teacher."
+     },
+     "explain": {
+      "bn": "Our teacher is Mr Hossain — তিনি তাদের শিক্ষক।",
+      "en": "Our teacher is Mr Hossain."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u01-l10",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ক্লাসের প্রথম দিন",
+    "en": "Listening: the first day in class"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Good morning! Are you a new student?",
+     "bn": "শুভ সকাল! তুমি কি নতুন ছাত্র?",
+     "en": "Morning! Is this your first day here?"
+    },
+    {
+     "spk": "B",
+     "text": "Yes, I am. My name is Imran.",
+     "bn": "জি, হ্যাঁ। আমার নাম ইমরান।",
+     "en": "Yes, it is. I am Imran."
+    },
+    {
+     "spk": "A",
+     "text": "Nice to meet you, Imran. I am Ms Das, your teacher.",
+     "bn": "পরিচিত হয়ে ভালো লাগল, ইমরান। আমি মিস দাস, তোমার শিক্ষিকা।",
+     "en": "Glad to know you, Imran. I will teach you; my name is Ms Das."
+    },
+    {
+     "spk": "B",
+     "text": "Nice to meet you too.",
+     "bn": "আপনার সাথেও পরিচিত হয়ে ভালো লাগল।",
+     "en": "I am glad to know you as well."
+    },
+    {
+     "spk": "A",
+     "text": "Where are you from, Imran?",
+     "bn": "ইমরান, তুমি কোথা থেকে এসেছ?",
+     "en": "Which place is your home, Imran?"
+    },
+    {
+     "spk": "B",
+     "text": "I am from Cumilla, but I live in Uttara now.",
+     "bn": "আমি কুমিল্লা থেকে এসেছি, কিন্তু এখন উত্তরায় থাকি।",
+     "en": "My home town is Cumilla; now my home is in Uttara."
+    },
+    {
+     "spk": "A",
+     "text": "Do you speak English?",
+     "bn": "তুমি কি ইংরেজি বলো?",
+     "en": "Can you talk in English?"
+    },
+    {
+     "spk": "B",
+     "text": "A little. I speak Bangla and a little English.",
+     "bn": "একটু। আমি বাংলা আর একটু ইংরেজি বলি।",
+     "en": "Not much. Bangla is my language and my English is basic."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a1-u01-h01",
+     "type": "word",
+     "pos": "adj",
+     "target": "new",
+     "pron_bn": "নিউ",
+     "bn": "নতুন",
+     "en": "recently made, or here for the first time",
+     "example": {
+      "target": "Are you a new student?",
+      "bn": "তুমি কি নতুন ছাত্র?",
+      "en": "Is this your first day as a student here?"
+     }
+    },
+    {
+     "id": "en-a1-u01-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Yes, I am.",
+     "pron_bn": "ইয়েস, আই অ্যাম",
+     "bn": "জি, হ্যাঁ। (Are you …? প্রশ্নের ছোট উত্তর)",
+     "en": "a short answer to an 'Are you …?' question",
+     "example": {
+      "target": "Are you Imran? Yes, I am.",
+      "bn": "তুমি কি ইমরান? জি, হ্যাঁ।",
+      "en": "Is your name Imran? It is."
+     }
+    },
+    {
+     "id": "en-a1-u01-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "A little.",
+     "pron_bn": "আ লিটল",
+     "bn": "একটু।",
+     "en": "only a small amount",
+     "example": {
+      "target": "Do you speak English? A little.",
+      "bn": "তুমি কি ইংরেজি বলো? একটু।",
+      "en": "Can you talk in English? Only some."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u01-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ছাত্রের নাম কী?",
+      "en": "Listen: what is the student's name?"
+     },
+     "explain": {
+      "bn": "My name is Imran = আমার নাম ইমরান।",
+      "en": "My name is Imran."
+     },
+     "tts": "Yes, I am. My name is Imran.",
+     "options": [
+      "Rafi",
+      "Imran",
+      "Karim"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u01-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ইমরান কোথা থেকে এসেছে?",
+      "en": "Listen: where is Imran from?"
+     },
+     "explain": {
+      "bn": "from Cumilla = কুমিল্লা থেকে; Uttara-তে সে এখন থাকে।",
+      "en": "from Cumilla; Uttara is where he lives now."
+     },
+     "tts": "I am from Cumilla, but I live in Uttara now.",
+     "options": [
+      "Cumilla",
+      "Sylhet",
+      "Uttara"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a1-u01-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: মিস দাস কে?",
+      "en": "Listen: who is Ms Das?"
+     },
+     "explain": {
+      "bn": "your teacher = তোমার শিক্ষিকা।",
+      "en": "your teacher."
+     },
+     "tts": "Nice to meet you, Imran. I am Ms Das, your teacher.",
+     "options": [
+      "a student",
+      "a doctor",
+      "a teacher"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u01-l11",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: নিজের পরিচয়",
+    "en": "Writing: about me"
+   },
+   "task": {
+    "bn": "নিজের সম্পর্কে ৫টি বাক্য লিখুন: নাম, কোথা থেকে এসেছেন, কোথায় থাকেন, আপনি ছাত্র না কী কাজ করেন, কোন কোন ভাষা বলেন। প্রতিটি বাক্যে be (am, is, are) বা ক্রিয়া থাকতে হবে।",
+    "en": "Write 5 sentences about yourself: your name, where you are from, where you live, whether you are a student or what your job is, and which languages you speak. Every sentence needs be (am, is, are) or a verb."
+   },
+   "min_words": 20,
+   "checks": [
+    {
+     "any": [
+      "my name is",
+      "i am",
+      "i'm"
+     ],
+     "bn": "নাম লিখেছেন",
+     "en": "You wrote your name"
+    },
+    {
+     "any": [
+      "i am from",
+      "i'm from"
+     ],
+     "bn": "কোথা থেকে এসেছেন লিখেছেন",
+     "en": "You wrote where you are from"
+    },
+    {
+     "any": [
+      "i live in"
+     ],
+     "bn": "কোথায় থাকেন লিখেছেন",
+     "en": "You wrote where you live"
+    },
+    {
+     "any": [
+      "i am a",
+      "i'm a",
+      "i am an",
+      "i'm an"
+     ],
+     "bn": "পেশা লিখেছেন (a/an সহ)",
+     "en": "You wrote your job (with a/an)"
+    },
+    {
+     "any": [
+      "i speak"
+     ],
+     "bn": "ভাষা লিখেছেন",
+     "en": "You wrote your languages"
+    }
+   ],
+   "model": {
+    "target": "My name is Shila Roy. I am from Mymensingh. I live in Dhaka now. I am a nurse. I speak Bangla and a little English.",
+    "bn": "আমার নাম শিলা রায়। আমি ময়মনসিংহ থেকে এসেছি। আমি এখন ঢাকায় থাকি। আমি একজন নার্স। আমি বাংলা আর একটু ইংরেজি বলি।",
+    "en": "Shila Roy is from Mymensingh, lives in Dhaka, works as a nurse and speaks Bangla and some English."
+   },
+   "items": [
+    {
+     "id": "en-a1-u01-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I am a student from Bogura.",
+     "pron_bn": "আই অ্যাম আ স্টুডেন্ট ফ্রম বগুড়া",
+     "bn": "আমি বগুড়ার একজন ছাত্র।",
+     "en": "I study, and my home town is Bogura.",
+     "example": {
+      "target": "I am a student from Bogura and I live in Mirpur.",
+      "bn": "আমি বগুড়ার একজন ছাত্র, মিরপুরে থাকি।",
+      "en": "I study, I come from Bogura and my home is in Mirpur."
+     }
+    },
+    {
+     "id": "en-a1-u01-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I speak Bangla and English.",
+     "pron_bn": "আই স্পিক বাংলা অ্যান্ড ইংলিশ",
+     "bn": "আমি বাংলা আর ইংরেজি বলি।",
+     "en": "I can talk in two languages: Bangla and English.",
+     "example": {
+      "target": "I speak Bangla and English at work.",
+      "bn": "আমি কাজে বাংলা আর ইংরেজি বলি।",
+      "en": "At my job I use Bangla and English."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u01-l12",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: নিজের ও বন্ধুর পরিচয় দিন",
+    "en": "Speaking: introduce yourself and a friend"
+   },
+   "task": {
+    "bn": "জোরে বলুন: সম্ভাষণ দিন, নিজের নাম ও শহর বলুন, তারপর একজন বন্ধুর পরিচয় দিন (This is my friend …, he/she is from …), শেষে 'Nice to meet you' বলুন।",
+    "en": "Say aloud: greet, say your name and city, then introduce a friend (This is my friend …, he/she is from …), and finish with 'Nice to meet you'."
+   },
+   "checks": [
+    {
+     "any": [
+      "hello",
+      "hi",
+      "good morning",
+      "good afternoon",
+      "good evening"
+     ],
+     "bn": "সম্ভাষণ দিয়েছেন",
+     "en": "You greeted"
+    },
+    {
+     "any": [
+      "my name is",
+      "i am",
+      "i'm"
+     ],
+     "bn": "নাম বলেছেন",
+     "en": "You said your name"
+    },
+    {
+     "any": [
+      "this is my friend",
+      "this is"
+     ],
+     "bn": "বন্ধুর পরিচয় দিয়েছেন",
+     "en": "You introduced your friend"
+    },
+    {
+     "any": [
+      "he is",
+      "she is",
+      "he's",
+      "she's"
+     ],
+     "bn": "he/she ঠিক ব্যবহার করেছেন",
+     "en": "You used he/she"
+    },
+    {
+     "any": [
+      "nice to meet you"
+     ],
+     "bn": "Nice to meet you বলেছেন",
+     "en": "You said Nice to meet you"
+    }
+   ],
+   "model": {
+    "target": "Hello! My name is Karim Khan. I am from Gazipur. This is my friend Sakib. He is from Bogura. He is a student. Nice to meet you!",
+    "bn": "হ্যালো! আমার নাম করিম খান। আমি গাজীপুর থেকে এসেছি। এ আমার বন্ধু সাকিব। সে বগুড়া থেকে এসেছে। সে একজন ছাত্র। পরিচিত হয়ে ভালো লাগল!",
+    "en": "Karim Khan from Gazipur greets you and introduces his friend Sakib, a student from Bogura."
+   },
+   "items": [
+    {
+     "id": "en-a1-u01-k01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "This is my friend.",
+     "pron_bn": "দিস ইজ মাই ফ্রেন্ড",
+     "bn": "এ আমার বন্ধু। (কারো পরিচয় করিয়ে দিতে)",
+     "en": "words to introduce a person you know",
+     "example": {
+      "target": "This is my friend Sakib.",
+      "bn": "এ আমার বন্ধু সাকিব।",
+      "en": "Let me introduce Sakib, a friend of mine."
+     }
+    },
+    {
+     "id": "en-a1-u01-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "She is from Barishal.",
+     "pron_bn": "শি ইজ ফ্রম বরিশাল",
+     "bn": "সে বরিশাল থেকে এসেছে।",
+     "en": "Her home town is Barishal.",
+     "example": {
+      "target": "This is Joya. She is from Barishal.",
+      "bn": "এ জয়া। সে বরিশাল থেকে এসেছে।",
+      "en": "Meet Joya; her home town is Barishal."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a1-u01-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "সন্ধ্যায় কারো সাথে দেখা হলে কী বলবেন?",
+     "en": "You meet someone in the evening. What do you say?"
+    },
+    "explain": {
+     "bn": "দেখা হলে Good evening; Good night শুধু বিদায় বা ঘুমের সময়।",
+     "en": "When you meet: Good evening. Good night is only for leaving or bedtime."
+    },
+    "options": [
+     "Good evening!",
+     "Good morning!",
+     "Good night!"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u01-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'teacher' মানে কী?",
+     "en": "What does 'teacher' mean?"
+    },
+    "explain": {
+     "bn": "teacher = শিক্ষক।",
+     "en": "teacher = a person who teaches."
+    },
+    "options": [
+     "ডাক্তার / a person who helps sick people",
+     "শিক্ষক / a person who teaches",
+     "ছাত্র / a person who studies"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u01-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "কোন অক্ষরের নাম 'জে'?",
+     "en": "Which letter is called 'jay'?"
+    },
+    "explain": {
+     "bn": "J = জে, G = জি, Z = জেড।",
+     "en": "J = jay, G = jee, Z = zed."
+    },
+    "options": [
+     "G",
+     "J",
+     "Z"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u01-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "be-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of be."
+    },
+    "explain": {
+     "bn": "we-এর সাথে are।",
+     "en": "we takes are."
+    },
+    "target": "We ___ from Bangladesh.",
+    "answer": [
+     "are"
+    ]
+   },
+   {
+    "id": "en-a1-u01-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "be-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of be."
+    },
+    "explain": {
+     "bn": "my father = he (একজন), তাই is।",
+     "en": "my father = he (one person), so is."
+    },
+    "target": "My father ___ a doctor.",
+    "answer": [
+     "is"
+    ]
+   },
+   {
+    "id": "en-a1-u01-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "আপনার মা সম্পর্কে কোনটা ঠিক?",
+     "en": "Which is correct about your mother?"
+    },
+    "explain": {
+     "bn": "মা = মেয়ে, তাই she; she-এর সাথে is।",
+     "en": "Mother is a woman, so she; she takes is."
+    },
+    "options": [
+     "She are a teacher.",
+     "He is a teacher.",
+     "She is a teacher."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u01-q07",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটা কোথা থেকে এসেছে?",
+     "en": "Listen: where is the man from?"
+    },
+    "explain": {
+     "bn": "I am from Khulna।",
+     "en": "I am from Khulna."
+    },
+    "tts": "Hello, I am Habib. I am from Khulna.",
+    "options": [
+     "Khulna",
+     "Cumilla",
+     "Dhaka"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u01-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মেয়েটির নাম কী?",
+     "en": "Listen: what is the girl's name?"
+    },
+    "explain": {
+     "bn": "বানান A, N, I, K, A = Anika।",
+     "en": "The spelling A, N, I, K, A = Anika."
+    },
+    "tts": "Hi! My name is Anika. A, N, I, K, A.",
+    "options": [
+     "Anika",
+     "Anita",
+     "Annika"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u01-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: সে কী কাজ করে?",
+     "en": "Listen: what is her job?"
+    },
+    "explain": {
+     "bn": "She is a nurse = সে একজন নার্স।",
+     "en": "She is a nurse."
+    },
+    "tts": "This is my sister Lipi. She is a nurse.",
+    "options": [
+     "a teacher",
+     "a student",
+     "a nurse"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u01-q10",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Rakib is from Sylhet. He lives in Banani now.' — রাকিব এখন সিলেটে থাকে।",
+     "en": "Read: 'Rakib is from Sylhet. He lives in Banani now.' — Rakib lives in Sylhet now."
+    },
+    "explain": {
+     "bn": "lives in Banani now = এখন বনানীতে থাকে।",
+     "en": "He lives in Banani now."
+    },
+    "answer": false
+   },
+   {
+    "id": "en-a1-u01-q11",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'My name is Ruma. I am a doctor. I speak Bangla and English.' — রুমা কী কাজ করে?",
+     "en": "Read: 'My name is Ruma. I am a doctor. I speak Bangla and English.' — What is Ruma's job?"
+    },
+    "explain": {
+     "bn": "I am a doctor।",
+     "en": "I am a doctor."
+    },
+    "options": [
+     "student",
+     "doctor",
+     "teacher"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u01-q12",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আপনার নাম কী?'",
+     "en": "Write in English: 'What is your name?' (as a question)"
+    },
+    "explain": {
+     "bn": "What is your name?",
+     "en": "What is your name?"
+    },
+    "answer": [
+     "What is your name?",
+     "What's your name?"
+    ]
+   },
+   {
+    "id": "en-a1-u01-q13",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "কর্তা (I) + be (am) + from + জায়গা।",
+     "en": "Subject (I) + be (am) + from + place."
+    },
+    "answer": [
+     "I",
+     "am",
+     "from",
+     "Rajshahi."
+    ]
+   }
+  ]
+ }
+}

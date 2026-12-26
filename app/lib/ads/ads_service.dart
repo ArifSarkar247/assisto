@@ -250,7 +250,19 @@ class AdsService with WidgetsBindingObserver {
 
   Future<AdConfig> _fetch(AppState app) async {
     try {
-      final j = await app.api.getJson('/ads/config');
+      var j = await app.api.getJson('/ads/config');
+      // tl2: the owner's EEA-consent testing switch is on: ask again WITH
+      // this phone's UMP hashed id; the server answers debug EEA only for a
+      // listed test device (a real user's phone gets false). Never otherwise.
+      if (j['consent_debug_probe'] == true) {
+        final h = await umpDeviceHash();
+        if (h.isNotEmpty) {
+          AdConsent.instance.deviceHash = h;
+          try {
+            j = await app.api.getJson('/ads/config?ump_device=$h');
+          } catch (_) {}
+        }
+      }
       config = AdConfig.fromJson(j);
       // ads-guard: Premium / Plus / Business / minor -> the SDK is never
       // initialised and every on-screen slot hides at once
@@ -282,6 +294,23 @@ class AdsService with WidgetsBindingObserver {
       return await ch.invokeMethod<bool>('adLaunchSuppressed') ?? false;
     } catch (_) {
       return false; // channel missing (tests / non-Android)
+    }
+  }
+
+  /// tl2 test seam for [umpDeviceHash].
+  Future<String> Function()? debugUmpDeviceHash;
+
+  /// tl2: Google's UMP hashed device id (MD5 of ANDROID_ID, upper-case hex)
+  /// from MainActivity; '' when unknown. Asked only while the owner's EEA
+  /// testing switch is on (`consent_debug_probe`).
+  Future<String> umpDeviceHash() async {
+    final f = debugUmpDeviceHash;
+    if (f != null) return f();
+    try {
+      const ch = MethodChannel('com.assisto/device_admin');
+      return (await ch.invokeMethod<String>('umpDeviceHash') ?? '').trim();
+    } catch (_) {
+      return ''; // channel missing (tests / non-Android / old native)
     }
   }
 
@@ -633,6 +662,7 @@ class AdsService with WidgetsBindingObserver {
     _pausedAt = null;
     rootScreen = 'home';
     debugNativeSuppressed = null;
+    debugUmpDeviceHash = null;
     debugOnline = null; // faststart
     AdBlockContext.resetForTest(planAllowsAds: null); // ads-guard
     AdTelemetry.sink = null;

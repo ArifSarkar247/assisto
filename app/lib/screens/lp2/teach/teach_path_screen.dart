@@ -119,7 +119,11 @@ class _TeachPathScreenState extends State<TeachPathScreen> {
   Future<void> _test(Map<String, dynamic> unit) async {
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => TeachTestScreen(unitId: '${unit['id']}', title: tl(context, unit['title'])),
+        builder: (_) => TeachTestScreen(
+          unitId: '${unit['id']}',
+          title: tl(context, unit['title']),
+          locale: '${_p?['tts_locale'] ?? ltTtsLocale(widget.lang)}',
+        ),
       ),
     );
     if (mounted) _load();

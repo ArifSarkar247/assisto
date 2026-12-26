@@ -1633,20 +1633,20 @@ final mocks = <Mock>[
   const Mock('77_vault_move_prompt', vaultMovePrompt, size: Size(720, 800)),
   const Mock('77_vault_move_confirm', vaultMoveConfirm),
   const Mock('77_vault_move_done', vaultMoveDone),
-  // 79: cctv-d (owner order 029) — step-by-step "how to add your camera"
+  // 87: cctv-d (owner order 029) — step-by-step "how to add your camera"
   // guides. The REAL screens (lib/cctvconnect/setup_guide.dart), hidden in
   // the app behind CCTV_SETUP_GUIDES until the owner's yes.
-  const Mock('79_cctv_guide_entry', cctvGuideEntry, size: Size(720, 1000)),
-  const Mock('79_cctv_guide_list', cctvGuideList),
-  const Mock('79_cctv_guide_imou', cctvGuideImou, size: Size(720, 1250)),
-  const Mock('79_cctv_guide_ezviz', cctvGuideEzviz, size: Size(720, 1350)),
-  const Mock('79_cctv_guide_dahua', cctvGuideDahua, size: Size(720, 1400)),
-  const Mock('79_cctv_guide_hikvision', cctvGuideHik, size: Size(720, 1250)),
+  const Mock('87_cctv_guide_entry', cctvGuideEntry, size: Size(720, 1000)),
+  const Mock('87_cctv_guide_list', cctvGuideList),
+  const Mock('87_cctv_guide_imou', cctvGuideImou, size: Size(720, 1250)),
+  const Mock('87_cctv_guide_ezviz', cctvGuideEzviz, size: Size(720, 1350)),
+  const Mock('87_cctv_guide_dahua', cctvGuideDahua, size: Size(720, 1400)),
+  const Mock('87_cctv_guide_hikvision', cctvGuideHik, size: Size(720, 1250)),
 ];
 
-// ---------------------------------------------------------- 79 CCTV setup guides
+// ---------------------------------------------------------- 87 CCTV setup guides
 
-/// 79 (before | after): the brand list today vs with the guide entry + a
+/// 87 (before | after): the brand list today vs with the guide entry + a
 /// "Step-by-step guide" link on each brand card.
 Widget cctvGuideEntry(BuildContext c, bool bn) => Row(children: [
       _beforeAfterPane(

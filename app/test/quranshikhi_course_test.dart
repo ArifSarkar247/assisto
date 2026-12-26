@@ -323,6 +323,14 @@ void main() {
       // the ayah is hidden while building it (scroll back up to the Arabic)
       await _top(t);
       expect(find.text('• • •'), findsOneWidget);
+      // owner inbox 028: nothing gives the ayah away while it is built — no reading
+      // (nor its reveal button), no reading choices; the licensed recitation stays
+      expect(find.byKey(const ValueKey('qs-pron-hidden-qur-q4-u01-s1a1')), findsOneWidget);
+      expect(find.byKey(const ValueKey('qs-pron-qur-q4-u01-s1a1')), findsNothing);
+      expect(find.byKey(const ValueKey('qs-reveal-qur-q4-u01-s1a1')), findsNothing);
+      expect(find.byKey(const Key('qs-listen')), findsOneWidget);
+      await _show(t, find.byKey(const ValueKey('qs-check-hidden-qur-q4-u01-s1a1')));
+      expect(find.byKey(const ValueKey('lt-check-qur-q4-u01-s1a1-0')), findsNothing);
       for (final i in const [0, 2, 1, 3]) {
         await _show(t, find.byKey(ValueKey('qs-tile-$i')));
         await t.tap(find.byKey(ValueKey('qs-tile-$i')));
@@ -333,6 +341,11 @@ void main() {
       await t.pumpAndSettle();
       expect(_posts('write').single['value'], ['بِسْمِ', 'ٱللَّهِ', 'ٱلرَّحْمَـٰنِ', 'ٱلرَّحِيمِ']);
       expect(find.text('Right — exactly as in the Quran text.'), findsOneWidget);
+      // after Check everything is back
+      await _show(t, find.byKey(const ValueKey('lt-check-qur-q4-u01-s1a1-0')));
+      expect(find.byKey(const ValueKey('qs-check-hidden-qur-q4-u01-s1a1')), findsNothing);
+      await _top(t);
+      expect(find.byKey(const ValueKey('qs-pron-hidden-qur-q4-u01-s1a1')), findsNothing);
     },
   );
 

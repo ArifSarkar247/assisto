@@ -174,14 +174,35 @@ void main() {
       expect(find.text("Today's goal"), findsOneWidget);
       expect(find.text('3-day streak'), findsOneWidget);
       expect(find.text('10 of 15 minutes today'), findsOneWidget);
+      // mockup 78 (YES, inbox 028): the English course has its own card, first under the goal
+      expect(find.byKey(const Key('lp2-en-course')), findsOneWidget);
+      expect(find.text('English course'), findsOneWidget);
+      expect(find.byKey(const Key('lp2-level-badge')), findsOneWidget);
+      expect(find.text('A1'), findsWidgets);
+      final sc = find.byType(Scrollable).first;
+      await t.scrollUntilVisible(find.byKey(const Key('lp2-ielts')), 200, scrollable: sc);
       expect(find.text('Last mock: band 6.5'), findsOneWidget);
       expect(find.byKey(const Key('lp2-ielts')), findsOneWidget);
+      await t.scrollUntilVisible(find.byKey(const Key('lp2-life')), 200, scrollable: sc);
       expect(find.byKey(const Key('lp2-life')), findsOneWidget);
       expect(find.text('2 of 10 situations practised'), findsOneWidget);
       await t.scrollUntilVisible(find.text('Other languages'), 200, scrollable: find.byType(Scrollable).first);
       expect(find.text('Japan · JLPT / JFT'), findsOneWidget);
       expect(find.text('Other languages'), findsOneWidget);
       expect(find.text('French · A1'), findsOneWidget); // lpfinish: one course = one chip
+    });
+
+    testWidgets('English course badge follows the live levels: A1, then A1–A2', (t) async {
+      expect(lpCourseLevelBadge(const []), 'A1');
+      expect(lpCourseLevelBadge(const ['A1']), 'A1');
+      expect(lpCourseLevelBadge(const ['A1', 'A2']), 'A1–A2');
+      for (final (levels, badge) in [(const ['A1'], 'A1'), (const ['A1', 'A2'], 'A1–A2')]) {
+        await t.pumpWidget(_app(LanguagePartnerScreen(enCourseLevels: levels), _api()));
+        await t.pumpAndSettle();
+        final b = find.descendant(of: find.byKey(const Key('lp2-en-course')), matching: find.byKey(const Key('lp2-level-badge')));
+        expect(b, findsOneWidget);
+        expect(find.descendant(of: b, matching: find.text(badge)), findsOneWidget, reason: badge);
+      }
     });
 
     testWidgets('Bangla: no ASCII digits except the A1 level name', (t) async {

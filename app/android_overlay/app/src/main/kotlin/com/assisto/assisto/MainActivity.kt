@@ -626,6 +626,24 @@ class MainActivity : FlutterFragmentActivity() {
                         result.success(mapOf("network" to net, "sim" to sim))
                     }
 
+                    // tl2: Google's UMP / AdMob hashed test-device id (MD5 of
+                    // ANDROID_ID, upper-case hex). Dart asks only while the
+                    // owner's EEA-consent testing switch is on; the server
+                    // then allows EEA debug for a LISTED test device only.
+                    "umpDeviceHash" -> {
+                        var h = ""
+                        try {
+                            val id = android.provider.Settings.Secure.getString(
+                                contentResolver, android.provider.Settings.Secure.ANDROID_ID) ?: ""
+                            if (id.isNotEmpty()) {
+                                val md = java.security.MessageDigest.getInstance("MD5")
+                                h = md.digest(id.toByteArray()).joinToString("") { "%02X".format(it) }
+                            }
+                        } catch (e: Throwable) {
+                        }
+                        result.success(h)
+                    }
+
                     // CI launch-safety probe: returns the "ao_open" intent extra
                     // (a ChatNav route name) so the emulator smoke test can open
                     // one feature screen and exercise its real native plugins.

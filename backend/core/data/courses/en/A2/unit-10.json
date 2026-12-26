@@ -1,0 +1,1595 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A2",
+ "unit": 10,
+ "id": "en-a2-u10",
+ "version": 1,
+ "title": {
+  "bn": "সেবা ও দাওয়াত: ব্যাংক, মোবাইল ব্যাংকিং ও ভদ্র অনুরোধ",
+  "en": "Services and invitations: banks, mobile money and polite requests"
+ },
+ "can_do": {
+  "bn": "ব্যাংক বা মোবাইল ব্যাংকিং এজেন্টের কাছে টাকা তোলা, জমা ও পাঠানোর সহজ কথা বলতে পারবেন; ভদ্রভাবে অনুরোধ ও প্রস্তাব করতে পারবেন (Could you …? Would you like …? I'd like …); দাওয়াত দিতে, দাওয়াত গ্রহণ করতে বা ভদ্রভাবে না বলতে পারবেন; প্রতারণা থেকে বাঁচার সতর্কবার্তা পড়তে পারবেন।",
+  "en": "Talk simply about taking out, putting in and sending money at a bank or a mobile money agent; make polite requests and offers (Could you …? Would you like …? I'd like …); invite people, accept an invitation or say no politely; read a warning about fraud."
+ },
+ "lessons": [
+  {
+   "id": "en-a2-u10-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ব্যাংক ও মোবাইল ব্যাংকিং",
+    "en": "Words: the bank and mobile money"
+   },
+   "intro": {
+    "bn": "ব্যাংক ও মোবাইল ব্যাংকিংয়ের শব্দ: account (হিসাব), cash (নগদ টাকা), withdraw (তোলা), deposit (জমা), balance (জমা টাকার পরিমাণ)। মনে রাখুন: PIN আর OTP কাউকে কখনো বলবেন না।",
+    "en": "Words for banks and mobile money: account, cash, withdraw, deposit, balance. Remember: never tell anyone your PIN or OTP."
+   },
+   "items": [
+    {
+     "id": "en-a2-u10-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "account",
+     "pron_bn": "অ্যাকাউন্ট",
+     "bn": "ব্যাংক হিসাব, অ্যাকাউন্ট",
+     "en": "an arrangement with a bank to keep your money there",
+     "plural": "accounts",
+     "example": {
+      "target": "I'd like to open an account.",
+      "bn": "আমি একটা অ্যাকাউন্ট খুলতে চাই।",
+      "en": "I want to start keeping my money at this bank."
+     }
+    },
+    {
+     "id": "en-a2-u10-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "cash",
+     "pron_bn": "ক্যাশ",
+     "bn": "নগদ টাকা",
+     "en": "money in notes and coins",
+     "plural": "-",
+     "forms": [
+      "coins",
+      "pocket"
+     ],
+     "example": {
+      "target": "Do you have any cash?",
+      "bn": "তোমার কাছে কি নগদ টাকা আছে?",
+      "en": "Are there any notes or coins in your pocket?"
+     }
+    },
+    {
+     "id": "en-a2-u10-v03",
+     "type": "word",
+     "pos": "verb",
+     "target": "withdraw",
+     "pron_bn": "উইথড্র",
+     "bn": "(টাকা) তোলা",
+     "en": "to take money out of an account",
+     "conj": {
+      "base": "withdraw",
+      "s3": "withdraws",
+      "ing": "withdrawing",
+      "past": "withdrew"
+     },
+     "forms": [
+      "withdrawn"
+     ],
+     "example": {
+      "target": "I withdrew five thousand taka from the ATM.",
+      "bn": "আমি এটিএম থেকে পাঁচ হাজার টাকা তুলেছিলাম।",
+      "en": "I took five thousand taka out of the cash machine."
+     }
+    },
+    {
+     "id": "en-a2-u10-v04",
+     "type": "word",
+     "pos": "verb",
+     "target": "deposit",
+     "pron_bn": "ডিপোজিট",
+     "bn": "(টাকা) জমা দেওয়া",
+     "en": "to put money into an account",
+     "conj": {
+      "base": "deposit",
+      "s3": "deposits",
+      "ing": "depositing",
+      "past": "deposited"
+     },
+     "example": {
+      "target": "She deposits her salary every month.",
+      "bn": "সে প্রতি মাসে তার বেতন জমা দেয়।",
+      "en": "Each month she puts her pay into the bank."
+     }
+    },
+    {
+     "id": "en-a2-u10-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "balance",
+     "pron_bn": "ব্যালেন্স",
+     "bn": "জমা টাকার পরিমাণ, ব্যালেন্স",
+     "en": "how much money is in your account now",
+     "plural": "balances",
+     "forms": [
+      "app"
+     ],
+     "example": {
+      "target": "Please check your balance on the app.",
+      "bn": "দয়া করে অ্যাপে আপনার ব্যালেন্স দেখুন।",
+      "en": "Please look at how much money you have on the app."
+     }
+    },
+    {
+     "id": "en-a2-u10-v06",
+     "type": "word",
+     "pos": "verb",
+     "target": "transfer",
+     "pron_bn": "ট্রান্সফার",
+     "bn": "(টাকা) পাঠানো, স্থানান্তর করা",
+     "en": "to move money from one account to another",
+     "conj": {
+      "base": "transfer",
+      "s3": "transfers",
+      "ing": "transferring",
+      "past": "transferred"
+     },
+     "example": {
+      "target": "I transferred the rent to the landlord.",
+      "bn": "আমি বাড়িওয়ালার অ্যাকাউন্টে ভাড়া পাঠিয়েছি।",
+      "en": "I moved the rent money to the owner's account."
+     }
+    },
+    {
+     "id": "en-a2-u10-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "fee",
+     "pron_bn": "ফি",
+     "bn": "খরচ, চার্জ, ফি",
+     "en": "money you pay for a service",
+     "plural": "fees",
+     "example": {
+      "target": "The cash out fee is small.",
+      "bn": "ক্যাশ আউটের খরচ কম।",
+      "en": "You pay a little money to take cash out."
+     }
+    },
+    {
+     "id": "en-a2-u10-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "agent",
+     "pron_bn": "এজেন্ট",
+     "bn": "এজেন্ট (মোবাইল ব্যাংকিংয়ের দোকান)",
+     "en": "a shop person who helps you put in or take out mobile money",
+     "plural": "agents",
+     "example": {
+      "target": "There is a bKash agent near the bus stop.",
+      "bn": "বাসস্ট্যান্ডের কাছে একজন বিকাশ এজেন্ট আছেন।",
+      "en": "A mobile money shop is close to the bus stop."
+     }
+    },
+    {
+     "id": "en-a2-u10-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "branch",
+     "pron_bn": "ব্রাঞ্চ",
+     "bn": "শাখা (ব্যাংকের)",
+     "en": "one office of a bank in a town or an area",
+     "plural": "branches",
+     "example": {
+      "target": "The bank has a branch in Farmgate.",
+      "bn": "ব্যাংকটার ফার্মগেটে একটা শাখা আছে।",
+      "en": "The bank has an office in Farmgate."
+     }
+    },
+    {
+     "id": "en-a2-u10-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "ATM",
+     "pron_bn": "এটিএম",
+     "bn": "এটিএম (টাকা তোলার মেশিন)",
+     "en": "a machine in the street that gives you cash",
+     "plural": "ATMs",
+     "example": {
+      "target": "Is there an ATM near here?",
+      "bn": "এখানে কাছে কি কোনো এটিএম আছে?",
+      "en": "Is a cash machine close to this place?"
+     }
+    },
+    {
+     "id": "en-a2-u10-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "OTP",
+     "pron_bn": "ওটিপি",
+     "bn": "এককালীন গোপন কোড (OTP)",
+     "en": "a secret number sent to your phone that works one time",
+     "plural": "OTPs",
+     "example": {
+      "target": "Never tell anyone your OTP.",
+      "bn": "কখনো কাউকে আপনার OTP বলবেন না।",
+      "en": "Never give your one-time secret number to another person."
+     }
+    },
+    {
+     "id": "en-a2-u10-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "secret",
+     "pron_bn": "সিক্রেট",
+     "bn": "গোপন",
+     "en": "known only by you",
+     "example": {
+      "target": "Your PIN is secret.",
+      "bn": "আপনার পিন গোপন।",
+      "en": "Only you know your PIN."
+     }
+    },
+    {
+     "id": "en-a2-u10-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "fraud",
+     "pron_bn": "ফ্রড",
+     "bn": "প্রতারণা, জালিয়াতি",
+     "en": "a trick to take money from people",
+     "plural": "-",
+     "example": {
+      "target": "Phone fraud is common now.",
+      "bn": "এখন ফোনে প্রতারণা প্রায়ই হয়।",
+      "en": "Tricks on the phone to take money happen a lot now."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u10-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: দাওয়াত ও অনুষ্ঠান",
+    "en": "Words: invitations and celebrations"
+   },
+   "intro": {
+    "bn": "বিয়ে, জন্মদিন, আকিকা বা ইফতারের দাওয়াত — ইংরেজিতে invite, invitation, guest, party। হ্যাঁ বলতে accept, না বলতে say no politely।",
+    "en": "Weddings, birthdays, naming ceremonies or iftar invitations — in English: invite, invitation, guest, party. To say yes: accept; to say no: say no politely."
+   },
+   "items": [
+    {
+     "id": "en-a2-u10-n01",
+     "type": "word",
+     "pos": "verb",
+     "target": "invite",
+     "pron_bn": "ইনভাইট",
+     "bn": "দাওয়াত দেওয়া, আমন্ত্রণ জানানো",
+     "en": "to ask someone to come to a party or an event",
+     "conj": {
+      "base": "invite",
+      "s3": "invites",
+      "ing": "inviting",
+      "past": "invited"
+     },
+     "example": {
+      "target": "We invited all our neighbours to the party.",
+      "bn": "আমরা সব প্রতিবেশীকে পার্টিতে দাওয়াত দিয়েছিলাম।",
+      "en": "We asked all the people next door to come to the party."
+     }
+    },
+    {
+     "id": "en-a2-u10-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "invitation",
+     "pron_bn": "ইনভিটেশন",
+     "bn": "দাওয়াত, আমন্ত্রণপত্র",
+     "en": "a letter or a message that asks you to come to an event",
+     "plural": "invitations",
+     "example": {
+      "target": "Thank you for the invitation.",
+      "bn": "দাওয়াতের জন্য ধন্যবাদ।",
+      "en": "Thanks for asking me to come."
+     }
+    },
+    {
+     "id": "en-a2-u10-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "guest",
+     "pron_bn": "গেস্ট",
+     "bn": "অতিথি, মেহমান",
+     "en": "a person you invite to your home or an event",
+     "plural": "guests",
+     "example": {
+      "target": "We have guests for dinner tonight.",
+      "bn": "আজ রাতে আমাদের বাসায় মেহমান খাবেন।",
+      "en": "Some invited people are eating with us this evening."
+     }
+    },
+    {
+     "id": "en-a2-u10-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "party",
+     "pron_bn": "পার্টি",
+     "bn": "পার্টি, অনুষ্ঠান",
+     "en": "a time when people meet to eat, talk and have fun",
+     "plural": "parties",
+     "example": {
+      "target": "My son's birthday party is on Friday.",
+      "bn": "আমার ছেলের জন্মদিনের পার্টি শুক্রবার।",
+      "en": "The fun meal for my boy's birthday is on Friday."
+     }
+    },
+    {
+     "id": "en-a2-u10-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "accept",
+     "pron_bn": "অ্যাক্সেপ্ট",
+     "bn": "গ্রহণ করা",
+     "en": "to say yes to an offer or an invitation",
+     "conj": {
+      "base": "accept",
+      "s3": "accepts",
+      "ing": "accepting",
+      "past": "accepted"
+     },
+     "example": {
+      "target": "I'm happy to accept your invitation.",
+      "bn": "আপনার দাওয়াত গ্রহণ করতে পেরে আমি খুশি।",
+      "en": "I'm glad to say yes to your invitation."
+     }
+    },
+    {
+     "id": "en-a2-u10-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "reception",
+     "pron_bn": "রিসেপশন",
+     "bn": "বিয়ের অনুষ্ঠান (বউভাত/রিসেপশন)",
+     "en": "a big party after a wedding",
+     "plural": "receptions",
+     "forms": [
+      "community"
+     ],
+     "example": {
+      "target": "The reception is at a community centre.",
+      "bn": "রিসেপশন একটা কমিউনিটি সেন্টারে।",
+      "en": "The big wedding party is in a hall."
+     }
+    },
+    {
+     "id": "en-a2-u10-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "iftar",
+     "pron_bn": "ইফতার",
+     "bn": "ইফতার",
+     "en": "the meal at sunset when people stop fasting in Ramadan",
+     "plural": "-",
+     "example": {
+      "target": "Would you like to come for iftar on Friday?",
+      "bn": "শুক্রবার ইফতারে আসবেন?",
+      "en": "Do you want to join our sunset meal in Ramadan on Friday?"
+     }
+    },
+    {
+     "id": "en-a2-u10-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "anniversary",
+     "pron_bn": "অ্যানিভার্সারি",
+     "bn": "বার্ষিকী",
+     "en": "the same date every year after an important event",
+     "plural": "anniversaries",
+     "example": {
+      "target": "It's my parents' wedding anniversary today.",
+      "bn": "আজ আমার মা-বাবার বিবাহবার্ষিকী।",
+      "en": "My parents got married on this date in an earlier year."
+     }
+    },
+    {
+     "id": "en-a2-u10-n09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Congratulations!",
+     "pron_bn": "কনগ্র্যাচুলেশনস",
+     "bn": "অভিনন্দন!",
+     "en": "what you say when someone has good news",
+     "example": {
+      "target": "You got the job? Congratulations!",
+      "bn": "তুমি চাকরিটা পেয়েছ? অভিনন্দন!",
+      "en": "You have the job? Well done!"
+     }
+    },
+    {
+     "id": "en-a2-u10-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "arrive late",
+     "pron_bn": "অ্যারাইভ লেট",
+     "bn": "দেরিতে পৌঁছানো",
+     "en": "to come after the right time",
+     "conj": {
+      "base": "arrive late",
+      "s3": "arrives late",
+      "ing": "arriving late",
+      "past": "arrived late"
+     },
+     "example": {
+      "target": "Sorry, I arrived late because of the traffic.",
+      "bn": "দুঃখিত, যানজটের কারণে আমার দেরি হয়েছে।",
+      "en": "Sorry, the traffic made me come after the right time."
+     }
+    },
+    {
+     "id": "en-a2-u10-n11",
+     "type": "word",
+     "pos": "adj",
+     "target": "available",
+     "pron_bn": "অ্যাভেইলেবল",
+     "bn": "সময় আছে এমন; পাওয়া যায় এমন",
+     "en": "free to do something; also, possible to get",
+     "example": {
+      "target": "I'm busy on Friday, but I'm available on Saturday.",
+      "bn": "শুক্রবার আমি ব্যস্ত, তবে শনিবার সময় দিতে পারব।",
+      "en": "Friday is full for me, but Saturday is open."
+     }
+    },
+    {
+     "id": "en-a2-u10-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "dress code",
+     "pron_bn": "ড্রেস কোড",
+     "bn": "পোশাকের নিয়ম",
+     "en": "the kind of clothes people must wear at an event",
+     "plural": "dress codes",
+     "forms": [
+      "traditional"
+     ],
+     "example": {
+      "target": "The dress code is traditional.",
+      "bn": "পোশাকের নিয়ম ঐতিহ্যবাহী (দেশি) পোশাক।",
+      "en": "People must wear traditional clothes."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u10-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: ভদ্র অনুরোধ, প্রস্তাব ও উত্তর",
+    "en": "Phrases: polite requests, offers and answers"
+   },
+   "items": [
+    {
+     "id": "en-a2-u10-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Could you help me, please?",
+     "pron_bn": "কুড ইউ হেল্প মি, প্লিজ",
+     "bn": "দয়া করে আমাকে একটু সাহায্য করবেন?",
+     "en": "Will you give me a hand, please?",
+     "example": {
+      "target": "Excuse me. Could you help me, please?",
+      "bn": "মাফ করবেন। দয়া করে আমাকে একটু সাহায্য করবেন?",
+      "en": "Sorry to disturb you. Will you give me a hand?"
+     }
+    },
+    {
+     "id": "en-a2-u10-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'd like to send some money.",
+     "pron_bn": "আইড লাইক টু সেন্ড সাম মানি",
+     "bn": "আমি কিছু টাকা পাঠাতে চাই।",
+     "en": "I want to transfer money, please.",
+     "example": {
+      "target": "Good morning. I'd like to send some money to Khulna.",
+      "bn": "শুভ সকাল। আমি খুলনায় কিছু টাকা পাঠাতে চাই।",
+      "en": "Good morning. I want to transfer money to Khulna, please."
+     }
+    },
+    {
+     "id": "en-a2-u10-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Would you like some tea?",
+     "pron_bn": "উড ইউ লাইক সাম টি",
+     "bn": "একটু চা খাবেন?",
+     "en": "Do you want a cup of tea?",
+     "example": {
+      "target": "Please sit down. Would you like some tea?",
+      "bn": "বসুন। একটু চা খাবেন?",
+      "en": "Please take a seat. Do you want a cup of tea?"
+     }
+    },
+    {
+     "id": "en-a2-u10-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Would you like to join us?",
+     "pron_bn": "উড ইউ লাইক টু জয়েন আস",
+     "bn": "আপনি কি আমাদের সাথে যোগ দেবেন? (দাওয়াত)",
+     "en": "Do you want to come with us?",
+     "example": {
+      "target": "We're having a party on Friday. Would you like to join us?",
+      "bn": "শুক্রবার আমাদের একটা পার্টি। আপনি কি যোগ দেবেন?",
+      "en": "There is a party at our home on Friday. Do you want to come?"
+     }
+    },
+    {
+     "id": "en-a2-u10-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'd love to.",
+     "pron_bn": "আইড লাভ টু",
+     "bn": "অবশ্যই আসব, খুব ভালো লাগবে।",
+     "en": "Yes, with pleasure.",
+     "example": {
+      "target": "Would you like to come to the wedding? I'd love to.",
+      "bn": "বিয়েতে আসবে? অবশ্যই আসব।",
+      "en": "Do you want to come to the wedding? Yes, with pleasure."
+     }
+    },
+    {
+     "id": "en-a2-u10-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'm sorry, I can't.",
+     "pron_bn": "আইম সরি, আই কান্ট",
+     "bn": "দুঃখিত, আমি পারব না।",
+     "en": "a polite no",
+     "example": {
+      "target": "I'm sorry, I can't. I'm busy on Friday.",
+      "bn": "দুঃখিত, আমি পারব না। শুক্রবার আমি ব্যস্ত।",
+      "en": "A polite no: Friday is full for me."
+     }
+    },
+    {
+     "id": "en-a2-u10-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Could I see your NID, please?",
+     "pron_bn": "কুড আই সি ইওর এনআইডি, প্লিজ",
+     "bn": "দয়া করে আপনার এনআইডি দেখতে পারি?",
+     "en": "May I look at your national ID card?",
+     "forms": [
+      "national"
+     ],
+     "example": {
+      "target": "To open an account, could I see your NID, please?",
+      "bn": "অ্যাকাউন্ট খুলতে দয়া করে আপনার এনআইডি দেখতে পারি?",
+      "en": "To open an account, may I look at your national ID card?"
+     }
+    },
+    {
+     "id": "en-a2-u10-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Sure, here it is.",
+     "pron_bn": "শিওর, হিয়ার ইট ইজ",
+     "bn": "অবশ্যই, এই নিন।",
+     "en": "Yes, take it.",
+     "example": {
+      "target": "Can I see your ticket? Sure, here it is.",
+      "bn": "আপনার টিকিটটা দেখতে পারি? অবশ্যই, এই নিন।",
+      "en": "Can I look at your ticket? Yes, take it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u10-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: ব্যাংকে ও দাওয়াতে",
+    "en": "Sentences: at the bank and invitations"
+   },
+   "items": [
+    {
+     "id": "en-a2-u10-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I'd like to withdraw ten thousand taka.",
+     "pron_bn": "আইড লাইক টু উইথড্র টেন থাউজ্যান্ড টাকা",
+     "bn": "আমি দশ হাজার টাকা তুলতে চাই।",
+     "en": "I want to take ten thousand taka out of my account.",
+     "example": {
+      "target": "Good morning. I'd like to withdraw ten thousand taka.",
+      "bn": "শুভ সকাল। আমি দশ হাজার টাকা তুলতে চাই।",
+      "en": "Good morning. I want to take ten thousand taka out of my account."
+     }
+    },
+    {
+     "id": "en-a2-u10-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Could you write your account number here?",
+     "pron_bn": "কুড ইউ রাইট ইওর অ্যাকাউন্ট নাম্বার হিয়ার",
+     "bn": "দয়া করে এখানে আপনার অ্যাকাউন্ট নম্বর লিখবেন?",
+     "en": "Will you put the number of your account in this box?",
+     "example": {
+      "target": "Thank you. Could you write your account number here?",
+      "bn": "ধন্যবাদ। দয়া করে এখানে আপনার অ্যাকাউন্ট নম্বর লিখবেন?",
+      "en": "Thanks. Will you put the number of your account in this box?"
+     }
+    },
+    {
+     "id": "en-a2-u10-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Would you like to come to my sister's wedding?",
+     "pron_bn": "উড ইউ লাইক টু কাম টু মাই সিস্টার'স ওয়েডিং",
+     "bn": "আমার বোনের বিয়েতে আসবেন?",
+     "en": "Do you want to come to the party when my sister gets married?",
+     "example": {
+      "target": "It's on 20 December. Would you like to come to my sister's wedding?",
+      "bn": "২০ ডিসেম্বর। আমার বোনের বিয়েতে আসবেন?",
+      "en": "On 20 December. Do you want to come to the party when my sister gets married?"
+     }
+    },
+    {
+     "id": "en-a2-u10-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Thank you for inviting me.",
+     "pron_bn": "থ্যাংক ইউ ফর ইনভাইটিং মি",
+     "bn": "আমাকে দাওয়াত দেওয়ার জন্য ধন্যবাদ।",
+     "en": "It is kind of you to ask me to come.",
+     "example": {
+      "target": "Thank you for inviting me. I'd love to come.",
+      "bn": "আমাকে দাওয়াত দেওয়ার জন্য ধন্যবাদ। অবশ্যই আসব।",
+      "en": "It is kind of you to ask me. I will come with pleasure."
+     }
+    },
+    {
+     "id": "en-a2-u10-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I'm afraid I can't come on Friday.",
+     "pron_bn": "আইম আফ্রেইড আই কান্ট কাম অন ফ্রাইডে",
+     "bn": "দুঃখিত, শুক্রবার আমি আসতে পারব না।",
+     "en": "Sadly, coming on Friday is not possible for me.",
+     "example": {
+      "target": "I'm afraid I can't come on Friday. I have to work.",
+      "bn": "দুঃখিত, শুক্রবার আমি আসতে পারব না। আমার কাজ আছে।",
+      "en": "Sadly, Friday is not possible for me. My job keeps me busy."
+     }
+    },
+    {
+     "id": "en-a2-u10-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Never share your PIN with anyone.",
+     "pron_bn": "নেভার শেয়ার ইওর পিন উইথ এনিওয়ান",
+     "bn": "কখনো কারও সাথে আপনার পিন শেয়ার করবেন না।",
+     "en": "Your PIN must stay secret; do not tell it to any person.",
+     "example": {
+      "target": "Never share your PIN with anyone on the phone.",
+      "bn": "ফোনে কখনো কারও সাথে আপনার পিন শেয়ার করবেন না।",
+      "en": "Do not tell your PIN to any person on the phone."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u10-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: ভদ্র অনুরোধ ও প্রস্তাব — Could you, Would you like, I'd like",
+    "en": "Grammar: polite requests and offers — Could you, Would you like, I'd like"
+   },
+   "explain": {
+    "bn": "১) অনুরোধ: Can you …? (সাধারণ) → Could you …? (আরও ভদ্র) + মূল রূপ। Could you help me, please? নিজের জন্য অনুমতি: Can I …? / Could I …? / May I …? (May I come in?)।\n২) কিছু চাওয়া: I'd like (= I would like) + জিনিস: I'd like a cup of tea। কাজ চাওয়া: I'd like to + মূল রূপ: I'd like to open an account।\n৩) প্রস্তাব: Would you like + জিনিস? (Would you like some tea?) — দাওয়াত: Would you like to + মূল রূপ? (Would you like to come?)\n৪) উত্তর: হ্যাঁ — Yes, please. / I'd love to. / Of course. / Sure. না (ভদ্রভাবে) — No, thank you. / I'm sorry, I can't. / I'm afraid I can't … — আর একটা কারণ বলুন।\n৫) বাংলায় 'দিন তো', 'করেন তো' সরাসরি শোনায় ঠিক আছে, কিন্তু ইংরেজিতে please আর Could you না বললে রূঢ় শোনায়।\n৬) সাধারণ ভুল: 'Would you like come?' (ঠিক: Would you like to come?), 'I would like to a tea' (ঠিক: I'd like a tea), 'Could you to help me?' (ঠিক: Could you help me?), 'Do you like some tea?' (প্রস্তাবে ঠিক: Would you like some tea?)।",
+    "en": "1) Requests: Can you …? (normal) → Could you …? (more polite) + base form. Could you help me, please? Asking permission: Can I …? / Could I …? / May I …? (May I come in?).\n2) Asking for a thing: I'd like (= I would like) + a thing: I'd like a cup of tea. Asking to do something: I'd like to + base form: I'd like to open an account.\n3) Offers: Would you like + a thing? (Would you like some tea?) — invitations: Would you like to + base form? (Would you like to come?)\n4) Answers: yes — Yes, please. / I'd love to. / Of course. / Sure. A polite no — No, thank you. / I'm sorry, I can't. / I'm afraid I can't … — and give a reason.\n5) Direct Bangla ('din to', 'koren to') sounds fine in Bangla, but in English it sounds rude without please and Could you.\n6) Common mistakes: 'Would you like come?' (right: Would you like to come?), 'I would like to a tea' (right: I'd like a tea), 'Could you to help me?' (right: Could you help me?), 'Do you like some tea?' (as an offer, right: Would you like some tea?)."
+   },
+   "table": [
+    [
+     "request",
+     "Could you + base form?",
+     "Could you help me, please?"
+    ],
+    [
+     "want",
+     "I'd like + thing · I'd like to + base",
+     "I'd like a tea. I'd like to send money."
+    ],
+    [
+     "offer / invitation",
+     "Would you like + thing / to + base?",
+     "Would you like some tea? Would you like to come?"
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a2-u10-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Could you …?",
+     "pron_bn": "কুড ইউ",
+     "bn": "দয়া করে … করবেন? (ভদ্র অনুরোধ)",
+     "en": "a polite request: will you …, please?",
+     "example": {
+      "target": "Could you speak more slowly, please?",
+      "bn": "দয়া করে আরেকটু আস্তে বলবেন?",
+      "en": "Will you talk in a slower way, please?"
+     }
+    },
+    {
+     "id": "en-a2-u10-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "May I come in?",
+     "pron_bn": "মে আই কাম ইন",
+     "bn": "ভেতরে আসতে পারি?",
+     "en": "Is it OK for me to enter?",
+     "example": {
+      "target": "Good morning, sir. May I come in?",
+      "bn": "শুভ সকাল, স্যার। ভেতরে আসতে পারি?",
+      "en": "Good morning, sir. Is it OK for me to enter?"
+     }
+    },
+    {
+     "id": "en-a2-u10-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'd like … · I'd like to …",
+     "pron_bn": "আইড লাইক · আইড লাইক টু",
+     "bn": "আমি … চাই (ভদ্রভাবে)",
+     "en": "a polite way to say I want",
+     "example": {
+      "target": "I'd like a cup of tea, please.",
+      "bn": "আমি এক কাপ চা চাই, দয়া করে।",
+      "en": "One tea for me, please."
+     }
+    },
+    {
+     "id": "en-a2-u10-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Would you like …?",
+     "pron_bn": "উড ইউ লাইক",
+     "bn": "আপনি কি … নেবেন / করবেন? (প্রস্তাব)",
+     "en": "a polite offer: do you want …?",
+     "example": {
+      "target": "Would you like some fruit?",
+      "bn": "একটু ফল খাবেন?",
+      "en": "Can I give you some fruit?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u10-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+      "en": "Fill in the gap."
+     },
+     "explain": {
+      "bn": "দাওয়াত: Would you like to + মূল রূপ।",
+      "en": "Invitation: Would you like to + base form."
+     },
+     "target": "Would you like ___ come to my party?",
+     "answer": [
+      "to"
+     ]
+    },
+    {
+     "id": "en-a2-u10-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "চা দেওয়ার প্রস্তাব — কোনটা ঠিক?",
+      "en": "Offering tea — which is correct?"
+     },
+     "explain": {
+      "bn": "প্রস্তাব: Would you like + জিনিস?",
+      "en": "Offer: Would you like + a thing?"
+     },
+     "options": [
+      "Do you like some tea?",
+      "Would you like some tea?",
+      "Would you like to some tea?"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u10-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা সবচেয়ে ভদ্র?",
+      "en": "Which is the most polite?"
+     },
+     "explain": {
+      "bn": "Could you … please? = ভদ্র অনুরোধ।",
+      "en": "Could you … please? = a polite request."
+     },
+     "options": [
+      "Give me the form.",
+      "You give me form.",
+      "Could you give me the form, please?"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a2-u10-g-x4",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "দাওয়াতে ভদ্রভাবে না — কোনটা?",
+      "en": "A polite no to an invitation — which one?"
+     },
+     "explain": {
+      "bn": "দুঃখ প্রকাশ + কারণ।",
+      "en": "Say sorry + give a reason."
+     },
+     "options": [
+      "I'm sorry, I can't. I'm working on Friday.",
+      "No. I don't want.",
+      "No come."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u10-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: মোবাইল ব্যাংকিংয়ের প্রতারণা থেকে সাবধান",
+    "en": "Reading: be careful of mobile money fraud"
+   },
+   "text": {
+    "target": "BE CAREFUL! MOBILE MONEY FRAUD\nEvery month thousands of people in Bangladesh lose money to phone fraud. Here is how it often happens.\nYou get a call. A man says: \"I'm calling from your bank. There is a problem with your account. Could you tell me the OTP on your phone, please?\" Or a message says: \"Sorry, I sent 5,000 taka to your number by mistake. Would you like to send it back?\"\nWhat should you do?\n- Never share your PIN or OTP with anyone. A real bank or a real agent will never ask for it.\n- Check your balance on the app before you send any money back.\n- If you are not sure, end the call and phone the official helpline of your bank or mobile money company. The number is on the back of your card or in the app.\n- Tell your family, especially older people, about these tricks.",
+    "bn": "সাবধান! মোবাইল ব্যাংকিং প্রতারণা\nপ্রতি মাসে বাংলাদেশে হাজার হাজার মানুষ ফোন-প্রতারণায় টাকা হারান। সাধারণত যেভাবে হয়:\nআপনার কাছে একটা কল আসে। একজন বলে: \"আমি আপনার ব্যাংক থেকে বলছি। আপনার অ্যাকাউন্টে একটা সমস্যা হয়েছে। দয়া করে আপনার ফোনে আসা OTP-টা বলবেন?\" অথবা একটা মেসেজ আসে: \"দুঃখিত, ভুল করে আপনার নম্বরে ৫,০০০ টাকা পাঠিয়েছি। ফেরত পাঠাবেন?\"\nকী করবেন?\n- কখনো কারও সাথে পিন বা OTP শেয়ার করবেন না। আসল ব্যাংক বা আসল এজেন্ট কখনো এটা চাইবে না।\n- কোনো টাকা ফেরত পাঠানোর আগে অ্যাপে ব্যালেন্স দেখুন।\n- নিশ্চিত না হলে কল কেটে দিন এবং আপনার ব্যাংক বা মোবাইল ব্যাংকিং কোম্পানির অফিসিয়াল হেল্পলাইনে ফোন করুন। নম্বরটা কার্ডের পেছনে বা অ্যাপে আছে।\n- পরিবারের সবাইকে, বিশেষ করে বয়স্কদের, এই প্রতারণার কথা জানান।",
+    "en": "Fraudsters call pretending to be the bank and ask for your OTP, or send a message saying they sent money by mistake. Never share your PIN or OTP, check your balance in the app, call the official helpline if unsure, and warn older family members."
+   },
+   "items": [
+    {
+     "id": "en-a2-u10-r01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "by mistake",
+     "pron_bn": "বাই মিস্টেক",
+     "bn": "ভুল করে",
+     "en": "without wanting to; in error",
+     "forms": [
+      "wrong"
+     ],
+     "example": {
+      "target": "I sent the money to the wrong number by mistake.",
+      "bn": "আমি ভুল করে ভুল নম্বরে টাকা পাঠিয়েছিলাম।",
+      "en": "In error I sent the money to another number."
+     }
+    },
+    {
+     "id": "en-a2-u10-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "helpline",
+     "pron_bn": "হেল্পলাইন",
+     "bn": "হেল্পলাইন (সাহায্যের ফোন নম্বর)",
+     "en": "a phone number you call for help",
+     "plural": "helplines",
+     "example": {
+      "target": "Call the helpline on the back of your card.",
+      "bn": "কার্ডের পেছনে লেখা হেল্পলাইনে ফোন করুন।",
+      "en": "Phone the help number on the back of your card."
+     }
+    },
+    {
+     "id": "en-a2-u10-r03",
+     "type": "word",
+     "pos": "adj",
+     "target": "real",
+     "pron_bn": "রিয়েল",
+     "bn": "আসল, সত্যিকারের",
+     "en": "true; what it says it is",
+     "example": {
+      "target": "A real bank will never ask for your PIN.",
+      "bn": "আসল ব্যাংক কখনো আপনার পিন চাইবে না।",
+      "en": "A true bank will never want your PIN."
+     }
+    },
+    {
+     "id": "en-a2-u10-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "trick",
+     "pron_bn": "ট্রিক",
+     "bn": "কৌশল, ফাঁদ",
+     "en": "something you do to make people believe what is false",
+     "plural": "tricks",
+     "example": {
+      "target": "This message is a trick. Don't answer it.",
+      "bn": "এই মেসেজটা একটা ফাঁদ। উত্তর দেবেন না।",
+      "en": "This message is false. Don't reply to it."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u10-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "আসল ব্যাংক ফোন করে OTP চাইতে পারে।",
+      "en": "A real bank can call you and ask for your OTP."
+     },
+     "explain": {
+      "bn": "A real bank … will never ask for it — কখনো চাইবে না।",
+      "en": "A real bank … will never ask for it."
+     },
+     "answer": false
+    },
+    {
+     "id": "en-a2-u10-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নিশ্চিত না হলে কী করবেন?",
+      "en": "What should you do if you are not sure?"
+     },
+     "explain": {
+      "bn": "end the call and phone the official helpline।",
+      "en": "end the call and phone the official helpline."
+     },
+     "options": [
+      "send the money back at once",
+      "end the call and phone the official helpline",
+      "tell the caller your PIN"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u10-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "হেল্পলাইনের নম্বর কোথায় পাবেন?",
+      "en": "Where can you find the helpline number?"
+     },
+     "explain": {
+      "bn": "The number is on the back of your card or in the app।",
+      "en": "The number is on the back of your card or in the app."
+     },
+     "options": [
+      "in the caller's message",
+      "from the agent's friend",
+      "on the back of your card or in the app"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u10-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ব্যাংকের কাউন্টারে",
+    "en": "Listening: at the bank counter"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Good morning. How can I help you?",
+     "bn": "শুভ সকাল। কীভাবে সাহায্য করতে পারি?",
+     "en": "Good morning. What do you need?"
+    },
+    {
+     "spk": "B",
+     "text": "Good morning. I'd like to open a savings account, please.",
+     "bn": "শুভ সকাল। আমি একটা সঞ্চয়ী অ্যাকাউন্ট খুলতে চাই।",
+     "en": "Good morning. I want to start a savings account, please."
+    },
+    {
+     "spk": "A",
+     "text": "Of course. Could I see your NID and two photos, please?",
+     "bn": "অবশ্যই। দয়া করে আপনার এনআইডি আর দুটো ছবি দেখতে পারি?",
+     "en": "Sure. Please show me your national ID and two photos."
+    },
+    {
+     "spk": "B",
+     "text": "Sure, here they are.",
+     "bn": "অবশ্যই, এই নিন।",
+     "en": "Yes, take them."
+    },
+    {
+     "spk": "A",
+     "text": "Thank you. Could you fill in this form and sign here?",
+     "bn": "ধন্যবাদ। দয়া করে এই ফর্মটা পূরণ করে এখানে সই করবেন?",
+     "en": "Thanks. Will you complete this form and put your name here?"
+    },
+    {
+     "spk": "B",
+     "text": "OK. Is there a fee?",
+     "bn": "ঠিক আছে। কোনো খরচ আছে?",
+     "en": "Fine. Do I pay anything?"
+    },
+    {
+     "spk": "A",
+     "text": "No, there's no fee, but you have to deposit at least five hundred taka today.",
+     "bn": "না, কোনো খরচ নেই, তবে আজ কমপক্ষে পাঁচশো টাকা জমা দিতে হবে।",
+     "en": "Opening is free, but today you must put in 500 taka or more."
+    },
+    {
+     "spk": "B",
+     "text": "That's fine. Would you like the money now?",
+     "bn": "ঠিক আছে। টাকাটা কি এখন দেব?",
+     "en": "Good. Do you want the money now?"
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a2-u10-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "savings account",
+     "pron_bn": "সেভিংস অ্যাকাউন্ট",
+     "bn": "সঞ্চয়ী হিসাব",
+     "en": "a bank account for keeping money you save",
+     "plural": "savings accounts",
+     "example": {
+      "target": "I put a little money into my savings account every month.",
+      "bn": "প্রতি মাসে আমি সঞ্চয়ী হিসাবে কিছু টাকা রাখি।",
+      "en": "Each month I put some money into the bank to keep it."
+     }
+    },
+    {
+     "id": "en-a2-u10-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "at least",
+     "pron_bn": "অ্যাট লিস্ট",
+     "bn": "কমপক্ষে",
+     "en": "this number or more",
+     "example": {
+      "target": "You have to deposit at least five hundred taka.",
+      "bn": "কমপক্ষে পাঁচশো টাকা জমা দিতে হবে।",
+      "en": "You must put in five hundred taka or more."
+     }
+    },
+    {
+     "id": "en-a2-u10-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "here they are",
+     "pron_bn": "হিয়ার দে আর",
+     "bn": "এই নিন (একাধিক জিনিস)",
+     "en": "take them (said when you give several things)",
+     "example": {
+      "target": "Your photos? Yes, here they are.",
+      "bn": "আপনার ছবি? জি, এই নিন।",
+      "en": "Your photos? Yes, take them."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u10-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: লোকটা কী করতে চায়?",
+      "en": "Listen: what does the man want to do?"
+     },
+     "explain": {
+      "bn": "I'd like to open a savings account।",
+      "en": "I'd like to open a savings account."
+     },
+     "tts": "Good morning. I'd like to open a savings account, please.",
+     "options": [
+      "open a savings account",
+      "send money",
+      "withdraw cash"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u10-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কী কী দেখাতে হবে?",
+      "en": "Listen: what must he show?"
+     },
+     "explain": {
+      "bn": "your NID and two photos — এনআইডি ও দুটো ছবি।",
+      "en": "your NID and two photos."
+     },
+     "tts": "Of course. Could I see your NID and two photos, please?",
+     "options": [
+      "his passport",
+      "his NID and two photos",
+      "his ATM card"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u10-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: আজ কমপক্ষে কত জমা দিতে হবে?",
+      "en": "Listen: how much must he deposit today?"
+     },
+     "explain": {
+      "bn": "at least five hundred taka = কমপক্ষে ৫০০ টাকা।",
+      "en": "at least five hundred taka."
+     },
+     "tts": "No, there's no fee, but you have to deposit at least five hundred taka today.",
+     "options": [
+      "50 taka",
+      "5,000 taka",
+      "500 taka"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u10-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: দাওয়াতের উত্তর",
+    "en": "Writing: replying to an invitation"
+   },
+   "task": {
+    "bn": "আপনার সহকর্মী তাঁর ভাইয়ের বিয়ের দাওয়াত দিয়েছেন (শুক্রবার সন্ধ্যা ৭টা, একটা কমিউনিটি সেন্টারে)। উত্তর লিখুন (প্রায় ৫০ শব্দ): ধন্যবাদ দিন, দাওয়াত গ্রহণ করুন (I'd love to come), একটা প্রশ্ন করুন (Could you tell me …?), একটা প্রস্তাব দিন (Would you like me to …? বা I'll …) আর অভিনন্দন জানান।",
+    "en": "Your colleague has invited you to his brother's wedding (Friday, 7 pm, at a community centre). Write a reply (about 50 words): thank him, accept (I'd love to come), ask one question (Could you tell me …?), make an offer (Would you like me to …? or I'll …) and say congratulations."
+   },
+   "min_words": 50,
+   "checks": [
+    {
+     "any": [
+      "thank you for",
+      "thanks for"
+     ],
+     "bn": "ধন্যবাদ",
+     "en": "You said thank you"
+    },
+    {
+     "any": [
+      "i'd love to",
+      "i would love to",
+      "i'm happy to come",
+      "i will come",
+      "i'll come"
+     ],
+     "bn": "দাওয়াত গ্রহণ",
+     "en": "You accepted"
+    },
+    {
+     "any": [
+      "could you",
+      "can you"
+     ],
+     "bn": "ভদ্র প্রশ্ন/অনুরোধ",
+     "en": "A polite question"
+    },
+    {
+     "any": [
+      "would you like",
+      "i'll",
+      "shall i"
+     ],
+     "bn": "একটা প্রস্তাব",
+     "en": "An offer"
+    },
+    {
+     "any": [
+      "congratulations"
+     ],
+     "bn": "অভিনন্দন",
+     "en": "Congratulations"
+    }
+   ],
+   "model": {
+    "target": "Dear Shahin,\nThank you for inviting me to your brother's wedding. I'd love to come! Could you tell me the address of the community centre? Is there a dress code? I'll come at seven with my wife. Would you like me to bring anything? Congratulations to your brother and his family!\nBest wishes,\nKamal",
+    "bn": "প্রিয় শাহীন,\nতোমার ভাইয়ের বিয়েতে দাওয়াত দেওয়ার জন্য ধন্যবাদ। অবশ্যই আসব! কমিউনিটি সেন্টারের ঠিকানাটা বলবে? পোশাকের কোনো নিয়ম আছে? আমি স্ত্রীকে নিয়ে সাতটায় আসব। কিছু নিয়ে আসব? তোমার ভাই আর তাঁর পরিবারকে অভিনন্দন!\nশুভেচ্ছা,\nকামাল",
+    "en": "Kamal thanks Shahin, accepts the wedding invitation, asks for the address and the dress code, says he will come at seven with his wife, offers to bring something and congratulates the family."
+   },
+   "items": [
+    {
+     "id": "en-a2-u10-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I'd love to come!",
+     "pron_bn": "আইড লাভ টু কাম",
+     "bn": "অবশ্যই আসব!",
+     "en": "Yes, with pleasure; I will be there!",
+     "example": {
+      "target": "Thank you for the invitation. I'd love to come!",
+      "bn": "দাওয়াতের জন্য ধন্যবাদ। অবশ্যই আসব!",
+      "en": "Thanks for asking me. I will be there with pleasure!"
+     }
+    },
+    {
+     "id": "en-a2-u10-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Would you like me to bring anything?",
+     "pron_bn": "উড ইউ লাইক মি টু ব্রিং এনিথিং",
+     "bn": "আমি কি কিছু নিয়ে আসব?",
+     "en": "Do you want me to come with something?",
+     "example": {
+      "target": "I'll come at seven. Would you like me to bring anything?",
+      "bn": "আমি সাতটায় আসব। কিছু নিয়ে আসব?",
+      "en": "I'll be there at seven. Do you want me to come with something?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u10-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: দাওয়াত দেওয়া ও অনুরোধ করা",
+    "en": "Speaking: inviting and asking politely"
+   },
+   "task": {
+    "bn": "জোরে বলুন: একজন বন্ধুকে আপনার বাসায় ইফতার বা জন্মদিনের পার্টিতে দাওয়াত দিন (Would you like to come …?), দিন ও সময় বলুন; বন্ধুর কাছে একটা ভদ্র অনুরোধ করুন (Could you …?); তারপর বন্ধুর দাওয়াতে একবার হ্যাঁ (I'd love to) আর একবার ভদ্র না (I'm sorry, I can't … ) বলুন কারণসহ।",
+    "en": "Say aloud: invite a friend to iftar or a birthday party at your home (Would you like to come …?) and give the day and time; make a polite request to your friend (Could you …?); then answer your friend's invitations once with yes (I'd love to) and once with a polite no (I'm sorry, I can't …) with a reason."
+   },
+   "checks": [
+    {
+     "any": [
+      "would you like to come",
+      "would you like to join"
+     ],
+     "bn": "দাওয়াত দিয়েছেন",
+     "en": "You invited"
+    },
+    {
+     "any": [
+      "on friday",
+      "on saturday",
+      "at seven",
+      "at six",
+      "o'clock",
+      "on "
+     ],
+     "bn": "দিন/সময় বলেছেন",
+     "en": "You gave the day/time"
+    },
+    {
+     "any": [
+      "could you",
+      "can you"
+     ],
+     "bn": "ভদ্র অনুরোধ",
+     "en": "A polite request"
+    },
+    {
+     "any": [
+      "i'd love to",
+      "i would love to"
+     ],
+     "bn": "হ্যাঁ বলেছেন",
+     "en": "You said yes"
+    },
+    {
+     "any": [
+      "i'm sorry, i can't",
+      "i'm afraid i can't",
+      "sorry, i can't"
+     ],
+     "bn": "ভদ্রভাবে না বলেছেন",
+     "en": "You said no politely"
+    }
+   ],
+   "model": {
+    "target": "Hi Mitu! We're having iftar at my home on Friday at six. Would you like to come? Could you bring your mother too? A picnic on Saturday? I'd love to! A cricket match on Sunday? I'm sorry, I can't. I have to work on Sunday.",
+    "bn": "হাই মিতু! শুক্রবার ছয়টায় আমার বাসায় ইফতার। তুমি কি আসবে? তোমার মাকেও নিয়ে আসতে পারবে? শনিবার পিকনিক? অবশ্যই যাব! রবিবার ক্রিকেট ম্যাচ? দুঃখিত, পারব না। রবিবার আমার কাজ আছে।",
+    "en": "The speaker invites Mitu to iftar on Friday at six and asks her to bring her mother, accepts a Saturday picnic and politely refuses a Sunday cricket match because of work."
+   },
+   "items": [
+    {
+     "id": "en-a2-u10-k01",
+     "type": "word",
+     "pos": "noun",
+     "target": "picnic",
+     "pron_bn": "পিকনিক",
+     "bn": "পিকনিক, বনভোজন",
+     "en": "a meal that you eat outside, in a park or by a river",
+     "plural": "picnics",
+     "example": {
+      "target": "Our office picnic is in January.",
+      "bn": "আমাদের অফিসের পিকনিক জানুয়ারিতে।",
+      "en": "Our office meal outside is in January."
+     }
+    },
+    {
+     "id": "en-a2-u10-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We're having iftar at my home on Friday.",
+     "pron_bn": "উইআর হ্যাভিং ইফতার অ্যাট মাই হোম অন ফ্রাইডে",
+     "bn": "শুক্রবার আমার বাসায় ইফতার।",
+     "en": "On Friday there is a sunset meal at my house.",
+     "example": {
+      "target": "We're having iftar at my home on Friday. Would you like to come?",
+      "bn": "শুক্রবার আমার বাসায় ইফতার। আসবেন?",
+      "en": "On Friday there is a sunset meal at my house. Do you want to join us?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a2-u10-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'withdraw' মানে কী?",
+     "en": "What does 'withdraw' mean?"
+    },
+    "explain": {
+     "bn": "withdraw = টাকা তোলা।",
+     "en": "withdraw = take money out."
+    },
+    "options": [
+     "টাকা তোলা / take money out",
+     "টাকা জমা দেওয়া / put money in",
+     "টাকা ধার করা / borrow money"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u10-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "কখনো কাউকে কী বলবেন না?",
+     "en": "What should you never tell anyone?"
+    },
+    "explain": {
+     "bn": "PIN ও OTP গোপন।",
+     "en": "Your PIN and OTP are secret."
+    },
+    "options": [
+     "your name",
+     "your PIN",
+     "your city"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u10-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "যাকে দাওয়াত দেওয়া হয় সে একজন …",
+     "en": "A person you invite is a …"
+    },
+    "explain": {
+     "bn": "guest = অতিথি।",
+     "en": "guest = a person you invite."
+    },
+    "options": [
+     "agent",
+     "tenant",
+     "guest"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u10-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+     "en": "Fill in the gap."
+    },
+    "explain": {
+     "bn": "I'd like to + মূল রূপ।",
+     "en": "I'd like to + base form."
+    },
+    "target": "I'd like ___ open an account.",
+    "answer": [
+     "to"
+    ]
+   },
+   {
+    "id": "en-a2-u10-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+     "en": "Fill in the gap."
+    },
+    "explain": {
+     "bn": "ভদ্র অনুরোধ: Could you …?",
+     "en": "Polite request: Could you …?"
+    },
+    "target": "___ you help me, please? (polite)",
+    "answer": [
+     "Could",
+     "Can"
+    ]
+   },
+   {
+    "id": "en-a2-u10-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "Would you like to + মূল রূপ।",
+     "en": "Would you like to + base form."
+    },
+    "options": [
+     "Would you like to come?",
+     "Would you like come?",
+     "Would you like coming?"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u10-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "Could you + মূল রূপ।",
+     "en": "Could you + base form."
+    },
+    "options": [
+     "Could you to sign here?",
+     "Could you sign here, please?",
+     "Could you signing here?"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u10-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মহিলা কত টাকা পাঠাতে চান?",
+     "en": "Listen: how much money does the woman want to send?"
+    },
+    "explain": {
+     "bn": "three thousand = ৩,০০০।",
+     "en": "three thousand = 3,000."
+    },
+    "tts": "I'd like to send three thousand taka to my mother.",
+    "options": [
+     "300 taka",
+     "30,000 taka",
+     "3,000 taka"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u10-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটা দাওয়াতে কী বলল?",
+     "en": "Listen: what does the man say to the invitation?"
+    },
+    "explain": {
+     "bn": "I'm sorry, I can't — আসতে পারবে না।",
+     "en": "I'm sorry, I can't."
+    },
+    "tts": "I'm sorry, I can't. I'm going to Sylhet that day.",
+    "options": [
+     "No, he can't come.",
+     "Yes, he'll come.",
+     "He'll come late."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u10-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মেয়েটা কী প্রস্তাব দিল?",
+     "en": "Listen: what does the girl offer?"
+    },
+    "explain": {
+     "bn": "Would you like a cup of hot tea? — চা।",
+     "en": "Would you like a cup of hot tea?"
+    },
+    "tts": "You look cold. Would you like a cup of hot tea?",
+    "options": [
+     "a jacket",
+     "a cup of tea",
+     "some water"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u10-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Bank open: Sunday to Thursday, 10 am to 4 pm.' — শুক্রবার ব্যাংক খোলা।",
+     "en": "Read: 'Bank open: Sunday to Thursday, 10 am to 4 pm.' — The bank is open on Friday."
+    },
+    "explain": {
+     "bn": "Sunday to Thursday — শুক্রবার বন্ধ।",
+     "en": "Sunday to Thursday — closed on Friday."
+    },
+    "answer": false
+   },
+   {
+    "id": "en-a2-u10-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Please join us for Mina's birthday party, Saturday 5 pm. Please reply by Thursday.' — কবের মধ্যে উত্তর দিতে হবে?",
+     "en": "Read: 'Please join us for Mina's birthday party, Saturday 5 pm. Please reply by Thursday.' — When must you reply?"
+    },
+    "explain": {
+     "bn": "Please reply by Thursday।",
+     "en": "Please reply by Thursday."
+    },
+    "options": [
+     "by Saturday",
+     "by 5 pm",
+     "by Thursday"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u10-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'একটু চা খাবেন?' (Would you like …?)",
+     "en": "Write in English: 'Do you want some tea?' (start with Would you like)"
+    },
+    "explain": {
+     "bn": "Would you like some tea?",
+     "en": "Would you like some tea?"
+    },
+    "answer": [
+     "Would you like some tea?",
+     "Would you like a cup of tea?",
+     "Would you like tea?"
+    ]
+   },
+   {
+    "id": "en-a2-u10-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+     "en": "Put the words in order to make a question."
+    },
+    "explain": {
+     "bn": "Could + you + মূল রূপ + please?",
+     "en": "Could + you + base form + please?"
+    },
+    "answer": [
+     "Could",
+     "you",
+     "sign",
+     "here,",
+     "please?"
+    ]
+   }
+  ]
+ }
+}
