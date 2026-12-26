@@ -239,7 +239,9 @@ class ShopOfferCard extends StatelessWidget {
                 onPressed: () async {
                   await Clipboard.setData(ClipboardData(text: code));
                   if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(soStr(context, 'soCopied'))));
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(SnackBar(content: Text(soStr(context, 'soCopied'))));
                   }
                 },
                 icon: const Icon(Icons.copy_rounded, size: 18),
@@ -318,7 +320,9 @@ class _ShopOffersScreenState extends State<ShopOffersScreen> {
     try {
       await widget.source.report((o['id'] as num).toInt());
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(soStr(context, 'soReportDone'))));
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(soStr(context, 'soReportDone'))));
       }
     } catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_err(context, e))));
@@ -433,7 +437,11 @@ class _MyShopOffersScreenState extends State<MyShopOffersScreen> {
                         onPressed: () async {
                           try {
                             await widget.source.stop((o['id'] as num).toInt());
-                          } catch (_) {}
+                          } catch (e) {
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_err(context, e))));
+                            }
+                          }
                           _load();
                         },
                         child: Text('${soStr(context, 'soStop')}: ${o['code'] ?? ''}'),
