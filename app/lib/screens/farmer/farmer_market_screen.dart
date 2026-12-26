@@ -301,33 +301,10 @@ class _FarmerMarketScreenState extends State<FarmerMarketScreen> {
       );
 
   Future<void> _ask(Map<String, dynamic> l) async {
-    final note = TextEditingController();
-    final go = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        scrollable: true,
-        title: Text(fmStr(ctx, 'fmAskTitle')),
-        content: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text(fmStr(ctx, 'fmAskBody')),
-          const SizedBox(height: Gap.sm),
-          TextField(
-              key: const ValueKey('fm-note'),
-              controller: note,
-              inputFormatters: [LengthLimitingTextInputFormatter(200)],
-              decoration: InputDecoration(labelText: fmStr(ctx, 'fmNote'))),
-        ]),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(fmStr(ctx, 'fmCancel'))),
-          FilledButton(
-              key: const ValueKey('fm-send'),
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(fmStr(ctx, 'fmSend'))),
-        ],
-      ),
-    );
-    final text = note.text.trim();
-    note.dispose();
-    if (go != true || !mounted) return;
+    // the dialog owns its text field (disposed with the dialog, after its
+    // exit animation); null = cancelled
+    final text = await showDialog<String>(context: context, builder: (_) => const _AskDialog());
+    if (text == null || !mounted) return;
     try {
       await widget.source.contact((l['id'] as num).toInt(), text);
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(fmStr(context, 'fmSent'))));
@@ -664,4 +641,43 @@ class _FeedCalculatorCardState extends State<FeedCalculatorCard> {
       ]),
     );
   }
+}
+
+class _AskDialog extends StatefulWidget {
+  const _AskDialog();
+
+  @override
+  State<_AskDialog> createState() => _AskDialogState();
+}
+
+class _AskDialogState extends State<_AskDialog> {
+  final _note = TextEditingController();
+
+  @override
+  void dispose() {
+    _note.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        scrollable: true,
+        title: Text(fmStr(context, 'fmAskTitle')),
+        content: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(fmStr(context, 'fmAskBody')),
+          const SizedBox(height: Gap.sm),
+          TextField(
+              key: const ValueKey('fm-note'),
+              controller: _note,
+              inputFormatters: [LengthLimitingTextInputFormatter(200)],
+              decoration: InputDecoration(labelText: fmStr(context, 'fmNote'))),
+        ]),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(fmStr(context, 'fmCancel'))),
+          FilledButton(
+              key: const ValueKey('fm-send'),
+              onPressed: () => Navigator.pop(context, _note.text.trim()),
+              child: Text(fmStr(context, 'fmSend'))),
+        ],
+      );
 }
