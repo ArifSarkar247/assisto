@@ -11,6 +11,7 @@ import '../config.dart';
 import '../theme.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/skeleton.dart';
+import '../widgets/robo_id.dart';
 
 /// IN-APP UPDATE — version-check surface (#180, SPEC v2.1 §21, advanced).
 ///
@@ -320,7 +321,12 @@ class _Available extends StatelessWidget {
           ),
         ),
         const SizedBox(height: Gap.sm),
-        TextButton(onPressed: onLater, child: Text(t.updateLater)),
+        RoboId(id: 'tl_update_later', // tl2: Test Lab Robo target
+          child: TextButton(
+              key: const Key('update-later'),
+              onPressed: onLater,
+              child: Text(t.updateLater)),
+        ),
       ],
     );
   }

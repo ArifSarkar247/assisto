@@ -27,12 +27,47 @@ class ConsentConfigPureTests(SimpleTestCase):
         self.assertFalse(P.DEFAULTS()["ad_rewards"]["consent_debug_eea"])
         self.assertFalse(P.normalize({})["ad_rewards"]["consent_debug_eea"])
 
-    def test_debug_on_sends_clean_device_ids(self):
+    LISTED = " ABCDEF0123456789, bad id!,ABCDEF0123456789;33BE2250B43518CCDA7DE426D04EE231 "
+
+    def test_debug_on_only_for_a_listed_device(self):
+        # tl2: server-side allow-list — the listed device gets EEA debug with
+        # exactly its own id; the list itself is never sent
         c = self._cfg(ad_caps={"consent_debug_eea": True},
-                      admob_cfg={"ump_test_devices": " ABCDEF0123456789, bad id!,ABCDEF0123456789;33BE2250B43518CCDA7DE426D04EE231 "})
+                      admob_cfg={"ump_test_devices": self.LISTED},
+                      ump_device="33BE2250B43518CCDA7DE426D04EE231")
         self.assertTrue(c["consent_debug_eea"])
-        self.assertEqual(c["consent_test_devices"],
-                         ["ABCDEF0123456789", "33BE2250B43518CCDA7DE426D04EE231"])
+        self.assertEqual(c["consent_test_devices"], ["33BE2250B43518CCDA7DE426D04EE231"])
+        self.assertFalse(c["consent_debug_probe"])
+        # Google prints the hash upper-case; a lower-case copy still matches
+        c = self._cfg(ad_caps={"consent_debug_eea": True},
+                      admob_cfg={"ump_test_devices": self.LISTED},
+                      ump_device="abcdef0123456789")
+        self.assertTrue(c["consent_debug_eea"])
+        self.assertEqual(c["consent_test_devices"], ["ABCDEF0123456789"])
+
+    def test_non_listed_device_never_gets_eea_debug(self):
+        for dev in ("FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", "33BE2250B43518CC", "bad id!",
+                    "ABCDEF0123456789,33BE2250B43518CCDA7DE426D04EE231", " ", None):
+            c = self._cfg(ad_caps={"consent_debug_eea": True},
+                          admob_cfg={"ump_test_devices": self.LISTED}, ump_device=dev or "")
+            self.assertFalse(c["consent_debug_eea"], dev)
+            self.assertEqual(c["consent_test_devices"], [], dev)
+
+    def test_no_device_sent_gets_probe_only(self):
+        c = self._cfg(ad_caps={"consent_debug_eea": True},
+                      admob_cfg={"ump_test_devices": self.LISTED})
+        self.assertFalse(c["consent_debug_eea"])
+        self.assertEqual(c["consent_test_devices"], [])
+        self.assertTrue(c["consent_debug_probe"])
+        # switch on but nothing (valid) listed: no probe, no debug for anyone
+        c = self._cfg(ad_caps={"consent_debug_eea": True},
+                      admob_cfg={"ump_test_devices": "bad id!"},
+                      ump_device="ABCDEF0123456789")
+        self.assertEqual((c["consent_debug_eea"], c["consent_debug_probe"]), (False, False))
+        # switch off: a listed device gets nothing either
+        c = self._cfg(admob_cfg={"ump_test_devices": self.LISTED},
+                      ump_device="ABCDEF0123456789")
+        self.assertEqual((c["consent_debug_eea"], c["consent_debug_probe"]), (False, False))
 
     def test_device_ids_never_sent_while_debug_off(self):
         c = self._cfg(admob_cfg={"ump_test_devices": "ABCDEF0123456789"})
@@ -78,8 +113,24 @@ class ConsentOwnerAdminTests(OwnerBase):
         api = APIClient()
         api.force_authenticate(free)
         j = api.get("/api/v1/ads/config").json()
-        self.assertTrue(j["consent_debug_eea"])
+        # tl2: no UMP test device listed -> nobody gets EEA debug, no probe
+        self.assertFalse(j["consent_debug_eea"])
         self.assertEqual(j["consent_test_devices"], [])
+        self.assertFalse(j["consent_debug_probe"])
+        from core import integrations
+        integrations.save("admob", {"ump_test_devices": "33BE2250B43518CCDA7DE426D04EE231"})
+        j = api.get("/api/v1/ads/config").json()
+        self.assertFalse(j["consent_debug_eea"])
+        self.assertTrue(j["consent_debug_probe"])
+        self.assertNotIn("33BE2250B43518CCDA7DE426D04EE231", str(j))   # list never echoed
+        # a real user's phone (not listed) asking with its own hash: no debug
+        j = api.get("/api/v1/ads/config?ump_device=0123456789ABCDEF0123456789ABCDEF").json()
+        self.assertFalse(j["consent_debug_eea"])
+        self.assertEqual(j["consent_test_devices"], [])
+        # the listed test phone: debug EEA with only its own id
+        j = api.get("/api/v1/ads/config?ump_device=33BE2250B43518CCDA7DE426D04EE231").json()
+        self.assertTrue(j["consent_debug_eea"])
+        self.assertEqual(j["consent_test_devices"], ["33BE2250B43518CCDA7DE426D04EE231"])
 
     def test_bangla_label(self):
         page = self.c.get("/owner/ads?lang=bn").content.decode()

@@ -18,11 +18,14 @@ class AdmobConsentBridge implements ConsentBridge {
       {required bool debugEea, required List<String> testDeviceIds}) {
     final done = Completer<bool>();
     try {
+      // tl2: debug geography EEA only WITH listed test devices (Google
+      // honours it on those alone); no ids -> no debug settings at all.
+      final eea = debugEea && testDeviceIds.isNotEmpty;
       final params = ConsentRequestParameters(
         tagForUnderAgeOfConsent: false,
-        consentDebugSettings: (debugEea || testDeviceIds.isNotEmpty)
+        consentDebugSettings: testDeviceIds.isNotEmpty
             ? ConsentDebugSettings(
-                debugGeography: debugEea
+                debugGeography: eea
                     ? DebugGeography.debugGeographyEea
                     : DebugGeography.debugGeographyDisabled,
                 testIdentifiers: testDeviceIds,

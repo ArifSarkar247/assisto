@@ -32,9 +32,9 @@ on:
         default: latest-published
         required: true
       device_set:
-        description: 'smoke = 3 devices, full = every BD brand Test Lab has (capped by plan)'
+        description: 'smoke = 3 devices, full = every BD brand Test Lab has (capped by plan); eea-consent = 1 physical (houji): Do not consent -> logcat npa=1; notif-closed-real = 2 physical (OP4F39L1 + houji): closed-app reminder + server push, UiAutomator shade check (tools/testlab/special_sets.py)'
         type: choice
-        options: [smoke, full]
+        options: [smoke, full, eea-consent, notif-closed-real]
         default: smoke
       robo_timeout:
         description: 'Robo time per device (e.g. 300s; max 45m physical)'
@@ -95,6 +95,7 @@ jobs:
         run: |
           pip install pyyaml==6.0.2
           python3 tools/testlab/robo_lint.py tools/testlab/robo_mycircle.json
+          python3 tools/testlab/robo_lint.py tools/testlab/robo_eea_consent.json
           python3 tools/testlab/test_testlab.py
 
       - name: Prerequisites present?
@@ -175,6 +176,18 @@ jobs:
         run: |
           set -uo pipefail
           gcloud config set project "$PROJECT"
+          case "$SET" in (eea-consent|notif-closed-real)
+            # tl2: PINNED phones (special_sets.py), newest API level the live
+            # catalog offers; physical only; a missing model is skipped, never guessed
+            gcloud firebase test android models list --format=json > catalog.json 2> catalog.err || { cat catalog.err; echo "[]" > catalog.json; }
+            python3 tools/testlab/special_sets.py devices --set "$SET" --catalog catalog.json > phys.txt 2> picker.txt
+            : > virt.txt
+            { echo "### Test Lab pinned devices ($SET)"; echo '```'; cat picker.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            cat picker.txt; echo "physical:"; cat phys.txt
+            echo "np=$(grep -c . phys.txt || true)" >> "$GITHUB_OUTPUT"
+            echo "nv=0" >> "$GITHUB_OUTPUT"
+            exit 0;;
+          esac
           if gcloud firebase test android models list --format=json > catalog.json 2> catalog.err; then
             if [ "$PLAN" = "blaze" ]; then CAPS="--max-physical 12 --max-virtual 11"; else CAPS="--max-physical 4 --max-virtual 8"; fi
             # Virtual devices: ARM images for the arm64 APK; x86 when the run
@@ -223,12 +236,20 @@ jobs:
           NV: ${{ steps.devs.outputs.nv }}
           PLAN: ${{ inputs.plan }}
           DRY: ${{ inputs.dry_run }}
+          SET: ${{ inputs.device_set }}
           CAP_P: ${{ vars.TESTLAB_PHYSICAL_PER_DAY }}
           CAP_V: ${{ vars.TESTLAB_VIRTUAL_PER_DAY }}
         run: |
           python3 tools/testlab/quota_guard.py --want-physical "${NP:-0}" --want-virtual "${NV:-0}" \
             --plan "$PLAN" --cap-physical "${CAP_P:-5}" --cap-virtual "${CAP_V:-10}"
-          if grep -q '^ok=false' "$GITHUB_OUTPUT"; then
+          if [ "$DRY" = "true" ] && { [ "$SET" = "eea-consent" ] || [ "$SET" = "notif-closed-real" ]; }; then
+            # tl2: a plan-only run always shows the plan + the quota decision (OK or STOP)
+            python3 tools/testlab/special_sets.py plan --set "$SET" --phys phys.txt --dry \
+              --quota-ok "$(sed -n 's/^ok=//p' "$GITHUB_OUTPUT" | tail -1)" \
+              --why "$(sed -n 's/^why=//p' "$GITHUB_OUTPUT" | tail -1)" \
+              | tee -a "$GITHUB_STEP_SUMMARY" > testlab-summary.md
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          elif grep -q '^ok=false' "$GITHUB_OUTPUT"; then
             {
               echo "### Firebase Test Lab — NOT RUN (quota)"
               echo "The daily Spark quota would be passed; nothing was sent. Re-run after the window, or use plan=blaze."
@@ -236,10 +257,24 @@ jobs:
             echo "::warning::Test Lab NOT RUN: daily quota guard (see summary)"
             echo "go=false" >> "$GITHUB_OUTPUT"
           elif [ "$DRY" = "true" ]; then
+            case "$SET" in
+              (eea-consent|notif-closed-real)
+                python3 tools/testlab/special_sets.py plan --set "$SET" --phys phys.txt --dry \
+                  --quota-ok "$(sed -n 's/^ok=//p' "$GITHUB_OUTPUT" | tail -1)" \
+                  --why "$(sed -n 's/^why=//p' "$GITHUB_OUTPUT" | tail -1)" \
+                  | tee -a "$GITHUB_STEP_SUMMARY" > testlab-summary.md;;
+              (*)
+                {
+                  echo "### Firebase Test Lab — DRY RUN (plan only, no matrix started, no quota used)"
+                  echo "Would run on ${NP:-0} physical + ${NV:-0} virtual:"
+                  echo '```'; cat phys.txt virt.txt; echo '```'
+                } | tee -a "$GITHUB_STEP_SUMMARY" > testlab-summary.md;;
+            esac
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          elif [ "${NP:-0}" = "0" ] && [ "${NV:-0}" = "0" ]; then
             {
-              echo "### Firebase Test Lab — DRY RUN (plan only, no matrix started, no quota used)"
-              echo "Would run on ${NP:-0} physical + ${NV:-0} virtual:"
-              echo '```'; cat phys.txt virt.txt; echo '```'
+              echo "### Firebase Test Lab — NOT RUN (no device)"
+              echo "None of the pinned phones of $SET is in the live catalog (see the pinned-devices table)."
             } | tee -a "$GITHUB_STEP_SUMMARY" > testlab-summary.md
             echo "go=false" >> "$GITHUB_OUTPUT"
           else
@@ -326,17 +361,19 @@ jobs:
           if-no-files-found: warn
 
       - name: Fill the Robo script (secrets masked, never committed)
-        if: steps.quota.outputs.go == 'true'
+        if: steps.quota.outputs.go == 'true' && inputs.device_set != 'notif-closed-real'
         env:
           A_PHONE: ${{ secrets.CALL_PROOF_A_PHONE }}
           A_PASS: ${{ secrets.CALL_PROOF_A_PASSWORD }}
+          # tl2: eea-consent has its own script (Do not consent -> home)
+          ROBO_SRC: ${{ inputs.device_set == 'eea-consent' && 'tools/testlab/robo_eea_consent.json' || 'tools/testlab/robo_mycircle.json' }}
         run: |
           set -euo pipefail
           echo "::add-mask::$A_PHONE"
           echo "::add-mask::$A_PASS"
           python3 - <<'PY'
           import json, os
-          src = open("tools/testlab/robo_mycircle.json").read()
+          src = open(os.environ["ROBO_SRC"]).read()
           msg = "Test Lab robo %s-%s" % (os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"])
           for k, v in (("__TL_PHONE__", os.environ["A_PHONE"]),
                        ("__TL_PASSWORD__", os.environ["A_PASS"]),
@@ -349,8 +386,9 @@ jobs:
 
       # The "[quota nP+mV]" marker in this NAME is what quota_guard.py counts.
       - name: Run Robo on the matrix [quota ${{ steps.devs.outputs.np }}P+${{ steps.devs.outputs.nv }}V]
-        if: steps.quota.outputs.go == 'true'
+        if: steps.quota.outputs.go == 'true' && inputs.device_set != 'notif-closed-real'
         env:
+          SET: ${{ inputs.device_set }}
           TIMEOUT: ${{ inputs.robo_timeout }}
           BUCKET_IN: ${{ inputs.results_bucket }}
           BUCKET_VAR: ${{ vars.TESTLAB_BUCKET }}
@@ -363,9 +401,12 @@ jobs:
           # The script calls test account B and waits for the live call
           # screen: keep B "app open" (presence poll, never answers), else
           # the server ends the call at once as "offline" (run 51854908684).
-          python3 tools/testlab/callee_keeper.py --every 8 --max-seconds 5400 &
-          KEEPER=$!
-          trap 'kill $KEEPER 2>/dev/null || true' EXIT
+          KEEPER=""
+          if [ "$SET" != "eea-consent" ]; then   # tl2: no call in the EEA script
+            python3 tools/testlab/callee_keeper.py --every 8 --max-seconds 5400 &
+            KEEPER=$!
+          fi
+          trap '[ -n "$KEEPER" ] && kill $KEEPER 2>/dev/null || true' EXIT
           # G3: input, else repo variable, else Test Lab's default bucket
           BUCKET="${BUCKET_IN:-$BUCKET_VAR}"; [ "$BUCKET" = "default" ] && BUCKET=""
           echo "results bucket: ${BUCKET:-Test Lab default}"
@@ -423,6 +464,78 @@ jobs:
           VAPK=apk/app.apk; [ -f apk/app-x64.apk ] && VAPK=apk/app-x64.apk
           run_matrix virtual virt.txt "$VAPK"
 
+      # tl2 notif-closed-real: the standalone UiAutomator probe APK. Built in a
+      # dry run too (proves it compiles; no Test Lab quota used).
+      - name: Set up Java for the closed-app probe
+        if: steps.pre.outputs.run == 'true' && inputs.device_set == 'notif-closed-real'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle for the closed-app probe
+        if: steps.pre.outputs.run == 'true' && inputs.device_set == 'notif-closed-real'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Build the closed-app probe (UiAutomator, self-instrumenting)
+        if: steps.pre.outputs.run == 'true' && inputs.device_set == 'notif-closed-real'
+        run: |
+          set -euo pipefail
+          gradle -p tools/testlab/notif_closed :uiprobe:assembleDebug --no-daemon -q
+          mkdir -p apk
+          cp tools/testlab/notif_closed/uiprobe/build/outputs/apk/debug/uiprobe-debug.apk apk/probe.apk
+          ls -la apk/probe.apk
+          echo "### Closed-app probe APK built ($(du -h apk/probe.apk | cut -f1)) — no quota used" >> "$GITHUB_STEP_SUMMARY"
+
+      # The "[quota nP+0V]" marker in this NAME is what quota_guard.py counts.
+      - name: Run the closed-app probe on the phones (instrumentation) [quota ${{ steps.devs.outputs.np }}P+0V]
+        if: steps.quota.outputs.go == 'true' && inputs.device_set == 'notif-closed-real'
+        env:
+          BUCKET_IN: ${{ inputs.results_bucket }}
+          BUCKET_VAR: ${{ vars.TESTLAB_BUCKET }}
+          A_PHONE: ${{ secrets.CALL_PROOF_A_PHONE }}
+          A_PASS: ${{ secrets.CALL_PROOF_A_PASSWORD }}
+        run: |
+          set -uo pipefail
+          echo "::add-mask::$A_PHONE"
+          echo "::add-mask::$A_PASS"
+          BUCKET="${BUCKET_IN:-$BUCKET_VAR}"; [ "$BUCKET" = "default" ] && BUCKET=""
+          extra=()
+          [ -n "$BUCKET" ] && extra+=(--results-bucket "$BUCKET")
+          # instrumentation args (gcloud dict flag) with a delimiter no value contains
+          ENVV=$(python3 tools/testlab/special_sets.py envflag)
+          [ -n "$ENVV" ] || { echo "::error::no safe delimiter for the instrumentation args"; exit 1; }
+          echo "::add-mask::$ENVV"
+          # One matrix per phone (both sign in as test account A); same quota.
+          : > log_physical.txt
+          i=0
+          while read -r d; do
+            [ -n "$d" ] || continue
+            i=$((i + 1))
+            rc=0
+            gcloud firebase test android run --type instrumentation \
+              --app apk/app.apk --test apk/probe.apk \
+              --device "$d" --timeout 15m --num-flaky-test-attempts 0 \
+              --environment-variables "$ENVV" \
+              --results-dir "tl-notif-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$i" \
+              --client-details "matrixLabel=assisto-tl2-notif-closed-$i" \
+              "${extra[@]}" \
+              --format=json > "out_physical-$i.json" 2> "log_physical-$i.txt" || rc=$?
+            echo "gcloud (phone $i) exit $rc"; cat "log_physical-$i.txt"
+            [ -s "out_physical-$i.json" ] || echo "[]" > "out_physical-$i.json"
+            cat "log_physical-$i.txt" >> log_physical.txt
+          done < phys.txt
+          python3 - "$i" <<'PY'
+          import json, sys
+          out = []
+          for k in range(1, int(sys.argv[1]) + 1):
+              try:
+                  out += json.load(open("out_physical-%d.json" % k)) or []
+              except Exception:
+                  pass
+          json.dump(out, open("out_physical.json", "w"))
+          PY
+
       - name: Fetch per-device logcats (crash detection)
         if: always() && steps.quota.outputs.go == 'true'
         run: |
@@ -456,14 +569,25 @@ jobs:
             exit 0
           fi
           {
-            echo "## Test Lab Robo — run $RUN_URL"
+            echo "## Test Lab ($SET) — run $RUN_URL"
             echo ""
             echo "device_set=$SET, apk_source=$SRC, commit ${GITHUB_SHA:0:9}, $(date -u '+%Y-%m-%d %H:%M UTC')"
             echo ""
-            echo "**Board rows this run can evidence** (only when EVERY physical device is PASS):"
-            echo "row 55 (start + login on each brand), row 2 (My Circle message sent);"
-            echo "partial only: row 3 (call set-up; the callee does not answer — full proof = owner two-phone test),"
-            echo "row 5 (home opens). Write this run link into those rows today (TESTLAB_RUN_PLAN.md §5)."
+            case "$SET" in
+              (eea-consent)
+                echo "**Board row this run can evidence** (only when the phone is PASS): row 54 (ads consent:"
+                echo "Do not consent on a real EEA phone -> every ad request non-personalised, npa=1).";;
+              (notif-closed-real)
+                echo "**Board rows this run can evidence** (only when EVERY phone is PASS): row 6 (notifications"
+                echo "with the app closed on ColorOS + HyperOS: reminder + real FCM server push, shade checked),"
+                echo "row 13 (reminders). R3 (force-stop) is information only.";;
+              (*)
+                echo "**Board rows this run can evidence** (only when EVERY physical device is PASS):"
+                echo "row 55 (start + login on each brand), row 2 (My Circle message sent);"
+                echo "partial only: row 3 (call set-up; the callee does not answer — full proof = owner two-phone test),"
+                echo "row 5 (home opens).";;
+            esac
+            echo "Write this run link into those rows today (TESTLAB_RUN_PLAN.md §5)."
             echo ""
           } > testlab-summary.md
           for label in physical virtual; do
@@ -473,6 +597,11 @@ jobs:
               --results "res_$label" --label "$label" >> testlab-summary.md
             echo >> testlab-summary.md
           done
+          # tl2: the pinned sets' own checks (logcat)
+          case "$SET" in
+            (eea-consent) python3 tools/testlab/special_sets.py eea --results res_physical >> testlab-summary.md || true;;
+            (notif-closed-real) python3 tools/testlab/special_sets.py notif --results res_physical >> testlab-summary.md || true;;
+          esac
           [ -s testlab-summary.md ] || echo "### Firebase Test Lab — no results (see log)" > testlab-summary.md
           cat testlab-summary.md >> "$GITHUB_STEP_SUMMARY"
           cat testlab-summary.md
@@ -489,7 +618,15 @@ jobs:
 
       - name: Verdict (any device not PASS = red)
         if: steps.quota.outputs.go == 'true'
+        env:
+          SET: ${{ inputs.device_set }}
         run: |
+          # tl2: the pinned sets must ALSO pass their logcat check
+          rc=0
+          case "$SET" in
+            (eea-consent) python3 tools/testlab/special_sets.py eea --results res_physical --verdict > /dev/null || rc=1;;
+            (notif-closed-real) python3 tools/testlab/special_sets.py notif --results res_physical --verdict > /dev/null || rc=1;;
+          esac
           python3 - <<'PY'
           import json, os, sys
           sys.path.insert(0, "tools/testlab")
@@ -514,3 +651,4 @@ jobs:
               print("::error::" + b)
           sys.exit(1 if bad else 0)
           PY
+          exit $rc

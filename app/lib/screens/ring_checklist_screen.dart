@@ -6,6 +6,7 @@ import '../services/oem_guide.dart';
 import '../theme.dart';
 import '../ds/ds.dart';
 import 'battery_guidance_screen.dart' show oemStepBody, oemStepTitle;
+import '../widgets/robo_id.dart';
 
 /// ring-everywhere: "Calls ring setup" — the checklist (logic in
 /// calls/ring_checklist.dart). Shown once after login when something is
@@ -163,17 +164,21 @@ class _RingChecklistScreenState extends State<RingChecklistScreen>
               style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
           if (widget.firstRun) ...[
             const SizedBox(height: Gap.lg),
-            DsButton(
-              key: const Key('ring-check-done'),
-              onPressed: () => Navigator.of(context).maybePop(),
-              expand: true,
-              label: t.done,
+            RoboId(id: 'tl_ring_done', // tl2: Test Lab Robo target
+              child: DsButton(
+                key: const Key('ring-check-done'),
+                onPressed: () => Navigator.of(context).maybePop(),
+                expand: true,
+                label: t.done,
+              ),
             ),
             const SizedBox(height: Gap.xs),
-            TextButton(
-              key: const Key('ring-check-later'),
-              onPressed: () => Navigator.of(context).maybePop(),
-              child: Text(t.ringCheckLater),
+            RoboId(id: 'tl_ring_later', // tl2: Test Lab Robo target
+              child: TextButton(
+                key: const Key('ring-check-later'),
+                onPressed: () => Navigator.of(context).maybePop(),
+                child: Text(t.ringCheckLater),
+              ),
             ),
           ],
         ]),
@@ -329,15 +334,16 @@ class _RingCheckBannerState extends State<RingCheckBanner> {
                 ),
               ]),
               Wrap(alignment: WrapAlignment.end, spacing: Gap.xs, children: [
-                TextButton(
-                  key: const Key('ring-banner-later'),
-                  onPressed: () async {
-                    await RingChecklist.snoozeBanner();
-                    if (mounted) setState(() => _allowed = false);
-                  },
-                  child: Text(t.ringCheckLater,
-                      style: AType.labelLarge.copyWith(color: scheme.ds.dangerInk)),
-
+                RoboId(id: 'tl_ring_banner_later', // tl2: Test Lab Robo target
+                  child: TextButton(
+                    key: const Key('ring-banner-later'),
+                    onPressed: () async {
+                      await RingChecklist.snoozeBanner();
+                      if (mounted) setState(() => _allowed = false);
+                    },
+                    child: Text(t.ringCheckLater,
+                        style: AType.labelLarge.copyWith(color: scheme.ds.dangerInk)),
+                  ),
                 ),
                 FilledButton(
                   key: const Key('ring-banner-fix'),

@@ -9,6 +9,7 @@ import '../ds/ds.dart';
 import '../widgets/app_sheet.dart';
 import 'bubble_ask.dart';
 import 'msg_native.dart';
+import '../widgets/robo_id.dart';
 
 /// bubbles2 (owner FINAL bubbles order, points 6–8) — the ONE
 /// "Turn on floating chat bubbles?" card, used by:
@@ -225,11 +226,15 @@ class _BubbleTurnOnCardState extends State<BubbleTurnOnCard>
             child: Text(t.bbl2TurnOn),
           ),
           const SizedBox(height: Gap.sm),
-          TextButton(
-            key: const Key('bbl2-later'),
-            style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-            onPressed: () => widget.onDone(false),
-            child: Text(t.bbl2Later),
+          // tl2: Test Lab Robo target — the install-day screen AND the My
+          // Circle sheet both use this card, so one id covers both.
+          RoboId(id: 'tl_bbl_later',
+            child: TextButton(
+              key: const Key('bbl2-later'),
+              style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+              onPressed: () => widget.onDone(false),
+              child: Text(t.bbl2Later),
+            ),
           ),
         ],
       ],
