@@ -292,3 +292,69 @@ def save(business, user, key, text, lang):
         pol.setup_skipped = skipped
         pol.save()
     return state(business, lang), preview_text(key, value, lang), None
+
+
+# ------------------------------------------------------------------ AI guard
+# Owner condition (inbox 031, mockup 81): the AI sales agent never quotes a
+# delivery charge, shop address or return rule the owner has not SAVED. The
+# delivery charge is already guarded (bizagent-guard: unset -> "the shop will
+# confirm", never ৳0). Here: a customer asking for the shop's address or its
+# return/exchange rule while that field is empty gets the honest "the shop
+# will tell you" line and the seller is asked (holding) — before any model
+# call; and a model draft that states a return period or an address while
+# the field is empty is held for the seller. Only while the switch is on
+# (off = today's path byte for byte, no extra query).
+_ASK_ADDR = re.compile(
+    r"(দোকান\s*কোথায়|দোকানটা\s*কোথায়|দোকানের\s*ঠিকানা|আপনাদের\s*ঠিকানা|শোরুম\s*কোথায়|"
+    r"shop\s*(?:address|location|kothay|kotha)|where\s+is\s+(?:your|the)\s+(?:shop|store|showroom)|"
+    r"your\s+address|dokan\s*kothay|dokaner\s*thikana|apnader\s*thikana)", re.IGNORECASE)
+_ASK_RETURN = re.compile(
+    r"(ফেরত\s*(?:দেওয়া|দেয়া|নেবেন|নিবেন|নেন|যাবে)|রিটার্ন\s*(?:পলিসি|নিয়ম|করা\s*যাবে)|বদল(?:ানো)?\s*(?:যাবে|করা\s*যাবে|করে\s*দেবেন)|"
+    r"return\s*policy|exchange\s*policy|can\s+i\s+(?:return|exchange)|return\s+(?:it|this)|"
+    r"ferot\s*(?:deya|dewa)\s*jabe|return\s*kora\s*jabe|exchange\s*kora\s*jabe)", re.IGNORECASE)
+_RETURN_PERIOD = re.compile(r"[0-9০-৯]+\s*(দিন|ঘণ্টা|days?|hours?)", re.IGNORECASE)
+_RETURN_WORD = re.compile(r"(ফেরত|রিটার্ন|বদল|return|exchange|refund)", re.IGNORECASE)
+_ADDR_WORDS = re.compile(r"(রোড|বাড়ি\s*[0-9০-৯]|সেক্টর|ব্লক|\broad\b|\bhouse\s*[0-9]|\bsector\b|\bblock\b|\blevel\s*[0-9])",
+                         re.IGNORECASE)
+
+UNSAVED_LINE = {
+    "address": ("দোকানের ঠিকানা এখনো এখানে দেওয়া নেই — দোকানের একজন আপনাকে জানাবেন।",
+                "The shop's address isn't set here yet — someone from the shop will tell you."),
+    "returns": ("ফেরত/বদলের নিয়ম এখনো এখানে দেওয়া নেই — দোকানের একজন আপনাকে জানাবেন।",
+                "The return/exchange rule isn't set here yet — someone from the shop will tell you."),
+}
+
+
+def _saved(business):
+    pol = business.policies.first()
+    return {"address": bool(pol and (pol.shop_address or "").strip()),
+            "returns": bool(pol and (pol.returns or "").strip())}
+
+
+def unsaved_question(business, text, lang):
+    """-> (field, honest line) when the customer asks for a shop address /
+    return rule the owner has not saved (switch on only), else None."""
+    t = str(text or "")
+    asked = "address" if _ASK_ADDR.search(t) else ("returns" if _ASK_RETURN.search(t) else None)
+    if asked is None or not switch_on_for(business.user_id):
+        return None
+    if _saved(business)[asked]:
+        return None
+    return asked, pick(lang, *UNSAVED_LINE[asked])
+
+
+def unsaved_claims(business, reply):
+    """Problems for a model draft that states an address or a return period
+    the owner has not saved (switch on only)."""
+    r = str(reply or "")
+    hit_ret = bool(_RETURN_WORD.search(r) and _RETURN_PERIOD.search(r))
+    hit_addr = bool(_ADDR_WORDS.search(r))
+    if not (hit_ret or hit_addr) or not switch_on_for(business.user_id):
+        return []
+    s = _saved(business)
+    out = []
+    if hit_ret and not s["returns"]:
+        out.append({"type": "unsaved_policy", "value": "returns"})
+    if hit_addr and not s["address"]:
+        out.append({"type": "unsaved_policy", "value": "address"})
+    return out

@@ -1230,6 +1230,16 @@ def _compose(business, agent, thread, text, lang, *, allow_order, post_id, G1S):
         return {"text": BZ.holding_message(lang, BZ.RISK_LOW_CONF, hours), "kind": "holding",
                 "risk": "daily_ai_cap", "proposal": "", "confidence": 0.0, "source": "rule"}
 
+    # ---- sales-setup (owner inbox 031): an address / return rule the owner
+    # has not saved is never quoted — the honest line + the seller is asked.
+    # Switch sales_setup_interview off = no check at all (today's path). ----
+    from . import bizai_setup as _ST
+    unsaved = _ST.unsaved_question(business, text, lang)
+    if unsaved:
+        return {"text": unsaved[1], "kind": "holding", "risk": BZ.RISK_LOW_CONF, "proposal": "",
+                "confidence": 0.0, "source": "rule",
+                "problems": [{"type": "unsaved_policy", "value": unsaved[0]}]}
+
     # ---- free reply: LLM (key) or deterministic mock, then POST-CHECK ----
     ctx = context_for(business, agent, lang, only=matched or None)
     d = _llm_draft(ctx, lang, agent.tone, text, _history(thread))
@@ -1266,6 +1276,7 @@ def _compose(business, agent, thread, text, lang, *, allow_order, post_id, G1S):
     problems += BZ.check_claims(reply, ctx)
     problems += [{"type": "refund_promise", "value": w} for w in ai_guard.refund_promises(reply)]
     problems += [{"type": "human_claim", "value": w} for w in ai_guard.human_claims(reply)]
+    problems += _ST.unsaved_claims(business, reply)      # sales-setup: switch-gated
     echo = BZ.offer_echo(reply, text, matched)
     if echo:
         # the AI repeated a below-minimum number the customer wrote ("ok, 800

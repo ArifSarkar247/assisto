@@ -228,3 +228,66 @@ class SwitchOffKeepsTodayTests(TestCase):
         self.assertEqual(pols["address"], "House 1, Mirpur 10")
         self.assertEqual(pols["hours"], "10-9 daily")
         self.assertNotIn("address", BS.policies_for(self.biz2, _agent()))
+
+
+class UnsavedPolicyGuardTests(TestCase):
+    """Owner condition (inbox 031, mockup 81): the AI never quotes a delivery
+    charge, shop address or return rule the owner has not saved."""
+
+    def setUp(self):
+        _flag("sales_setup_interview")
+        self.owner = _user("Guard")
+        self.biz = BusinessProfile.objects.create(user=self.owner, shop_name="Guard Store")
+
+    def tearDown(self):
+        FF.invalidate()
+
+    def test_unsaved_address_or_return_rule_gets_the_honest_line(self):
+        f, line = ST.unsaved_question(self.biz, "আপনাদের দোকান কোথায়?", "bn")
+        self.assertEqual(f, "address")
+        self.assertIn("দোকানের একজন আপনাকে জানাবেন", line)
+        f, line = ST.unsaved_question(self.biz, "Can I return it if it doesn't fit?", "en")
+        self.assertEqual(f, "returns")
+        self.assertIn("someone from the shop will tell you", line)
+        # a customer giving THEIR address is not a question about the shop
+        self.assertIsNone(ST.unsaved_question(self.biz, "আমার ঠিকানা: বাড়ি ১২, রোড ৩, মিরপুর", "bn"))
+
+    def test_saved_fields_go_to_the_ai_facts_instead(self):
+        OwnerPolicy.objects.create(user=self.owner, business=self.biz, shop_address="House 1, Mirpur 10",
+                                   returns="Exchange within 3 days with the tag")
+        self.assertIsNone(ST.unsaved_question(self.biz, "where is your shop?", "en"))
+        self.assertIsNone(ST.unsaved_question(self.biz, "return policy?", "en"))
+        pols = BS.policies_for(self.biz, _agent())
+        self.assertEqual(pols["address"], "House 1, Mirpur 10")
+        self.assertEqual(pols["returns"], "Exchange within 3 days with the tag")
+        self.assertEqual(ST.unsaved_claims(self.biz, "You can exchange within 3 days."), [])
+
+    def test_model_draft_inventing_a_return_period_or_address_is_held(self):
+        probs = ST.unsaved_claims(self.biz, "Sure, you can return it within 7 days.")
+        self.assertEqual(probs, [{"type": "unsaved_policy", "value": "returns"}])
+        probs = ST.unsaved_claims(self.biz, "Our shop is at House 5, Road 2, Dhanmondi.")
+        self.assertIn({"type": "unsaved_policy", "value": "address"}, probs)
+        self.assertEqual(ST.unsaved_claims(self.biz, "The shawl is ৳700 and in stock."), [])
+
+    def test_unsaved_delivery_never_quoted_as_zero(self):
+        facts = bai.build_context(catalog=[], delivery=BS.delivery_for(self.biz) or {"inside_dhaka": ""},
+                                  lang="en")["facts"]
+        self.assertNotIn("৳0", facts)
+        from core.logic import bizagent as BZ
+        self.assertIn("never say delivery is free or ৳0", BZ.llm_task({"facts": facts}, "en"))
+
+    def test_switch_off_no_guard_no_query(self):
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+        _flag("sales_setup_interview", on=False)
+        FF.rows()
+        with CaptureQueriesContext(connection) as q:
+            self.assertIsNone(ST.unsaved_question(self.biz, "where is your shop?", "en"))
+            self.assertEqual(ST.unsaved_claims(self.biz, "return it within 7 days"), [])
+        self.assertEqual(len(q), 0)
+
+    def test_guard_runs_before_any_model_call(self):
+        import inspect
+        src = inspect.getsource(BS._compose)
+        self.assertLess(src.index("unsaved_question("), src.index("_llm_draft("))
+        self.assertIn("unsaved_claims(business, reply)", src)
