@@ -359,7 +359,11 @@ class _FarmerMarketScreenState extends State<FarmerMarketScreen> {
                           ScaffoldMessenger.of(context)
                               .showSnackBar(SnackBar(content: Text(fmStr(context, 'fmReported'))));
                         }
-                      } catch (_) {}
+                      } catch (e) {
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_err(context, e))));
+                        }
+                      }
                     },
                     child: Text(fmStr(context, 'fmReport'))),
               ]),
@@ -387,16 +391,10 @@ class _FarmerMarketScreenState extends State<FarmerMarketScreen> {
           if (l['state'] == 'live') ...[
             TextButton(
                 key: ValueKey('fm-sold-${l['id']}'),
-                onPressed: () async {
-                  await widget.source.close((l['id'] as num).toInt(), 'sold');
-                  _load();
-                },
+                onPressed: () => _close(l, 'sold'),
                 child: Text(fmStr(context, 'fmSold'))),
             TextButton(
-                onPressed: () async {
-                  await widget.source.close((l['id'] as num).toInt(), 'removed');
-                  _load();
-                },
+                onPressed: () => _close(l, 'removed'),
                 child: Text(fmStr(context, 'fmRemove'))),
           ],
         ]),
@@ -412,6 +410,15 @@ class _FarmerMarketScreenState extends State<FarmerMarketScreen> {
         for (final r in out) _reqTile(context, r, incoming: false),
       ],
     ]);
+  }
+
+  Future<void> _close(Map<String, dynamic> l, String how) async {
+    try {
+      await widget.source.close((l['id'] as num).toInt(), how);
+      await _load();
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_err(context, e))));
+    }
   }
 
   Widget _reqTile(BuildContext context, Map<String, dynamic> r, {required bool incoming}) {
