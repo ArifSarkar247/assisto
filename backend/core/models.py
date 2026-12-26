@@ -10594,6 +10594,14 @@ class ShopOffer(models.Model):
     reporters = models.JSONField(default=list, blank=True)  # user ids (distinct)
     created_by = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL,
                                    related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["state", "division"], name="shop_offer_state_div")]
+        constraints = [models.UniqueConstraint(fields=["code"], name="shop_offer_one_per_code")]
+# ---- /shop-offers ----
 
 # ---- farm-listing ---- REMAINING_WORK new-6 part 3 (old plan Part 3.12;
 # mockup 83): farmers list a crop / animal / produce for sale; buyers send a
@@ -10617,10 +10625,6 @@ class FarmListing(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
-        indexes = [models.Index(fields=["state", "division"], name="shop_offer_state_div")]
-        constraints = [models.UniqueConstraint(fields=["code"], name="shop_offer_one_per_code")]
-# ---- /shop-offers ----
-
         indexes = [models.Index(fields=["state", "division", "kind"], name="farm_list_state_div")]
 
 
