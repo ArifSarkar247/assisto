@@ -4,6 +4,7 @@ import '../l10n/app_localizations.dart';
 import '../push/push_service.dart' show appNavigatorKey;
 import '../state.dart';
 import 'call_native.dart';
+import '../widgets/robo_id.dart';
 
 /// play-fsi — Android 14+ does not pre-grant "full screen notifications" to
 /// Assisto, so an incoming My Circle call would only show as a heads-up
@@ -75,10 +76,12 @@ class FullScreenCallPrompt {
         title: Text(t.fsiTitle),
         content: Text(t.fsiBody),
         actions: [
-          TextButton(
-            key: const Key('fsi-later'),
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(t.fsiLater),
+          RoboId(id: 'tl_fsi_later', // tl2: Test Lab Robo target
+            child: TextButton(
+              key: const Key('fsi-later'),
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: Text(t.fsiLater),
+            ),
           ),
           FilledButton(
             key: const Key('fsi-allow'),

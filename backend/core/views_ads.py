@@ -69,7 +69,9 @@ class AdsConfigView(APIView):
             flag_app_open=billing.flag_on("ads_app_open"),
             ad_caps=caps, hero_refresh=hero_refresh,
             ad_control=ad_control,
-            test_ads_only=test_ads_account(user, admob_cfg))
+            test_ads_only=test_ads_account(user, admob_cfg),
+            # tl2: UMP debug only for a listed test device (server-side match)
+            ump_device=(request.query_params.get("ump_device") or "")[:64])
         if minor:
             out["ads_enabled"] = False
             out["ads_off_reason"] = "minor"

@@ -104,7 +104,12 @@ class AdmobSdk {
     if (!AdBlockContext.sdkAllowed) {
       throw StateError('ad request blocked: ${AdBlockContext.reason()}');
     }
-    return AdRequest(nonPersonalizedAds: !personalisedNow);
+    final npa = !personalisedNow;
+    // tl2: the Test Lab "eea-consent" check reads this line from logcat
+    // (after "Do not consent" every request must be npa=1). No personal data.
+    debugPrint('ASSISTO_AD_REQ npa=${npa ? 1 : 0} '
+        'consent=${AdConsent.instance.consentStatus.name}');
+    return AdRequest(nonPersonalizedAds: npa);
   }
 
   @visibleForTesting
