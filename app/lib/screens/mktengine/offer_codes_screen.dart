@@ -12,6 +12,8 @@ import '../../widgets/local_counter.dart';
 import '../../widgets/skeleton.dart';
 import '../market/market_source.dart' show mkList;
 import '../market/market_widgets.dart' show MkBadge, MkError, mkMessage, mkNum, mkSnack, mkTaka;
+import '../../feature_flags.dart' show FeatureFlags; // shop-offers
+import 'shop_offers_screens.dart'; // shop-offers (mockup 80)
 
 /// mock08-20 (owner mockup 08_prochar_offer_code, board row 23): the shop's
 /// own OFFER CODES and how many orders each post brought — counted only from
@@ -138,7 +140,19 @@ class _OfferCodesScreenState extends State<OfferCodesScreen> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(t.ofcTitle)),
+      appBar: AppBar(title: Text(t.ofcTitle), actions: [
+        // shop-offers (mockup 80): put a code on the public Offers page
+        if (FeatureFlags.instance.isOn('shop_offers_public'))
+          IconButton(
+            key: const ValueKey('ofc-public'),
+            tooltip: soStr(context, 'soMineTitle'),
+            icon: const Icon(Icons.storefront_rounded),
+            onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (_) => MyShopOffersScreen(source: ApiShopOffersSource(context.read<AppState>().api)))),
+          ),
+      ]),
       body: _body(t),
       bottomNavigationBar: !_loaded
           ? null

@@ -139,8 +139,8 @@ WHERE = {
         "Menu ☰ → Tools → Documents (files stay on this phone; \"Move my documents to this phone\" appears once if old server copies exist)",
         "মেনু ☰ → টুলস → ডকুমেন্টস (ফাইল এই ফোনেই থাকে; পুরোনো সার্ভার কপি থাকলে একবার \"আমার কাগজ এই ফোনে আনুন\" আসে)"),
     "shop_offers_public": (
-        "Not in the app yet — server only until the owner's yes on mockup 80 (Offers page + \"Post a shop offer\")",
-        "অ্যাপে এখনো নেই — নকশা ৮০-তে হ্যাঁ না পাওয়া পর্যন্ত শুধু সার্ভার (অফার পাতা + \"দোকানের অফার দিন\")"),
+        "Offers page → shop icon (Shop offers); Business → Offer codes → shop icon (post a shop offer)",
+        "অফার পাতা → দোকানের আইকন (দোকানের অফার); বিজনেস → অফার কোড → দোকানের আইকন (দোকানের অফার দিন)"),
     "assisto_market": (
         "Menu ☰ → Shopping → Assisto Market",
         "মেনু ☰ → কেনাকাটা → Assisto মার্কেট"),

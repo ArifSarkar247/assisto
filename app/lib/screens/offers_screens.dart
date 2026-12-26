@@ -15,6 +15,8 @@ import '../theme.dart';
 import '../widgets/bn_day_periods.dart' show appDateLocale;
 import '../widgets/ladder_common.dart' show fmtInt;
 import '../widgets/skeleton.dart' show StateMessage; // moneybar
+import '../feature_flags.dart' show FeatureFlags; // shop-offers
+import 'mktengine/shop_offers_screens.dart'; // shop-offers (mockup 80)
 
 /// p2-money: BRAND OFFERS BY INTEREST.
 ///  * Settings -> Offers & brands: favourite categories, offer notifications
@@ -353,7 +355,19 @@ class _OffersFeedScreenState extends State<OffersFeedScreen> {
     final scheme = Theme.of(context).colorScheme;
     final o = _offers;
     return Scaffold(
-      appBar: AppBar(title: Text(t.p2OffersFeedTitle)),
+      appBar: AppBar(title: Text(t.p2OffersFeedTitle), actions: [
+        // shop-offers (mockup 80): verified shops' own offers, only with the switch
+        if (FeatureFlags.instance.isOn('shop_offers_public'))
+          IconButton(
+            key: const ValueKey('offers-shop-offers'),
+            tooltip: soStr(context, 'soTitle'),
+            icon: const Icon(Icons.storefront_rounded),
+            onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (_) => ShopOffersScreen(source: ApiShopOffersSource(context.read<AppState>().api)))),
+          ),
+      ]),
       // moneybar: failure + empty were dead ends (text only, no button)
       body: _failed
           ? StateMessage(
