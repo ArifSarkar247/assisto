@@ -73,6 +73,16 @@ class SummaryTest(unittest.TestCase):
         self.assertIn("| Device | Android | Robo outcome | Crash (top frame) | Screenshots | Result |", self.md)
         self.assertIn("2/4 devices passed.", self.md)
 
+    def test_per_axis_results_dir_wins_for_the_screenshot_link(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "a10-29-en-portrait"))
+            with open(os.path.join(d, "a10-29-en-portrait", "gcs.txt"), "w") as f:
+                f.write("https://console.developers.google.com/storage/browser/b/tl-9-1-physical-2/a10-29-en-portrait/\n")
+            _, rows = summarize.summarize(load("outcome_sample.json"), "", load("catalog_sample.json"), d, "physical")
+            by = {r["model"]: r for r in rows}
+            self.assertIn("tl-9-1-physical-2/a10-29-en-portrait/", by["a10"]["shots"])
+
     def test_empty_outcome_is_fail(self):
         md, rows = summarize.summarize([], "", [], None, "virtual")
         self.assertEqual(rows, [])
@@ -230,7 +240,21 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("tools/testlab/callee_keeper.py", robo)
         for s in ("CALL_PROOF_B_PHONE", "CALL_PROOF_B_PASSWORD"):
             self.assertIn("secrets." + s, robo)
-        self.assertLess(robo.index("callee_keeper.py"), robo.index("run_matrix physical"))
+        self.assertLess(robo.index("callee_keeper.py"), robo.index("run_matrix \"physical-"))
+
+    def test_physical_phones_run_one_matrix_each(self):
+        # run 51860877868: two phones as account A in ONE matrix called B at
+        # the same moment; houji's hang-up ended a35x's (deduped) call.
+        raw = open(os.path.join(ROOT, ".github", "workflows", "testlab.yml")).read()
+        robo = raw[raw.index("- name: Run Robo on the matrix"):]
+        robo = robo[:robo.index("- name: Fetch per-device logcats")]
+        self.assertIn('run_matrix "physical-$i" "phys_$i.txt"', robo)
+        self.assertNotIn("run_matrix physical phys.txt", robo)
+        self.assertIn("out_physical.json", robo)
+        fetch = raw[raw.index("- name: Fetch per-device logcats"):]
+        fetch = fetch[:fetch.index("- name: Summary table")]
+        self.assertNotIn("head -1", fetch)  # every matrix's results, not the first
+        self.assertIn("gcs.txt", fetch)
 
     def test_callee_keeper_without_credentials_is_a_quiet_no_op(self):
         import callee_keeper
@@ -241,7 +265,8 @@ class WorkflowTest(unittest.TestCase):
             for k, v in old.items():
                 if v is not None:
                     os.environ[k] = v
-        src = open(os.path.join(HERE, "callee_keeper.py")).read()
+        with open(os.path.join(HERE, "callee_keeper.py")) as f:
+            src = f.read()
         self.assertNotIn("/accept", src)   # never answers
         self.assertNotIn("decline", src.split('"""', 2)[2])
 
