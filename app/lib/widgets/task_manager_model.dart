@@ -670,4 +670,16 @@ const Map<String, List<String>> _strings = {
   'tmDueYesterday': ['\u0997\u09A4\u0995\u09BE\u09B2', 'Yesterday'],
   'tmMoreSteps': ['\u0986\u09B0\u0993 {n}\u099F\u09BF \u09A7\u09BE\u09AA', '{n} more steps'],
   'tmAllDone': ['\u09B8\u09AC \u0995\u09BE\u099C \u09B6\u09C7\u09B7', 'All done'],
+  // task-calendar (mockup 79)
+  'tmCalList': ['\u09A4\u09BE\u09B2\u09BF\u0995\u09BE', 'List'],
+  'tmCalCalendar': ['\u0995\u09CD\u09AF\u09BE\u09B2\u09C7\u09A8\u09CD\u09A1\u09BE\u09B0', 'Calendar'],
+  'tmCalMonth': ['\u09AE\u09BE\u09B8', 'Month'],
+  'tmCalWeek': ['\u09B8\u09AA\u09CD\u09A4\u09BE\u09B9', 'Week'],
+  'tmCalThisWeek': ['\u098F\u0987 \u09B8\u09AA\u09CD\u09A4\u09BE\u09B9', 'This week'],
+  'tmCalPrev': ['\u0986\u0997\u09C7', 'Previous'],
+  'tmCalNext': ['\u09AA\u09B0\u09C7', 'Next'],
+  'tmCalTasksN': ['{n}\u099F\u09BF \u099F\u09BE\u09B8\u09CD\u0995', '{n} tasks'],
+  'tmCalNoTasks': ['\u0995\u09CB\u09A8\u09CB \u099F\u09BE\u09B8\u09CD\u0995 \u09A8\u09C7\u0987', 'No tasks'],
+  'tmCalLegend': ['\u09AC\u09BF\u09A8\u09CD\u09A6\u09C1 = \u09B8\u09C7\u09A6\u09BF\u09A8 \u09B6\u09C7\u09B7-\u09A4\u09BE\u09B0\u09BF\u0996\u09C7\u09B0 \u099F\u09BE\u09B8\u09CD\u0995 (\u09A8\u09C0\u09B2 = \u0995\u09BE\u09B0\u0993 \u09A8\u09BE\u09AE\u09C7 \u09A6\u09C7\u0993\u09AF\u09BC\u09BE \u09A8\u09AF\u09BC, \u09B8\u09AC\u09C1\u099C = \u0995\u09BE\u09B0\u0993 \u09A6\u09BE\u09AF\u09BC\u09BF\u09A4\u09CD\u09AC\u09C7)। \u09B6\u09C7\u09B7-\u09A4\u09BE\u09B0\u09BF\u0996 \u099B\u09BE\u09A1\u09BC\u09BE \u099F\u09BE\u09B8\u09CD\u0995 \u09A4\u09BE\u09B2\u09BF\u0995\u09BE\u09AF\u09BC \u09A5\u09BE\u0995\u09C7।', 'Dot = a task due that day (blue = not given to anyone, green = someone is responsible). Tasks without a due date stay in the list.'],
+  'tmCalNewOn': ['{name}-\u098F \u09A8\u09A4\u09C1\u09A8 \u099F\u09BE\u09B8\u09CD\u0995', 'New task on {name}'],
 };

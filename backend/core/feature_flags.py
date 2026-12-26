@@ -264,6 +264,8 @@ REGISTRY = (
     # copies (deleted only after the user's own confirm). Internal + closed
     # first (MIN_BUILD in views_features.py).
     ('vault_phone_first', 'daily_life', 'Documents on this phone (encrypted) + optional E2E backup', 'ডকুমেন্টস এই ফোনে (এনক্রিপ্টেড) + ঐচ্ছিক এন্ড-টু-এন্ড ব্যাকআপ', False, ()),
+    # task-calendar (mockup 79, owner yes inbox 031): List | Calendar on a project page; OFF until the lead flips it after green tests
+    ('task_calendar', 'work', 'Task manager: calendar view', 'টাস্ক ম্যানেজার: ক্যালেন্ডার ভিউ', False, ()),
     ('assisto_market', 'upcoming', 'Assisto Market (post a need, verified sellers offer)', 'Assisto Market (চাহিদা দিন, যাচাই করা বিক্রেতারা অফার দেন)', False, ('market',)),
     # The REAL Unseen World (owner 27 Oct): travel discovery — Bangladesh
     # divisions/districts/spots first, then countries. Not built yet; plan:
