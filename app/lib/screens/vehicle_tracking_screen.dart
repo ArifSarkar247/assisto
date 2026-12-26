@@ -19,6 +19,8 @@ import 'vehicle_tracker_screen.dart';
 import 'package:assisto/widgets/app_sheet.dart';
 import '../services/error_kind.dart' show honestFailText; // qa2
 import '../widgets/local_counter.dart';
+import '../feature_flags.dart' show FeatureFlags; // vehicle-sale
+import '../vehicle/vehicle_sale_screens.dart'; // vehicle-sale (mockup 84)
 import '../widgets/num_input.dart'; // savesweep
 
 /// LIVE TRACKING — the list of paired hardware trackers (v1-vehicle).
@@ -89,6 +91,21 @@ class _VehicleTrackingScreenState extends State<VehicleTrackingScreen> {
       appBar: AppBar(
         title: Text(tr.vehTrackingTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
+          // vehicle-sale (mockup 84): the buyer types the seller's code
+          if (FeatureFlags.instance.isOn('vehicle_safe_sale'))
+            IconButton(
+              key: const ValueKey('veh-receive'),
+              tooltip: vsStr(context, 'vsReceiveTitle'),
+              icon: const Icon(Icons.key_rounded),
+              onPressed: () async {
+                await Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => VehicleReceiveScreen(
+                            source: ApiVehicleSaleSource(context.read<AppState>().api))));
+                if (mounted) _load();
+              },
+            ),
           IconButton(
             tooltip: tr.vehCarModeTitle,
             icon: const Icon(Icons.drive_eta_rounded),

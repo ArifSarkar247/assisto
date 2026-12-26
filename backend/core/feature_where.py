@@ -139,8 +139,8 @@ WHERE = {
         "Menu ☰ → Tools → Documents (files stay on this phone; \"Move my documents to this phone\" appears once if old server copies exist)",
         "মেনু ☰ → টুলস → ডকুমেন্টস (ফাইল এই ফোনেই থাকে; পুরোনো সার্ভার কপি থাকলে একবার \"আমার কাগজ এই ফোনে আনুন\" আসে)"),
     "vehicle_safe_sale": (
-        "Not in the app yet — server only until the owner's yes on mockup 84 (My vehicles → vehicle → Sell safely)",
-        "অ্যাপে এখনো নেই — নকশা ৮৪-তে হ্যাঁ না পাওয়া পর্যন্ত শুধু সার্ভার (আমার গাড়ি → গাড়ি → নিরাপদে বিক্রি)"),
+        "Menu ☰ → Vehicle tracking → a vehicle → Sell safely (seller); Vehicle tracking → key icon → Receive a vehicle (buyer)",
+        "মেনু ☰ → গাড়ি ট্র্যাকিং → একটি গাড়ি → নিরাপদে বিক্রি (বিক্রেতা); গাড়ি ট্র্যাকিং → চাবির আইকন → গাড়ি গ্রহণ (ক্রেতা)"),
     "assisto_market": (
         "Menu ☰ → Shopping → Assisto Market",
         "মেনু ☰ → কেনাকাটা → Assisto মার্কেট"),

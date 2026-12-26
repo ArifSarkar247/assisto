@@ -24,6 +24,8 @@ import 'vehicle_report_screen.dart'; // veh100
 import 'vehicle_drivers_screen.dart'; // veh100
 import '../vehicle/veh_share_sheet.dart'; // veh100
 import '../services/action_feedback.dart'; // db1
+import '../feature_flags.dart' show FeatureFlags; // vehicle-sale
+import '../vehicle/vehicle_sale_screens.dart'; // vehicle-sale (mockup 84)
 
 /// ONE tracker: live position, animated 24 h route playback, trips / stops /
 /// mileage (computed server-side), remote engine cut-off with an honest
@@ -430,6 +432,22 @@ class _VehicleTrackerScreenState extends State<VehicleTrackerScreen> {
         title: Text(name.isEmpty ? tr.vehUnnamedTracker : name,
             maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
+          // vehicle-sale (mockup 84): the owner hands the tracker to a buyer
+          if (t?['is_owner'] == true && FeatureFlags.instance.isOn('vehicle_safe_sale'))
+            IconButton(
+              key: const ValueKey('veh-sell-safely'),
+              tooltip: vsStr(context, 'vsSellTitle'),
+              icon: const Icon(Icons.sell_rounded),
+              onPressed: () async {
+                await Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => VehicleSellScreen(
+                            source: ApiVehicleSaleSource(context.read<AppState>().api),
+                            trackerId: widget.trackerId)));
+                if (mounted) _load();
+              },
+            ),
           if (t?['is_owner'] == true)
             IconButton(
               tooltip: tr.vehSettingsTitle,

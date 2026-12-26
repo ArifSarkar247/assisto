@@ -71,6 +71,14 @@ class VehicleSaleTests(TestCase):
         self.assertEqual(r.status_code, 201, r.data)
         return r.data["sale"]
 
+    def _handover(self, sale, **accept):
+        body = accept or {"code": sale["code"]}
+        r = self.b.post(SA + "/accept", body, format="json")
+        self.assertEqual(r.status_code, 200, r.data)
+        r = self.s.post("%s/%d/confirm" % (SA, sale["id"]))
+        self.assertEqual(r.status_code, 200, r.data)
+        return r
+
     # ------------------------------------------------------------ switch / who
     def test_switch_off_is_404_everywhere(self):
         _flag("vehicle_safe_sale", on=False)
@@ -102,6 +110,16 @@ class VehicleSaleTests(TestCase):
         r = self.b.post(SA + "/accept", {"code": sale["code"].lower()}, format="json")
         self.assertEqual(r.status_code, 200, r.data)
         self.assertNotIn("code", r.data["sale"])            # the buyer never gets a reusable code
+        self.assertEqual(r.data["sale"]["state"], "buyer_ok")
+        # buyer confirmed only: nothing moved yet (both must confirm)
+        self.assertEqual(VehicleTracker.objects.get(pk=self.t.pk).owner_id, self.seller.id)
+        self.assertTrue(VehiclePosition.objects.filter(tracker=self.t).exists())
+        # the buyer cannot confirm for the seller
+        self.assertEqual(self.b.post("%s/%d/confirm" % (SA, sale["id"])).status_code, 404)
+        r = self.s.post("%s/%d/confirm" % (SA, sale["id"]), HTTP_ACCEPT_LANGUAGE="en")
+        self.assertEqual(r.status_code, 200, r.data)
+        self.assertTrue(r.data["sale"]["record"].startswith("Handed over on"))
+        self.assertIsNone(r.data["sale"]["tracker_id"])     # the seller can no longer open it
         t = VehicleTracker.objects.get(pk=self.t.pk)
         self.assertEqual(t.owner_id, self.buyer.id)
         self.assertEqual((t.name, t.geofences, t.alert_prefs, t.speed_limit_kmh), ("", [], {}, 0))
@@ -126,6 +144,7 @@ class VehicleSaleTests(TestCase):
         self.assertEqual(r.status_code, 200)
         r = _api(_user("Late")).post(SA + "/accept", {"token": sale["token"]}, format="json")
         self.assertEqual((r.status_code, r.data["reason"]), (409, "closed"))
+        self.assertEqual(self.s.post("%s/%d/confirm" % (SA, sale["id"])).status_code, 200)
 
     def test_new_sale_cancels_old_and_cancel_and_expiry(self):
         first = self._start()
@@ -156,10 +175,40 @@ class VehicleSaleTests(TestCase):
         self.assertEqual((r.status_code, r.data["reason"]), (423, "recent_theft_signal"))
         self.assertEqual(VehicleTracker.objects.get(pk=self.t.pk).owner_id, self.seller.id)
 
+    def test_theft_signal_between_buyer_and_seller_confirm_blocks_handover(self):
+        sale = self._start()
+        self.assertEqual(self.b.post(SA + "/accept", {"code": sale["code"]}, format="json").status_code, 200)
+        VehicleAuditLog.objects.create(tracker=self.t, action="alert_device_alarm", imei=IMEI)
+        r = self.s.post("%s/%d/confirm" % (SA, sale["id"]))
+        self.assertEqual((r.status_code, r.data["reason"]), (423, "recent_theft_signal"))
+        self.assertEqual(VehicleTracker.objects.get(pk=self.t.pk).owner_id, self.seller.id)
+
+    def test_either_side_can_cancel_before_handover(self):
+        sale = self._start()
+        self.b.post(SA + "/accept", {"code": sale["code"]}, format="json")
+        self.assertEqual(self.b.post("%s/%d/cancel" % (SA, sale["id"])).data["state"], "cancelled")
+        self.assertEqual(self.s.post("%s/%d/confirm" % (SA, sale["id"])).data["reason"], "closed")
+
+    def test_both_sides_get_a_dated_record_and_a_notice(self):
+        from core.models import NotifEvent
+        sale = self._start()
+        self._handover(sale)
+        for who, role in ((self.s, "seller"), (self.b, "buyer")):
+            rec = who.get(SA + "/mine", HTTP_ACCEPT_LANGUAGE="en").json()["sales"][0]
+            self.assertEqual((rec["role"], rec["state"]), (role, "accepted"))
+            self.assertTrue(rec["record"].startswith("Handed over on"))
+            self.assertTrue(rec["accepted_at"])
+        seller_note = NotifEvent.objects.filter(user=self.seller, meta__kind="vehicle_sale_handed_over").get()
+        self.assertIn("no longer get live location, alerts or engine cut-off", seller_note.body_en)
+        self.assertTrue(NotifEvent.objects.filter(user=self.buyer, meta__kind="vehicle_sale_received").exists())
+        self.assertTrue(NotifEvent.objects.filter(user=self.seller, meta__kind="vehicle_sale_buyer_ok").exists())
+        # a stranger never sees the sale
+        self.assertEqual(_api(_user("Nosy")).get("%s/%d" % (SA, sale["id"])).status_code, 404)
+
     # ------------------------------------------------------------ engine cut-off
     def test_cutoff_needs_label_check_after_hand_over(self):
         sale = self._start()
-        self.b.post(SA + "/accept", {"code": sale["code"]}, format="json")
+        self._handover(sale)
         t = VehicleTracker.objects.get(pk=self.t.pk)
         self.assertTrue(VSALE.cut_needs_reverify(t))
         with mock.patch("core.views_vehicle.engine_cut_on", return_value=True):
@@ -175,7 +224,7 @@ class VehicleSaleTests(TestCase):
 
     def test_label_check_locks_after_five_wrong_tries(self):
         sale = self._start()
-        self.b.post(SA + "/accept", {"code": sale["code"]}, format="json")
+        self._handover(sale)
         reasons = [self.b.post("%s/%d/cut-verify" % (T, self.t.pk), {"label_tail": "111111"},
                                format="json").data["reason"] for _ in range(6)]
         self.assertEqual(reasons, ["bad_label"] * 4 + ["locked", "locked"])
@@ -184,6 +233,26 @@ class VehicleSaleTests(TestCase):
 
     def test_no_sale_no_change_to_cutoff(self):
         self.assertFalse(VSALE.cut_needs_reverify(self.t))
+
+    def test_engine_cut_never_on_a_moving_vehicle_after_hand_over(self):
+        from core import vehicle_service as VS
+        sale = self._start()
+        self._handover(sale)
+        self.b.post("%s/%d/cut-verify" % (T, self.t.pk), {"label_tail": "643809"}, format="json")
+        t = VehicleTracker.objects.get(pk=self.t.pk)
+        now = timezone.now()
+        # moving (speed > 0, fresh fix, online): refused
+        t.last_seen_at = t.last_fix_at = now
+        t.last_speed_kmh, t.ignition = 35.0, True
+        t.save()
+        ok, reason = VS.cutoff_gate(t, now)
+        self.assertFalse(ok)
+        self.assertEqual(reason, "moving")
+        # stopped now, but the seller's fixes were wiped: no proof it is parked -> still refused
+        t.last_speed_kmh = 0.0
+        t.save()
+        ok, reason = VS.cutoff_gate(t, now)
+        self.assertFalse(ok, reason)
 
 
 class SwitchOffKeepsEngineCutPathTests(TestCase):

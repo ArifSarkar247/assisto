@@ -10575,7 +10575,7 @@ class TeamMeetingMinutes(models.Model):
 # fresh (7 days). Engine cut-off for the new owner only after re-verifying
 # the device label. Behind the switch vehicle_safe_sale (core.vehicle_sale).
 class VehicleSale(models.Model):
-    STATES = ("open", "accepted", "cancelled", "expired")
+    STATES = ("open", "buyer_ok", "accepted", "cancelled", "expired")
     tracker = models.ForeignKey(VehicleTracker, on_delete=models.CASCADE, related_name="sales")
     seller = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL,
                                related_name="vehicle_sales")
@@ -10586,9 +10586,11 @@ class VehicleSale(models.Model):
     state = models.CharField(max_length=10, default="open")
     expires_at = models.DateTimeField()
     created_at = models.DateTimeField(auto_now_add=True)
-    accepted_at = models.DateTimeField(null=True, blank=True)
+    buyer_ok_at = models.DateTimeField(null=True, blank=True)    # buyer confirmed (step 2)
+    accepted_at = models.DateTimeField(null=True, blank=True)    # seller confirmed = handover
     cut_verified_at = models.DateTimeField(null=True, blank=True)
     tries = models.PositiveSmallIntegerField(default=0)        # wrong label checks
+    label = models.CharField(max_length=80, blank=True, default="")  # vehicle name at sale time
 
     class Meta:
         ordering = ["-created_at"]

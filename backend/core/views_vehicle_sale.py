@@ -2,10 +2,14 @@
 Switch: vehicle_safe_sale (off until the owner's yes on mockup 84).
 
   POST vehicle/trackers/<id>/sell          start a sale (owner) -> code + QR token
-  POST vehicle/sales/<id>/cancel           cancel my open sale
-  POST vehicle/sales/accept                {code | token} the buyer accepts
+  POST vehicle/sales/accept                {code | token} the buyer confirms (step 2)
+  POST vehicle/sales/<id>/confirm          the seller confirms the handover (step 3)
+  POST vehicle/sales/<id>/cancel           either side stops it before the handover
+  GET  vehicle/sales/<id>                  one sale (seller or buyer only)
+  GET  vehicle/sales/mine                  my sales + dated records
   POST vehicle/trackers/<id>/cut-verify    {label_tail} new owner re-verifies the label
 """
+from django.utils import timezone
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -54,6 +58,42 @@ class VehicleSaleCancelView(APIView):
         if s is None:
             return _refuse(request, "not_found")
         return Response({"ok": True, "state": s.state})
+
+
+class VehicleSaleConfirmView(APIView):
+    def post(self, request, pk):
+        off = _gate(request)
+        if off:
+            return off
+        sale, err = VSALE.confirm(request.user, pk)
+        if err:
+            return _refuse(request, err)
+        return Response({"ok": True, "sale": VSALE.sale_json(sale, req_lang(request), request.user)})
+
+
+class VehicleSaleDetailView(APIView):
+    def get(self, request, pk):
+        off = _gate(request)
+        if off:
+            return off
+        from django.db.models import Q
+        from .models import VehicleSale
+        s = VehicleSale.objects.select_related("tracker", "seller", "buyer").filter(
+            Q(seller=request.user) | Q(buyer=request.user), pk=pk).first()
+        if s is None:
+            return _refuse(request, "not_found")
+        if s.state in ("open", "buyer_ok") and s.expires_at < timezone.now():
+            s.state = "expired"
+            s.save(update_fields=["state"])
+        return Response({"sale": VSALE.sale_json(s, req_lang(request), request.user)})
+
+
+class VehicleSalesMineView(APIView):
+    def get(self, request):
+        off = _gate(request)
+        if off:
+            return off
+        return Response({"sales": VSALE.records(request.user, req_lang(request))})
 
 
 class VehicleSaleAcceptView(APIView):
