@@ -21,7 +21,6 @@ Covers:
      superusers; a normal account never gets them (push refused, feed
      filtered).
 """
-import os
 import time
 from datetime import timedelta
 from io import StringIO
@@ -445,9 +444,15 @@ class AreYouOkTests(_Base):
         self._pending("ok-cron")
         AntiTheftEvent.objects.filter(pk=self._ev("ok-cron").pk).update(
             escalate_at=timezone.now() - timedelta(seconds=1))
+        # 26 Dec: every job's lock / state / report file in a private dir
+        # (never backend/logs, shared with the other test processes)
+        import tempfile
+        from core.minutejobs_isolation import isolate
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        isolate(self, tmp.name)
         with mock.patch("core.journey_watch.sweep", return_value={}), \
-                mock.patch("core.ops_health.lock_path",
-                           lambda n: "/tmp/assisto-test-%s-%s.lock" % (os.getpid(), n)):
+                mock.patch("core.nearby_list._fetch", side_effect=OSError("offline")):
             call_command("minute_jobs", stdout=StringIO(), stderr=StringIO())
         self.assertTrue(self._ev("ok-cron").alerted)
         self.assertEqual(self._notifs(self.family, "snatch").count(), 1)

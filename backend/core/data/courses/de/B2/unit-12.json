@@ -1,0 +1,1827 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B2",
+ "unit": 12,
+ "id": "de-b2-u12",
+ "version": 1,
+ "title": {
+  "bn": "আলোচনা, যুক্তি আর বিরোধ মেটানো",
+  "en": "Discussing, arguing and resolving conflicts"
+ },
+ "can_do": {
+  "bn": "আলোচনা আর বিতর্কে নিজের মত যুক্তি দিয়ে বলতে, অন্যের যুক্তি সংক্ষেপে বলতে আর ভদ্রভাবে দ্বিমত করতে পারবেন; অভিযোগ জানাতে আর আপসের পথ খুঁজতে পারবেন; während, wohingegen, indem, (an)statt … zu, ohne … zu আর sodass দিয়ে বৈপরীত্য, উপায় আর ফল প্রকাশ করতে পারবেন।",
+  "en": "Give your opinion with reasons in discussions and debates, summarise other people's arguments and disagree politely; make complaints and look for compromises; express contrast, manner and result with während, wohingegen, indem, (an)statt … zu, ohne … zu and sodass."
+ },
+ "lessons": [
+  {
+   "id": "de-b2-u12-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: যুক্তি আর মত",
+    "en": "Words: arguments and opinions"
+   },
+   "intro": {
+    "bn": "B2 স্তরে শুধু „আমার মনে হয়“ বললে চলে না — মতের পক্ষে যুক্তি দিতে হয়, অন্যের আপত্তি শুনতে হয়, আর রাগ না করে দ্বিমত করতে হয়। এই শেষ ইউনিটে আপনি অফিস, বাড়ি আর সমাজের আলোচনায় এই দক্ষতাগুলো অনুশীলন করবেন।",
+    "en": "At B2 level \"I think\" is not enough — you have to back up your opinion, listen to objections and disagree without getting angry. In this last unit you practise these skills in discussions at work, at home and in society."
+   },
+   "items": [
+    {
+     "id": "de-b2-u12-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Standpunkt",
+     "pron_bn": "ডের শটান্টপুঙ্কট",
+     "bn": "অবস্থান, দৃষ্টিভঙ্গি",
+     "en": "point of view, position",
+     "gender": "m",
+     "plural": "die Standpunkte",
+     "example": {
+      "target": "Ich verstehe Ihren Standpunkt, aber ich habe eine andere Meinung.",
+      "bn": "আমি আপনার অবস্থান বুঝি, কিন্তু আমার মত ভিন্ন।",
+      "en": "I understand your point of view, but I have a different opinion."
+     }
+    },
+    {
+     "id": "de-b2-u12-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Einwand",
+     "pron_bn": "ডের আইনভান্ট",
+     "bn": "আপত্তি",
+     "en": "objection",
+     "gender": "m",
+     "plural": "die Einwände",
+     "example": {
+      "target": "Hat jemand einen Einwand gegen den Vorschlag?",
+      "bn": "প্রস্তাবটার বিরুদ্ধে কারও কোনো আপত্তি আছে?",
+      "en": "Does anyone have an objection to the proposal?"
+     }
+    },
+    {
+     "id": "de-b2-u12-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Gegenargument",
+     "pron_bn": "ডাস গেগেনআর্গুমেন্ট",
+     "bn": "বিপক্ষের যুক্তি",
+     "en": "counter-argument",
+     "gender": "n",
+     "plural": "die Gegenargumente",
+     "example": {
+      "target": "Für jedes Argument gibt es auch ein Gegenargument.",
+      "bn": "প্রতিটি যুক্তির বিপক্ষেও একটা যুক্তি আছে।",
+      "en": "For every argument there is also a counter-argument."
+     }
+    },
+    {
+     "id": "de-b2-u12-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Begründung",
+     "pron_bn": "ডি বেগ্র্যুন্ডুং",
+     "bn": "কারণ, যুক্তি",
+     "en": "reason, justification",
+     "gender": "f",
+     "plural": "die Begründungen",
+     "example": {
+      "target": "Ohne Begründung überzeugt eine Meinung nicht.",
+      "bn": "যুক্তি ছাড়া কোনো মত মানুষকে বোঝাতে পারে না।",
+      "en": "Without a justification an opinion does not convince."
+     }
+    },
+    {
+     "id": "de-b2-u12-v05",
+     "type": "word",
+     "pos": "adj",
+     "target": "überzeugend",
+     "pron_bn": "ঊবারৎসয়গেন্ট",
+     "bn": "বিশ্বাসযোগ্য, মন জয় করার মতো",
+     "en": "convincing",
+     "example": {
+      "target": "Ihr Argument war sehr überzeugend.",
+      "bn": "তাঁর যুক্তি খুব বিশ্বাসযোগ্য ছিল।",
+      "en": "Her argument was very convincing."
+     }
+    },
+    {
+     "id": "de-b2-u12-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ansicht",
+     "pron_bn": "ডি আনজিশট",
+     "bn": "মত, ধারণা",
+     "en": "view, opinion",
+     "gender": "f",
+     "plural": "die Ansichten",
+     "example": {
+      "target": "Ich bin der Ansicht, dass alle Kinder zwei Sprachen lernen sollten.",
+      "bn": "আমার মত হলো, সব বাচ্চার দুটো ভাষা শেখা উচিত।",
+      "en": "I am of the view that all children should learn two languages."
+     }
+    },
+    {
+     "id": "de-b2-u12-v07",
+     "type": "word",
+     "pos": "adj",
+     "target": "sachlich",
+     "pron_bn": "জাখলিশ",
+     "bn": "তথ্যভিত্তিক, আবেগহীন ও নিরপেক্ষ",
+     "en": "objective, factual",
+     "example": {
+      "target": "Wir sollten sachlich bleiben und nicht laut werden.",
+      "bn": "আমাদের আবেগ বাদ দিয়ে তথ্যের ভিত্তিতে কথা বলা উচিত, চিৎকার নয়।",
+      "en": "We should stay objective and not raise our voices."
+     }
+    },
+    {
+     "id": "de-b2-u12-v08",
+     "type": "word",
+     "pos": "verb",
+     "target": "abwägen",
+     "pron_bn": "আপভেগেন",
+     "bn": "(পক্ষ-বিপক্ষ) মেপে দেখা, বিবেচনা করা",
+     "en": "to weigh up",
+     "conj": {
+      "ich": "wäge ab",
+      "du": "wägst ab",
+      "er": "wägt ab",
+      "wir": "wägen ab",
+      "ihr": "wägt ab",
+      "sie_pl": "wägen ab"
+     },
+     "forms": [
+      "abgewogen",
+      "abgewägt"
+     ],
+     "example": {
+      "target": "Vor einer Entscheidung wäge ich immer die Vor- und Nachteile ab.",
+      "bn": "সিদ্ধান্তের আগে আমি সবসময় সুবিধা-অসুবিধা মেপে দেখি।",
+      "en": "Before a decision I always weigh up the pros and cons."
+     }
+    },
+    {
+     "id": "de-b2-u12-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Aspekt",
+     "pron_bn": "ডের আসপেক্ট",
+     "bn": "দিক",
+     "en": "aspect",
+     "gender": "m",
+     "plural": "die Aspekte",
+     "example": {
+      "target": "Ein wichtiger Aspekt sind die Kosten.",
+      "bn": "একটা গুরুত্বপূর্ণ দিক হলো খরচ।",
+      "en": "One important aspect is the cost."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u12-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: বিরোধ আর আবেগ",
+    "en": "Words: conflict and emotions"
+   },
+   "items": [
+    {
+     "id": "de-b2-u12-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Konflikt",
+     "pron_bn": "ডের কনফ্লিক্ট",
+     "bn": "বিরোধ, দ্বন্দ্ব",
+     "en": "conflict",
+     "gender": "m",
+     "plural": "die Konflikte",
+     "example": {
+      "target": "Im Team gab es einen Konflikt über den Urlaub.",
+      "bn": "দলে ছুটি নিয়ে একটা বিরোধ হয়েছিল।",
+      "en": "There was a conflict in the team about the holidays."
+     }
+    },
+    {
+     "id": "de-b2-u12-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Auseinandersetzung",
+     "pron_bn": "ডি আউসআইনান্ডারজেৎসুং",
+     "bn": "তর্কাতর্কি, বিবাদ",
+     "en": "argument, dispute",
+     "gender": "f",
+     "plural": "die Auseinandersetzungen",
+     "example": {
+      "target": "Nach der Auseinandersetzung haben wir lange nicht gesprochen.",
+      "bn": "তর্কাতর্কির পরে আমরা অনেক দিন কথা বলিনি।",
+      "en": "After the argument we didn't talk for a long time."
+     }
+    },
+    {
+     "id": "de-b2-u12-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Vorwurf",
+     "pron_bn": "ডের ফোরভুর্ফ",
+     "bn": "দোষারোপ, অভিযোগ",
+     "en": "reproach, accusation",
+     "gender": "m",
+     "plural": "die Vorwürfe",
+     "example": {
+      "target": "Ich möchte dir keinen Vorwurf machen, aber das war nicht fair.",
+      "bn": "আমি তোমাকে দোষ দিতে চাই না, কিন্তু এটা ন্যায্য ছিল না।",
+      "en": "I don't want to reproach you, but that wasn't fair."
+     }
+    },
+    {
+     "id": "de-b2-u12-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "vorwerfen",
+     "pron_bn": "ফোরভের্ফেন",
+     "bn": "দোষারোপ করা",
+     "en": "to accuse, to reproach",
+     "conj": {
+      "ich": "werfe vor",
+      "du": "wirfst vor",
+      "er": "wirft vor",
+      "wir": "werfen vor",
+      "ihr": "werft vor",
+      "sie_pl": "werfen vor"
+     },
+     "forms": [
+      "vorgeworfen"
+     ],
+     "example": {
+      "target": "Mein Kollege wirft mir vor, dass ich nie zuhöre.",
+      "bn": "আমার সহকর্মী আমাকে দোষ দেন যে আমি কখনো মন দিয়ে শুনি না।",
+      "en": "My colleague accuses me of never listening."
+     }
+    },
+    {
+     "id": "de-b2-u12-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "zuhören",
+     "pron_bn": "ৎসুহ্যোরেন",
+     "bn": "মন দিয়ে শোনা",
+     "en": "to listen",
+     "conj": {
+      "ich": "höre zu",
+      "du": "hörst zu",
+      "er": "hört zu",
+      "wir": "hören zu",
+      "ihr": "hört zu",
+      "sie_pl": "hören zu"
+     },
+     "forms": [
+      "zugehört"
+     ],
+     "example": {
+      "target": "Mein Chef hört im Gespräch immer gut zu.",
+      "bn": "আমার বস আলোচনার সময় সবসময় মন দিয়ে শোনেন।",
+      "en": "My boss always listens well in a conversation."
+     }
+    },
+    {
+     "id": "de-b2-u12-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "kritisieren",
+     "pron_bn": "ক্রিটিজীরেন",
+     "bn": "সমালোচনা করা",
+     "en": "to criticise",
+     "conj": {
+      "ich": "kritisiere",
+      "du": "kritisierst",
+      "er": "kritisiert",
+      "wir": "kritisieren",
+      "ihr": "kritisiert",
+      "sie_pl": "kritisieren"
+     },
+     "forms": [
+      "kritisiert"
+     ],
+     "example": {
+      "target": "Die Anwohner kritisieren die Pläne der Stadt.",
+      "bn": "বাসিন্দারা শহরের পরিকল্পনার সমালোচনা করছেন।",
+      "en": "The residents are criticising the city's plans."
+     }
+    },
+    {
+     "id": "de-b2-u12-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "unterbrechen",
+     "pron_bn": "উন্টারব্রেশেন",
+     "bn": "(কথার মাঝে) থামিয়ে দেওয়া",
+     "en": "to interrupt",
+     "conj": {
+      "ich": "unterbreche",
+      "du": "unterbrichst",
+      "er": "unterbricht",
+      "wir": "unterbrechen",
+      "ihr": "unterbrecht",
+      "sie_pl": "unterbrechen"
+     },
+     "forms": [
+      "unterbrochen"
+     ],
+     "example": {
+      "target": "Entschuldigung, darf ich Sie kurz unterbrechen?",
+      "bn": "মাফ করবেন, আপনাকে একটু থামাতে পারি?",
+      "en": "Excuse me, may I interrupt you for a moment?"
+     }
+    },
+    {
+     "id": "de-b2-u12-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich beruhigen",
+     "pron_bn": "জিশ বেরুইগেন",
+     "bn": "শান্ত হওয়া",
+     "en": "to calm down",
+     "conj": {
+      "ich": "beruhige mich",
+      "du": "beruhigst dich",
+      "er": "beruhigt sich",
+      "wir": "beruhigen uns",
+      "ihr": "beruhigt euch",
+      "sie_pl": "beruhigen sich"
+     },
+     "forms": [
+      "beruhigt"
+     ],
+     "example": {
+      "target": "Wir sprechen später, wenn du dich beruhigt hast.",
+      "bn": "তুমি শান্ত হলে আমরা পরে কথা বলব।",
+      "en": "We'll talk later when you have calmed down."
+     }
+    },
+    {
+     "id": "de-b2-u12-n09",
+     "type": "word",
+     "pos": "adj",
+     "target": "emotional",
+     "pron_bn": "এমোৎসিওনাল",
+     "bn": "আবেগপ্রবণ, আবেগের",
+     "en": "emotional",
+     "example": {
+      "target": "Die Diskussion wurde am Ende sehr emotional.",
+      "bn": "শেষে আলোচনাটা খুব আবেগপ্রবণ হয়ে গেল।",
+      "en": "In the end the discussion became very emotional."
+     }
+    },
+    {
+     "id": "de-b2-u12-n10",
+     "type": "word",
+     "pos": "adj",
+     "target": "höflich",
+     "pron_bn": "হ্যোফলিশ",
+     "bn": "ভদ্র",
+     "en": "polite",
+     "example": {
+      "target": "Auch in einer Diskussion sollte man höflich bleiben.",
+      "bn": "আলোচনার সময়ও ভদ্র থাকা উচিত।",
+      "en": "You should stay polite in a discussion too."
+     }
+    },
+    {
+     "id": "de-b2-u12-n11",
+     "type": "word",
+     "pos": "adj",
+     "target": "respektvoll",
+     "pron_bn": "রেসপেক্টফল",
+     "bn": "সম্মানের সাথে",
+     "en": "respectful",
+     "example": {
+      "target": "In unserem Team sind alle respektvoll.",
+      "bn": "আমাদের দলে সবাই সম্মান দিয়ে কথা বলেন।",
+      "en": "In our team everyone is respectful."
+     }
+    },
+    {
+     "id": "de-b2-u12-n12",
+     "type": "word",
+     "pos": "verb",
+     "target": "nachgeben",
+     "pron_bn": "নাখগেবেন",
+     "bn": "ছাড় দেওয়া, মেনে নেওয়া",
+     "en": "to give in",
+     "conj": {
+      "ich": "gebe nach",
+      "du": "gibst nach",
+      "er": "gibt nach",
+      "wir": "geben nach",
+      "ihr": "gebt nach",
+      "sie_pl": "geben nach"
+     },
+     "forms": [
+      "nachgegeben"
+     ],
+     "example": {
+      "target": "Am Ende hat mein Bruder nachgegeben.",
+      "bn": "শেষে আমার ভাই মেনে নিল।",
+      "en": "In the end my brother gave in."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u12-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সমাধান আর সমঝোতা",
+    "en": "Words: solutions and agreement"
+   },
+   "items": [
+    {
+     "id": "de-b2-u12-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Einigung",
+     "pron_bn": "ডি আইনিগুং",
+     "bn": "সমঝোতা, ঐকমত্য",
+     "en": "agreement",
+     "gender": "f",
+     "plural": "die Einigungen",
+     "example": {
+      "target": "Nach zwei Stunden haben wir endlich eine Einigung gefunden.",
+      "bn": "দুই ঘণ্টা পরে অবশেষে আমরা একটা সমঝোতায় পৌঁছালাম।",
+      "en": "After two hours we finally reached an agreement."
+     }
+    },
+    {
+     "id": "de-b2-u12-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Lösungsvorschlag",
+     "pron_bn": "ডের ল্যোজুংসফোরশ্লাগ",
+     "bn": "সমাধানের প্রস্তাব",
+     "en": "proposed solution",
+     "gender": "m",
+     "plural": "die Lösungsvorschläge",
+     "example": {
+      "target": "Hat jemand einen Lösungsvorschlag?",
+      "bn": "কারও কাছে সমাধানের কোনো প্রস্তাব আছে?",
+      "en": "Does anyone have a proposed solution?"
+     }
+    },
+    {
+     "id": "de-b2-u12-e03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Zugeständnis",
+     "pron_bn": "ডাস ৎসুগেশটেন্টনিস",
+     "bn": "ছাড় (আপসের জন্য)",
+     "en": "concession",
+     "gender": "n",
+     "plural": "die Zugeständnisse",
+     "example": {
+      "target": "Beide Seiten mussten Zugeständnisse machen.",
+      "bn": "দুই পক্ষকেই ছাড় দিতে হয়েছে।",
+      "en": "Both sides had to make concessions."
+     }
+    },
+    {
+     "id": "de-b2-u12-e04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Seite",
+     "pron_bn": "ডি জাইটে",
+     "bn": "পক্ষ, দিক",
+     "en": "side",
+     "gender": "f",
+     "plural": "die Seiten",
+     "example": {
+      "target": "Wir sollten auch die andere Seite hören.",
+      "bn": "আমাদের অন্য পক্ষের কথাও শোনা উচিত।",
+      "en": "We should hear the other side too."
+     }
+    },
+    {
+     "id": "de-b2-u12-e05",
+     "type": "word",
+     "pos": "verb",
+     "target": "entgegenkommen",
+     "pron_bn": "এন্টগেগেনকমেন",
+     "bn": "(আপসের জন্য) কিছুটা মেনে নেওয়া, এগিয়ে আসা",
+     "en": "to meet halfway",
+     "conj": {
+      "ich": "komme entgegen",
+      "du": "kommst entgegen",
+      "er": "kommt entgegen",
+      "wir": "kommen entgegen",
+      "ihr": "kommt entgegen",
+      "sie_pl": "kommen entgegen"
+     },
+     "forms": [
+      "entgegengekommen"
+     ],
+     "example": {
+      "target": "Der Vermieter ist uns bei der Miete entgegengekommen.",
+      "bn": "বাড়িওয়ালা ভাড়ার ব্যাপারে আমাদের কিছুটা ছাড় দিয়েছেন।",
+      "en": "The landlord met us halfway on the rent."
+     }
+    },
+    {
+     "id": "de-b2-u12-e06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Abstimmung",
+     "pron_bn": "ডি আপশটিমুং",
+     "bn": "ভোটাভুটি",
+     "en": "vote",
+     "gender": "f",
+     "plural": "die Abstimmungen",
+     "example": {
+      "target": "Am Ende der Versammlung gibt es eine Abstimmung.",
+      "bn": "সভার শেষে একটা ভোটাভুটি হবে।",
+      "en": "At the end of the meeting there will be a vote."
+     }
+    },
+    {
+     "id": "de-b2-u12-e07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Versammlung",
+     "pron_bn": "ডি ফেয়ারজামলুং",
+     "bn": "সভা",
+     "en": "meeting, assembly",
+     "gender": "f",
+     "plural": "die Versammlungen",
+     "example": {
+      "target": "Zur Versammlung sind alle Mieter eingeladen.",
+      "bn": "সভায় সব ভাড়াটেকে আমন্ত্রণ জানানো হয়েছে।",
+      "en": "All tenants are invited to the meeting."
+     }
+    },
+    {
+     "id": "de-b2-u12-e08",
+     "type": "word",
+     "pos": "verb",
+     "target": "ablehnen",
+     "pron_bn": "আপলেনেন",
+     "bn": "প্রত্যাখ্যান করা, রাজি না হওয়া",
+     "en": "to reject, to turn down",
+     "conj": {
+      "ich": "lehne ab",
+      "du": "lehnst ab",
+      "er": "lehnt ab",
+      "wir": "lehnen ab",
+      "ihr": "lehnt ab",
+      "sie_pl": "lehnen ab"
+     },
+     "forms": [
+      "abgelehnt"
+     ],
+     "example": {
+      "target": "Der Vorschlag wurde von der Mehrheit abgelehnt.",
+      "bn": "প্রস্তাবটা সংখ্যাগরিষ্ঠরা প্রত্যাখ্যান করেছেন।",
+      "en": "The proposal was rejected by the majority."
+     }
+    },
+    {
+     "id": "de-b2-u12-e09",
+     "type": "word",
+     "pos": "verb",
+     "target": "zusammenfassen",
+     "pron_bn": "ৎসুজামেনফাসেন",
+     "bn": "সংক্ষেপে বলা",
+     "en": "to summarise",
+     "conj": {
+      "ich": "fasse zusammen",
+      "du": "fasst zusammen",
+      "er": "fasst zusammen",
+      "wir": "fassen zusammen",
+      "ihr": "fasst zusammen",
+      "sie_pl": "fassen zusammen"
+     },
+     "forms": [
+      "zusammengefasst"
+     ],
+     "example": {
+      "target": "Ich fasse kurz zusammen, was wir besprochen haben.",
+      "bn": "আমরা যা আলোচনা করেছি, আমি সংক্ষেপে বলছি।",
+      "en": "I'll briefly summarise what we have discussed."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u12-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: ভদ্রভাবে দ্বিমত আর আলোচনা পরিচালনা",
+    "en": "Phrases: disagreeing politely and leading a discussion"
+   },
+   "items": [
+    {
+     "id": "de-b2-u12-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Da muss ich Ihnen widersprechen.",
+     "pron_bn": "ডা মুস ইশ ঈনেন ভীডারশপ্রেশেন",
+     "bn": "এখানে আমাকে আপনার সাথে দ্বিমত করতে হচ্ছে।",
+     "en": "I have to disagree with you there.",
+     "example": {
+      "target": "Da muss ich Ihnen widersprechen: Die Zahlen zeigen etwas anderes.",
+      "bn": "এখানে আমাকে দ্বিমত করতে হচ্ছে: সংখ্যাগুলো অন্য কথা বলছে।",
+      "en": "I have to disagree with you there: the figures show something different."
+     }
+    },
+    {
+     "id": "de-b2-u12-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Darf ich bitte ausreden?",
+     "pron_bn": "ডার্ফ ইশ বিটে আউসরেডেন",
+     "bn": "আমাকে কি কথাটা শেষ করতে দেবেন?",
+     "en": "May I finish, please?",
+     "example": {
+      "target": "Moment, darf ich bitte ausreden? Dann können Sie gern antworten.",
+      "bn": "এক মিনিট, আমাকে কি কথাটা শেষ করতে দেবেন? তারপর আপনি উত্তর দিতে পারেন।",
+      "en": "Just a moment, may I finish, please? Then you're welcome to reply."
+     }
+    },
+    {
+     "id": "de-b2-u12-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wenn ich Sie richtig verstehe, …",
+     "pron_bn": "ভেন ইশ জী রিশটিশ ফেয়ারশটেয়ে …",
+     "bn": "আমি যদি আপনাকে ঠিক বুঝে থাকি …",
+     "en": "If I understand you correctly, …",
+     "example": {
+      "target": "Wenn ich Sie richtig verstehe, sind Sie gegen den Plan.",
+      "bn": "আমি যদি আপনাকে ঠিক বুঝে থাকি, আপনি পরিকল্পনাটার বিপক্ষে।",
+      "en": "If I understand you correctly, you are against the plan."
+     }
+    },
+    {
+     "id": "de-b2-u12-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich gebe Ihnen recht, aber …",
+     "pron_bn": "ইশ গেবে ঈনেন রেশট, আবার …",
+     "bn": "আমি আপনার সাথে একমত, তবে …",
+     "en": "I agree with you, but …",
+     "example": {
+      "target": "Ich gebe Ihnen recht, aber wir müssen auch an die Kosten denken.",
+      "bn": "আমি আপনার সাথে একমত, তবে আমাদের খরচের কথাও ভাবতে হবে।",
+      "en": "I agree with you, but we also have to think about the costs."
+     }
+    },
+    {
+     "id": "de-b2-u12-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist ein wichtiger Punkt, allerdings …",
+     "pron_bn": "ডাস ইস্ট আইন ভিশটিগার পুঙ্কট, আলারডিংস …",
+     "bn": "এটা গুরুত্বপূর্ণ বিষয়, তবে …",
+     "en": "That's an important point; however, …",
+     "example": {
+      "target": "Das ist ein wichtiger Punkt, allerdings gibt es dafür kein Geld.",
+      "bn": "এটা গুরুত্বপূর্ণ বিষয়, তবে এর জন্য টাকা নেই।",
+      "en": "That's an important point; however, there is no money for it."
+     }
+    },
+    {
+     "id": "de-b2-u12-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Lassen Sie uns sachlich bleiben.",
+     "pron_bn": "লাসেন জী উন্স জাখলিশ ব্লাইবেন",
+     "bn": "চলুন আমরা আবেগ বাদ দিয়ে তথ্যের ভিত্তিতে কথা বলি।",
+     "en": "Let's stay objective.",
+     "example": {
+      "target": "Bitte nicht so laut. Lassen Sie uns sachlich bleiben.",
+      "bn": "দয়া করে এত জোরে নয়। চলুন আমরা আবেগ বাদ দিয়ে কথা বলি।",
+      "en": "Not so loud, please. Let's stay objective."
+     }
+    },
+    {
+     "id": "de-b2-u12-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Worauf können wir uns einigen?",
+     "pron_bn": "ভোরাউফ ক্যোনেন ভীর উন্স আইনিগেন",
+     "bn": "কোন বিষয়ে আমরা একমত হতে পারি?",
+     "en": "What can we agree on?",
+     "example": {
+      "target": "Wir haben verschiedene Meinungen. Worauf können wir uns einigen?",
+      "bn": "আমাদের মত ভিন্ন ভিন্ন। কোন বিষয়ে আমরা একমত হতে পারি?",
+      "en": "We have different opinions. What can we agree on?"
+     }
+    },
+    {
+     "id": "de-b2-u12-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Um es kurz zusammenzufassen: …",
+     "pron_bn": "উম এস কুর্ৎস ৎসুজামেনৎসুফাসেন …",
+     "bn": "সংক্ষেপে বলতে গেলে: …",
+     "en": "To sum up briefly: …",
+     "example": {
+      "target": "Um es kurz zusammenzufassen: Wir brauchen mehr Zeit und mehr Leute.",
+      "bn": "সংক্ষেপে বলতে গেলে: আমাদের আরও সময় আর আরও লোক দরকার।",
+      "en": "To sum up briefly: we need more time and more people."
+     }
+    },
+    {
+     "id": "de-b2-u12-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin ganz Ihrer Meinung.",
+     "pron_bn": "ইশ বিন গান্ৎস ঈরার মাইনুং",
+     "bn": "আমি পুরোপুরি আপনার সাথে একমত।",
+     "en": "I completely agree with you.",
+     "example": {
+      "target": "Ich bin ganz Ihrer Meinung: Wir sollten zuerst die Mieter fragen.",
+      "bn": "আমি পুরোপুরি আপনার সাথে একমত: আমাদের আগে ভাড়াটেদের জিজ্ঞেস করা উচিত।",
+      "en": "I completely agree with you: we should ask the tenants first."
+     }
+    },
+    {
+     "id": "de-b2-u12-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich möchte noch etwas ergänzen.",
+     "pron_bn": "ইশ ম্যোশটে নখ এটভাস এয়ারগেন্ৎসেন",
+     "bn": "আমি আরও কিছু যোগ করতে চাই।",
+     "en": "I'd like to add something.",
+     "example": {
+      "target": "Ich möchte noch etwas ergänzen: Auch die Kinder sollten gefragt werden.",
+      "bn": "আমি আরও কিছু যোগ করতে চাই: বাচ্চাদেরও জিজ্ঞেস করা উচিত।",
+      "en": "I'd like to add something: the children should be asked too."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u12-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: বিরোধ মেটানোর পথ",
+    "en": "Sentences: ways to resolve conflicts"
+   },
+   "items": [
+    {
+     "id": "de-b2-u12-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ein Konflikt ist nicht immer etwas Schlechtes.",
+     "pron_bn": "আইন কনফ্লিক্ট ইস্ট নিশট ইমার এটভাস শ্লেশটেস",
+     "bn": "বিরোধ সবসময় খারাপ কিছু নয়।",
+     "en": "A conflict is not always a bad thing.",
+     "example": {
+      "target": "Ein Konflikt ist nicht immer etwas Schlechtes, denn oft findet man dabei neue Lösungen.",
+      "bn": "বিরোধ সবসময় খারাপ কিছু নয়, কারণ প্রায়ই এর মধ্য দিয়ে নতুন সমাধান পাওয়া যায়।",
+      "en": "A conflict is not always a bad thing, because you often find new solutions through it."
+     }
+    },
+    {
+     "id": "de-b2-u12-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wer laut wird, hat meistens keine guten Argumente.",
+     "pron_bn": "ভের লাউট ভির্ট, হাট মাইস্টেন্স কাইনে গুটেন আর্গুমেন্টে",
+     "bn": "যে চিৎকার করে, তার সাধারণত ভালো যুক্তি থাকে না।",
+     "en": "Whoever raises their voice usually has no good arguments.",
+     "example": {
+      "target": "Wer laut wird, hat meistens keine guten Argumente, sagt meine Großmutter.",
+      "bn": "যে চিৎকার করে, তার সাধারণত ভালো যুক্তি থাকে না, আমার দাদি বলেন।",
+      "en": "Whoever raises their voice usually has no good arguments, my grandmother says."
+     }
+    },
+    {
+     "id": "de-b2-u12-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Beide Seiten sollten ihre Wünsche offen sagen.",
+     "pron_bn": "বাইডে জাইটেন জল্টেন ঈরে ভ্যুনশে অফেন জাগেন",
+     "bn": "দুই পক্ষেরই নিজেদের চাওয়া খোলাখুলি বলা উচিত।",
+     "en": "Both sides should say openly what they want.",
+     "example": {
+      "target": "Beide Seiten sollten ihre Wünsche offen sagen, bevor man eine Lösung sucht.",
+      "bn": "সমাধান খোঁজার আগে দুই পক্ষেরই নিজেদের চাওয়া খোলাখুলি বলা উচিত।",
+      "en": "Both sides should say openly what they want before looking for a solution."
+     }
+    },
+    {
+     "id": "de-b2-u12-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ein guter Kompromiss ist für alle fair.",
+     "pron_bn": "আইন গুটার কম্প্রোমিস ইস্ট ফ্যুর আলে ফেয়ার",
+     "bn": "একটা ভালো আপস সবার জন্য ন্যায্য।",
+     "en": "A good compromise is fair for everyone.",
+     "example": {
+      "target": "Ein guter Kompromiss ist für alle fair, auch wenn niemand ganz zufrieden ist.",
+      "bn": "একটা ভালো আপস সবার জন্য ন্যায্য, যদিও কেউই পুরোপুরি সন্তুষ্ট নয়।",
+      "en": "A good compromise is fair for everyone, even if nobody is completely satisfied."
+     }
+    },
+    {
+     "id": "de-b2-u12-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich habe mich über den Ton der E-Mail geärgert.",
+     "pron_bn": "ইশ হাবে মিশ ঊবার ডেন টোন ডের ঈমেইল গেয়ের্গার্ট",
+     "bn": "ইমেইলের সুর আমাকে রাগিয়ে দিয়েছিল।",
+     "en": "I was annoyed about the tone of the email.",
+     "example": {
+      "target": "Ich habe mich über den Ton der E-Mail geärgert, aber ich bin trotzdem höflich geblieben.",
+      "bn": "ইমেইলের সুর আমাকে রাগিয়ে দিয়েছিল, তবুও আমি ভদ্র থেকেছি।",
+      "en": "I was annoyed about the tone of the email, but I still stayed polite."
+     }
+    },
+    {
+     "id": "de-b2-u12-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Lass uns morgen in Ruhe darüber sprechen.",
+     "pron_bn": "লাস উন্স মর্গেন ইন রুয়ে ডারঊবার শপ্রেশেন",
+     "bn": "চলো কাল শান্তভাবে এ নিয়ে কথা বলি।",
+     "en": "Let's talk about it calmly tomorrow.",
+     "example": {
+      "target": "Wir sind beide müde. Lass uns morgen in Ruhe darüber sprechen.",
+      "bn": "আমরা দুজনেই ক্লান্ত। চলো কাল শান্তভাবে এ নিয়ে কথা বলি।",
+      "en": "We're both tired. Let's talk about it calmly tomorrow."
+     }
+    },
+    {
+     "id": "de-b2-u12-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Nach langer Diskussion wurde der Vorschlag angenommen.",
+     "pron_bn": "নাখ লাঙার ডিসকুসিওন ভুর্ডে ডের ফোরশ্লাগ আঙেনমেন",
+     "bn": "দীর্ঘ আলোচনার পরে প্রস্তাবটা গৃহীত হলো।",
+     "en": "After a long discussion the proposal was accepted.",
+     "example": {
+      "target": "Nach langer Diskussion wurde der Vorschlag von der Mehrheit angenommen.",
+      "bn": "দীর্ঘ আলোচনার পরে প্রস্তাবটা সংখ্যাগরিষ্ঠের ভোটে গৃহীত হলো।",
+      "en": "After a long discussion the proposal was accepted by the majority."
+     }
+    },
+    {
+     "id": "de-b2-u12-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich entschuldige mich, das war nicht so gemeint.",
+     "pron_bn": "ইশ এন্টশুলডিগে মিশ, ডাস ভার নিশট জো গেমাইন্ট",
+     "bn": "আমি দুঃখিত, আমি ওভাবে বোঝাতে চাইনি।",
+     "en": "I apologise, I didn't mean it like that.",
+     "example": {
+      "target": "Ich entschuldige mich, das war nicht so gemeint, ich war nur müde.",
+      "bn": "আমি দুঃখিত, আমি ওভাবে বোঝাতে চাইনি, আমি শুধু ক্লান্ত ছিলাম।",
+      "en": "I apologise, I didn't mean it like that; I was just tired."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u12-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: বৈপরীত্য আর উপায়ের সংযোজক",
+    "en": "Grammar: Connectors of contrast and manner: während, wohingegen, indem, (an)statt … zu, ohne … zu"
+   },
+   "explain": {
+    "bn": "১) während আর wohingegen = দুটো বিষয়ের বৈপরীত্য („অন্যদিকে“)। Während ich gern diskutiere, bleibt meine Frau lieber ruhig। wohingegen আরও আনুষ্ঠানিক আর সাধারণত দ্বিতীয় অংশে বসে: Ich arbeite lieber früh, wohingegen mein Kollege abends fit ist। দুটোতেই ক্রিয়া বাক্যের শেষে। (মনে রাখুন: während-এর আরেক অর্থ „যখন … চলছিল“।)\n২) indem = … করার মাধ্যমে (প্রশ্ন: কীভাবে?): Man löst Konflikte, indem man zuhört। একই অর্থে dadurch, dass — মূলবাক্যে dadurch থাকে: Man löst Konflikte dadurch, dass man zuhört।\n৩) (an)statt … zu = একটা না করে বরং আরেকটা: Statt zu schreien, sollte man ruhig sprechen। ohne … zu = যা হওয়ার কথা, তা না করেই: Er ging, ohne sich zu verabschieden। দুটো অংশের কর্তা এক হলে zu + মূল রূপ; কর্তা ভিন্ন হলে anstatt dass / ohne dass: Er hat entschieden, ohne dass wir gefragt wurden।\n৪) sodass = যার ফলে: Er sprach sehr leise, sodass niemand ihn verstand। জোর দিতে so + বিশেষণ …, dass: Er war so müde, dass er sofort einschlief।",
+    "en": "1) während and wohingegen = a contrast between two things (\"whereas\"). Während ich gern diskutiere, bleibt meine Frau lieber ruhig. wohingegen is more formal and usually comes in the second part: Ich arbeite lieber früh, wohingegen mein Kollege abends fit ist. In both the verb goes to the end. (Remember: während also means \"while\" in time.)\n2) indem = by doing something (question: how?): Man löst Konflikte, indem man zuhört. dadurch, dass means the same, with dadurch in the main clause: Man löst Konflikte dadurch, dass man zuhört.\n3) (an)statt … zu = instead of doing one thing, doing another: Statt zu schreien, sollte man ruhig sprechen. ohne … zu = without doing what was expected: Er ging, ohne sich zu verabschieden. If both parts have the same subject, use zu + infinitive; with different subjects use anstatt dass / ohne dass: Er hat entschieden, ohne dass wir gefragt wurden.\n4) sodass = so that, with the result that: Er sprach sehr leise, sodass niemand ihn verstand. For emphasis so + adjective …, dass: Er war so müde, dass er sofort einschlief."
+   },
+   "table": [
+    [
+     "সংযোজক / connector",
+     "অর্থ / meaning",
+     "উদাহরণ / example"
+    ],
+    [
+     "während, wohingegen",
+     "বৈপরীত্য / contrast",
+     "Ich bin ruhig, während er laut ist."
+    ],
+    [
+     "indem, dadurch dass",
+     "উপায় / manner, how",
+     "Man löst es, indem man redet."
+    ],
+    [
+     "(an)statt … zu",
+     "বিকল্প / instead of",
+     "Statt zu streiten, reden wir."
+    ],
+    [
+     "ohne … zu",
+     "যা হয়নি / without",
+     "Er ging, ohne zu grüßen."
+    ],
+    [
+     "sodass",
+     "ফল / result",
+     "Es war laut, sodass wir gingen."
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b2-u12-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "während (Gegensatz)",
+     "pron_bn": "ভেরেন্ট (গেগেনজাৎস)",
+     "bn": "অন্যদিকে, যেখানে (বৈপরীত্য), ক্রিয়া শেষে",
+     "en": "whereas (contrast), verb at the end",
+     "example": {
+      "target": "Während ich gern diskutiere, bleibt meine Frau lieber ruhig.",
+      "bn": "আমি যেখানে তর্ক করতে ভালোবাসি, আমার স্ত্রী সেখানে চুপ থাকতে পছন্দ করেন।",
+      "en": "Whereas I like to argue, my wife prefers to stay calm."
+     }
+    },
+    {
+     "id": "de-b2-u12-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wohingegen",
+     "pron_bn": "ভোহিনগেগেন",
+     "bn": "অন্যদিকে (আনুষ্ঠানিক), ক্রিয়া শেষে",
+     "en": "whereas (formal), verb at the end",
+     "example": {
+      "target": "Mein Chef entscheidet schnell, wohingegen meine Kollegin viel Zeit braucht.",
+      "bn": "আমার বস দ্রুত সিদ্ধান্ত নেন, অন্যদিকে আমার সহকর্মী অনেক সময় নেন।",
+      "en": "My boss decides quickly, whereas my colleague needs a lot of time."
+     }
+    },
+    {
+     "id": "de-b2-u12-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "indem",
+     "pron_bn": "ইনডেম",
+     "bn": "… করার মাধ্যমে (কীভাবে?), ক্রিয়া শেষে",
+     "en": "by …-ing (how?), verb at the end",
+     "example": {
+      "target": "Man kann viele Konflikte lösen, indem man zuerst zuhört.",
+      "bn": "আগে মন দিয়ে শোনার মাধ্যমে অনেক বিরোধ মেটানো যায়।",
+      "en": "You can solve many conflicts by listening first."
+     }
+    },
+    {
+     "id": "de-b2-u12-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "anstatt … zu",
+     "pron_bn": "আনশটাট … ৎসু",
+     "bn": "… না করে বরং",
+     "en": "instead of …-ing",
+     "example": {
+      "target": "Anstatt zu streiten, sollten wir zusammen eine Lösung suchen.",
+      "bn": "ঝগড়া না করে বরং আমাদের একসাথে সমাধান খোঁজা উচিত।",
+      "en": "Instead of arguing, we should look for a solution together."
+     }
+    },
+    {
+     "id": "de-b2-u12-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ohne … zu + Infinitiv",
+     "pron_bn": "ওনে … ৎসু + ইনফিনিটীফ",
+     "bn": "… না করেই",
+     "en": "without …-ing",
+     "example": {
+      "target": "Er hat die Sitzung verlassen, ohne ein Wort zu sagen.",
+      "bn": "সে একটা কথাও না বলেই সভা ছেড়ে চলে গেল।",
+      "en": "He left the meeting without saying a word."
+     }
+    },
+    {
+     "id": "de-b2-u12-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "sodass",
+     "pron_bn": "জোডাস",
+     "bn": "যার ফলে, তাই",
+     "en": "so that (result)",
+     "example": {
+      "target": "Die Diskussion wurde sehr laut, sodass wir eine Pause machen mussten.",
+      "bn": "আলোচনা খুব উত্তপ্ত হয়ে গেল, যার ফলে আমাদের বিরতি নিতে হলো।",
+      "en": "The discussion got very loud, so that we had to take a break."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u12-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক সংযোজক লিখুন (কীভাবে?)।",
+      "en": "Write the correct connector (how?)."
+     },
+     "explain": {
+      "bn": "কীভাবে? → indem।",
+      "en": "How? → indem."
+     },
+     "target": "Wir haben den Streit gelöst, ___ wir offen miteinander gesprochen haben.",
+     "answer": "indem"
+    },
+    {
+     "id": "de-b2-u12-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক শব্দটি লিখুন।",
+      "en": "Write the correct word."
+     },
+     "explain": {
+      "bn": "না বলেই চলে গেল → ohne … zu।",
+      "en": "Left without saying goodbye → ohne … zu."
+     },
+     "target": "Er ist gegangen, ___ sich zu verabschieden.",
+     "answer": "ohne"
+    },
+    {
+     "id": "de-b2-u12-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'ঝগড়া না করে বরং আমরা কথা বলি' — কোনটা?",
+      "en": "'Instead of arguing, we talk' — which one?"
+     },
+     "explain": {
+      "bn": "statt … zu = … না করে বরং।",
+      "en": "statt … zu = instead of."
+     },
+     "options": [
+      "Ohne zu streiten, reden wir.",
+      "Indem wir streiten, reden wir.",
+      "Statt zu streiten, reden wir."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b2-u12-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "indem-বাক্যে ক্রিয়া (reden) শেষে।",
+      "en": "Verb (reden) at the end of the indem clause."
+     },
+     "answer": [
+      "Wir",
+      "lösen",
+      "das",
+      "Problem,",
+      "indem",
+      "wir",
+      "miteinander",
+      "reden."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u12-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: অফিসে ঝগড়া? সমঝোতার পাঁচটা ধাপ",
+    "en": "Reading: a dispute at work? Five steps to agreement"
+   },
+   "text": {
+    "target": "Streit im Büro? So finden Sie eine Einigung\nKonflikte am Arbeitsplatz sind normal. Problematisch werden sie erst, wenn niemand darüber spricht, sodass sich der Ärger wochenlang aufstaut. Eine erfahrene Mediatorin, die seit Jahren zwischen Kollegen vermittelt, empfiehlt fünf Schritte. Erstens: Sprechen Sie das Problem früh an, statt zu warten, bis die Stimmung explodiert. Zweitens: Benutzen Sie Ich-Botschaften. Sagen Sie „Ich fühle mich übergangen“ statt „Du ignorierst mich immer“. Drittens: Hören Sie zu, ohne den anderen zu unterbrechen, und fassen Sie seine Worte kurz zusammen. So zeigen Sie, dass Sie ihn ernst nehmen. Viertens: Suchen Sie hinter den Positionen die Bedürfnisse. Während der eine vielleicht mehr Ruhe braucht, wünscht sich der andere mehr Anerkennung. Fünftens: Sammeln Sie gemeinsam Lösungen und halten Sie die Einigung schriftlich fest. Manchmal hilft eine neutrale Person, etwa jemand aus einer anderen Abteilung. Wichtig ist vor allem eines: Man gewinnt einen Konflikt nicht, indem man den anderen besiegt, sondern indem beide mit dem Ergebnis leben können.",
+    "bn": "অফিসে ঝগড়া? এভাবে সমঝোতায় পৌঁছান\nকর্মক্ষেত্রে বিরোধ স্বাভাবিক। সমস্যা হয় তখনই, যখন কেউ এ নিয়ে কথা বলে না, ফলে রাগ সপ্তাহের পর সপ্তাহ জমতে থাকে। একজন অভিজ্ঞ মধ্যস্থতাকারী, যিনি বহু বছর ধরে সহকর্মীদের মধ্যে মধ্যস্থতা করছেন, পাঁচটা ধাপের পরামর্শ দেন। প্রথমত: পরিবেশ বিস্ফোরিত হওয়া পর্যন্ত অপেক্ষা না করে সমস্যাটা আগেভাগে তুলুন। দ্বিতীয়ত: „আমি“-বার্তা ব্যবহার করুন। „তুমি সবসময় আমাকে উপেক্ষা করো“-র বদলে বলুন „আমার মনে হচ্ছে আমাকে বাদ দেওয়া হয়েছে“। তৃতীয়ত: অন্যজনকে না থামিয়ে মন দিয়ে শুনুন, আর তাঁর কথা সংক্ষেপে আবার বলুন। এভাবে বোঝান যে আপনি তাঁকে গুরুত্ব দিচ্ছেন। চতুর্থত: অবস্থানের পেছনের প্রয়োজনগুলো খুঁজুন। একজনের হয়তো বেশি শান্তি দরকার, অন্যদিকে আরেকজন চান বেশি স্বীকৃতি। পঞ্চমত: একসাথে সমাধান খুঁজুন আর সমঝোতাটা লিখে রাখুন। কখনো কখনো একজন নিরপেক্ষ মানুষ সাহায্য করেন, যেমন অন্য বিভাগের কেউ। সবচেয়ে জরুরি একটা কথা: অন্যকে হারিয়ে বিরোধে জেতা যায় না, জেতা যায় যখন দুজনেই ফলাফলটা মেনে নিয়ে চলতে পারেন।",
+    "en": "A dispute at the office? How to reach an agreement\nConflicts at work are normal. They only become a problem when nobody talks about them, so that anger builds up for weeks. An experienced mediator who has been mediating between colleagues for years recommends five steps. First: raise the problem early instead of waiting until the atmosphere explodes. Second: use I-messages. Say \"I feel left out\" instead of \"You always ignore me\". Third: listen without interrupting the other person, and briefly summarise what they said. That way you show that you take them seriously. Fourth: look for the needs behind the positions. While one person may need more quiet, the other wants more recognition. Fifth: collect solutions together and put the agreement in writing. Sometimes a neutral person helps, for example someone from another department. Above all, one thing is important: you don't win a conflict by defeating the other person, but when both can live with the result."
+   },
+   "items": [
+    {
+     "id": "de-b2-u12-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Bedürfnis",
+     "pron_bn": "ডাস বেড্যুর্ফনিস",
+     "bn": "প্রয়োজন, চাহিদা (মনের বা শরীরের)",
+     "en": "need",
+     "gender": "n",
+     "plural": "die Bedürfnisse",
+     "example": {
+      "target": "Kleine Kinder haben ein großes Bedürfnis nach Ruhe.",
+      "bn": "ছোট বাচ্চাদের শান্তির বড় প্রয়োজন।",
+      "en": "Small children have a great need for quiet."
+     }
+    },
+    {
+     "id": "de-b2-u12-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ich-Botschaft",
+     "pron_bn": "ডি ইশবোটশাফট",
+     "bn": "„আমি“-বার্তা (নিজের অনুভূতি দিয়ে বলা কথা)",
+     "en": "I-message",
+     "gender": "f",
+     "plural": "die Ich-Botschaften",
+     "example": {
+      "target": "Mit einer Ich-Botschaft klingt Kritik weniger hart.",
+      "bn": "„আমি“-বার্তা দিয়ে বললে সমালোচনা কম কঠোর শোনায়।",
+      "en": "With an I-message criticism sounds less harsh."
+     }
+    },
+    {
+     "id": "de-b2-u12-r03",
+     "type": "word",
+     "pos": "adj",
+     "target": "neutral",
+     "pron_bn": "নয়ট্রাল",
+     "bn": "নিরপেক্ষ",
+     "en": "neutral",
+     "example": {
+      "target": "Bei einem Konflikt hilft oft ein neutraler Kollege.",
+      "bn": "বিরোধের সময় প্রায়ই একজন নিরপেক্ষ সহকর্মী সাহায্য করেন।",
+      "en": "In a conflict a neutral colleague often helps."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u12-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "লেখা অনুযায়ী অফিসে বিরোধ হওয়া একটা খারাপ লক্ষণ।",
+      "en": "According to the text, conflicts at work are a bad sign."
+     },
+     "explain": {
+      "bn": "Konflikte am Arbeitsplatz sind normal — স্বাভাবিক।",
+      "en": "Conflicts at work are normal."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-b2-u12-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কোন বাক্যটি „আমি“-বার্তা?",
+      "en": "Which sentence is an I-message?"
+     },
+     "explain": {
+      "bn": "Ich-Botschaft = নিজের অনুভূতি দিয়ে বলা।",
+      "en": "An I-message talks about your own feelings."
+     },
+     "options": [
+      "Du bist immer so laut.",
+      "Du hörst nie zu.",
+      "Ich fühle mich nicht gehört."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b2-u12-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "লেখার শেষ বাক্য অনুযায়ী কীভাবে বিরোধে „জেতা“ যায়?",
+      "en": "According to the last sentence, how do you \"win\" a conflict?"
+     },
+     "explain": {
+      "bn": "indem beide mit dem Ergebnis leben können — দুজনেই মেনে নিতে পারলে।",
+      "en": "when both can live with the result."
+     },
+     "options": [
+      "indem man den Chef fragt",
+      "indem beide mit dem Ergebnis leben können",
+      "indem man lauter spricht"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u12-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: বাড়ির সভায় সাইকেল রাখার জায়গা নিয়ে বিরোধ",
+    "en": "Listening: a dispute about bike storage at a tenants' meeting"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Guten Abend zusammen. Heute geht es um den Fahrradkeller. Herr Braun, Sie haben das Thema auf die Liste gesetzt.",
+     "bn": "সবাইকে শুভ সন্ধ্যা। আজকের বিষয় সাইকেল রাখার বেসমেন্ট। হের ব্রাউন, আপনি বিষয়টা তালিকায় তুলেছেন।",
+     "en": "Good evening, everyone. Today it's about the bike cellar. Mr Braun, you put the topic on the list."
+    },
+    {
+     "spk": "B",
+     "text": "Ja. Der Keller ist so voll, dass ich mein Fahrrad kaum noch hineinbekomme. Einige Räder stehen dort seit Jahren, ohne dass jemand sie benutzt.",
+     "bn": "হ্যাঁ। বেসমেন্ট এত ভরা যে আমি আমার সাইকেলটা প্রায় ঢোকাতেই পারি না। কিছু সাইকেল বছরের পর বছর পড়ে আছে, কেউ ব্যবহার করে না।",
+     "en": "Yes. The cellar is so full that I can hardly get my bike in any more. Some bikes have been standing there for years without anyone using them."
+    },
+    {
+     "spk": "C",
+     "text": "Moment, darf ich kurz etwas sagen? Das Lastenrad gehört uns, und wir brauchen es jeden Tag für die Kinder. Statt uns Vorwürfe zu machen, sollten wir gemeinsam eine Lösung suchen.",
+     "bn": "এক মিনিট, আমি একটু কিছু বলতে পারি? মালবাহী সাইকেলটা আমাদের, আর বাচ্চাদের জন্য আমাদের প্রতিদিন এটা লাগে। একে অপরকে দোষ না দিয়ে বরং আমাদের একসাথে সমাধান খোঁজা উচিত।",
+     "en": "Just a moment, may I say something? The cargo bike is ours, and we need it every day for the children. Instead of reproaching each other, we should look for a solution together."
+    },
+    {
+     "spk": "A",
+     "text": "Danke, Frau Hossain. Wenn ich Sie beide richtig verstehe, ist das eigentliche Problem der Platz, nicht das Lastenrad. Hat jemand einen Lösungsvorschlag?",
+     "bn": "ধন্যবাদ, ফ্রাউ হোসেন। আমি যদি আপনাদের দুজনকে ঠিক বুঝে থাকি, আসল সমস্যা জায়গা, মালবাহী সাইকেল নয়। কারও কাছে সমাধানের কোনো প্রস্তাব আছে?",
+     "en": "Thank you, Mrs Hossain. If I understand you both correctly, the real problem is space, not the cargo bike. Does anyone have a proposed solution?"
+    },
+    {
+     "spk": "B",
+     "text": "Wir könnten alle Räder ohne Besitzer markieren. Wer sein Rad in vier Wochen nicht abholt, dessen Rad wird gespendet.",
+     "bn": "আমরা মালিকহীন সব সাইকেলে চিহ্ন দিতে পারি। চার সপ্তাহের মধ্যে যে নিজের সাইকেল নিয়ে না যাবে, তার সাইকেল দান করে দেওয়া হবে।",
+     "en": "We could mark all the bikes without an owner. Anyone who doesn't collect their bike within four weeks will have it donated."
+    },
+    {
+     "spk": "C",
+     "text": "Damit bin ich einverstanden. Und das Lastenrad stellen wir in Zukunft an die hintere Wand, sodass es niemanden stört.",
+     "bn": "এতে আমি রাজি। আর ভবিষ্যতে আমরা মালবাহী সাইকেলটা পেছনের দেয়ালের পাশে রাখব, যাতে কারও অসুবিধা না হয়।",
+     "en": "I agree with that. And in future we'll put the cargo bike against the back wall so that it doesn't bother anyone."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b2-u12-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Fahrradkeller",
+     "pron_bn": "ডের ফারাটকেলার",
+     "bn": "সাইকেল রাখার বেসমেন্ট",
+     "en": "bike cellar",
+     "gender": "m",
+     "plural": "die Fahrradkeller",
+     "example": {
+      "target": "Im Fahrradkeller ist leider nie genug Platz.",
+      "bn": "সাইকেল রাখার বেসমেন্টে দুর্ভাগ্যবশত কখনো যথেষ্ট জায়গা থাকে না।",
+      "en": "Unfortunately there is never enough room in the bike cellar."
+     }
+    },
+    {
+     "id": "de-b2-u12-h02",
+     "type": "word",
+     "pos": "adj",
+     "target": "einverstanden",
+     "pron_bn": "আইনফেয়ারশটান্ডেন",
+     "bn": "রাজি, সম্মত",
+     "en": "in agreement",
+     "example": {
+      "target": "Mit diesem Vorschlag bin ich einverstanden.",
+      "bn": "এই প্রস্তাবে আমি রাজি।",
+      "en": "I agree with this proposal."
+     }
+    },
+    {
+     "id": "de-b2-u12-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Besitzer",
+     "pron_bn": "ডের বেজিৎসার",
+     "bn": "মালিক",
+     "en": "owner",
+     "gender": "m",
+     "plural": "die Besitzer",
+     "example": {
+      "target": "Der Besitzer des Fahrrads hat sich nicht gemeldet.",
+      "bn": "সাইকেলটার মালিক যোগাযোগ করেননি।",
+      "en": "The owner of the bike has not come forward."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u12-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: হের ব্রাউনের সমস্যা কী?",
+      "en": "Listen: what is Mr Braun's problem?"
+     },
+     "explain": {
+      "bn": "Der Keller ist so voll — বেসমেন্ট খুব ভরা।",
+      "en": "The cellar is too full."
+     },
+     "tts": "Der Keller ist so voll, dass ich mein Fahrrad kaum noch hineinbekomme.",
+     "options": [
+      "Der Keller ist zu voll.",
+      "Der Keller ist zu dunkel.",
+      "Sein Fahrrad wurde gestohlen."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b2-u12-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ফ্রাউ হোসেন কী চান?",
+      "en": "Listen: what does Mrs Hossain want?"
+     },
+     "explain": {
+      "bn": "Statt uns Vorwürfe zu machen, sollten wir gemeinsam eine Lösung suchen।",
+      "en": "Instead of reproaching each other, we should look for a solution together."
+     },
+     "tts": "Statt uns Vorwürfe zu machen, sollten wir gemeinsam eine Lösung suchen.",
+     "options": [
+      "gemeinsam eine Lösung finden",
+      "das Lastenrad verkaufen",
+      "einen neuen Keller bauen"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b2-u12-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: মালিকহীন সাইকেলগুলোর কী হবে?",
+      "en": "Listen: what will happen to the bikes without an owner?"
+     },
+     "explain": {
+      "bn": "in vier Wochen … wird gespendet — চার সপ্তাহ পরে দান।",
+      "en": "after four weeks they will be donated."
+     },
+     "tts": "Wer sein Rad in vier Wochen nicht abholt, dessen Rad wird gespendet.",
+     "options": [
+      "Nach vier Wochen werden sie gespendet.",
+      "Sie werden sofort weggeworfen.",
+      "Sie bleiben im Keller."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u12-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: আনুষ্ঠানিক অভিযোগ — ইন্টারনেট সংযোগ",
+    "en": "Writing: a formal complaint — the internet connection"
+   },
+   "task": {
+    "bn": "আপনার ইন্টারনেট সংযোগ তিন সপ্তাহ ধরে বারবার বন্ধ হয়ে যাচ্ছে, অথচ আপনি বাসা থেকে কাজ করেন। গ্রাহকসেবায় দুবার ফোন করেও সমাধান হয়নি। ইন্টারনেট সংস্থাকে একটা আনুষ্ঠানিক অভিযোগপত্র লিখুন (১২০–১৫০ শব্দ): (১) সমস্যাটা আর কবে থেকে, (২) এর ফলে আপনার কী অসুবিধা হচ্ছে, (৩) এ পর্যন্ত কী করেছেন, (৪) আপনি কী চান (মেরামত, টাকা ফেরত), সময়সীমাসহ, (৫) আনুষ্ঠানিক সমাপ্তি।",
+    "en": "Your internet connection has kept dropping for three weeks, although you work from home. Calling customer service twice did not solve it. Write a formal letter of complaint to the internet company (120–150 words): (1) the problem and since when, (2) what difficulties it causes you, (3) what you have done so far, (4) what you want (repair, refund), with a deadline, (5) formal closing."
+   },
+   "min_words": 120,
+   "checks": [
+    {
+     "any": [
+      "sehr geehrte",
+      "sehr geehrter"
+     ],
+     "bn": "আনুষ্ঠানিক সম্বোধন",
+     "en": "Formal greeting"
+    },
+    {
+     "any": [
+      "seit",
+      "wochen",
+      "problem"
+     ],
+     "bn": "সমস্যা আর সময় বলেছেন",
+     "en": "You described the problem and since when"
+    },
+    {
+     "any": [
+      "sodass",
+      "deshalb",
+      "dadurch",
+      "homeoffice"
+     ],
+     "bn": "অসুবিধার কথা বলেছেন",
+     "en": "You described the consequences"
+    },
+    {
+     "any": [
+      "erwarte",
+      "bitte sie",
+      "fordere",
+      "erstattung"
+     ],
+     "bn": "দাবি জানিয়েছেন",
+     "en": "You stated your demand"
+    },
+    {
+     "any": [
+      "bis zum",
+      "spätestens",
+      "frist"
+     ],
+     "bn": "সময়সীমা দিয়েছেন",
+     "en": "You set a deadline"
+    },
+    {
+     "any": [
+      "mit freundlichen grüßen"
+     ],
+     "bn": "আনুষ্ঠানিক সমাপ্তি",
+     "en": "Formal closing"
+    }
+   ],
+   "model": {
+    "target": "Sehr geehrte Damen und Herren, seit drei Wochen bricht meine Internetverbindung mehrmals am Tag ab, manchmal für mehrere Stunden. Da ich im Homeoffice arbeite, ist das für mich ein großes Problem: Gestern ist meine Verbindung mitten in einer Videokonferenz abgebrochen, sodass ich das Gespräch nicht beenden konnte. Ich habe bereits zweimal bei Ihrem Kundenservice angerufen. Man hat mir versprochen, dass sich ein Techniker meldet, aber bis heute ist nichts passiert, ohne dass ich eine Erklärung bekommen habe. Ich erwarte daher, dass Sie den Fehler bis spätestens zum 15. dieses Monats beheben. Außerdem bitte ich Sie, mir einen Teil der Monatsgebühr zu erstatten, da ich den Vertrag nicht wie vereinbart nutzen konnte. Sollte das Problem bis dahin nicht gelöst sein, werde ich den Vertrag kündigen. Mit freundlichen Grüßen, Habib Rahman",
+    "bn": "সম্মানিত মহোদয়/মহোদয়া, তিন সপ্তাহ ধরে আমার ইন্টারনেট সংযোগ দিনে কয়েকবার বিচ্ছিন্ন হয়ে যাচ্ছে, কখনো কয়েক ঘণ্টার জন্য। আমি বাসা থেকে কাজ করি বলে এটা আমার জন্য বড় সমস্যা: গতকাল একটা ভিডিও মিটিংয়ের মাঝখানে সংযোগ চলে যায়, ফলে আমি আলোচনাটা শেষ করতে পারিনি। আমি এর মধ্যে দুবার আপনাদের গ্রাহকসেবায় ফোন করেছি। আমাকে কথা দেওয়া হয়েছিল একজন টেকনিশিয়ান যোগাযোগ করবেন, কিন্তু আজ পর্যন্ত কিছুই হয়নি, কোনো ব্যাখ্যাও পাইনি। তাই আমি আশা করি, এই মাসের ১৫ তারিখের মধ্যে আপনারা ত্রুটিটা ঠিক করবেন। তা ছাড়া চুক্তিটা কথামতো ব্যবহার করতে না পারায় মাসিক ফির একটা অংশ ফেরত দেওয়ার অনুরোধ করছি। এর মধ্যে সমস্যার সমাধান না হলে আমি চুক্তি বাতিল করব। শুভেচ্ছাসহ, হাবিব রহমান",
+    "en": "Dear Sir or Madam, for three weeks my internet connection has been dropping several times a day, sometimes for several hours. As I work from home, this is a big problem for me: yesterday my connection dropped in the middle of a video conference, so that I could not finish the conversation. I have already called your customer service twice. I was promised that a technician would contact me, but nothing has happened to this day, without my receiving any explanation. I therefore expect you to fix the fault by the 15th of this month at the latest. I also ask you to refund part of the monthly fee, as I was not able to use the contract as agreed. If the problem has not been solved by then, I will cancel the contract. Yours faithfully, Habib Rahman"
+   },
+   "items": [
+    {
+     "id": "de-b2-u12-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich erwarte, dass Sie den Fehler schnell beheben.",
+     "pron_bn": "ইশ এয়ারভার্টে, ডাস জী ডেন ফেলার শ্নেল বেহেবেন",
+     "bn": "আমি আশা করি, আপনারা দ্রুত ত্রুটিটা ঠিক করবেন।",
+     "en": "I expect you to fix the fault quickly.",
+     "example": {
+      "target": "Ich erwarte, dass Sie den Fehler bis spätestens Freitag beheben.",
+      "bn": "আমি আশা করি, আপনারা সর্বোচ্চ শুক্রবারের মধ্যে ত্রুটিটা ঠিক করবেন।",
+      "en": "I expect you to fix the fault by Friday at the latest."
+     }
+    },
+    {
+     "id": "de-b2-u12-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Verbindung ist abgebrochen, sodass ich nicht arbeiten konnte.",
+     "pron_bn": "ডী ফেয়ারবিন্ডুং ইস্ট আপগেব্রখেন, জোডাস ইশ নিশট আর্বাইটেন কন্টে",
+     "bn": "সংযোগ বিচ্ছিন্ন হয়ে গেল, ফলে আমি কাজ করতে পারিনি।",
+     "en": "The connection dropped, so that I could not work.",
+     "example": {
+      "target": "Gestern ist die Verbindung abgebrochen, sodass ich zwei Stunden nicht arbeiten konnte.",
+      "bn": "গতকাল সংযোগ বিচ্ছিন্ন হয়ে গেল, ফলে আমি দুই ঘণ্টা কাজ করতে পারিনি।",
+      "en": "Yesterday the connection dropped, so that I could not work for two hours."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u12-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: আলোচনা পরিচালনা — স্কুলে স্মার্টফোন কি নিষিদ্ধ হওয়া উচিত?",
+    "en": "Speaking: leading a discussion — should smartphones be banned at school?"
+   },
+   "task": {
+    "bn": "আপনি একটা অভিভাবক সভায় আলোচনা পরিচালনা করছেন: „স্কুলে কি স্মার্টফোন নিষিদ্ধ হওয়া উচিত?“ মাইক চেপে বলুন: (১) বিষয়টা পরিচয় করিয়ে দিন, (২) দুই পক্ষের একটা করে যুক্তি সংক্ষেপে বলুন (während …), (৩) নিজের মত যুক্তিসহ বলুন, (৪) কীভাবে সমাধান হতে পারে বলুন (indem …, statt … zu), (৫) সংক্ষেপে সারমর্ম টানুন।",
+    "en": "You are leading a discussion at a parents' meeting: \"Should smartphones be banned at school?\" Hold the mic and: (1) introduce the topic, (2) briefly summarise one argument from each side (während …), (3) give your own opinion with reasons, (4) say how a solution could work (indem …, statt … zu), (5) sum up briefly."
+   },
+   "checks": [
+    {
+     "any": [
+      "heute geht es um",
+      "thema",
+      "wir sprechen über"
+     ],
+     "bn": "বিষয় পরিচয় করিয়েছেন",
+     "en": "You introduced the topic"
+    },
+    {
+     "any": [
+      "während",
+      "wohingegen",
+      "einerseits"
+     ],
+     "bn": "দুই পক্ষের বৈপরীত্য দেখিয়েছেন",
+     "en": "You contrasted both sides"
+    },
+    {
+     "any": [
+      "meiner meinung nach",
+      "ich bin der ansicht",
+      "ich finde"
+     ],
+     "bn": "নিজের মত বলেছেন",
+     "en": "You gave your opinion"
+    },
+    {
+     "any": [
+      "indem",
+      "statt",
+      "anstatt",
+      "ohne"
+     ],
+     "bn": "উপায়ের সংযোজক ব্যবহার করেছেন",
+     "en": "You used a connector of manner"
+    },
+    {
+     "any": [
+      "zusammenfassen",
+      "zusammenfassend",
+      "zum schluss"
+     ],
+     "bn": "সারমর্ম টেনেছেন",
+     "en": "You summed up"
+    }
+   ],
+   "model": {
+    "target": "Heute geht es um die Frage, ob Smartphones in der Schule verboten werden sollten. Während einige Eltern sagen, dass das Handy die Kinder im Unterricht ablenkt, meinen andere, dass Kinder in Notfällen erreichbar sein müssen. Ich bin der Ansicht, dass ein komplettes Verbot nicht nötig ist. Wir könnten das Problem lösen, indem die Handys während des Unterrichts in einer Box bleiben und nur in den Pausen benutzt werden dürfen. Statt nur zu verbieten, sollte die Schule den Kindern auch zeigen, wie man das Handy sinnvoll nutzt. Um es kurz zusammenzufassen: Klare Regeln ja, ein totales Verbot nein.",
+    "bn": "আজকের প্রশ্ন হলো, স্কুলে স্মার্টফোন নিষিদ্ধ করা উচিত কিনা। কিছু অভিভাবক যেখানে বলেন যে ক্লাসে মোবাইল বাচ্চাদের মনোযোগ নষ্ট করে, অন্যরা সেখানে মনে করেন জরুরি অবস্থায় বাচ্চাদের সাথে যোগাযোগ করা যেতে হবে। আমার মত হলো, পুরোপুরি নিষেধাজ্ঞার দরকার নেই। ক্লাস চলার সময় মোবাইলগুলো একটা বাক্সে রেখে আর শুধু বিরতিতে ব্যবহার করতে দিয়ে আমরা সমস্যাটা মেটাতে পারি। শুধু নিষেধ না করে বরং স্কুলের উচিত বাচ্চাদের দেখানো কীভাবে মোবাইল কাজে লাগানো যায়। সংক্ষেপে বলতে গেলে: পরিষ্কার নিয়ম হ্যাঁ, পুরো নিষেধাজ্ঞা না।",
+    "en": "Today the question is whether smartphones should be banned at school. While some parents say that the phone distracts the children in lessons, others think that children must be reachable in emergencies. I am of the view that a complete ban is not necessary. We could solve the problem by keeping the phones in a box during lessons and only allowing them to be used during breaks. Instead of just banning, the school should also show the children how to use the phone sensibly. To sum up briefly: clear rules yes, a total ban no."
+   },
+   "items": [
+    {
+     "id": "de-b2-u12-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Während einige Eltern für ein Verbot sind, sind andere dagegen.",
+     "pron_bn": "ভেরেন্ট আইনিগে এল্টার্ন ফ্যুর আইন ফেয়ারবোট জিন্ড, জিন্ড আন্ডেরে ডাগেগেন",
+     "bn": "কিছু অভিভাবক যেখানে নিষেধাজ্ঞার পক্ষে, অন্যরা সেখানে বিপক্ষে।",
+     "en": "While some parents are in favour of a ban, others are against it.",
+     "example": {
+      "target": "Während einige Eltern für ein Verbot sind, sind andere dagegen, weil Kinder erreichbar sein sollen.",
+      "bn": "কিছু অভিভাবক যেখানে নিষেধাজ্ঞার পক্ষে, অন্যরা সেখানে বিপক্ষে, কারণ বাচ্চাদের সাথে যোগাযোগ করা যাওয়া উচিত।",
+      "en": "While some parents are in favour of a ban, others are against it because children should be reachable."
+     }
+    },
+    {
+     "id": "de-b2-u12-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wir könnten das Problem lösen, indem wir klare Regeln machen.",
+     "pron_bn": "ভীর ক্যোন্টেন ডাস প্রোব্লেম ল্যোজেন, ইনডেম ভীর ক্লারে রেগেলন মাখেন",
+     "bn": "পরিষ্কার নিয়ম তৈরি করে আমরা সমস্যাটা মেটাতে পারি।",
+     "en": "We could solve the problem by making clear rules.",
+     "example": {
+      "target": "Wir könnten das Problem lösen, indem wir zusammen klare Regeln machen.",
+      "bn": "একসাথে পরিষ্কার নিয়ম তৈরি করে আমরা সমস্যাটা মেটাতে পারি।",
+      "en": "We could solve the problem by making clear rules together."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b2-u12-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'der Einwand' মানে কী?",
+     "en": "What does 'der Einwand' mean?"
+    },
+    "explain": {
+     "bn": "Einwand = আপত্তি।",
+     "en": "Einwand = objection."
+    },
+    "options": [
+     "আপত্তি / objection",
+     "প্রবেশ / entrance",
+     "দেয়াল / wall"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u12-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'nachgeben' মানে কী?",
+     "en": "What does 'nachgeben' mean?"
+    },
+    "explain": {
+     "bn": "nachgeben = ছাড় দেওয়া, মেনে নেওয়া।",
+     "en": "nachgeben = to give in."
+    },
+    "options": [
+     "ছাড় দেওয়া / to give in",
+     "পিছু নেওয়া / to follow",
+     "আবার দেওয়া / to give again"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u12-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'sachlich' মানে কী?",
+     "en": "What does 'sachlich' mean?"
+    },
+    "explain": {
+     "bn": "sachlich = তথ্যভিত্তিক, আবেগহীন।",
+     "en": "sachlich = objective, factual."
+    },
+    "options": [
+     "তথ্যভিত্তিক / objective",
+     "আবেগপ্রবণ / emotional",
+     "অভদ্র / rude"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u12-q04",
+    "type": "gap",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "সঠিক শব্দটি লিখুন।",
+     "en": "Write the correct word."
+    },
+    "explain": {
+     "bn": "sich einigen = একমত হওয়া।",
+     "en": "sich einigen = to agree."
+    },
+    "target": "Worauf können wir uns ___?",
+    "answer": "einigen"
+   },
+   {
+    "id": "de-b2-u12-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক সংযোজক লিখুন (বিকল্প)।",
+     "en": "Write the correct connector (instead of)."
+    },
+    "explain": {
+     "bn": "… না করে বরং → statt (anstatt)।",
+     "en": "Instead of → statt (anstatt)."
+    },
+    "target": "___ zu schreien, sollten wir ruhig sprechen.",
+    "answer": [
+     "Statt",
+     "Anstatt"
+    ]
+   },
+   {
+    "id": "de-b2-u12-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক সংযোজক লিখুন (ফল)।",
+     "en": "Write the correct connector (result)."
+    },
+    "explain": {
+     "bn": "যার ফলে → sodass।",
+     "en": "With the result that → sodass."
+    },
+    "target": "Es war sehr laut, ___ niemand etwas verstand.",
+    "answer": "sodass"
+   },
+   {
+    "id": "de-b2-u12-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটি ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "ohne … zu: zu ক্রিয়ার ঠিক আগে।",
+     "en": "ohne … zu: zu right before the verb."
+    },
+    "options": [
+     "Er ging, ohne sich zu verabschieden.",
+     "Er ging, ohne zu sich verabschieden.",
+     "Er ging, ohne sich verabschieden zu hat."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u12-q08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'আমি সকালে কাজ করি, অন্যদিকে আমার সহকর্মী রাতে' — কোনটা?",
+     "en": "'I work in the morning, whereas my colleague works at night' — which one?"
+    },
+    "explain": {
+     "bn": "বৈপরীত্য → wohingegen, ক্রিয়া শেষে।",
+     "en": "Contrast → wohingegen, verb at the end."
+    },
+    "options": [
+     "Ich arbeite morgens, indem mein Kollege nachts arbeitet.",
+     "Ich arbeite morgens, wohingegen mein Kollege nachts arbeitet.",
+     "Ich arbeite morgens, sodass mein Kollege nachts arbeitet."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u12-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: সভায় কী সিদ্ধান্ত হলো?",
+     "en": "Listen: what was decided at the meeting?"
+    },
+    "explain": {
+     "bn": "ab März … jeden Monat abwechselnd — পালা করে।",
+     "en": "from March, taking turns every month."
+    },
+    "tts": "Wir haben uns geeinigt: Ab März putzt jede Familie abwechselnd einen Monat lang das Treppenhaus.",
+    "options": [
+     "Niemand putzt das Treppenhaus.",
+     "Jede Familie putzt abwechselnd.",
+     "Eine Firma putzt das Treppenhaus."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u12-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মহিলা কেন রেগে আছেন?",
+     "en": "Listen: why is the woman annoyed?"
+    },
+    "explain": {
+     "bn": "er hat sie unterbrochen — থামিয়ে দিয়েছেন।",
+     "en": "he interrupted her."
+    },
+    "tts": "Entschuldigung, aber Sie haben mich jetzt schon dreimal unterbrochen. Darf ich bitte ausreden?",
+    "options": [
+     "Er hat sie unterbrochen.",
+     "Er ist zu spät gekommen.",
+     "Er hat nicht geantwortet."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u12-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Statt den Vertrag zu kündigen, hat Herr Rahman mit dem Kundenservice eine Lösung gefunden.' — হের রহমান চুক্তি বাতিল করেছেন।",
+     "en": "Read: 'Statt den Vertrag zu kündigen, hat Herr Rahman mit dem Kundenservice eine Lösung gefunden.' — Mr Rahman cancelled the contract."
+    },
+    "explain": {
+     "bn": "statt … zu kündigen = বাতিল না করে।",
+     "en": "statt … zu kündigen = instead of cancelling."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-b2-u12-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Die Nachbarn haben den Streit beendet, indem sie einen Plan für den Hof gemacht haben.' — তাঁরা কীভাবে ঝগড়া মেটালেন?",
+     "en": "Read: 'Die Nachbarn haben den Streit beendet, indem sie einen Plan für den Hof gemacht haben.' — How did they end the dispute?"
+    },
+    "explain": {
+     "bn": "indem = … করার মাধ্যমে।",
+     "en": "indem = by doing something."
+    },
+    "options": [
+     "Sie sind umgezogen.",
+     "Sie haben einen Plan gemacht.",
+     "Sie haben die Polizei gerufen."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u12-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমাকে কি কথাটা শেষ করতে দেবেন?'",
+     "en": "Write in German: 'May I finish, please?'"
+    },
+    "explain": {
+     "bn": "ausreden = কথা শেষ করা।",
+     "en": "ausreden = to finish speaking."
+    },
+    "answer": [
+     "Darf ich bitte ausreden?",
+     "Darf ich bitte ausreden",
+     "Darf ich ausreden?"
+    ]
+   },
+   {
+    "id": "de-b2-u12-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "ohne … zu: zu + ক্রিয়া শেষে।",
+     "en": "ohne … zu: zu + verb at the end."
+    },
+    "answer": [
+     "Er",
+     "ist",
+     "gegangen,",
+     "ohne",
+     "ein",
+     "Wort",
+     "zu",
+     "sagen."
+    ]
+   }
+  ]
+ }
+}

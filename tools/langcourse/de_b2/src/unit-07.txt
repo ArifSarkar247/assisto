@@ -1,0 +1,263 @@
+#U 7
+T শিক্ষা আর সারাজীবন শেখা | Education and lifelong learning
+C দুই দেশের শিক্ষাব্যবস্থা তুলনা করতে পারবেন; পড়াশোনা, প্রশিক্ষণ, অনলাইন শেখা আর সনদের স্বীকৃতি নিয়ে যুক্তি দিয়ে নিজের মত বলতে পারবেন; জটিল Relativsatz (Präposition + Relativpronomen, wo-/wor-, was, wer … der, dessen/deren) ব্যবহার করতে পারবেন। | Compare the education systems of two countries; give a reasoned opinion on studying, training, online learning and the recognition of qualifications; use advanced relative clauses (preposition + relative pronoun, wo-/wor-, was, wer … der, dessen/deren).
+
+#L vocab
+T শব্দ: স্কুল আর বিশ্ববিদ্যালয় | Words: school and university
+I B2-তে আপনি শুধু 'আমি পড়াশোনা করি' বলবেন না — কেন একটা ব্যবস্থা ভালো বা খারাপ, সেটাও বোঝাবেন। এই ইউনিটে বাংলাদেশ আর জার্মানির স্কুল, বিশ্ববিদ্যালয় আর প্রশিক্ষণ তুলনা করবেন। | At B2 you don't just say 'I study' — you explain why a system is good or bad. In this unit you compare schools, universities and training in Bangladesh and Germany.
+n das Bildungssystem | ডাস বিল্ডুংসজুস্টেম | শিক্ষাব্যবস্থা | education system | n | die Bildungssysteme
+= Das Bildungssystem in Deutschland ist anders als in Bangladesch. | জার্মানির শিক্ষাব্যবস্থা বাংলাদেশের চেয়ে আলাদা। | The education system in Germany is different from the one in Bangladesh.
+n der Schulabschluss | ডের শুলআপশ্লুস | স্কুল শেষের সনদ | school-leaving qualification | m | die Schulabschlüsse
+= Ohne Schulabschluss ist es schwer, eine Ausbildung zu finden. | স্কুল শেষের সনদ ছাড়া প্রশিক্ষণের জায়গা পাওয়া কঠিন। | Without a school-leaving qualification it is hard to find vocational training.
+n die Schulpflicht | ডি শুলপ্ফ্লিখট | বাধ্যতামূলক স্কুলশিক্ষা | compulsory schooling | f | -
+= In Deutschland gibt es eine Schulpflicht für alle Kinder. | জার্মানিতে সব শিশুর জন্য স্কুলে যাওয়া বাধ্যতামূলক। | In Germany schooling is compulsory for all children.
+n das Gymnasium | ডাস গুমনাজিউম | উচ্চ মাধ্যমিক স্কুল (বিশ্ববিদ্যালয়ের প্রস্তুতি) | grammar school, academic secondary school | n | die Gymnasien
+= Nach der Grundschule geht meine Tochter auf das Gymnasium. | প্রাথমিক স্কুলের পরে আমার মেয়ে গিমনাজিউমে যায়। | After primary school my daughter goes to grammar school.
+n das Abitur | ডাস আবিটুর | উচ্চ মাধ্যমিক পরীক্ষা ও সনদ | school-leaving exam (university entrance) | n | -
+= Mit dem Abitur kann man an einer Universität studieren. | আবিটুর থাকলে বিশ্ববিদ্যালয়ে পড়া যায়। | With the Abitur you can study at a university.
+n die Hochschule | ডি হোখশুলে | উচ্চশিক্ষা প্রতিষ্ঠান, বিশ্ববিদ্যালয়/কলেজ | university, college | f | die Hochschulen
+= An unserer Hochschule studieren viele Menschen aus Asien. | আমাদের বিশ্ববিদ্যালয়ে এশিয়ার অনেক মানুষ পড়েন। | Many people from Asia study at our university.
+n der Studiengang | ডের শটুডিয়েনগাং | পড়ার বিষয়/কোর্স (ডিগ্রি প্রোগ্রাম) | degree programme | m | die Studiengänge
+= Mein Bruder sucht einen Studiengang, der nicht so teuer ist. | আমার ভাই এমন একটা ডিগ্রি প্রোগ্রাম খুঁজছে, যেটা অত ব্যয়বহুল নয়। | My brother is looking for a degree programme that is not so expensive.
+n das Semester | ডাস জেমেস্টার | সেমিস্টার | semester | n | die Semester
+= Das Semester beginnt im Herbst. | সেমিস্টার শুরু হয় শরৎকালে। | The semester begins in autumn.
+n die Vorlesung | ডি ফোরলেজুং | বিশ্ববিদ্যালয়ের বক্তৃতা-ক্লাস | lecture | f | die Vorlesungen
+= Die Vorlesung am Montag beginnt schon um acht Uhr. | সোমবারের লেকচার শুরু হয় সকাল আটটাতেই। | The lecture on Monday starts as early as eight o'clock.
+n die Studiengebühr | ডি শটুডিয়েনগেব্যুর | বিশ্ববিদ্যালয়ের বেতন/ফি | tuition fee | f | die Studiengebühren
+= In vielen Ländern sind die Studiengebühren sehr hoch. | অনেক দেশে বিশ্ববিদ্যালয়ের ফি খুব বেশি। | In many countries tuition fees are very high.
+n die Zulassung | ডি ৎসুলাসুং | ভর্তির অনুমতি | admission | f | die Zulassungen
+= Ich habe die Zulassung für das Studium bekommen. | আমি পড়াশোনার জন্য ভর্তির অনুমতি পেয়েছি। | I have got admission to the degree course.
+n die Hochschulreife | ডি হোখশুলরাইফে | বিশ্ববিদ্যালয়ে পড়ার যোগ্যতা | university entrance qualification | f | -
+= Für das Studium braucht man die Hochschulreife oder einen gleichwertigen Abschluss. | পড়াশোনার জন্য বিশ্ববিদ্যালয়ে পড়ার যোগ্যতা বা সমমানের কোনো সনদ লাগে। | For the degree course you need a university entrance qualification or an equivalent certificate.
+n der Leistungsdruck | ডের লাইস্টুংসড্রুক | ফলের জন্য চাপ | pressure to perform | m | -
+= Der Leistungsdruck an vielen Schulen ist sehr groß. | অনেক স্কুলে ভালো ফলের চাপ খুব বেশি। | The pressure to perform at many schools is very high.
+n die Ganztagsschule | ডি গান্ৎসটাগসশুলে | সারাদিনের স্কুল | all-day school | f | die Ganztagsschulen
+= An der Ganztagsschule essen die Kinder zusammen und machen dort ihre Hausaufgaben. | সারাদিনের স্কুলে বাচ্চারা একসাথে খায় আর সেখানেই বাড়ির কাজ করে। | At the all-day school the children eat together and do their homework there.
+n der Lehrplan | ডের লেরপ্লান | পাঠ্যক্রম, সিলেবাস | curriculum | m | die Lehrpläne
+= Der Lehrplan ist in den Bundesländern ein bisschen anders. | বিভিন্ন রাজ্যে পাঠ্যক্রম একটু আলাদা। | The curriculum is a bit different in the federal states.
+n das Bundesland | ডাস বুন্ডেসলান্ট | জার্মানির রাজ্য | federal state | n | die Bundesländer
+= Deutschland hat 16 Bundesländer. | জার্মানির ১৬টা রাজ্য আছে। | Germany has 16 federal states.
+v auswendig lernen | আউসভেন্ডিশ লের্নেন | মুখস্থ করা | to learn by heart | lerne auswendig, lernst auswendig, lernt auswendig, lernen auswendig, lernt auswendig, lernen auswendig | auswendig gelernt
+= Früher haben wir in der Schule viele Texte auswendig gelernt. | আগে আমরা স্কুলে অনেক লেখা মুখস্থ করতাম। | In the past we learned many texts by heart at school.
+a verpflichtend | ফেয়ারপ্ফ্লিশটেন্ট | বাধ্যতামূলক | compulsory
+= Der Kurs ist für alle Teilnehmer verpflichtend. | কোর্সটা সব অংশগ্রহণকারীর জন্য বাধ্যতামূলক। | The course is compulsory for all participants.
+a begabt | বেগাপ্ট | মেধাবী, প্রতিভাবান | gifted, talented
+= Meine Schwester ist sehr begabt in Mathematik. | আমার বোন গণিতে খুব মেধাবী। | My sister is very gifted in maths.
+
+#L vocab
+T শব্দ: শেখা আর দক্ষতা | Words: learning and skills
+n die Lernmethode | ডি লের্নমেটোডে | শেখার পদ্ধতি | learning method | f | die Lernmethoden
+= Jeder braucht eine andere Lernmethode. | প্রত্যেকের আলাদা শেখার পদ্ধতি দরকার। | Everyone needs a different learning method.
+n die Fortbildung | ডি ফর্টবিল্ডুং | চাকরির পাশাপাশি প্রশিক্ষণ | in-service training course | f | die Fortbildungen
+= Nächste Woche mache ich eine Fortbildung für meinen Beruf. | আগামী সপ্তাহে আমি আমার পেশার জন্য একটা প্রশিক্ষণ করব। | Next week I am doing a training course for my job.
+n das lebenslange Lernen | ডাস লেবেন্সলাঙে লের্নেন | সারাজীবন শেখা | lifelong learning | n | -
+= Heute ist das lebenslange Lernen in vielen Berufen wichtig. | আজকাল অনেক পেশায় সারাজীবন শেখা জরুরি। | Today lifelong learning is important in many jobs.
+n die Lernplattform | ডি লের্নপ্লাটফর্ম | অনলাইন শেখার প্ল্যাটফর্ম | learning platform | f | die Lernplattformen
+= Die Aufgaben stehen jede Woche auf der Lernplattform. | কাজগুলো প্রতি সপ্তাহে অনলাইন প্ল্যাটফর্মে থাকে। | The tasks are on the learning platform every week.
+n das Fernstudium | ডাস ফের্নশটুডিউম | দূরশিক্ষণ, ঘরে বসে পড়াশোনা | distance learning | n | die Fernstudien
+= Neben der Arbeit macht sie ein Fernstudium. | কাজের পাশাপাশি সে দূরশিক্ষণে পড়ছে। | She is doing a distance learning course alongside her job.
+n der Präsenzunterricht | ডের প্রেজেন্ৎসউন্টাররিখট | সরাসরি ক্লাস (শ্রেণিকক্ষে) | face-to-face teaching | m | -
+= Viele Studenten wünschen sich mehr Präsenzunterricht. | অনেক ছাত্রছাত্রী আরও বেশি সরাসরি ক্লাস চায়। | Many students want more face-to-face teaching.
+n die Motivation | ডি মোটিভাৎসিওন | উৎসাহ, প্রেরণা | motivation | f | -
+= Ohne Motivation lernt man nur sehr langsam. | উৎসাহ না থাকলে খুব ধীরে শেখা হয়। | Without motivation you only learn very slowly.
+n das Lernziel | ডাস লের্নৎসীল | শেখার লক্ষ্য | learning goal | n | die Lernziele
+= Mein Lernziel für dieses Jahr ist die Prüfung auf Niveau B2. | এ বছর আমার শেখার লক্ষ্য B2 স্তরের পরীক্ষা। | My learning goal for this year is the exam at level B2.
+n das Bildungsniveau | ডাস বিল্ডুংসনিভো | শিক্ষার মান/স্তর | level of education | n | die Bildungsniveaus
+= Das Bildungsniveau in Bangladesch ist gestiegen. | বাংলাদেশে শিক্ষার মান বেড়েছে। | The level of education in Bangladesh has risen.
+v erwerben | এয়ারভের্বেন | অর্জন করা | to acquire | erwerbe, erwirbst, erwirbt, erwerben, erwerbt, erwerben | erworben
+= Im Praktikum erwirbt man wichtige praktische Kenntnisse. | ইন্টার্নশিপে গুরুত্বপূর্ণ ব্যবহারিক জ্ঞান অর্জন হয়। | In an internship you acquire important practical knowledge.
+v vermitteln | ফেয়ারমিটেল্ন | (জ্ঞান) পৌঁছে দেওয়া, শেখানো | to impart, to teach | vermittle, vermittelst, vermittelt, vermitteln, vermittelt, vermitteln | vermittelt
+= Die Schule soll nicht nur Wissen vermitteln, sondern auch Werte. | স্কুলের কাজ শুধু জ্ঞান দেওয়া নয়, মূল্যবোধও শেখানো। | School should teach not only knowledge but also values.
+n der Wert | ডের ভের্ট | মূল্য, মূল্যবোধ | value | m | die Werte
+= Pünktlichkeit ist für mich ein wichtiger Wert. | সময়ানুবর্তিতা আমার কাছে একটা গুরুত্বপূর্ণ মূল্যবোধ। | Punctuality is an important value for me.
+v sich weiterbilden | জিশ ভাইটারবিল্ডেন | নিজের দক্ষতা বাড়ানো, আরও শেখা | to undergo further training | bilde mich weiter, bildest dich weiter, bildet sich weiter, bilden uns weiter, bildet euch weiter, bilden sich weiter | weitergebildet
+= Wer sich regelmäßig weiterbildet, hat mehr Chancen. | যে নিয়মিত দক্ষতা বাড়ায়, তার সুযোগ বেশি। | Anyone who regularly undergoes further training has more chances.
+a praxisnah | প্রাক্সিসনা | বাস্তবমুখী, হাতেকলমে | practical, close to real work
+= Die Ausbildung in Deutschland ist sehr praxisnah. | জার্মানিতে প্রশিক্ষণ খুব বাস্তবমুখী। | Vocational training in Germany is very practical.
+a theoretisch | টেওরেটিশ | তাত্ত্বিক | theoretical(ly)
+= Das Studium war sehr theoretisch, ich wollte mehr Praxis. | পড়াশোনাটা খুব তাত্ত্বিক ছিল, আমি আরও হাতেকলমে কাজ চাইতাম। | The course was very theoretical; I wanted more practice.
+n die Selbstständigkeit | ডি জেল্পস্টশটেন্ডিশকাইট | স্বনির্ভরতা, নিজে করার ক্ষমতা | independence | f | -
+= Im Studium lernt man vor allem Selbstständigkeit. | পড়াশোনায় সবার আগে স্বনির্ভরতা শেখা হয়। | At university you learn independence above all.
+
+#L vocab
+T শব্দ: সনদ আর স্বীকৃতি | Words: certificates and recognition
+n die Gleichwertigkeit | ডি গ্লাইশভের্টিশকাইট | সমমান | equivalence | f | -
+= Die Behörde prüft die Gleichwertigkeit von meinem Abschluss. | কর্তৃপক্ষ আমার ডিগ্রির সমমান পরীক্ষা করছে। | The authority is checking the equivalence of my degree.
+n der Nachweis | ডের নাখভাইস | প্রমাণপত্র | proof, evidence | m | die Nachweise
+= Für den Antrag brauchen Sie einen Nachweis über Ihre Kenntnisse in Deutsch. | আবেদনের জন্য আপনার জার্মান জ্ঞানের প্রমাণপত্র লাগবে। | For the application you need proof of your knowledge of German.
+n die Übersetzung | ডি ঊবারজেৎসুং | অনুবাদ | translation | f | die Übersetzungen
+= Alle Zeugnisse brauchen eine Übersetzung. | সব সনদের অনুবাদ লাগে। | All certificates need a translation.
+a beglaubigt | বেগ্লাউবিক্ট | সত্যায়িত | certified
+= Bitte schicken Sie uns eine beglaubigte Kopie. | দয়া করে আমাদের একটা সত্যায়িত কপি পাঠান। | Please send us a certified copy.
+a gleichwertig | গ্লাইশভের্টিশ | সমমানের | equivalent
+= Ihr Abschluss ist einem deutschen Abschluss gleichwertig. | আপনার ডিগ্রি একটা জার্মান ডিগ্রির সমমানের। | Your degree is equivalent to a German degree.
+n der Bachelor | ডের বেশেলার | স্নাতক ডিগ্রি | bachelor's degree | m | die Bachelor
+= Ich habe meinen Bachelor in Dhaka gemacht. | আমি ঢাকায় স্নাতক করেছি। | I did my bachelor's degree in Dhaka.
+n der Master | ডের মাস্টার | স্নাতকোত্তর ডিগ্রি | master's degree | m | die Master
+= Nach dem Bachelor möchte ich in Deutschland einen Master machen. | স্নাতকের পরে আমি জার্মানিতে মাস্টার্স করতে চাই। | After my bachelor's I would like to do a master's in Germany.
+n der Bildungsweg | ডের বিল্ডুংসভেক | শিক্ষাজীবনের পথ | educational path | m | die Bildungswege
+= Mein Bildungsweg war nicht leicht, aber er hat sich gelohnt. | আমার শিক্ষাজীবনের পথ সহজ ছিল না, কিন্তু তা সার্থক হয়েছে। | My educational path was not easy, but it was worth it.
+n die Benachteiligung | ডি বেনাখটাইলিগুং | বৈষম্য, পিছিয়ে রাখা | disadvantage, discrimination | f | die Benachteiligungen
+= Kinder aus armen Familien dürfen keine Benachteiligung erleben. | গরিব পরিবারের শিশুরা যেন কোনো বৈষম্যের শিকার না হয়। | Children from poor families must not experience any discrimination.
+v absolvieren | আপজোলভীরেন | (কোর্স/প্রশিক্ষণ) সফলভাবে শেষ করা | to complete (a course) | absolviere, absolvierst, absolviert, absolvieren, absolviert, absolvieren | absolviert
+= Sie hat ihre Ausbildung mit Erfolg absolviert. | সে সফলভাবে প্রশিক্ষণ শেষ করেছে। | She completed her training successfully.
+n die Mitarbeit | ডি মিটআরবাইট | ক্লাসে অংশগ্রহণ, সহযোগিতা | participation, cooperation | f | -
+= Gute Mitarbeit im Unterricht ist für die Note wichtig. | নম্বরের জন্য ক্লাসে ভালো অংশগ্রহণ জরুরি। | Good participation in class is important for the grade.
+n die Bewertung | ডি বেভের্টুং | মূল্যায়ন | assessment, grading | f | die Bewertungen
+= Die Bewertung der Prüfung dauert zwei Wochen. | পরীক্ষার মূল্যায়নে দুই সপ্তাহ লাগে। | The grading of the exam takes two weeks.
+n das Studienfach | ডাস শটুডিয়েনফাখ | পড়ার বিষয় | subject (of study) | n | die Studienfächer
+= Mein Studienfach war Mathematik. | আমার পড়ার বিষয় ছিল গণিত। | My subject was mathematics.
+n die Studienberatung | ডি শটুডিয়েনবেরাটুং | পড়াশোনা বিষয়ক পরামর্শ কেন্দ্র | student advice service | f | die Studienberatungen
+= Bei Fragen hilft Ihnen die Studienberatung. | প্রশ্ন থাকলে পড়াশোনার পরামর্শ কেন্দ্র আপনাকে সাহায্য করবে। | If you have questions, the student advice service will help you.
+
+#L phrases
+T বাক্যাংশ: শিক্ষা নিয়ে মত | Phrases: opinions about education
+p Meiner Erfahrung nach … | মাইনার এয়ারফারুং নাখ … | আমার অভিজ্ঞতায় … | In my experience …
+= Meiner Erfahrung nach lernt man in der Praxis am meisten. | আমার অভিজ্ঞতায় হাতেকলমে কাজ করেই সবচেয়ে বেশি শেখা হয়। | In my experience you learn the most in practice.
+p Im Vergleich zu … | ইম ফেয়ারগ্লাইশ ৎসু … | … এর তুলনায় | compared with …
+= Im Vergleich zu Bangladesch gibt es in Deutschland weniger Prüfungen. | বাংলাদেশের তুলনায় জার্মানিতে পরীক্ষা কম। | Compared with Bangladesh there are fewer exams in Germany.
+p Ein großer Vorteil ist, dass … | আইন গ্রোসার ফোরটাইল ইস্ট, ডাস … | একটা বড় সুবিধা হলো … | A big advantage is that …
+= Ein großer Vorteil ist, dass das Studium fast kostenlos ist. | একটা বড় সুবিধা হলো পড়াশোনা প্রায় বিনা খরচে। | A big advantage is that studying is almost free.
+p Ein Nachteil ist allerdings, dass … | আইন নাখটাইল ইস্ট আলারডিংস, ডাস … | তবে একটা অসুবিধা হলো … | One disadvantage, however, is that …
+= Ein Nachteil ist allerdings, dass man sehr selbstständig lernen muss. | তবে একটা অসুবিধা হলো খুব নিজে নিজে শিখতে হয়। | One disadvantage, however, is that you have to learn very independently.
+p Es kommt darauf an, ob … | এস কম্ট ডারাউফ আন, অপ … | এটা নির্ভর করে … কিনা তার ওপর | It depends on whether …
+= Es kommt darauf an, ob man lieber allein oder in einer Gruppe lernt. | এটা নির্ভর করে কেউ একা নাকি দলে শিখতে বেশি পছন্দ করে তার ওপর। | It depends on whether you prefer learning alone or in a group.
+p Ich bin davon überzeugt, dass … | ইশ বিন ডাফন ঊবারৎসয়ক্ট, ডাস … | আমি নিশ্চিতভাবে বিশ্বাস করি যে … | I am convinced that …
+= Ich bin davon überzeugt, dass Bildung der beste Weg aus der Armut ist. | আমি নিশ্চিতভাবে বিশ্বাস করি যে দারিদ্র্য থেকে বের হওয়ার সেরা পথ শিক্ষা। | I am convinced that education is the best way out of poverty.
+p Das hängt vom Einzelfall ab. | ডাস হেংক্ট ফম আইনৎসেলফাল আপ | এটা প্রতিটি ক্ষেত্রের ওপর আলাদাভাবে নির্ভর করে। | That depends on the individual case.
+= Ob der Abschluss anerkannt wird? Das hängt vom Einzelfall ab. | ডিগ্রি স্বীকৃতি পাবে কিনা? এটা প্রতিটি ক্ষেত্রের ওপর আলাদাভাবে নির্ভর করে। | Whether the degree will be recognised? That depends on the individual case.
+p Aus meiner Sicht … | আউস মাইনার জিখট … | আমার দৃষ্টিতে … | From my point of view …
+= Aus meiner Sicht sollte die Schule mehr Praxis vermitteln. | আমার দৃষ্টিতে স্কুলের আরও হাতেকলমে শেখানো উচিত। | From my point of view school should teach more practical skills.
+
+#L sentences
+T বাক্য: তুলনা আর যুক্তি | Sentences: comparing and arguing
+s In Bangladesch steht die Abschlussprüfung im Mittelpunkt. | ইন বাংলাডেশ শটেট ডি আপশ্লুসপ্র্যুফুং ইম মিটেলপুঙ্কট | বাংলাদেশে চূড়ান্ত পরীক্ষাই সবকিছুর কেন্দ্রে। | In Bangladesh the final exam is at the centre of everything.
+= In Bangladesch steht die Abschlussprüfung im Mittelpunkt, deshalb lernen viele Schüler auswendig. | বাংলাদেশে চূড়ান্ত পরীক্ষাই সবকিছুর কেন্দ্রে, তাই অনেক শিক্ষার্থী মুখস্থ করে। | In Bangladesh the final exam is at the centre of everything, so many pupils learn by heart.
+s In Deutschland zählt auch die Mitarbeit im Unterricht. | ইন ডয়চলান্ট ৎসেল্ট আউখ ডি মিটআরবাইট ইম উন্টাররিখট | জার্মানিতে ক্লাসে অংশগ্রহণও গোনা হয়। | In Germany participation in class also counts.
+= In Deutschland zählt auch die Mitarbeit im Unterricht, nicht nur die Prüfung. | জার্মানিতে শুধু পরীক্ষা নয়, ক্লাসে অংশগ্রহণও গোনা হয়। | In Germany it's not only the exam; participation in class also counts.
+s Die Ausbildung findet im Betrieb und in der Berufsschule statt. | ডি আউসবিল্ডুং ফিন্ডেট ইম বেট্রীপ উন্ট ইন ডের বেরুফসশুলে শটাট | প্রশিক্ষণ হয় কারখানা/প্রতিষ্ঠানে আর বৃত্তিমূলক স্কুলে। | Vocational training takes place in the company and at vocational school.
+= Die Ausbildung findet drei Tage im Betrieb und zwei Tage in der Berufsschule statt. | প্রশিক্ষণ তিন দিন প্রতিষ্ঠানে আর দুই দিন বৃত্তিমূলক স্কুলে হয়। | The training takes place three days in the company and two days at vocational school.
+s Online-Kurse sind flexibel, aber man braucht viel Disziplin. | অনলাইন-কুর্জে জিন্ড ফ্লেক্সিবেল, আবার মান ব্রাউখট ফীল ডিসৎসিপ্লীন | অনলাইন কোর্স নমনীয়, কিন্তু অনেক শৃঙ্খলা লাগে। | Online courses are flexible, but you need a lot of discipline.
+= Online-Kurse sind flexibel, aber man braucht viel Disziplin, um regelmäßig zu lernen. | অনলাইন কোর্স নমনীয়, কিন্তু নিয়মিত শিখতে অনেক শৃঙ্খলা লাগে। | Online courses are flexible, but you need a lot of discipline to study regularly.
+n die Disziplin | ডি ডিসৎসিপ্লীন | শৃঙ্খলা | discipline | f | -
+= Für ein Fernstudium braucht man viel Disziplin. | দূরশিক্ষণের জন্য অনেক শৃঙ্খলা লাগে। | You need a lot of discipline for distance learning.
+s Es ist nie zu spät, etwas Neues zu lernen. | এস ইস্ট নী ৎসু শপেট, এটভাস নয়েস ৎসু লের্নেন | নতুন কিছু শিখতে কখনো দেরি হয় না। | It is never too late to learn something new.
+= Meine Mutter macht mit 60 einen Kurs, denn es ist nie zu spät, etwas Neues zu lernen. | আমার মা ৬০ বছর বয়সে একটা কোর্স করছেন, কারণ নতুন কিছু শিখতে কখনো দেরি হয় না। | My mother is doing a course at 60, because it is never too late to learn something new.
+s Ohne Anerkennung darf ich nicht als Ingenieur arbeiten. | ওনে আনএয়ারকেনুং ডার্ফ ইশ নিশট আলস ইনজেনিয়োর আরবাইটেন | স্বীকৃতি ছাড়া আমি প্রকৌশলী হিসেবে কাজ করতে পারি না। | Without recognition I am not allowed to work as an engineer.
+= Ohne Anerkennung darf ich in Deutschland nicht als Ingenieur arbeiten. | স্বীকৃতি ছাড়া আমি জার্মানিতে প্রকৌশলী হিসেবে কাজ করতে পারি না। | Without recognition I am not allowed to work as an engineer in Germany.
+s Die Kosten für die Weiterbildung übernimmt der Arbeitgeber. | ডি কস্টেন ফ্যুর ডি ভাইটারবিল্ডুং ঊবারনিমট ডের আরবাইটগেবার | প্রশিক্ষণের খরচ নিয়োগকর্তা বহন করেন। | The employer covers the costs of the further training.
+= Die Kosten für die Weiterbildung übernimmt zum Glück der Arbeitgeber. | সৌভাগ্যক্রমে প্রশিক্ষণের খরচ নিয়োগকর্তা বহন করেন। | Luckily the employer covers the costs of the further training.
+
+#L grammar
+T ব্যাকরণ: জটিল Relativsatz (Präposition, wo-, was, wer, dessen/deren) | Grammar: advanced relative clauses (prepositions, wo-, was, wer, dessen/deren)
+EB ১) Präposition + Relativpronomen: প্রিপোজিশন সবসময় Relativpronomen-এর আগে বসে, আর কারকটা প্রিপোজিশন ঠিক করে: der Kurs, an dem ich teilnehme। die Lehrerin, mit der ich gesprochen habe। das Thema, für das ich mich interessiere।
+EB ২) জিনিস বা ধারণা হলে প্রিপোজিশন + was-এর বদলে wo(r) + প্রিপোজিশন: alles, worüber wir gesprochen haben; etwas, womit ich nicht gerechnet habe। জায়গা বোঝাতে wo: die Stadt, wo ich studiert habe।
+EB ৩) was ব্যবহার হয় alles, etwas, nichts, vieles, das এবং superlative (das Beste)-এর পরে, আর পুরো বাক্যের দিকে ইঙ্গিত করতে: Das ist das Beste, was ich je gelernt habe। Er hat bestanden, was mich sehr freut।
+EB ৪) wer … (der) = যে-ই …, সে: Wer viel liest, (der) lernt schnell। মূল বাক্যে অন্য কারক লাগলে সেটা লিখতে হয়: Wer Hilfe braucht, dem helfen wir।
+EB ৫) dessen / deren = যার (মালিকানা): der Student, dessen Abschluss anerkannt wurde (পুরুষ/ক্লীব); die Schülerin, deren Eltern Lehrer sind (স্ত্রী/বহুবচন)। পরের বিশেষ্যের আর্টিকেল বাদ যায়।
+EE 1) Preposition + relative pronoun: the preposition always comes before the relative pronoun, and the preposition decides the case: der Kurs, an dem ich teilnehme. die Lehrerin, mit der ich gesprochen habe. das Thema, für das ich mich interessiere.
+EE 2) For things and ideas, instead of preposition + was use wo(r) + preposition: alles, worüber wir gesprochen haben; etwas, womit ich nicht gerechnet habe. For places use wo: die Stadt, wo ich studiert habe.
+EE 3) was is used after alles, etwas, nichts, vieles, das and superlatives (das Beste), and to refer to a whole clause: Das ist das Beste, was ich je gelernt habe. Er hat bestanden, was mich sehr freut.
+EE 4) wer … (der) = whoever …, he/she: Wer viel liest, (der) lernt schnell. If the main clause needs another case, it must be written: Wer Hilfe braucht, dem helfen wir.
+EE 5) dessen / deren = whose (possession): der Student, dessen Abschluss anerkannt wurde (masculine/neuter); die Schülerin, deren Eltern Lehrer sind (feminine/plural). The following noun drops its article.
+TB  ; উদাহরণ / example ; কখন / when
+TB Präp. + Relativpronomen ; der Kurs, an dem ich teilnehme ; মানুষ, নির্দিষ্ট জিনিস / people, specific things
+TB wo(r) + Präp. ; alles, worüber wir sprechen ; alles/etwas/nichts-এর পরে / after alles/etwas/nichts
+TB was ; das Beste, was … ; alles, etwas, superlative / alles, etwas, superlatives
+TB dessen / deren ; die Frau, deren Sohn … ; মালিকানা / possession
+p der Kurs, an dem ich teilnehme | ডের কুর্স, আন ডেম ইশ টাইলনেমে | যে কোর্সে আমি অংশ নিই | the course in which I take part
+= Der Kurs, an dem ich teilnehme, findet online statt. | যে কোর্সে আমি অংশ নিই, সেটা অনলাইনে হয়। | The course I take part in takes place online.
+p die Lehrerin, mit der ich gesprochen habe | ডি লেরারিন, মিট ডের ইশ গেশপ্রোখেন হাবে | যে শিক্ষিকার সাথে আমি কথা বলেছি | the teacher I spoke with
+= Die Lehrerin, mit der ich gesprochen habe, hat mir bei der Bewerbung geholfen. | যে শিক্ষিকার সাথে আমি কথা বলেছি, তিনি আবেদনে আমাকে সাহায্য করেছেন। | The teacher I spoke with helped me with my application.
+p alles, worüber wir gesprochen haben | আলেস, ভোরঊবার ভীর গেশপ্রোখেন হাবেন | যা নিয়ে আমরা কথা বলেছি, তার সব | everything we talked about
+= Ich habe alles verstanden, worüber wir gesprochen haben. | যা নিয়ে আমরা কথা বলেছি, আমি তার সব বুঝেছি। | I understood everything we talked about.
+p das Beste, was … | ডাস বেস্টে, ভাস … | … এর মধ্যে সবচেয়ে ভালো যা | the best thing that …
+= Das Praktikum war das Beste, was ich im Studium gemacht habe. | পড়াশোনার সময় আমি যা করেছি, তার মধ্যে ইন্টার্নশিপটাই সবচেয়ে ভালো ছিল। | The internship was the best thing I did during my studies.
+p Wer …, (der) … | ভের …, (ডের) … | যে-ই …, সে … | Whoever …, (he/she) …
+= Wer regelmäßig übt, besteht die Prüfung leichter. | যে-ই নিয়মিত অনুশীলন করে, সে পরীক্ষায় সহজে পাস করে। | Whoever practises regularly passes the exam more easily.
+p der Student, dessen Abschluss … | ডের শটুডেন্ট, ডেসেন আপশ্লুস … | যে ছাত্রের ডিগ্রি … | the student whose degree …
+= Der Student, dessen Abschluss anerkannt wurde, hat sofort eine Stelle gefunden. | যে ছাত্রের ডিগ্রি স্বীকৃতি পেয়েছে, সে সাথে সাথে চাকরি পেয়েছে। | The student whose degree was recognised found a job straight away.
+X gap grammar | সঠিক Relativpronomen লিখুন। | Write the correct relative pronoun. | mit + Dativ, die Lehrerin → der। | mit + dative, die Lehrerin → der. | Das ist die Lehrerin, mit ___ ich oft lerne. | der
+X gap grammar | wo(r) + প্রিপোজিশন লিখুন (sprechen über)। | Write wo(r) + preposition (sprechen über). | alles-এর পরে: worüber। | After alles: worüber. | Das ist alles, ___ wir heute gesprochen haben. | worüber
+X mcq grammar | কোন বাক্যটি ঠিক? | Which sentence is correct? | মালিকানা, die Schülerin → deren। | Possession, die Schülerin → deren. |  | Die Schülerin, deren Eltern in Dhaka leben, lernt hier. ;; Die Schülerin, dessen Eltern in Dhaka leben, lernt hier. ;; Die Schülerin, die Eltern in Dhaka leben, lernt hier. | 0
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | das Beste-এর পরে was, ক্রিয়া শেষে। | was after das Beste, the verb at the end. | Das ist das Beste, was ich gelesen habe.
+
+#L reading
+T পড়া: দুই দেশের শিক্ষা | Reading: education in two countries
+RT Zwischen zwei Schulsystemen – ein Erfahrungsbericht von Nusrat Jahan
+RT Ich bin in Rajshahi zur Schule gegangen, in ein System, in dem fast alles von zwei großen Prüfungen abhing. Was zählte, war die Note am Ende; worüber man im Unterricht diskutierte, war weniger wichtig. Wie fast alle meine Freundinnen hatte ich jeden Nachmittag Nachhilfe, was für meine Eltern sehr teuer war. Als ich mit 24 für meinen Master nach Deutschland kam, war ich überrascht: In den Seminaren, an denen ich teilnahm, wollten die Dozenten vor allem meine eigene Meinung hören. Auswendig lernen half mir kaum. Am Anfang war das schwer, denn niemand hatte mir beigebracht, wie man einen Text kritisch liest. Heute finde ich, dass beide Systeme etwas haben, wovon das andere lernen könnte. In Bangladesch sind die Schüler oft fleißiger und disziplinierter; in Deutschland lernen sie früher, selbstständig zu denken. Wer in beiden Ländern gelernt hat, kann das Beste aus beiden Welten mitnehmen.
+RB দুই শিক্ষাব্যবস্থার মাঝে – নুসরাত জাহানের অভিজ্ঞতা
+RB আমি রাজশাহীতে স্কুলে পড়েছি, এমন একটা ব্যবস্থায়, যেখানে প্রায় সবকিছু দুটো বড় পরীক্ষার ওপর নির্ভর করত। যা গোনা হতো, তা শেষের নম্বর; ক্লাসে কী নিয়ে আলোচনা হলো, তা কম গুরুত্বপূর্ণ ছিল। আমার প্রায় সব বান্ধবীর মতো আমারও প্রতিদিন বিকেলে প্রাইভেট পড়া ছিল, যা আমার মা-বাবার জন্য খুব ব্যয়বহুল ছিল। ২৪ বছর বয়সে যখন মাস্টার্সের জন্য জার্মানিতে এলাম, আমি অবাক হলাম: যে সেমিনারগুলোতে অংশ নিতাম, সেখানে শিক্ষকরা সবার আগে আমার নিজের মত শুনতে চাইতেন। মুখস্থ করা প্রায় কোনো কাজেই আসত না। শুরুতে এটা কঠিন ছিল, কারণ কেউ আমাকে শেখায়নি কীভাবে একটা লেখা সমালোচনার চোখে পড়তে হয়। আজ আমার মনে হয়, দুই ব্যবস্থারই এমন কিছু আছে, যা থেকে অন্যটা শিখতে পারে। বাংলাদেশে শিক্ষার্থীরা প্রায়ই বেশি পরিশ্রমী আর শৃঙ্খলাপূর্ণ; জার্মানিতে তারা আগে থেকেই নিজে চিন্তা করতে শেখে। যে দুই দেশেই শিখেছে, সে দুই দুনিয়ার সবচেয়ে ভালো দিকগুলো সাথে নিতে পারে।
+RE Between two school systems – an account by Nusrat Jahan
+RE I went to school in Rajshahi, in a system in which almost everything depended on two big exams. What counted was the mark at the end; what was discussed in class was less important. Like almost all my friends, I had private tutoring every afternoon, which was very expensive for my parents. When I came to Germany at 24 for my master's, I was surprised: in the seminars I took part in, the lecturers above all wanted to hear my own opinion. Learning by heart hardly helped me. At first that was hard, because nobody had taught me how to read a text critically. Today I think that both systems have something the other could learn from. In Bangladesh pupils are often more hard-working and disciplined; in Germany they learn earlier to think independently. Whoever has studied in both countries can take the best of both worlds with them.
+n das Seminar | ডাস জেমিনার | সেমিনার (আলোচনাভিত্তিক ক্লাস) | seminar | n | die Seminare
+= Im Seminar diskutieren wir jede Woche über ein Buch. | সেমিনারে আমরা প্রতি সপ্তাহে একটা বই নিয়ে আলোচনা করি। | In the seminar we discuss a book every week.
+n der Dozent | ডের ডোৎসেন্ট | বিশ্ববিদ্যালয়ের শিক্ষক | lecturer | m | die Dozenten
+= Der Dozent hat uns viele Aufgaben gegeben. | শিক্ষক আমাদের অনেক কাজ দিয়েছেন। | The lecturer gave us a lot of tasks.
+v abhängen von | আপহেঙেন ফন | … এর ওপর নির্ভর করা | to depend on | hänge ab, hängst ab, hängt ab, hängen ab, hängt ab, hängen ab | abgehangen hing ab
+= Der Preis hängt von der Größe ab. | দাম আকারের ওপর নির্ভর করে। | The price depends on the size.
+X tf reading | নুসরাতের স্কুলে ক্লাসের আলোচনাই সবচেয়ে গুরুত্বপূর্ণ ছিল। | At Nusrat's school the discussion in class was the most important thing. | worüber man im Unterricht diskutierte, war weniger wichtig — কম গুরুত্বপূর্ণ। | What was discussed in class was less important. | false
+X mcq reading | জার্মানিতে শিক্ষকরা কী শুনতে চাইতেন? | What did the lecturers in Germany want to hear? | meine eigene Meinung — নিজের মত। | Her own opinion. |  | auswendig gelernte Texte ;; ihre eigene Meinung ;; die Noten aus Bangladesch | 1
+X mcq reading | লেখিকার শেষ সিদ্ধান্ত কী? | What is the writer's conclusion? | beide Systeme haben etwas, wovon das andere lernen könnte। | Both systems have something the other could learn from. |  | Das deutsche System ist in allem besser. ;; Beide Systeme können voneinander lernen. ;; Nachhilfe ist das Wichtigste. | 1
+
+#L listening
+T শোনা: অনলাইন না সরাসরি ক্লাস? | Listening: online or face-to-face?
+SL A | Herr Rahman, Sie leiten seit Jahren Online-Kurse für Erwachsene. Was ist der größte Vorteil? | জনাব রহমান, আপনি বহু বছর ধরে বড়দের জন্য অনলাইন কোর্স চালাচ্ছেন। সবচেয়ে বড় সুবিধা কী? | Mr Rahman, you have been running online courses for adults for years. What is the biggest advantage?
+SL B | Ganz klar die Flexibilität. Wer Kinder hat oder im Schichtdienst arbeitet, kann lernen, wann es passt. | নিঃসন্দেহে নমনীয়তা। যার সন্তান আছে বা যে শিফটে কাজ করে, সে সুবিধামতো সময়ে শিখতে পারে। | Clearly the flexibility. Anyone who has children or works shifts can learn when it suits them.
+SL A | Und die Nachteile? Viele sagen, dass man online schnell die Motivation verliert. | আর অসুবিধা? অনেকে বলেন, অনলাইনে দ্রুত উৎসাহ হারিয়ে যায়। | And the disadvantages? Many say you quickly lose motivation online.
+SL B | Das stimmt leider. Fast ein Drittel unserer Teilnehmer bricht den Kurs ab. Deshalb treffen wir uns jetzt einmal im Monat persönlich. | দুঃখজনকভাবে সত্যি। আমাদের প্রায় এক-তৃতীয়াংশ অংশগ্রহণকারী কোর্স মাঝপথে ছেড়ে দেন। তাই এখন আমরা মাসে একবার সরাসরি দেখা করি। | Unfortunately that's true. Almost a third of our participants drop out of the course. That's why we now meet in person once a month.
+SL A | Was empfehlen Sie jemandem, der zum ersten Mal online lernt? | যে প্রথমবার অনলাইনে শিখছে, তাকে আপনি কী পরামর্শ দেবেন? | What do you recommend to someone who is learning online for the first time?
+SL B | Feste Lernzeiten, ein ruhiger Platz und eine Lerngruppe, mit der man regelmäßig spricht. Das ist das Wichtigste, was ich gelernt habe. | নির্দিষ্ট পড়ার সময়, একটা শান্ত জায়গা, আর একটা পড়ার দল, যার সাথে নিয়মিত কথা হয়। এটাই আমার শেখা সবচেয়ে গুরুত্বপূর্ণ বিষয়। | Fixed study times, a quiet place and a study group you talk to regularly. That's the most important thing I have learned.
+n die Flexibilität | ডি ফ্লেক্সিবিলিটেট | নমনীয়তা | flexibility | f | -
+= Die Flexibilität ist für Eltern mit kleinen Kindern sehr wichtig. | ছোট বাচ্চাদের মা-বাবার জন্য নমনীয়তা খুব জরুরি। | Flexibility is very important for parents with small children.
+v abbrechen | আপব্রেখেন | মাঝপথে ছেড়ে দেওয়া | to break off, to drop out of | breche ab, brichst ab, bricht ab, brechen ab, brecht ab, brechen ab | abgebrochen
+= Er hat sein Studium nach zwei Semestern abgebrochen. | সে দুই সেমিস্টার পরে পড়াশোনা ছেড়ে দিয়েছে। | He dropped out of his studies after two semesters.
+n die Lerngruppe | ডি লের্নগ্রুপে | পড়ার দল | study group | f | die Lerngruppen
+= In der Lerngruppe erklären wir uns die Grammatik. | পড়ার দলে আমরা একে অপরকে ব্যাকরণ বুঝিয়ে দিই। | In the study group we explain the grammar to each other.
+X listen_mcq listening | শুনুন: অনলাইন কোর্সের সবচেয়ে বড় সুবিধা কী? | Listen: what is the biggest advantage of online courses? | die Flexibilität = নমনীয়তা। | flexibility. | Ganz klar die Flexibilität. Wer Kinder hat oder im Schichtdienst arbeitet, kann lernen, wann es passt. | der Preis ;; die Flexibilität ;; die Lehrer | 1
+X listen_mcq listening | শুনুন: কতজন অংশগ্রহণকারী কোর্স ছেড়ে দেন? | Listen: how many participants drop out? | fast ein Drittel = প্রায় এক-তৃতীয়াংশ। | almost a third. | Fast ein Drittel unserer Teilnehmer bricht den Kurs ab. | fast die Hälfte ;; fast ein Drittel ;; fast niemand | 1
+X listen_mcq listening | শুনুন: কোর্সে এখন কী বদলেছে? | Listen: what has changed in the course now? | einmal im Monat persönlich = মাসে একবার সরাসরি দেখা। | they meet in person once a month. | Deshalb treffen wir uns jetzt einmal im Monat persönlich. | Der Kurs ist jetzt kostenlos. ;; Sie treffen sich einmal im Monat persönlich. ;; Es gibt keine Lerngruppen mehr. | 1
+
+#L writing
+T লেখা: অনলাইন ফোরামে মত | Writing: an opinion in an online forum
+K একটা শিক্ষা-ফোরামে প্রশ্ন: „স্কুলে কি মুখস্থের বদলে বেশি হাতেকলমে শেখানো উচিত?“ আপনার মত লিখুন (১২০–১৫০ শব্দ): নিজের মত স্পষ্ট বলুন, দুটো যুক্তি দিন, বাংলাদেশ বা জার্মানির একটা উদাহরণ দিন, অন্য পক্ষের একটা যুক্তি মানুন, আর শেষে উপসংহার লিখুন। অন্তত একটা জটিল Relativsatz ব্যবহার করুন। | A question in an education forum: "Should schools teach more practical skills instead of learning by heart?" Write your opinion (120–150 words): state your opinion clearly, give two arguments, an example from Bangladesh or Germany, accept one argument of the other side, and write a conclusion. Use at least one advanced relative clause.
+M 120
+CK meiner meinung; aus meiner sicht; ich bin davon überzeugt; ich finde | নিজের মত স্পষ্ট বলেছেন | You stated your opinion clearly
+CK erstens; außerdem; ein großer vorteil; zum beispiel | যুক্তি আর উদাহরণ দিয়েছেন | You gave arguments and an example
+CK allerdings; zwar; andererseits; nachteil | অন্য পক্ষের কথা মেনেছেন | You accepted the other side
+CK an dem; mit dem; mit der; worüber; womit; was ich; dessen; deren | জটিল Relativsatz ব্যবহার করেছেন | You used an advanced relative clause
+CK insgesamt; zusammenfassend; deshalb; aus diesen gründen | উপসংহার লিখেছেন | You wrote a conclusion
+MO Meiner Meinung nach sollten Schulen deutlich mehr Praxis vermitteln. Erstens vergisst man auswendig gelernte Texte schnell, während man Dinge, mit denen man selbst gearbeitet hat, lange behält. Zweitens brauchen Arbeitgeber heute Menschen, die Probleme selbstständig lösen können. Ein Beispiel aus Bangladesch: Ich habe für meine Abschlussprüfung fast alles auswendig gelernt, aber vieles, was ich damals gelernt habe, weiß ich heute nicht mehr. Allerdings muss man zugeben, dass auch Grundwissen wichtig ist und dass man manche Dinge einfach lernen muss, zum Beispiel Vokabeln. Insgesamt bin ich davon überzeugt, dass eine gute Schule beides verbindet: solides Wissen und viele praktische Aufgaben, bei denen die Schüler selbst denken müssen. | আমার মতে স্কুলগুলোর অনেক বেশি হাতেকলমে শেখানো উচিত। প্রথমত, মুখস্থ করা লেখা দ্রুত ভুলে যাওয়া যায়, অথচ যেসব জিনিস নিয়ে নিজে কাজ করা হয়েছে, সেগুলো অনেক দিন মনে থাকে। দ্বিতীয়ত, আজকের নিয়োগকর্তাদের এমন মানুষ দরকার, যারা নিজে নিজে সমস্যার সমাধান করতে পারে। বাংলাদেশের একটা উদাহরণ: আমি চূড়ান্ত পরীক্ষার জন্য প্রায় সব মুখস্থ করেছিলাম, কিন্তু তখন যা শিখেছিলাম, তার অনেক কিছুই আজ আর মনে নেই। তবে মানতে হবে যে মৌলিক জ্ঞানও জরুরি আর কিছু জিনিস শুধু শিখে নিতেই হয়, যেমন শব্দভান্ডার। সব মিলিয়ে আমি নিশ্চিতভাবে বিশ্বাস করি, একটা ভালো স্কুল দুটোই মেলায়: শক্ত জ্ঞান আর অনেক ব্যবহারিক কাজ, যেখানে শিক্ষার্থীদের নিজেদের চিন্তা করতে হয়। | In my opinion schools should teach considerably more practical skills. Firstly, you quickly forget texts learned by heart, whereas you remember things you have worked with yourself for a long time. Secondly, employers today need people who can solve problems independently. An example from Bangladesh: I learned almost everything by heart for my final exam, but a lot of what I learned then I no longer know today. However, one has to admit that basic knowledge is important too and that some things simply have to be learned, for example vocabulary. All in all I am convinced that a good school combines both: solid knowledge and many practical tasks in which pupils have to think for themselves.
+s Man vergisst auswendig gelernte Texte schnell. | মান ফেয়ারগিস্ট আউসভেন্ডিশ গেলের্নটে টেক্সটে শ্নেল | মুখস্থ করা লেখা দ্রুত ভুলে যাওয়া যায়। | You quickly forget texts learned by heart.
+= Man vergisst auswendig gelernte Texte schnell, wenn man sie nicht benutzt. | ব্যবহার না করলে মুখস্থ করা লেখা দ্রুত ভুলে যাওয়া যায়। | You quickly forget texts learned by heart if you don't use them.
+s Eine gute Schule verbindet Wissen und Praxis. | আইনে গুটে শুলে ফেয়ারবিন্ডেট ভিসেন উন্ট প্রাক্সিস | একটা ভালো স্কুল জ্ঞান আর হাতেকলমে কাজ মেলায়। | A good school combines knowledge and practice.
+= Eine gute Schule verbindet Wissen und Praxis, damit die Schüler nicht nur auswendig lernen. | একটা ভালো স্কুল জ্ঞান আর হাতেকলমে কাজ মেলায়, যাতে শিক্ষার্থীরা শুধু মুখস্থ না করে। | A good school combines knowledge and practice so that pupils don't just learn by heart.
+
+#L speaking
+T বলা: দুই শিক্ষাব্যবস্থার তুলনা | Speaking: comparing two education systems
+K মাইক চেপে প্রায় ২ মিনিট বলুন: (১) আপনার নিজের শিক্ষাজীবনের পথ, (২) বাংলাদেশ আর জার্মানির শিক্ষার একটা পার্থক্য, (৩) একটা সুবিধা আর একটা অসুবিধা, (৪) সারাজীবন শেখা নিয়ে আপনার মত। | Hold the mic and speak for about 2 minutes: (1) your own educational path, (2) one difference between education in Bangladesh and Germany, (3) one advantage and one disadvantage, (4) your opinion on lifelong learning.
+CK schule; studium; ausbildung; abschluss | নিজের শিক্ষাজীবনের কথা বলেছেন | You talked about your education
+CK im vergleich; anders; während | পার্থক্য তুলনা করেছেন | You compared a difference
+CK vorteil; nachteil | সুবিধা আর অসুবিধা বলেছেন | You named an advantage and a disadvantage
+CK lebenslang; weiterbildung; weiterbilden; nie zu spät | সারাজীবন শেখা নিয়ে মত দিয়েছেন | You gave your opinion on lifelong learning
+MO Ich habe in Khulna die Schule abgeschlossen und danach Wirtschaft studiert. Im Vergleich zu Deutschland spielt in Bangladesch die Abschlussprüfung eine viel größere Rolle, während hier auch die Mitarbeit im Unterricht zählt. Ein Vorteil des deutschen Systems ist, dass die Ausbildung sehr praktisch ist. Ein Nachteil ist allerdings, dass man sich schon früh für einen Bildungsweg entscheiden muss. Ich bin davon überzeugt, dass lebenslanges Lernen heute notwendig ist. Deshalb mache ich gerade eine Weiterbildung, die mir hoffentlich bessere Chancen gibt. | আমি খুলনায় স্কুল শেষ করেছি, তারপর অর্থনীতিতে পড়েছি। জার্মানির তুলনায় বাংলাদেশে চূড়ান্ত পরীক্ষা অনেক বড় ভূমিকা রাখে, অথচ এখানে ক্লাসে অংশগ্রহণও গোনা হয়। জার্মান ব্যবস্থার একটা সুবিধা হলো প্রশিক্ষণ খুব ব্যবহারিক। তবে একটা অসুবিধা হলো অনেক আগেই একটা শিক্ষাপথ বেছে নিতে হয়। আমি নিশ্চিতভাবে বিশ্বাস করি, আজকাল সারাজীবন শেখা দরকার। তাই আমি এখন একটা প্রশিক্ষণ করছি, যা আশা করি আমাকে ভালো সুযোগ দেবে। | I finished school in Khulna and then studied economics. Compared with Germany, the final exam plays a much bigger role in Bangladesh, whereas here participation in class also counts. One advantage of the German system is that vocational training is very practical. One disadvantage, however, is that you have to decide on an educational path very early. I am convinced that lifelong learning is necessary today. That's why I am currently doing further training that will hopefully give me better chances.
+s Man muss sich schon früh für einen Bildungsweg entscheiden. | মান মুস জিশ শোন ফ্র্যু ফ্যুর আইনেন বিল্ডুংসভেক এন্টশাইডেন | অনেক আগেই একটা শিক্ষাপথ বেছে নিতে হয়। | You have to decide on an educational path very early.
+= In Deutschland muss man sich schon früh für einen Bildungsweg entscheiden. | জার্মানিতে অনেক আগেই একটা শিক্ষাপথ বেছে নিতে হয়। | In Germany you have to decide on an educational path very early.
+s Ich mache gerade eine Weiterbildung. | ইশ মাখে গেরাডে আইনে ভাইটারবিল্ডুং | আমি এখন একটা প্রশিক্ষণ করছি। | I am currently doing further training.
+= Ich mache gerade eine Weiterbildung, die mir mehr Chancen im Beruf gibt. | আমি এখন একটা প্রশিক্ষণ করছি, যা আমাকে পেশায় আরও সুযোগ দেয়। | I am currently doing further training that gives me more chances at work.
+
+#TEST
+X mcq vocab | 'die Zulassung' মানে কী? | What does 'die Zulassung' mean? | Zulassung = ভর্তির অনুমতি। | Zulassung = admission. |  | ভর্তির অনুমতি / admission ;; বিশ্ববিদ্যালয়ের ফি / tuition fee ;; লেকচার / lecture | 0
+X mcq vocab | 'die Gleichwertigkeit' মানে কী? | What does 'die Gleichwertigkeit' mean? | Gleichwertigkeit = সমমান। | Gleichwertigkeit = equivalence. |  | অনুবাদ / translation ;; সমমান / equivalence ;; প্রমাণপত্র / proof | 1
+X mcq vocab | 'auswendig lernen' মানে কী? | What does 'auswendig lernen' mean? | auswendig lernen = মুখস্থ করা। | auswendig lernen = to learn by heart. |  | মুখস্থ করা / to learn by heart ;; বাইরে পড়া / to study outside ;; ছেড়ে দেওয়া / to drop out | 0
+X gap grammar | সঠিক Relativpronomen লিখুন (teilnehmen an + Dativ)। | Write the correct relative pronoun (teilnehmen an + dative). | der Kurs, an + Dativ → dem। | der Kurs, an + dative → dem. | Der Kurs, an ___ ich teilnehme, ist sehr gut. | dem
+X gap grammar | dessen না deren? লিখুন। | dessen or deren? Write it. | der Student (পুরুষ) → dessen। | der Student (masculine) → dessen. | Der Student, ___ Abschluss anerkannt wurde, arbeitet jetzt hier. | dessen
+X mcq grammar | কোন বাক্যটি ঠিক? | Which sentence is correct? | etwas-এর পরে was। | After etwas: was. |  | Das ist etwas, was ich nicht verstehe. ;; Das ist etwas, das ich nicht verstehe was. ;; Das ist etwas, wer ich nicht verstehe. | 0
+X mcq grammar | 'যে সাহায্য চায়, তাকে আমরা সাহায্য করি' — কোনটা? | 'Whoever needs help, we help them' — which one? | helfen + Dativ → dem। | helfen takes the dative → dem. |  | Wer Hilfe braucht, der helfen wir. ;; Wer Hilfe braucht, dem helfen wir. ;; Wer Hilfe braucht, den helfen wir. | 1
+X gap grammar | wo(r) + প্রিপোজিশন লিখুন (rechnen mit)। | Write wo(r) + preposition (rechnen mit). | etwas-এর পরে, mit → womit। | After etwas, mit → womit. | Das war etwas, ___ ich nicht gerechnet habe. | womit
+X listen_mcq listening | শুনুন: প্রশিক্ষণ কোথায় হয়? | Listen: where does the training take place? | im Betrieb und in der Berufsschule = প্রতিষ্ঠানে আর বৃত্তিমূলক স্কুলে। | in the company and at vocational school. | Die Ausbildung findet drei Tage im Betrieb und zwei Tage in der Berufsschule statt. | nur an der Universität ;; im Betrieb und in der Berufsschule ;; nur online ;; nur zu Hause | 1
+X listen_mcq listening | শুনুন: কে প্রশিক্ষণের খরচ দেয়? | Listen: who pays for the training? | der Arbeitgeber = নিয়োগকর্তা। | the employer. | Die Kosten für die Weiterbildung übernimmt zum Glück der Arbeitgeber. | der Arbeitgeber ;; die Studentin ;; der Staat | 0
+X tf reading | পড়ুন: 'Für die Anerkennung brauchen Sie beglaubigte Kopien und eine Übersetzung Ihrer Zeugnisse.' — শুধু মূল সনদ জমা দিলেই চলবে। | Read: 'Für die Anerkennung brauchen Sie beglaubigte Kopien und eine Übersetzung Ihrer Zeugnisse.' — Handing in only the original certificates is enough. | সত্যায়িত কপি আর অনুবাদও লাগবে। | Certified copies and a translation are needed too. | false
+X mcq reading | পড়ুন: 'Wer neben dem Beruf studiert, kann das Fernstudium in Teilzeit machen.' — বাক্যটা কাদের জন্য? | Read: 'Wer neben dem Beruf studiert, kann das Fernstudium in Teilzeit machen.' — Who is the sentence for? | neben dem Beruf = চাকরির পাশাপাশি। | neben dem Beruf = alongside a job. |  | für Schüler ;; für Berufstätige ;; für Lehrer ;; für Rentner | 1
+X type writing | জার্মানে লিখুন: 'নতুন কিছু শিখতে কখনো দেরি হয় না।' | Write in German: 'It is never too late to learn something new.' | nie zu spät + zu + Infinitiv। | nie zu spät + zu + infinitive. | Es ist nie zu spät, etwas Neues zu lernen. ;; Es ist nie zu spät, etwas Neues zu lernen ;; Es ist nie zu spaet, etwas Neues zu lernen.
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | mit der + Relativsatz, ক্রিয়া শেষে। | mit der + relative clause, verb at the end. | Das ist die Frau, mit der ich studiert habe.

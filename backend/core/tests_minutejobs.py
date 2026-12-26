@@ -13,6 +13,7 @@ from django.core.management import call_command
 from django.test import SimpleTestCase, TestCase
 
 from core import ops_health as H
+from core.minutejobs_isolation import isolate
 from core.management.commands import antitheft_escalate, journey_sweep, minute_jobs
 from core.models import AntiTheftEvent, JobHeartbeat
 
@@ -21,28 +22,32 @@ class _Base(TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        # private lock files: parallel test processes never share /tmp locks
-        p = mock.patch("core.ops_health.lock_path",
-                       lambda name: os.path.join(self.tmp.name, name + ".lock"))
-        p.start()
-        self.addCleanup(p.stop)
-        # minfold: turn_monitor rides minute_jobs — no real ss / STUN probe /
-        # coturn log / state file from a test run
-        for target, kw in (("core.turn_monitor.run_once",
-                            {"return_value": (mock.Mock(), [], {})}),
-                           ("core.turn_monitor.load_state", {"return_value": {}}),
-                           ("core.turn_monitor.save_state", {})):
-            q = mock.patch(target, **kw)
-            q.start()
-            self.addCleanup(q.stop)
+        # private lock files, livemon report, reminder markers; turn_monitor
+        # mocked: parallel test processes never share a file (26 Dec flake)
+        isolate(self, self.tmp.name)
 
     def hb(self, name):
         return JobHeartbeat.objects.filter(name=name).first()
 
     def run_cmd(self, *args):
         out, err = StringIO(), StringIO()
-        call_command("minute_jobs", *args, stdout=out, stderr=err)
+        self.last_out = self.last_err = ""
+        try:
+            call_command("minute_jobs", *args, stdout=out, stderr=err)
+        finally:
+            # each job writes its traceback to the minute_jobs stdout: kept so
+            # a failing run can show WHICH job failed and why
+            self.last_out, self.last_err = out.getvalue(), err.getvalue()
         return out.getvalue(), err.getvalue()
+
+    def run_all_ok(self, *args):
+        """minute_jobs must finish with every job OK; on a failure the
+        assertion shows the failing job's traceback."""
+        try:
+            return self.run_cmd(*args)
+        except SystemExit as e:
+            self.fail("minute_jobs exit %s\n--- stderr\n%s\n--- stdout\n%s"
+                      % (e.code, self.last_err, self.last_out))
 
 
 class MinuteJobsTests(_Base):
@@ -51,7 +56,7 @@ class MinuteJobsTests(_Base):
                 mock.patch("core.nearby_list._fetch", side_effect=OSError("offline")), \
                 mock.patch("core.management.commands.minute_jobs.call_command",
                            wraps=call_command) as cc:
-            self.run_cmd()
+            self.run_all_ok()
         self.assertEqual([c.args[0] for c in cc.call_args_list],
                          ["calls_sweep", "journey_sweep", "antitheft_escalate", "school_mode_tick", "shop_guard_tick", "push_due_reminders", "ezviz_poll_alarms", "vault_share_purge", "view_once_purge", "carecall_tick", "family_brain_tick", "ai_usage_purge", "ai_exam", "market_pool_sweep", "bizai_weekly", "cctv_connect_tick", "nearby_import", "city_tick", "mess_tick", "ramadan_tick", "gemini_probe", "ad_money_tick", "email_bounces", "live_monitor", "train_engine_tick", "share_tick", "bizagent_process", "turn_monitor", "quran_prepare", "agent_core_run"])
         # minfold: calls_sweep now runs first; journey_sweep keeps --quiet
@@ -66,6 +71,22 @@ class MinuteJobsTests(_Base):
             self.assertIsNotNone(hb.last_ok)
             self.assertFalse(hb.running)
         self.assertIsNone(self.hb("minute_jobs"))   # no extra job in ops_watch
+
+    def test_files_go_to_the_private_dir_only(self):
+        # 26 Dec: the live_monitor report (and every other per-job file) of a
+        # test run lands in the private dir, never in backend/logs
+        with mock.patch("core.journey_watch.sweep", return_value={}), \
+                mock.patch("core.nearby_list._fetch", side_effect=OSError("offline")), \
+                mock.patch("core.live_monitor.is_due", return_value=True), \
+                mock.patch("core.live_monitor.atomic_write",
+                           wraps=__import__("core.atomic_file", fromlist=["x"]).atomic_write) as aw:
+            self.run_all_ok()
+        self.assertTrue(aw.called)
+        for c in aw.call_args_list:
+            self.assertTrue(os.path.realpath(c.args[0]).startswith(
+                os.path.realpath(self.tmp.name) + os.sep), c.args[0])
+        self.assertTrue(Path(self.tmp.name, "livemon", "live_monitor_latest.json").exists())
+        self.assertTrue(Path(self.tmp.name, "calls_sweep.lock").exists())
 
     def test_journey_failure_never_skips_antitheft(self):
         with mock.patch("core.journey_watch.sweep", side_effect=RuntimeError("boom")):
@@ -402,3 +423,68 @@ class AtomicStateFileTests(SimpleTestCase):
             self.assertEqual(sorted(os.listdir(self.tmp.name)), ["turn_monitor_state.json"])
         M.save_state(self.path, {"ts": 3})
         self.assertEqual(M.load_state(self.path), {"ts": 3})
+
+
+# ============================================================ clock (26 Dec)
+class MinuteJobsAtAnyClockTests(_Base):
+    """26 Dec: test_both_run_in_order_with_their_own_heartbeats failed once at
+    00:10 UTC (06:10 Dhaka) and passed on the re-run: a job depended on the
+    wall clock. Every job must succeed at ANY time of day / date — here the
+    whole minute_jobs run is pinned to fixed clocks (django.utils.timezone.now,
+    which every job's gate reads) and every job must end OK."""
+
+    UTC = __import__("datetime").timezone.utc
+
+    def run_at(self, *ymdhms):
+        import datetime as dt
+        at = dt.datetime(*ymdhms, tzinfo=self.UTC)
+        with mock.patch("django.utils.timezone.now", return_value=at), \
+                mock.patch("core.journey_watch.sweep", return_value={}), \
+                mock.patch("core.nearby_list._fetch", side_effect=OSError("offline")):
+            out, _ = self.run_all_ok()
+        for name in H.MINUTE_JOB_NAMES:
+            hb = self.hb(name)
+            self.assertIsNotNone(hb, "%s at %s" % (name, at))
+            self.assertEqual(hb.last_rc, 0, "%s at %s: %s" % (name, at, hb.last_error))
+        # a second minute right after (gates now stamped) is clean too
+        with mock.patch("django.utils.timezone.now", return_value=at + dt.timedelta(minutes=1)), \
+                mock.patch("core.journey_watch.sweep", return_value={}), \
+                mock.patch("core.nearby_list._fetch", side_effect=OSError("offline")):
+            self.run_all_ok()
+        return out
+
+    def test_0010_utc_0610_dhaka_saturday(self):      # the failing CI minute
+        self.run_at(2026, 12, 26, 0, 10, 30)
+
+    def test_0000_utc_0600_dhaka_livemon_window_opens(self):
+        self.run_at(2026, 12, 26, 0, 0, 5)
+
+    def test_2000_utc_0200_dhaka_ai_exam_window(self):
+        self.run_at(2026, 12, 25, 20, 0, 30)
+
+    def test_2230_utc_0430_dhaka_friday_inside_exam_window(self):
+        self.run_at(2026, 12, 24, 22, 30, 0)
+
+    def test_just_before_midnight_dhaka(self):         # 23:59:30 Dhaka, UTC date same
+        self.run_at(2026, 12, 25, 17, 59, 30)
+
+    def test_just_after_midnight_dhaka(self):          # 00:00:30 Dhaka, UTC date behind
+        self.run_at(2026, 12, 25, 18, 0, 30)
+
+    def test_just_before_midnight_utc(self):           # 05:59:30 Dhaka
+        self.run_at(2026, 12, 26, 23, 59, 30)
+
+    def test_friday_1005_dhaka_weekly_report_due(self):
+        self.run_at(2026, 12, 25, 4, 5, 0)
+
+    def test_inside_ramadan_iftar_evening(self):       # ~19:00 Dhaka, Ramadan 1448
+        self.run_at(2027, 2, 20, 13, 0, 0)
+
+    def test_ramadan_eve_1700_dhaka(self):
+        self.run_at(2027, 2, 7, 11, 0, 0)
+
+    def test_new_year_utc(self):                       # 06:00 Dhaka 1 Jan
+        self.run_at(2027, 1, 1, 0, 0, 30)
+
+    def test_midday_utc(self):                         # 18:00 Dhaka
+        self.run_at(2026, 12, 26, 12, 0, 0)

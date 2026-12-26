@@ -107,6 +107,25 @@ class OffsiteCommandTests(TestCase):
             self.assertFalse(r["ok"])
             self.assertIn("BAD", buf.getvalue())
 
+    def test_two_writers_at_once_both_succeed_no_temp_left(self):
+        # 26 Dec: never a shared "<out>.tmp" (a second writer's temp was
+        # moved away by the first os.replace) — worst case forced here
+        real, state = os.replace, {"nested": False}
+        with tempfile.TemporaryDirectory() as d:
+            out, env = os.path.join(d, "r.json"), os.path.join(d, "none.env")
+
+            def replace(src, dst):
+                if not state["nested"]:
+                    state["nested"] = True
+                    call_command("offsite_check", env_file=env, out=out, stdout=StringIO())
+                return real(src, dst)
+
+            with mock.patch("core.atomic_file.os.replace", side_effect=replace):
+                call_command("offsite_check", env_file=env, out=out, stdout=StringIO())
+            self.assertTrue(state["nested"])
+            self.assertEqual(os.listdir(d), ["r.json"])
+            self.assertFalse(json.loads(open(out).read())["ok"])
+
 
 class OffsiteChecksTests(SimpleTestCase):
     def test_states(self):

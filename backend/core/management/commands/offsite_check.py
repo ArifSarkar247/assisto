@@ -36,6 +36,7 @@ from pathlib import Path
 from django.conf import settings
 from django.core.management.base import BaseCommand
 
+from core.atomic_file import atomic_write
 from core.ops_health import track_job
 
 ENV_FILE = "/home/ubuntu/.assisto_offsite.env"
@@ -168,9 +169,8 @@ class Command(BaseCommand):
             res = evaluate(entries, max_age_h=opts["max_age_h"], local_dir=opts["local_dir"])
         out = opts["out"] or default_out()
         Path(out).parent.mkdir(parents=True, exist_ok=True)
-        tmp = out + ".tmp"
-        Path(tmp).write_text(json.dumps(res))
-        os.replace(tmp, out)
+        # core.atomic_file: unique temp per writer (never a shared "<out>.tmp")
+        atomic_write(out, json.dumps(res), mode=0o644)
         self.stdout.write("%s offsite_check %s — %s (copies=%s newest=%s)" % (
             res["checked_at"], "OK" if res["ok"] else "BAD", res["reason"],
             res.get("copies"), res.get("newest")))

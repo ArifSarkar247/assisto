@@ -1,0 +1,235 @@
+#U 11
+T একসাথে বাস: অভিবাসন, ভাষা আর পরিচয় | Living together: migration, language and identity
+C অভিবাসন, বহুভাষিকতা, ঘর-বাড়ির টান আর পূর্বধারণা নিয়ে লেখা ও আলোচনা বুঝতে পারবেন; নিজের পরিচয় আর অভিজ্ঞতা নিয়ে বিস্তারিত বলতে পারবেন; মোডাল ক্রিয়া (muss, dürfte, könnte, soll, will) আর Futur II দিয়ে অনুমান আর অন্যের দাবি প্রকাশ করতে পারবেন। | Understand texts and discussions about migration, multilingualism, home and prejudice; talk in detail about your identity and experiences; express assumptions and other people's claims with modal verbs (muss, dürfte, könnte, soll, will) and the Futur II.
+
+#L vocab
+T শব্দ: অভিবাসন আর পরিচয় | Words: migration and identity
+I নতুন দেশে এলে প্রশ্ন জাগে: আমি কে, আমার ঘর কোথায়? এই ইউনিটে আপনি অভিবাসন, ভাষা আর পরিচয় নিয়ে সূক্ষ্মভাবে কথা বলবেন — আর অনুমান করতে শিখবেন: „সে নিশ্চয়ই অসুস্থ“, „শোনা যায় সে খুব ভালো রাঁধে“। | When you come to a new country, questions arise: who am I, where is my home? In this unit you talk about migration, language and identity in a nuanced way — and learn to make assumptions: "he must be ill", "he is said to cook very well".
+n die Zuwanderung | ডি ৎসুভান্ডেরুং | অভিবাসন (অন্য দেশ থেকে আসা) | immigration | f | -
+= Ohne Zuwanderung würden in vielen Berufen Menschen fehlen. | অভিবাসন ছাড়া অনেক পেশায় লোকের অভাব হতো। | Without immigration many professions would be short of people.
+n das Herkunftsland | ডাস হেয়ারকুনফটসলান্ট | নিজের দেশ (যেখান থেকে এসেছেন) | country of origin | n | die Herkunftsländer
+= Mein Herkunftsland ist Bangladesch. | আমার নিজের দেশ বাংলাদেশ। | My country of origin is Bangladesh.
+n die Identität | ডি ইডেন্টিটেট | পরিচয়, আত্মপরিচয় | identity | f | die Identitäten
+= Die Sprache ist ein wichtiger Teil der Identität. | ভাষা পরিচয়ের একটা গুরুত্বপূর্ণ অংশ। | Language is an important part of identity.
+n das Gefühl | ডাস গেফ্যুল | অনুভূতি | feeling | n | die Gefühle
+= Am Anfang hatte ich oft ein Gefühl von Heimweh. | শুরুতে প্রায়ই আমার দেশের জন্য মন কেমন করার অনুভূতি হতো। | At first I often had a feeling of homesickness.
+n die Zugehörigkeit | ডি ৎসুগেহ্যোরিশকাইট | কোথাও আপন হওয়ার অনুভূতি | sense of belonging | f | -
+= Im Verein habe ich ein Gefühl der Zugehörigkeit gefunden. | সংগঠনে আমি আপন হওয়ার অনুভূতি পেয়েছি। | I found a sense of belonging in the association.
+a zweisprachig | ৎসভাইশপ্রাখিশ | দ্বিভাষিক, দুই ভাষা জানা | bilingual
+= Unsere Kinder sind zweisprachig: Sie sprechen Bengalisch und Deutsch. | আমাদের বাচ্চারা দ্বিভাষিক: ওরা বাংলা আর জার্মান বলে। | Our children are bilingual: they speak Bengali and German.
+n die Mehrsprachigkeit | ডি মেয়ারশপ্রাখিশকাইট | বহু ভাষা জানা, বহুভাষিকতা | multilingualism | f | -
+= Mehrsprachigkeit ist ein großer Vorteil im Beruf. | কর্মজীবনে বহু ভাষা জানা একটা বড় সুবিধা। | Multilingualism is a big advantage at work.
+n die Muttersprache | ডি মুটারশপ্রাখে | মাতৃভাষা | mother tongue | f | die Muttersprachen
+= Meine Muttersprache ist Bengalisch, aber ich träume oft auf Deutsch. | আমার মাতৃভাষা বাংলা, কিন্তু আমি প্রায়ই জার্মানে স্বপ্ন দেখি। | My mother tongue is Bengali, but I often dream in German.
+n der Akzent | ডের আকৎসেন্ট | উচ্চারণের টান | accent | m | die Akzente
+= Man hört an meinem Akzent, dass ich aus Bangladesch komme. | আমার উচ্চারণের টান শুনেই বোঝা যায় আমি বাংলাদেশ থেকে এসেছি। | You can hear from my accent that I come from Bangladesh.
+n das Klischee | ডাস ক্লিশে | গতানুগতিক ধারণা | cliché, stereotype | n | die Klischees
+= Alle Deutschen sind immer pünktlich? Das ist ein Klischee. | সব জার্মান সবসময় সময়ানুবর্তী? এটা একটা গতানুগতিক ধারণা। | All Germans are always punctual? That's a cliché.
+a benachteiligt | বেনাখটাইলিশট | বঞ্চিত, পিছিয়ে রাখা | disadvantaged
+= Wer schlecht Deutsch spricht, ist im Beruf oft benachteiligt. | যে কম জার্মান জানে, কর্মজীবনে সে প্রায়ই পিছিয়ে থাকে। | Anyone who speaks poor German is often disadvantaged at work.
+
+#L vocab
+T শব্দ: পাশাপাশি বাস আর প্রতিবেশী | Words: living side by side and neighbours
+n die Integration | ডি ইন্টেগ্রাৎসিওন | সমাজে মিশে যাওয়া, একীভবন | integration | f | -
+= Für die Integration ist die Sprache besonders wichtig. | সমাজে মিশে যাওয়ার জন্য ভাষা বিশেষভাবে জরুরি। | Language is especially important for integration.
+n die Nachbarschaftshilfe | ডি নাখবারশাফটসহিলফে | প্রতিবেশীদের পারস্পরিক সাহায্য | neighbourly help | f | -
+= Durch die Nachbarschaftshilfe bekommt Frau Weber jeden Tag Besuch. | প্রতিবেশীদের সাহায্যে ফ্রাউ ভেবারের কাছে প্রতিদিন কেউ না কেউ আসেন। | Thanks to neighbourly help Mrs Weber gets a visit every day.
+n die Begegnung | ডি বেগেগনুং | সাক্ষাৎ, মেলামেশা | encounter, meeting | f | die Begegnungen
+= Beim Fest gab es viele schöne Begegnungen. | উৎসবে অনেক সুন্দর মেলামেশা হয়েছিল। | There were many lovely encounters at the festival.
+n die Gemeinschaft | ডি গেমাইনশাফট | একসাথে থাকা মানুষের দল, সম্প্রদায় | community | f | die Gemeinschaften
+= Im Verein habe ich schnell eine Gemeinschaft gefunden. | সংগঠনে আমি তাড়াতাড়ি একটা আপন দল পেয়েছি। | I quickly found a community in the association.
+n die Anpassung | ডি আনপাসুং | মানিয়ে নেওয়া | adaptation, adjustment | f | -
+= Die Anpassung an das kalte Wetter war für mich schwer. | ঠান্ডা আবহাওয়ার সাথে মানিয়ে নেওয়া আমার জন্য কঠিন ছিল। | Adjusting to the cold weather was hard for me.
+a neugierig | নয়গীরিশ | কৌতূহলী | curious
+= Meine Kollegen sind neugierig und fragen viel über Bangladesch. | আমার সহকর্মীরা কৌতূহলী, বাংলাদেশ নিয়ে অনেক প্রশ্ন করেন। | My colleagues are curious and ask a lot about Bangladesh.
+a tolerant | টোলেরান্ট | সহনশীল | tolerant
+= Meine Nachbarn sind sehr tolerant und freundlich. | আমার প্রতিবেশীরা খুব সহনশীল আর বন্ধুসুলভ। | My neighbours are very tolerant and friendly.
+n der Respekt | ডের রেসপেক্ট | সম্মান, শ্রদ্ধা | respect | m | -
+= Respekt ist für mich im Zusammenleben sehr wichtig. | একসাথে থাকার ক্ষেত্রে সম্মান আমার কাছে খুব জরুরি। | Respect is very important to me in living together.
+n das Zusammenleben | ডাস ৎসুজামেনলেবেন | একসাথে থাকা, সহাবস্থান | living together, coexistence | n | -
+= Das Zusammenleben im Haus funktioniert gut, weil alle die Regeln kennen. | বাড়িতে একসাথে থাকা ভালোভাবে চলে, কারণ সবাই নিয়ম জানে। | Living together in the building works well because everyone knows the rules.
+n der Rassismus | ডের রাসিসমুস | বর্ণবাদ | racism | m | -
+= Gegen Rassismus muss man im Alltag etwas tun. | দৈনন্দিন জীবনে বর্ণবাদের বিরুদ্ধে কিছু করতে হবে। | You have to do something against racism in everyday life.
+n die Generation | ডি গেনেরাৎসিওন | প্রজন্ম | generation | f | die Generationen
+= Die zweite Generation spricht oft besser Deutsch als Bengalisch. | দ্বিতীয় প্রজন্ম প্রায়ই বাংলার চেয়ে ভালো জার্মান বলে। | The second generation often speaks German better than Bengali.
+
+#L vocab
+T শব্দ: বাধা আর ঘরের টান | Words: obstacles and longing for home
+n die Sprachbarriere | ডি শপ্রাখবারিয়েরে | ভাষার বাধা | language barrier | f | die Sprachbarrieren
+= Am Anfang war die Sprachbarriere ein großes Problem. | শুরুতে ভাষার বাধা একটা বড় সমস্যা ছিল। | At first the language barrier was a big problem.
+n die Hürde | ডি হ্যুর্ডে | বাধা, প্রতিবন্ধকতা | hurdle, obstacle | f | die Hürden
+= Die Anerkennung des Abschlusses ist für viele eine große Hürde. | ডিগ্রির স্বীকৃতি অনেকের জন্য একটা বড় বাধা। | Getting a qualification recognised is a big hurdle for many.
+n die Sehnsucht | ডি জেনজুখট | গভীর টান, আকুলতা | longing | f | die Sehnsüchte
+= Manchmal habe ich große Sehnsucht nach meiner Familie. | মাঝে মাঝে পরিবারের জন্য আমার মন খুব টানে। | Sometimes I have a great longing for my family.
+n die Wurzel | ডি ভুর্ৎসেল | শিকড় | root | f | die Wurzeln
+= Meine Wurzeln liegen in Sylhet. | আমার শিকড় সিলেটে। | My roots are in Sylhet.
+a verwurzelt | ফেয়ারভুর্ৎসেল্ট | শিকড় গাঁথা, গভীরভাবে যুক্ত | rooted
+= Meine Eltern sind in ihrem Dorf verwurzelt. | আমার মা-বাবা তাঁদের গ্রামে শিকড় গেঁথে আছেন। | My parents are rooted in their village.
+n die Einbürgerung | ডি আইনব্যুর্গেরুং | নাগরিকত্ব পাওয়া | naturalisation | f | die Einbürgerungen
+= Für die Einbürgerung braucht man gute Deutschkenntnisse. | নাগরিকত্বের জন্য ভালো জার্মান জ্ঞান দরকার। | For naturalisation you need a good knowledge of German.
+n die Deutschkenntnisse | ডি ডয়চকেন্টনিসে | জার্মান ভাষার জ্ঞান | knowledge of German | f | die Deutschkenntnisse | plural_only
+= Meine Deutschkenntnisse sind in einem Jahr viel besser geworden. | এক বছরে আমার জার্মান জ্ঞান অনেক ভালো হয়েছে। | My knowledge of German has got much better in a year.
+a vielfältig | ফীলফেল্টিশ | বৈচিত্র্যময় | diverse, varied
+= Das Essen in Berlin ist sehr vielfältig. | বার্লিনের খাবার খুব বৈচিত্র্যময়। | The food in Berlin is very varied.
+a aufgeschlossen | আউফগেশ্লসেন | খোলা মনের | open-minded
+= Meine neuen Kollegen sind sehr aufgeschlossen. | আমার নতুন সহকর্মীরা খুব খোলা মনের। | My new colleagues are very open-minded.
+n die Gastfreundschaft | ডি গাস্টফ্রয়ন্টশাফট | আতিথেয়তা | hospitality | f | -
+= Die Gastfreundschaft in Bangladesch ist sehr groß. | বাংলাদেশের আতিথেয়তা অসাধারণ। | Hospitality in Bangladesh is very great.
+v beurteilen | বেউরটাইলেন | বিচার করা, মূল্যায়ন করা | to judge | beurteile, beurteilst, beurteilt, beurteilen, beurteilt, beurteilen | beurteilt
+= Man sollte Menschen nach ihrer Arbeit beurteilen. | মানুষকে তাঁর কাজ দিয়ে বিচার করা উচিত। | People should be judged by their work.
+
+#L phrases
+T বাক্যাংশ: পরিচয় আর অনুভূতি নিয়ে কথা | Phrases: talking about identity and feelings
+p zwischen zwei Kulturen | ৎসভিশেন ৎসভাই কুল্টুরেন | দুই সংস্কৃতির মাঝখানে | between two cultures
+= Viele junge Leute leben zwischen zwei Kulturen. | অনেক তরুণ দুই সংস্কৃতির মাঝখানে বাস করে। | Many young people live between two cultures.
+p Das liegt wohl daran, dass … | ডাস লীগট ভোল ডারান, ডাস … | সম্ভবত এর কারণ হলো … | That's probably because …
+= Er spricht kaum Deutsch. Das liegt wohl daran, dass er erst seit März hier ist. | সে প্রায় জার্মান বলে না। সম্ভবত এর কারণ হলো সে মাত্র মার্চ থেকে এখানে আছে। | He hardly speaks any German. That's probably because he has only been here since March.
+p Man darf nicht alle über einen Kamm scheren. | মান ডার্ফ নিশট আলে ঊবার আইনেন কাম শেরেন | সবাইকে এক পাল্লায় মাপা ঠিক নয়। | You mustn't lump everyone together.
+= Nicht alle sind gleich. Man darf nicht alle über einen Kamm scheren. | সবাই এক রকম নয়। সবাইকে এক পাল্লায় মাপা ঠিক নয়। | Not everyone is the same. You mustn't lump everyone together.
+p Vorurteile abbauen | ফোরউরটাইলে আপবাউয়েন | পূর্বধারণা দূর করা | to break down prejudices
+= Durch Begegnungen kann man Vorurteile abbauen. | মেলামেশার মাধ্যমে পূর্বধারণা দূর করা যায়। | Prejudices can be broken down through encounters.
+p in beiden Welten zu Hause | ইন বাইডেন ভেল্টেন ৎসু হাউজে | দুই জগতেই আপন | at home in both worlds
+= Meine Tochter ist in beiden Welten zu Hause. | আমার মেয়ে দুই জগতেই আপন। | My daughter is at home in both worlds.
+p auf jemanden zugehen | আউফ য়েমান্ডেন ৎসুগেয়েন | নিজে থেকে কারও সাথে আলাপ করতে এগিয়ে যাওয়া | to approach someone
+= Am Anfang muss man selbst auf die Nachbarn zugehen. | শুরুতে নিজেকেই প্রতিবেশীদের সাথে আলাপ করতে এগিয়ে যেতে হয়। | At the beginning you have to approach the neighbours yourself.
+p Das kann ich gut nachvollziehen. | ডাস কান ইশ গুট নাখফলৎসীয়েন | এটা আমি ভালোভাবে বুঝতে পারি। | I can really understand that.
+= Du hast Heimweh? Das kann ich gut nachvollziehen. | তোমার দেশের জন্য মন কেমন করছে? এটা আমি ভালোভাবে বুঝতে পারি। | You're homesick? I can really understand that.
+p gemischte Gefühle | গেমিশটে গেফ্যুলে | মিশ্র অনুভূতি | mixed feelings
+= Wenn ich an den Umzug denke, habe ich gemischte Gefühle. | বাসা বদলের কথা ভাবলে আমার মিশ্র অনুভূতি হয়। | When I think about the move, I have mixed feelings.
+p eine Rolle spielen | আইনে রোলে শপীলেন | ভূমিকা রাখা, গুরুত্বপূর্ণ হওয়া | to play a role, to matter
+= Die Herkunft spielt in unserem Team keine Rolle. | আমাদের দলে কে কোথা থেকে এসেছে, তার কোনো ভূমিকা নেই। | Background plays no role in our team.
+
+#L sentences
+T বাক্য: ঘর, ভাষা আর পরিচয় | Sentences: home, language and identity
+s Zweisprachige Kinder lernen oft leichter neue Sprachen. | ৎসভাইশপ্রাখিগে কিন্ডার লের্নেন অফট লাইশটার নয়য়ে শপ্রাখেন | দ্বিভাষিক বাচ্চারা প্রায়ই সহজে নতুন ভাষা শেখে। | Bilingual children often learn new languages more easily.
+= Zweisprachige Kinder lernen oft leichter neue Sprachen, weil sie früh zwei Sprachen hören. | দ্বিভাষিক বাচ্চারা প্রায়ই সহজে নতুন ভাষা শেখে, কারণ ওরা ছোটবেলা থেকেই দুটো ভাষা শোনে। | Bilingual children often learn new languages more easily because they hear two languages from early on.
+s Heimat ist für mich kein Ort, sondern ein Gefühl. | হাইমাট ইস্ট ফ্যুর মিশ কাইন অর্ট, জন্ডার্ন আইন গেফ্যুল | আমার কাছে ঘর কোনো জায়গা নয়, একটা অনুভূতি। | For me home is not a place but a feeling.
+= Heimat ist für mich kein Ort, sondern ein Gefühl: Ich bin da zu Hause, wo meine Familie ist. | আমার কাছে ঘর কোনো জায়গা নয়, একটা অনুভূতি: যেখানে আমার পরিবার, সেখানেই আমার ঘর। | For me home is not a place but a feeling: I am at home where my family is.
+s Wer eine neue Sprache lernt, lernt auch eine neue Kultur kennen. | ভের আইনে নয়য়ে শপ্রাখে লের্ন্ট, লের্ন্ট আউখ আইনে নয়য়ে কুল্টুর কেনেন | যে নতুন ভাষা শেখে, সে একটা নতুন সংস্কৃতিও চেনে। | Whoever learns a new language also gets to know a new culture.
+= Wer eine neue Sprache lernt, lernt auch eine neue Kultur kennen und versteht die eigene Kultur besser. | যে নতুন ভাষা শেখে, সে একটা নতুন সংস্কৃতি চেনে আর নিজের সংস্কৃতিকেও ভালো বোঝে। | Whoever learns a new language also gets to know a new culture and understands their own culture better.
+s Viele Vorurteile entstehen, weil man sich nicht kennt. | ফীলে ফোরউরটাইলে এন্টশটেয়েন, ভাইল মান জিশ নিশট কেন্ট | অনেক পূর্বধারণা তৈরি হয়, কারণ মানুষ একে অপরকে চেনে না। | Many prejudices arise because people don't know each other.
+= Viele Vorurteile entstehen, weil man sich nicht kennt, deshalb sind Begegnungen so wichtig. | অনেক পূর্বধারণা তৈরি হয়, কারণ মানুষ একে অপরকে চেনে না, তাই মেলামেশা এত জরুরি। | Many prejudices arise because people don't know each other, which is why encounters are so important.
+s Im Verein habe ich mehr Deutsch gelernt als im Kurs. | ইম ফেয়ারাইন হাবে ইশ মেয়ার ডয়চ গেলের্ন্ট আলস ইম কুর্স | কোর্সের চেয়ে সংগঠনে আমি বেশি জার্মান শিখেছি। | I learned more German in the association than in the course.
+= Im Verein habe ich mehr Deutsch gelernt als im Kurs, weil ich jeden Tag sprechen musste. | কোর্সের চেয়ে সংগঠনে আমি বেশি জার্মান শিখেছি, কারণ প্রতিদিন কথা বলতে হতো। | I learned more German in the association than in the course because I had to speak every day.
+s Man sollte Menschen nicht nach ihrer Herkunft beurteilen. | মান জল্টে মেনশেন নিশট নাখ ঈরার হেয়ারকুনফট বেউরটাইলেন | মানুষকে তাঁর পটভূমি দিয়ে বিচার করা উচিত নয়। | People should not be judged by their background.
+= Man sollte Menschen nicht nach ihrer Herkunft beurteilen, sondern nach ihrer Arbeit. | মানুষকে তাঁর পটভূমি দিয়ে নয়, তাঁর কাজ দিয়ে বিচার করা উচিত। | People should not be judged by their background but by their work.
+s Meine Kinder sprechen mit mir Bengalisch und untereinander Deutsch. | মাইনে কিন্ডার শপ্রেশেন মিট মীর বেঙ্গালিশ উন্ট উন্টারআইনান্ডার ডয়চ | আমার বাচ্চারা আমার সাথে বাংলা আর নিজেদের মধ্যে জার্মান বলে। | My children speak Bengali with me and German with each other.
+= Meine Kinder sprechen mit mir Bengalisch und untereinander Deutsch, das finde ich ganz normal. | আমার বাচ্চারা আমার সাথে বাংলা আর নিজেদের মধ্যে জার্মান বলে, এটা আমার কাছে একেবারে স্বাভাবিক। | My children speak Bengali with me and German with each other; I find that completely normal.
+s Ehrenamt ist für viele der beste Weg in die Gesellschaft. | এরেনআমট ইস্ট ফ্যুর ফীলে ডের বেস্টে ভেগ ইন ডী গেজেলশাফট | অনেকের জন্য স্বেচ্ছাসেবা সমাজে মিশে যাওয়ার সবচেয়ে ভালো পথ। | For many people volunteering is the best way into society.
+= Ehrenamt ist für viele der beste Weg in die Gesellschaft, denn man trifft Menschen und hilft auch. | অনেকের জন্য স্বেচ্ছাসেবা সমাজে মিশে যাওয়ার সবচেয়ে ভালো পথ, কারণ মানুষের সাথে দেখা হয় আর সাহায্যও করা হয়। | For many people volunteering is the best way into society, because you meet people and help as well.
+
+#L grammar
+T ব্যাকরণ: অনুমানের মোডাল ক্রিয়া আর Futur II | Grammar: Modal verbs for assumptions and Futur II
+EB ১) মোডাল ক্রিয়া দিয়ে অনুমান — কতটা নিশ্চিত: muss = প্রায় নিশ্চিত (নিশ্চয়ই): Er muss krank sein। dürfte = সম্ভবত: Das dürfte stimmen। könnte = হতে পারে: Sie könnte im Büro sein। kann nicht = অসম্ভব মনে হয়: Das kann nicht sein।
+EB ২) অন্যের দাবি জানাতে: soll = শোনা যায় / অন্যরা বলে: Der Nachbar soll sehr gut kochen। will = সে নিজে দাবি করে (আমি নিশ্চিত নই): Er will alles allein gemacht haben।
+EB ৩) অতীত নিয়ে অনুমান: মোডাল + Partizip II + haben/sein, শেষে: Sie muss den Bus verpasst haben। Er dürfte schon angekommen sein।
+EB ৪) Futur II = werden + Partizip II + haben/sein। দুটো কাজ: (ক) ভবিষ্যতের কোনো সময়ের মধ্যে কাজটা শেষ হয়ে যাবে: Bis Juni werde ich die Prüfung bestanden haben। (খ) অতীত নিয়ে অনুমান: Er wird den Termin vergessen haben। (সম্ভবত ভুলে গেছে।)
+EB ৫) বর্তমান নিয়ে অনুমানে প্রায়ই wird + wohl: Sie wird wohl noch schlafen। (সম্ভবত এখনো ঘুমাচ্ছে।)
+EE 1) Modal verbs for assumptions — how certain: muss = almost certain (must): Er muss krank sein. dürfte = probably: Das dürfte stimmen. könnte = possibly: Sie könnte im Büro sein. kann nicht = seems impossible: Das kann nicht sein.
+EE 2) Reporting other people's claims: soll = people say / it is said: Der Nachbar soll sehr gut kochen. will = he claims it himself (I'm not sure): Er will alles allein gemacht haben.
+EE 3) Assumptions about the past: modal + past participle + haben/sein at the end: Sie muss den Bus verpasst haben. Er dürfte schon angekommen sein.
+EE 4) Futur II = werden + past participle + haben/sein. Two uses: (a) something will be finished by a time in the future: Bis Juni werde ich die Prüfung bestanden haben. (b) an assumption about the past: Er wird den Termin vergessen haben. (He has probably forgotten.)
+EE 5) For assumptions about the present wird + wohl is common: Sie wird wohl noch schlafen. (She is probably still asleep.)
+TB  ; এখন / present ; অতীত / past
+TB প্রায় নিশ্চিত / almost certain ; Er muss krank sein. ; Er muss krank gewesen sein.
+TB সম্ভবত / probably ; Das dürfte stimmen. ; Er dürfte angekommen sein.
+TB হতে পারে / possibly ; Sie könnte zu Hause sein. ; Sie könnte es vergessen haben.
+TB অন্যরা বলে / people say ; Er soll reich sein. ; Er soll reich gewesen sein.
+TB Futur II ; – ; Er wird es vergessen haben.
+p muss … sein (Vermutung) | মুস … জাইন (ফেয়ারমুটুং) | নিশ্চয়ই … (প্রায় নিশ্চিত অনুমান) | must be … (almost certain)
+= Das Licht ist an, Karim muss zu Hause sein. | বাতি জ্বলছে, করিম নিশ্চয়ই বাসায় আছে। | The light is on, Karim must be at home.
+p dürfte | ড্যুর্ফটে | সম্ভবত (বেশ নিশ্চিত অনুমান) | probably (fairly sure)
+= Die Fahrt dürfte zwei Stunden dauern. | যাত্রায় সম্ভবত দুই ঘণ্টা লাগবে। | The journey will probably take two hours.
+p könnte … haben | ক্যোন্টে … হাবেন | হয়তো … করেছে (অতীত নিয়ে অনুমান) | might have …
+= Sie könnte den Termin vergessen haben. | সে হয়তো অ্যাপয়েন্টমেন্টের কথা ভুলে গেছে। | She might have forgotten the appointment.
+p soll … (man sagt) | জল … (মান জাগট) | শোনা যায় …, বলা হয় … | is said to …
+= Der neue Nachbar soll aus Indien kommen. | শোনা যায় নতুন প্রতিবেশী ভারত থেকে এসেছেন। | The new neighbour is said to come from India.
+p will … haben | ভিল … হাবেন | সে দাবি করে যে … করেছে | claims to have …
+= Er will die Prüfung ohne Kurs bestanden haben. | সে দাবি করে, কোর্স ছাড়াই পরীক্ষায় পাস করেছে। | He claims to have passed the exam without a course.
+p werde … bestanden haben | ভের্ডে … বেশটান্ডেন হাবেন | … এর মধ্যে … হয়ে যাবে (Futur II) | will have … (Futur II)
+= Bis Dezember werde ich die Prüfung bestanden haben. | ডিসেম্বরের মধ্যে আমি পরীক্ষায় পাস করে ফেলব। | By December I will have passed the exam.
+X gap grammar | প্রায় নিশ্চিত অনুমান: মোডালটা লিখুন। | Almost certain assumption: write the modal. | প্রায় নিশ্চিত → muss। | Almost certain → muss. | Er ist heute nicht gekommen. Er ___ krank sein. | muss
+X gap grammar | Futur II সম্পূর্ণ করুন। | Complete the Futur II. | ich → werde … haben। | ich → werde … haben. | Bis Juni ___ ich die Prüfung bestanden haben. | werde
+X mcq grammar | 'শোনা যায় তিনি খুব ভালো রাঁধেন' — কোনটা? | 'He is said to cook very well' — which one? | অন্যরা বলে → soll। | Other people say it → soll. |  | Er soll sehr gut kochen. ;; Er will sehr gut kochen. ;; Er muss sehr gut kochen. | 0
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | muss (২ নম্বর স্থানে), শেষে verpasst haben। | muss in second position, verpasst haben at the end. | Sie muss den Bus verpasst haben.
+
+#L reading
+T পড়া: দুই জগতের মাঝে | Reading: between two worlds
+RT Zwischen Dhaka und Duisburg – ein Porträt
+RT Nusrat ist 24 Jahre alt, studiert Soziale Arbeit und ist in Duisburg aufgewachsen. Ihre Eltern kamen vor 30 Jahren aus Bangladesch nach Deutschland. „Zu Hause haben wir immer Bengalisch gesprochen, in der Schule Deutsch – für mich war das selbstverständlich“, erzählt sie. Als Jugendliche hatte sie trotzdem oft das Gefühl, nirgends ganz dazuzugehören: In Deutschland wurde sie gefragt, woher sie „wirklich“ komme, und bei Besuchen in Dhaka lachten die Cousins über ihren Akzent. Heute sieht sie ihre Mehrsprachigkeit als Stärke. Sie arbeitet ehrenamtlich in einem Nachbarschaftszentrum und übersetzt bei Elternabenden. „Viele Eltern dürften mehr verstehen, als die Lehrer denken, aber sie trauen sich nicht zu sprechen“, sagt sie. Ihr Großvater soll früher in Dhaka Lehrer gewesen sein; vielleicht hat sie deshalb den Wunsch, mit Kindern zu arbeiten. Was ist für sie Heimat? „Heimat ist da, wo man mich versteht – und das ist in beiden Sprachen der Fall.“
+RB ঢাকা আর ডুইসবুর্গের মাঝে – একটা প্রতিকৃতি
+RB নুসরাতের বয়স ২৪, সমাজকর্ম নিয়ে পড়েন আর ডুইসবুর্গে বড় হয়েছেন। তাঁর মা-বাবা ৩০ বছর আগে বাংলাদেশ থেকে জার্মানিতে এসেছিলেন। „বাসায় আমরা সবসময় বাংলা বলতাম, স্কুলে জার্মান – আমার কাছে এটা ছিল স্বাভাবিক ব্যাপার“, তিনি বলেন। তবুও কিশোরী বয়সে তাঁর প্রায়ই মনে হতো, তিনি কোথাও পুরোপুরি আপন নন: জার্মানিতে তাঁকে জিজ্ঞেস করা হতো তিনি „আসলে“ কোথা থেকে এসেছেন, আর ঢাকায় বেড়াতে গেলে চাচাতো-মামাতো ভাইবোনেরা তাঁর উচ্চারণের টান নিয়ে হাসত। আজ তিনি তাঁর বহুভাষিকতাকে শক্তি হিসেবে দেখেন। তিনি একটা পাড়ার কেন্দ্রে স্বেচ্ছাসেবী হিসেবে কাজ করেন আর অভিভাবক সভায় অনুবাদ করেন। „অনেক অভিভাবক সম্ভবত শিক্ষকেরা যা ভাবেন তার চেয়ে বেশি বোঝেন, কিন্তু কথা বলার সাহস পান না“, তিনি বলেন। শোনা যায় তাঁর দাদা একসময় ঢাকায় শিক্ষক ছিলেন; হয়তো সেজন্যই বাচ্চাদের সাথে কাজ করার ইচ্ছা তাঁর। তাঁর কাছে ঘর কী? „ঘর সেখানে, যেখানে মানুষ আমাকে বোঝে – আর সেটা দুই ভাষাতেই সত্যি।“
+RE Between Dhaka and Duisburg – a portrait
+RE Nusrat is 24 years old, studies social work and grew up in Duisburg. Her parents came from Bangladesh to Germany 30 years ago. "At home we always spoke Bengali, at school German – for me that was a matter of course," she says. As a teenager she nevertheless often had the feeling of not fully belonging anywhere: in Germany she was asked where she "really" came from, and on visits to Dhaka her cousins laughed at her accent. Today she sees her multilingualism as a strength. She volunteers at a neighbourhood centre and interprets at parents' evenings. "Many parents probably understand more than the teachers think, but they don't dare to speak," she says. Her grandfather is said to have been a teacher in Dhaka; perhaps that is why she wants to work with children. What is home for her? "Home is where people understand me – and that is the case in both languages."
+a selbstverständlich | জেল্পস্টফেয়ারশটেন্টলিশ | স্বাভাবিক, বলার অপেক্ষা রাখে না | natural, a matter of course
+= Für meine Kinder ist es selbstverständlich, zwei Sprachen zu sprechen. | আমার বাচ্চাদের জন্য দুটো ভাষা বলা একেবারে স্বাভাবিক ব্যাপার। | For my children speaking two languages is a matter of course.
+d nirgends | নির্গেন্টস | কোথাও (না) | nowhere
+= Ohne Freunde fühlt man sich nirgends zu Hause. | বন্ধু ছাড়া কোথাও নিজের ঘরের মতো লাগে না। | Without friends you feel at home nowhere.
+v sich trauen | জিশ ট্রাউয়েন | সাহস করা | to dare | traue mich, traust dich, traut sich, trauen uns, traut euch, trauen sich | getraut
+= Am Anfang habe ich mich nicht getraut, Deutsch zu sprechen. | শুরুতে আমি জার্মান বলার সাহস পাইনি। | At first I didn't dare to speak German.
+X tf reading | নুসরাতের জন্ম আর বেড়ে ওঠা ঢাকায়। | Nusrat was born and grew up in Dhaka. | ist in Duisburg aufgewachsen — ডুইসবুর্গে বড় হয়েছেন। | She grew up in Duisburg. | false
+X mcq reading | কিশোরী বয়সে নুসরাতের কেমন লাগত? | How did Nusrat feel as a teenager? | das Gefühl, nirgends ganz dazuzugehören — কোথাও পুরোপুরি আপন নন। | The feeling of not fully belonging anywhere. |  | Sie fühlte sich nirgends ganz zu Hause. ;; Sie wollte nur in Dhaka leben. ;; Sie hatte nie Probleme mit der Sprache. | 0
+X mcq reading | দাদার সম্পর্কে লেখায় কী বলা হয়েছে? | What does the text say about her grandfather? | soll … gewesen sein = শোনা যায়, নিশ্চিত নয়। | soll … gewesen sein = people say so, it is not certain. |  | Er ist sicher Lehrer gewesen. ;; Man sagt, dass er Lehrer war. ;; Er arbeitet heute als Lehrer. | 1
+
+#L listening
+T শোনা: পাড়ার আন্তর্জাতিক নাশতা | Listening: the international neighbourhood breakfast
+SL A | Hallo Imran, kommst du am Samstag zum internationalen Frühstück im Hof? | হ্যালো ইমরান, শনিবার উঠানে আন্তর্জাতিক নাশতায় আসছ? | Hello Imran, are you coming to the international breakfast in the courtyard on Saturday?
+SL B | Na klar! Ich bringe Paratha und Halwa mit. Wie viele Leute kommen denn? | অবশ্যই! আমি পরোটা আর হালুয়া নিয়ে আসব। কতজন আসছে? | Of course! I'll bring paratha and halwa. How many people are coming?
+SL A | Genau weiß ich es nicht, aber es dürften so dreißig Personen sein. Frau Klein soll sogar einen Kuchen für alle backen. | ঠিক জানি না, তবে সম্ভবত ত্রিশজনের মতো। শোনা যায় ফ্রাউ ক্লাইন সবার জন্য একটা কেকও বানাবেন। | I don't know exactly, but there will probably be about thirty people. Mrs Klein is even said to be baking a cake for everyone.
+SL B | Toll. Und die neue Familie aus dem dritten Stock? Die habe ich noch nie gesehen. | দারুণ। আর তিনতলার নতুন পরিবার? ওদের তো কখনো দেখিনি। | Great. And the new family on the third floor? I've never seen them.
+SL A | Die müssen gerade erst eingezogen sein. Ich habe ihnen eine Einladung in den Briefkasten gelegt. Sie könnten Arabisch sprechen, dann kann Omar übersetzen. | ওরা নিশ্চয়ই সবে উঠেছে। আমি ওদের ডাকবাক্সে একটা আমন্ত্রণ রেখে এসেছি। ওরা হয়তো আরবি বলে, তাহলে ওমর অনুবাদ করতে পারবে। | They must have only just moved in. I put an invitation in their letterbox. They might speak Arabic; then Omar can translate.
+SL B | Gute Idee. Bis Samstag werden sie die Einladung bestimmt gelesen haben. Ich klopfe morgen trotzdem mal bei ihnen. | ভালো বুদ্ধি। শনিবারের মধ্যে ওরা নিশ্চয়ই আমন্ত্রণটা পড়ে ফেলবে। তবুও আমি কাল একবার ওদের দরজায় টোকা দেব। | Good idea. By Saturday they will certainly have read the invitation. I'll knock on their door tomorrow anyway.
+a international | ইন্টারনাৎসিওনাল | আন্তর্জাতিক | international
+= Am Samstag gibt es im Haus ein internationales Frühstück. | শনিবার বাড়িতে একটা আন্তর্জাতিক নাশতার আয়োজন আছে। | On Saturday there is an international breakfast in the building.
+v einziehen | আইনৎসীয়েন | নতুন বাসায় ওঠা | to move in | ziehe ein, ziehst ein, zieht ein, ziehen ein, zieht ein, ziehen ein | eingezogen
+= Die neue Familie ist letzte Woche eingezogen. | নতুন পরিবারটা গত সপ্তাহে উঠেছে। | The new family moved in last week.
+v klopfen | ক্লপফেন | (দরজায়) টোকা দেওয়া | to knock | klopfe, klopfst, klopft, klopfen, klopft, klopfen | geklopft
+= Ich habe bei den Nachbarn geklopft, aber niemand war da. | আমি প্রতিবেশীদের দরজায় টোকা দিয়েছিলাম, কিন্তু কেউ ছিল না। | I knocked at the neighbours' door, but nobody was there.
+X listen_mcq listening | শুনুন: ইমরান কী নিয়ে আসবেন? | Listen: what will Imran bring? | Ich bringe Paratha und Halwa mit। | I'll bring paratha and halwa. | Na klar! Ich bringe Paratha und Halwa mit. Wie viele Leute kommen denn? | einen Kuchen ;; Paratha und Halwa ;; Getränke | 1
+X listen_mcq listening | শুনুন: কতজন আসবে বলে মনে করা হচ্ছে? | Listen: how many people are expected? | es dürften so dreißig Personen sein — সম্ভবত ত্রিশজন। | probably about thirty people. | Genau weiß ich es nicht, aber es dürften so dreißig Personen sein. | ungefähr dreizehn ;; ungefähr dreißig ;; genau dreihundert | 1
+X listen_mcq listening | শুনুন: নতুন পরিবার সম্পর্কে কী বলা হয়েছে? | Listen: what is said about the new family? | Die müssen gerade erst eingezogen sein — সবে উঠেছে। | They must have only just moved in. | Die müssen gerade erst eingezogen sein. Ich habe ihnen eine Einladung in den Briefkasten gelegt. | Sie wohnen schon lange im Haus. ;; Sie haben abgesagt. ;; Sie sind wahrscheinlich gerade eingezogen. | 2
+
+#L writing
+T লেখা: শহর কর্তৃপক্ষকে প্রস্তাব — ভাষা ক্যাফে | Writing: a proposal to the city — a language café
+K আপনার পাড়ায় নতুন আসা মানুষ আর পুরোনো বাসিন্দাদের মধ্যে যোগাযোগ কম। শহর কর্তৃপক্ষের সামাজিক বিভাগকে একটা আনুষ্ঠানিক ইমেইল লিখুন (১০০–১৩০ শব্দ): (১) নিজের পরিচয় আর লেখার কারণ, (২) সমস্যাটা বর্ণনা করুন, (৩) একটা ভাষা ক্যাফের প্রস্তাব দিন (কখন, কোথায়, কারা), (৪) কী সাহায্য চান (জায়গা, সামান্য টাকা), (৫) আনুষ্ঠানিক সমাপ্তি। | In your neighbourhood there is little contact between newcomers and long-time residents. Write a formal email to the social department of the city administration (100–130 words): (1) introduce yourself and say why you are writing, (2) describe the problem, (3) propose a language café (when, where, who), (4) say what support you need (a room, a little money), (5) formal closing.
+M 100
+CK sehr geehrte; sehr geehrter | আনুষ্ঠানিক সম্বোধন | Formal greeting
+CK ich wende mich; ich schreibe ihnen; ich möchte ihnen | লেখার কারণ বলেছেন | You said why you are writing
+CK vorschlag; schlage vor; könnte man; wäre es möglich | প্রস্তাব দিয়েছেন | You made a proposal
+CK unterstützung; raum; finanzielle; hilfe | কী সাহায্য চান বলেছেন | You said what support you need
+CK mit freundlichen grüßen | আনুষ্ঠানিক সমাপ্তি | Formal closing
+MO Sehr geehrte Damen und Herren, ich heiße Rupa Akter und wohne seit sechs Jahren im Nordviertel. Ich wende mich an Sie, weil es in unserem Viertel kaum Kontakt zwischen neuen und alten Bewohnern gibt. Viele Zugezogene dürften sich einsam fühlen, und manche älteren Nachbarn haben Vorurteile, weil sie niemanden kennen. Deshalb schlage ich ein Sprachcafé vor: Jeden zweiten Freitag könnten sich Menschen im Gemeindehaus treffen, Tee trinken und in einfachem Deutsch miteinander sprechen. Mehrere Nachbarinnen und ich würden das Café ehrenamtlich organisieren. Wäre es möglich, dass die Stadt uns den Raum kostenlos zur Verfügung stellt und einen kleinen Betrag für Getränke übernimmt? Über eine Antwort würde ich mich sehr freuen. Mit freundlichen Grüßen, Rupa Akter | সম্মানিত মহোদয়/মহোদয়া, আমার নাম রুপা আক্তার, আমি ছয় বছর ধরে উত্তর পাড়ায় থাকি। আমি আপনাদের লিখছি, কারণ আমাদের পাড়ায় নতুন আর পুরোনো বাসিন্দাদের মধ্যে প্রায় কোনো যোগাযোগ নেই। নতুন আসা অনেকে সম্ভবত একা বোধ করেন, আর কিছু বয়স্ক প্রতিবেশীর পূর্বধারণা আছে, কারণ তাঁরা কাউকে চেনেন না। তাই আমি একটা ভাষা ক্যাফের প্রস্তাব দিচ্ছি: প্রতি দুই সপ্তাহে শুক্রবারে মানুষ কমিউনিটি হলে মিলিত হয়ে চা খেতে আর সহজ জার্মানে একে অপরের সাথে কথা বলতে পারেন। কয়েকজন প্রতিবেশী আর আমি স্বেচ্ছায় ক্যাফেটা আয়োজন করব। শহর কি আমাদের বিনা খরচে জায়গাটা দিতে আর পানীয়ের জন্য সামান্য টাকা দিতে পারে? উত্তর পেলে খুব খুশি হব। শুভেচ্ছাসহ, রুপা আক্তার | Dear Sir or Madam, my name is Rupa Akter and I have lived in the north district for six years. I am writing to you because in our neighbourhood there is hardly any contact between new and long-time residents. Many newcomers probably feel lonely, and some older neighbours have prejudices because they don't know anyone. I therefore propose a language café: every other Friday people could meet in the community hall, drink tea and talk to each other in simple German. Several neighbours and I would organise the café as volunteers. Would it be possible for the city to provide the room free of charge and cover a small amount for drinks? I would be very pleased to receive an answer. Yours faithfully, Rupa Akter
+s Ich wende mich an Sie, weil es kaum Kontakt zwischen den Nachbarn gibt. | ইশ ভেন্ডে মিশ আন জী, ভাইল এস কাউম কন্টাক্ট ৎসভিশেন ডেন নাখবার্ন গিপট | আমি আপনাদের লিখছি, কারণ প্রতিবেশীদের মধ্যে প্রায় কোনো যোগাযোগ নেই। | I am writing to you because there is hardly any contact between the neighbours.
+= Ich wende mich an Sie, weil es in unserem Viertel kaum Kontakt zwischen den Nachbarn gibt. | আমি আপনাদের লিখছি, কারণ আমাদের পাড়ায় প্রতিবেশীদের মধ্যে প্রায় কোনো যোগাযোগ নেই। | I am writing to you because in our neighbourhood there is hardly any contact between the neighbours.
+s Wäre es möglich, dass die Stadt uns einen Raum gibt? | ভেরে এস ম্যোগলিশ, ডাস ডী শটাট উন্স আইনেন রাউম গিপট | শহর কি আমাদের একটা ঘর দিতে পারে? | Would it be possible for the city to give us a room?
+= Wäre es möglich, dass die Stadt uns jeden Freitag einen Raum gibt? | শহর কি প্রতি শুক্রবার আমাদের একটা ঘর দিতে পারে? | Would it be possible for the city to give us a room every Friday?
+
+#L speaking
+T বলা: আলোচনা — জার্মান কোর্স কি সবার জন্য বিনা খরচে হওয়া উচিত? | Speaking: discussion — should German courses be free for everyone?
+K সঙ্গীর সাথে আলোচনা করুন (বা একা দুই পক্ষই বলুন): „নতুন আসা সবার জন্য জার্মান কোর্স কি বিনা খরচে হওয়া উচিত?“ (১) নিজের মত বলুন, (২) দুটো যুক্তি দিন, (৩) অন্যদের মত বা খবর উল্লেখ করুন (soll …, dürfte …), (৪) সঙ্গীর যুক্তিতে ভদ্রভাবে সাড়া দিন, (৫) একটা আপসের প্রস্তাব দিন। | Discuss with a partner (or present both sides yourself): "Should German courses be free for all newcomers?" (1) give your opinion, (2) give two arguments, (3) mention other people's opinions or reports (soll …, dürfte …), (4) respond politely to your partner's arguments, (5) suggest a compromise.
+CK meiner meinung nach; ich finde; ich bin der meinung | নিজের মত বলেছেন | You gave your opinion
+CK weil; denn; deshalb; außerdem | যুক্তি দিয়েছেন | You gave reasons
+CK soll; dürfte; könnte; muss | অনুমান বা অন্যের দাবি বলেছেন | You expressed an assumption or a claim
+CK das kann ich nachvollziehen; da haben sie recht; da hast du recht; aber | সঙ্গীর কথায় সাড়া দিয়েছেন | You responded to your partner
+CK kompromiss; wie wäre es; vielleicht könnte man | আপসের প্রস্তাব দিয়েছেন | You suggested a compromise
+MO Meiner Meinung nach sollten Deutschkurse für alle Neuen kostenlos sein. Die Sprache ist der Schlüssel zur Integration, denn ohne Deutsch findet man kaum Arbeit. Außerdem dürfte der Staat am Ende sparen, wenn mehr Menschen schnell arbeiten und Steuern zahlen. In einer Zeitung habe ich gelesen, dass viele Kurse sehr voll sein sollen. Du sagst, dass kostenlose Kurse weniger ernst genommen werden. Das kann ich gut nachvollziehen. Wie wäre es mit einem Kompromiss: Der Kurs ist kostenlos, aber wer ohne Grund oft fehlt, muss einen Teil bezahlen. | আমার মতে নতুন আসা সবার জন্য জার্মান কোর্স বিনা খরচে হওয়া উচিত। ভাষা সমাজে মিশে যাওয়ার চাবি, কারণ জার্মান ছাড়া কাজ প্রায় পাওয়া যায় না। তা ছাড়া শেষ পর্যন্ত রাষ্ট্রের সম্ভবত সাশ্রয়ই হবে, যদি বেশি মানুষ তাড়াতাড়ি কাজ করে আর কর দেয়। একটা পত্রিকায় পড়েছি, শোনা যায় অনেক কোর্সে খুব ভিড়। তুমি বলছ, বিনা খরচের কোর্সকে মানুষ কম গুরুত্ব দেয়। এটা আমি ভালোভাবে বুঝতে পারি। একটা আপস কেমন হয়: কোর্স বিনা খরচে, কিন্তু যে কারণ ছাড়া প্রায়ই অনুপস্থিত থাকে, তাকে খরচের একটা অংশ দিতে হবে। | In my opinion German courses should be free for all newcomers. Language is the key to integration, because without German you hardly find work. Besides, the state would probably save money in the end if more people work quickly and pay taxes. I read in a newspaper that many courses are said to be very full. You say that free courses are taken less seriously. I can really understand that. How about a compromise: the course is free, but anyone who is often absent without a reason has to pay part of it.
+s Die Sprache ist der Schlüssel zur Integration. | ডী শপ্রাখে ইস্ট ডের শ্ল্যুসেল ৎসুর ইন্টেগ্রাৎসিওন | ভাষা সমাজে মিশে যাওয়ার চাবি। | Language is the key to integration.
+= Die Sprache ist der Schlüssel zur Integration, denn ohne Deutsch findet man kaum Arbeit. | ভাষা সমাজে মিশে যাওয়ার চাবি, কারণ জার্মান ছাড়া কাজ প্রায় পাওয়া যায় না। | Language is the key to integration, because without German you hardly find work.
+s Am Ende dürfte der Staat sogar sparen. | আম এন্ডে ড্যুর্ফটে ডের শটাট জোগার শপারেন | শেষ পর্যন্ত রাষ্ট্রের সম্ভবত সাশ্রয়ই হবে। | In the end the state would probably even save money.
+= Am Ende dürfte der Staat sogar sparen, wenn mehr Menschen schnell Arbeit finden. | বেশি মানুষ তাড়াতাড়ি কাজ পেলে শেষ পর্যন্ত রাষ্ট্রের সম্ভবত সাশ্রয়ই হবে। | In the end the state would probably even save money if more people find work quickly.
+
+#TEST
+X mcq vocab | 'die Herkunft' মানে কী? | What does 'die Herkunft' mean? | Herkunft = কোথা থেকে এসেছেন, পটভূমি। | Herkunft = origin, background. |  | পটভূমি, উৎস / origin ;; ভবিষ্যৎ / future ;; আগমন / arrival | 0
+X mcq vocab | 'zweisprachig' মানে কী? | What does 'zweisprachig' mean? | zwei Sprachen = দুই ভাষা। | zwei Sprachen = two languages. |  | দুবার বলা / said twice ;; দ্বিভাষিক / bilingual ;; ভাষাহীন / speechless | 1
+X mcq vocab | 'sich anpassen' মানে কী? | What does 'sich anpassen' mean? | sich anpassen = মানিয়ে নেওয়া। | sich anpassen = to adapt. |  | পোশাক পরা / to get dressed ;; অভিযোগ করা / to complain ;; মানিয়ে নেওয়া / to adapt | 2
+X gap vocab | সঠিক শব্দটি লিখুন। | Write the correct word. | Vorurteile abbauen = পূর্বধারণা দূর করা। | Vorurteile abbauen = to break down prejudices. | Durch Begegnungen kann man Vorurteile ___. | abbauen
+X gap grammar | সম্ভবত (বেশ নিশ্চিত) — মোডালটা লিখুন। | Probably (fairly sure) — write the modal. | সম্ভবত → dürfte। | Probably → dürfte. | Die Fahrt ___ zwei Stunden dauern. | dürfte
+X gap grammar | Futur II: সঠিক রূপ লিখুন। | Futur II: write the correct form. | er → wird … haben। | er → wird … haben. | Er ___ den Termin vergessen haben. | wird
+X mcq grammar | 'সে দাবি করে যে সব একা করেছে' — কোনটা? | 'He claims to have done everything alone' — which one? | নিজের দাবি → will + Partizip + haben। | His own claim → will + participle + haben. |  | Er soll alles allein gemacht haben. ;; Er will alles allein gemacht haben. ;; Er muss alles allein machen. | 1
+X mcq grammar | 'Sie könnte krank sein.' — বক্তা কতটা নিশ্চিত? | 'Sie könnte krank sein.' — how sure is the speaker? | könnte = হতে পারে, নিশ্চিত নয়। | könnte = possibly, not sure. |  | ganz sicher ;; fast sicher ;; nicht sicher, es ist möglich | 2
+X listen_mcq listening | শুনুন: লোকটা কতদিন ধরে জার্মানিতে আছেন? | Listen: how long has the man been in Germany? | seit acht Jahren। | for eight years. | Ich lebe jetzt seit acht Jahren in Deutschland, aber mein Herz ist immer noch halb in Bangladesch. | seit drei Jahren ;; seit acht Jahren ;; seit achtzehn Jahren | 1
+X listen_mcq listening | শুনুন: মহিলা কোথায় স্বেচ্ছাসেবী হিসেবে কাজ করেন? | Listen: where does the woman volunteer? | in der Hausaufgabenhilfe। | in homework help. | Zweimal pro Woche helfe ich ehrenamtlich in der Hausaufgabenhilfe für Kinder aus dem Viertel. | im Krankenhaus ;; in der Hausaufgabenhilfe ;; im Sportverein | 1
+X tf reading | পড়ুন: 'Der neue Kollege soll fünf Sprachen sprechen.' — বক্তা নিশ্চিতভাবে জানেন সহকর্মী পাঁচটা ভাষা বলেন। | Read: 'Der neue Kollege soll fünf Sprachen sprechen.' — The speaker knows for sure that the colleague speaks five languages. | soll = শোনা যায়, নিশ্চিত নয়। | soll = people say so, not certain. | false
+X mcq reading | পড়ুন: 'Bis Ende des Jahres wird Ayesha ihren Integrationskurs abgeschlossen haben.' — এর মানে কী? | Read: 'Bis Ende des Jahres wird Ayesha ihren Integrationskurs abgeschlossen haben.' — What does it mean? | Futur II = নির্দিষ্ট সময়ের মধ্যে শেষ হয়ে যাবে। | Futur II = it will be finished by a certain time. |  | Am Jahresende ist der Kurs fertig. ;; Ayesha hat den Kurs schon letztes Jahr beendet. ;; Ayesha beginnt den Kurs am Jahresende. | 0
+X type writing | জার্মানে লিখুন: 'এটা আমি ভালোভাবে বুঝতে পারি।' | Write in German: 'I can really understand that.' | nachvollziehen = বুঝতে পারা। | nachvollziehen = to understand (someone's view). | Das kann ich gut nachvollziehen. ;; Das kann ich gut nachvollziehen ;; Ich kann das gut nachvollziehen.
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | will (২ নম্বর স্থানে), শেষে bestanden haben। | will in second position, bestanden haben at the end. | Er will die Prüfung allein bestanden haben.

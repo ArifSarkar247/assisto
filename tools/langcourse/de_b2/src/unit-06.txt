@@ -1,0 +1,238 @@
+#U 6
+T স্বাস্থ্য আর স্বাস্থ্যব্যবস্থা | Health and the health system
+C জার্মানির স্বাস্থ্যব্যবস্থা (স্বাস্থ্যবিমা, পারিবারিক ডাক্তার আর বিশেষজ্ঞ, আগাম পরীক্ষা, সেবা) নিয়ে লেখা ও আলোচনা বুঝতে পারবেন; মানসিক স্বাস্থ্য নিয়ে সম্মানের সাথে কথা বলতে পারবেন; বিমা বা ডাক্তারখানায় আনুষ্ঠানিক প্রশ্ন লিখতে পারবেন; Genitiv-এর সাথে প্রিপোজিশন (trotz, aufgrund, innerhalb, statt, mithilfe, bezüglich) ব্যবহার করতে পারবেন। | Understand texts and discussions about the German health system (health insurance, family doctor and specialists, check-ups, care); talk respectfully about mental health; write formal questions to an insurer or a practice; use prepositions with the genitive (trotz, aufgrund, innerhalb, statt, mithilfe, bezüglich).
+
+#L vocab
+T শব্দ: স্বাস্থ্যব্যবস্থা | Words: the health system
+I B1-এ আপনি ডাক্তারের কাছে যাওয়া, অ্যাপয়েন্টমেন্ট আর ওষুধের কথা শিখেছেন। B2-তে আপনি ব্যবস্থাটা নিজেই বুঝবেন: কে খরচ দেয়, কোন সেবা বিমায় ধরা আছে, আর মানসিক চাপ নিয়ে কোথায় সাহায্য মেলে। এখানে শুধু সাধারণ তথ্য — নিজের চিকিৎসার জন্য সবসময় ডাক্তারের সাথে কথা বলুন। | At B1 you learned about visiting the doctor, appointments and medicine. At B2 you understand the system itself: who pays, which services the insurance covers, and where to get help with mental strain. This is general information only — always talk to a doctor about your own treatment.
+n das Gesundheitssystem | ডাস গেজুন্টহাইটসসিস্টেম | স্বাস্থ্যব্যবস্থা | health system | n | die Gesundheitssysteme
+= Das Gesundheitssystem in Deutschland ist teuer, aber sehr gut. | জার্মানির স্বাস্থ্যব্যবস্থা ব্যয়বহুল, কিন্তু খুব ভালো। | The health system in Germany is expensive but very good.
+n die Krankenversicherung | ডি ক্রাঙ্কেনফেয়ারজিশেরুং | স্বাস্থ্যবিমা | health insurance | f | die Krankenversicherungen
+= In Deutschland muss jeder eine Krankenversicherung haben. | জার্মানিতে প্রত্যেকের স্বাস্থ্যবিমা থাকতে হয়। | In Germany everyone must have health insurance.
+n die Zuzahlung | ডি ৎসুৎসালুং | নিজের অংশের টাকা (বাকিটা বিমা দেয়) | co-payment | f | die Zuzahlungen
+= Für viele Medikamente gibt es eine kleine Zuzahlung von 5 bis 10 Euro. | অনেক ওষুধে ৫ থেকে ১০ ইউরো নিজের অংশ দিতে হয়। | For many medicines there is a small co-payment of 5 to 10 euros.
+n der Spezialist | ডের শপেৎসিয়ালিস্ট | বিশেষজ্ঞ | specialist | m | die Spezialisten
+= Mit der Überweisung kann ich zu einem Spezialisten gehen. | রেফারেল দিয়ে আমি একজন বিশেষজ্ঞের কাছে যেতে পারি। | With the referral I can go to a specialist.
+n die Diagnose | ডি ডিয়াগ্নোজে | রোগনির্ণয় | diagnosis | f | die Diagnosen
+= Nach der Untersuchung hat die Ärztin mir die Diagnose erklärt. | পরীক্ষার পরে ডাক্তার আমাকে রোগনির্ণয়টা বুঝিয়ে বললেন। | After the examination the doctor explained the diagnosis to me.
+n die Therapie | ডি টেরাপী | চিকিৎসা-পদ্ধতি, থেরাপি | therapy, treatment | f | die Therapien
+= Die Therapie dauert ungefähr sechs Wochen. | থেরাপিটা প্রায় ছয় সপ্তাহ চলে। | The therapy takes about six weeks.
+n der Befund | ডের বেফুন্ট | পরীক্ষার ফল (চিকিৎসা) | test result, findings | m | die Befunde
+= Den Befund bekommen Sie in drei Tagen. | পরীক্ষার ফল আপনি তিন দিনের মধ্যে পাবেন। | You will get the results in three days.
+n die Sprechstunde | ডি শপ্রেশশটুন্ডে | ডাক্তারের রোগী দেখার সময় | consulting hours, surgery hours | f | die Sprechstunden
+= Die Sprechstunde ist montags bis freitags von 8 bis 12 Uhr. | রোগী দেখার সময় সোমবার থেকে শুক্রবার ৮টা থেকে ১২টা। | Consulting hours are Monday to Friday from 8 to 12.
+n das Wartezimmer | ডাস ভার্টেৎসিমার | অপেক্ষার ঘর | waiting room | n | die Wartezimmer
+= Bitte nehmen Sie noch einen Moment im Wartezimmer Platz. | দয়া করে আর একটু অপেক্ষার ঘরে বসুন। | Please take a seat in the waiting room for a moment.
+n der Rettungswagen | ডের রেটুংসভাগেন | অ্যাম্বুলেন্স | ambulance | m | die Rettungswagen
+= Bei einem Notfall ruft man sofort den Rettungswagen. | জরুরি অবস্থায় সাথে সাথে অ্যাম্বুলেন্স ডাকা হয়। | In an emergency you call the ambulance immediately.
+n die Lebenserwartung | ডি লেবেন্সএয়ারভার্টুং | গড় আয়ু | life expectancy | f | -
+= Die Lebenserwartung ist in den letzten 50 Jahren stark gestiegen. | গত ৫০ বছরে গড় আয়ু অনেক বেড়েছে। | Life expectancy has risen sharply in the last 50 years.
+a medizinisch | মেডিৎসিনিশ | চিকিৎসা-সংক্রান্ত | medical
+= Für eine medizinische Frage rufen Sie bitte die Praxis an. | চিকিৎসা-সংক্রান্ত প্রশ্নের জন্য দয়া করে ডাক্তারখানায় ফোন করুন। | For a medical question please call the practice.
+
+#L vocab
+T শব্দ: আগাম পরীক্ষা আর সেবা | Words: check-ups and care
+n die Vorsorgeuntersuchung | ডি ফোরজর্গেউন্টারজুখুং | আগাম স্বাস্থ্য পরীক্ষা | check-up, screening | f | die Vorsorgeuntersuchungen
+= Ab 35 Jahren kann man alle drei Jahre eine Vorsorgeuntersuchung machen. | ৩৫ বছর বয়স থেকে প্রতি তিন বছরে একবার আগাম স্বাস্থ্য পরীক্ষা করানো যায়। | From the age of 35 you can have a check-up every three years.
+n die Früherkennung | ডি ফ্র্যুএয়ারকেনুং | রোগ আগেভাগে ধরা পড়া | early detection | f | -
+= Die Früherkennung kann Leben retten. | রোগ আগেভাগে ধরা পড়লে জীবন বাঁচতে পারে। | Early detection can save lives.
+n der Bluthochdruck | ডের ব্লুটহোখড্রুক | উচ্চ রক্তচাপ | high blood pressure | m | -
+= Viele Menschen haben Bluthochdruck und wissen es nicht. | অনেকের উচ্চ রক্তচাপ আছে, কিন্তু তাঁরা জানেন না। | Many people have high blood pressure and don't know it.
+n die Prävention | ডি প্রেভেন্ৎসিওন | রোগ প্রতিরোধ | prevention | f | -
+= Sport und gesunde Ernährung sind eine gute Prävention. | খেলাধুলা আর স্বাস্থ্যকর খাবার ভালো রোগ প্রতিরোধ। | Sport and healthy food are good prevention.
+v vorbeugen | ফোরবয়গেন | আগেভাগে ঠেকানো, প্রতিরোধ করা | to prevent | beuge vor, beugst vor, beugt vor, beugen vor, beugt vor, beugen vor | vorgebeugt beugte
+= Mit viel Bewegung kann man vielen Krankheiten vorbeugen. | বেশি নড়াচড়া করলে অনেক রোগ আগেভাগে ঠেকানো যায়। | With lots of exercise you can prevent many illnesses.
+n die Wirkung | ডি ভির্কুং | প্রভাব, কার্যকারিতা | effect | f | die Wirkungen
+= Die Wirkung der Tablette beginnt nach einer Stunde. | ট্যাবলেটের কাজ এক ঘণ্টা পরে শুরু হয়। | The tablet starts to take effect after an hour.
+v wirken | ভির্কেন | কাজ করা (ওষুধ), প্রভাব ফেলা | to work, to take effect | wirke, wirkst, wirkt, wirken, wirkt, wirken | gewirkt wirkte
+= Das Medikament wirkt schnell, aber nicht lange. | ওষুধটা দ্রুত কাজ করে, কিন্তু বেশিক্ষণ নয়। | The medicine works quickly, but not for long.
+n die Pflegekraft | ডি প্ফ্লেগেক্রাফট | সেবাকর্মী, নার্স | care worker, nurse | f | die Pflegekräfte
+= Im Krankenhaus fehlen viele Pflegekräfte. | হাসপাতালে অনেক সেবাকর্মীর ঘাটতি। | The hospital is short of many nurses.
+n das Pflegeheim | ডাস প্ফ্লেগেহাইম | বৃদ্ধাশ্রম, সেবাকেন্দ্র | care home | n | die Pflegeheime
+= Meine Nachbarin lebt seit einem Jahr in einem Pflegeheim. | আমার প্রতিবেশী এক বছর ধরে একটা সেবাকেন্দ্রে থাকেন। | My neighbour has been living in a care home for a year.
+a pflegebedürftig | প্ফ্লেগেবেড্যুর্ফটিশ | সেবার প্রয়োজন এমন | in need of care
+= In Deutschland gibt es immer mehr pflegebedürftige Menschen. | জার্মানিতে সেবার প্রয়োজন এমন মানুষ দিন দিন বাড়ছে। | In Germany there are more and more people in need of care.
+n die Belastung | ডি বেলাস্টুং | চাপ, বোঝা | strain, burden | f | die Belastungen
+= Die Arbeit in der Nacht ist eine große Belastung. | রাতের কাজ একটা বড় চাপ। | Working at night is a great strain.
+v belasten | বেলাস্টেন | চাপ দেওয়া, ভারাক্রান্ত করা | to burden, to weigh on | belaste, belastest, belastet, belasten, belastet, belasten | belastet belastete
+= Die Sorgen um seine Mutter belasten ihn sehr. | মায়ের জন্য দুশ্চিন্তা তাঁকে খুব ভারাক্রান্ত করছে। | The worries about his mother weigh on him a lot.
+
+#L vocab
+T শব্দ: মানসিক স্বাস্থ্য | Words: mental health
+n die psychische Gesundheit | ডি প্সুশিশে গেজুন্টহাইট | মানসিক স্বাস্থ্য | mental health | f | -
+= Die psychische Gesundheit ist genauso wichtig wie die körperliche. | মানসিক স্বাস্থ্য শারীরিক স্বাস্থ্যের মতোই জরুরি। | Mental health is just as important as physical health.
+n die Depression | ডি ডেপ্রেসিওন | বিষণ্নতা (রোগ) | depression | f | die Depressionen
+= Eine Depression ist eine Krankheit, die man behandeln kann. | বিষণ্নতা এমন একটা রোগ, যার চিকিৎসা করা যায়। | Depression is an illness that can be treated.
+n die Psychotherapie | ডি প্সুশোটেরাপী | মনোচিকিৎসা, সাইকোথেরাপি | psychotherapy | f | die Psychotherapien
+= Die Kosten für eine Psychotherapie übernimmt oft die Krankenkasse. | সাইকোথেরাপির খরচ প্রায়ই স্বাস্থ্যবিমা দেয়। | The health insurance fund often covers the cost of psychotherapy.
+a erschöpft | এয়ারশ্যোপফট | ক্লান্ত, অবসন্ন | exhausted
+= Nach zwölf Stunden Arbeit war die Pflegekraft sehr erschöpft. | বারো ঘণ্টা কাজের পরে সেবাকর্মী খুব অবসন্ন ছিলেন। | After twelve hours of work the nurse was very exhausted.
+n die Erschöpfung | ডি এয়ারশ্যোপফুং | অবসাদ, ক্লান্তি | exhaustion | f | -
+= Zu wenig Schlaf kann zu Erschöpfung führen. | খুব কম ঘুম অবসাদের দিকে নিয়ে যেতে পারে। | Too little sleep can lead to exhaustion.
+a überfordert | ঊবারফোর্ডার্ট | সামর্থ্যের বেশি চাপে থাকা | overwhelmed, overstretched
+= Am Anfang war ich mit dem neuen Job oft überfordert. | শুরুতে নতুন চাকরিতে আমি প্রায়ই হিমশিম খেতাম। | At the beginning I was often overwhelmed by the new job.
+n die Einsamkeit | ডি আইনজামকাইট | একাকীত্ব | loneliness | f | -
+= Die Einsamkeit im Alter ist ein großes Problem. | বৃদ্ধ বয়সের একাকীত্ব একটা বড় সমস্যা। | Loneliness in old age is a big problem.
+a einsam | আইনজাম | একা, নিঃসঙ্গ | lonely
+= Im ersten Winter in Deutschland habe ich mich oft einsam gefühlt. | জার্মানিতে প্রথম শীতে আমার প্রায়ই নিঃসঙ্গ লাগত। | In my first winter in Germany I often felt lonely.
+n die Selbsthilfegruppe | ডি জেল্বস্টহিল্ফেগ্রুপে | স্বনির্ভর সহায়তা দল | self-help group | f | die Selbsthilfegruppen
+= In der Selbsthilfegruppe sprechen Menschen offen über ihre Probleme. | স্বনির্ভর সহায়তা দলে মানুষ নিজেদের সমস্যা নিয়ে খোলাখুলি কথা বলেন। | In the self-help group people talk openly about their problems.
+n die Beratungsstelle | ডি বেরাটুংসশটেলে | পরামর্শকেন্দ্র | advice centre, counselling service | f | die Beratungsstellen
+= Die Beratungsstelle hilft kostenlos und in vielen Sprachen. | পরামর্শকেন্দ্র বিনা পয়সায় আর অনেক ভাষায় সাহায্য করে। | The advice centre helps free of charge and in many languages.
+a vertraulich | ফেয়ারট্রাউলিশ | গোপনীয় | confidential
+= Alles, was Sie hier erzählen, bleibt vertraulich. | আপনি এখানে যা বলবেন, সব গোপন থাকবে। | Everything you say here remains confidential.
+n die Schweigepflicht | ডি শভাইগেপ্ফ্লিশট | গোপনীয়তার বাধ্যবাধকতা (ডাক্তারের) | duty of confidentiality | f | -
+= Ärzte haben Schweigepflicht. | ডাক্তাররা গোপনীয়তা রক্ষায় বাধ্য। | Doctors are bound by confidentiality.
+
+#L phrases
+T বাক্যাংশ: স্বাস্থ্য নিয়ে আনুষ্ঠানিক আর সংবেদনশীল কথা | Phrases: formal and sensitive talk about health
+p Ich mache mir Sorgen um … | ইশ মাখে মীর জর্গেন উম … | আমি … নিয়ে দুশ্চিন্তা করছি | I'm worried about …
+= Ich mache mir Sorgen um meinen Vater, er schläft kaum noch. | আমি বাবাকে নিয়ে দুশ্চিন্তা করছি, তিনি প্রায় ঘুমান না। | I'm worried about my father; he hardly sleeps any more.
+p Wird das von der Krankenkasse übernommen? | ভির্ট ডাস ফন ডের ক্রাঙ্কেনকাসে ঊবারনমেন? | এর খরচ কি স্বাস্থ্যবিমা দেবে? | Is that covered by the health insurance fund?
+= Wird das von der Krankenkasse übernommen, oder muss ich selbst bezahlen? | এর খরচ কি স্বাস্থ্যবিমা দেবে, নাকি আমাকে নিজে দিতে হবে? | Is that covered by the health insurance fund, or do I have to pay myself?
+p Ich hätte gern eine zweite Meinung. | ইশ হেটে গের্ন আইনে ৎসভাইটে মাইনুং | আমি আরেকজন ডাক্তারের মতামত নিতে চাই। | I'd like a second opinion.
+= Die Operation ist sehr wichtig, deshalb hätte ich gern eine zweite Meinung. | অপারেশনটা খুব গুরুত্বপূর্ণ, তাই আমি আরেকজন ডাক্তারের মতামত নিতে চাই। | The operation is very important, so I'd like a second opinion.
+p Was würden Sie mir empfehlen? | ভাস ভ্যুর্ডেন জী মীর এম্পফেলেন? | আপনি আমাকে কী পরামর্শ দেবেন? | What would you recommend to me?
+= Ich habe oft Rückenschmerzen. Was würden Sie mir empfehlen? | আমার প্রায়ই পিঠে ব্যথা হয়। আপনি আমাকে কী পরামর্শ দেবেন? | I often have back pain. What would you recommend to me?
+p Es ist wissenschaftlich erwiesen, dass … | এস ইস্ট ভিসেনশাফটলিশ এয়ারভীজেন, ডাস … | বিজ্ঞানে প্রমাণিত যে … | It is scientifically proven that …
+= Es ist wissenschaftlich erwiesen, dass Bewegung gegen Stress hilft. | বিজ্ঞানে প্রমাণিত যে নড়াচড়া মানসিক চাপ কমাতে সাহায্য করে। | It is scientifically proven that exercise helps against stress.
+p Das ist kein Grund, sich zu schämen. | ডাস ইস্ট কাইন গ্রুন্ট, জিশ ৎসু শেমেন | এতে লজ্জার কিছু নেই। | That is no reason to be ashamed.
+= Viele Menschen haben eine Depression, das ist kein Grund, sich zu schämen. | অনেকেরই বিষণ্নতা আছে, এতে লজ্জার কিছু নেই। | Many people have depression; that is no reason to be ashamed.
+p Mir wächst alles über den Kopf. | মীর ভেক্স্ট আলেস ঊবার ডেন কপফ | সবকিছু আমার সামর্থ্যের বাইরে চলে যাচ্ছে। | Everything is getting on top of me.
+= Mit Arbeit, Kindern und Kochen wächst mir alles über den Kopf. | কাজ, বাচ্চা আর রান্না মিলিয়ে সবকিছু আমার সামর্থ্যের বাইরে চলে যাচ্ছে। | With work, children and cooking everything is getting on top of me.
+p Gönn dir eine Pause. | গ্যোন ডীর আইনে পাউজে | নিজেকে একটু বিশ্রাম দাও। | Give yourself a break.
+= Du arbeitest seit Wochen ohne Wochenende, gönn dir eine Pause. | তুমি কয়েক সপ্তাহ ধরে সপ্তাহান্ত ছাড়াই কাজ করছ, নিজেকে একটু বিশ্রাম দাও। | You've been working for weeks without a weekend; give yourself a break.
+p im Vergleich zu Bangladesch | ইম ফেয়ারগ্লাইশ ৎসু বাংলাডেশ | বাংলাদেশের তুলনায় | compared with Bangladesh
+= Im Vergleich zu Bangladesch wartet man hier oft lange auf einen Termin beim Facharzt. | বাংলাদেশের তুলনায় এখানে বিশেষজ্ঞের অ্যাপয়েন্টমেন্টের জন্য প্রায়ই অনেক দিন অপেক্ষা করতে হয়। | Compared with Bangladesh you often wait a long time here for an appointment with a specialist.
+
+#L sentences
+T বাক্য: স্বাস্থ্যব্যবস্থা নিয়ে কথা | Sentences: talking about the health system
+s Zuerst geht man zum Hausarzt, dann zum Facharzt. | ৎসুয়ের্স্ট গেট মান ৎসুম হাউসআর্ৎসট, ডান ৎসুম ফাখআর্ৎসট | প্রথমে পারিবারিক ডাক্তারের কাছে যেতে হয়, তারপর বিশেষজ্ঞের কাছে। | First you go to the family doctor, then to the specialist.
+= In Deutschland geht man meistens zuerst zum Hausarzt, dann zum Facharzt. | জার্মানিতে সাধারণত প্রথমে পারিবারিক ডাক্তারের কাছে যেতে হয়, তারপর বিশেষজ্ঞের কাছে। | In Germany you usually go to the family doctor first, then to the specialist.
+s Die Beiträge zur Krankenversicherung hängen vom Einkommen ab. | ডী বাইট্রেগে ৎসুর ক্রাঙ্কেনফেয়ারজিশেরুং হেঙেন ফম আইনকমেন আপ | স্বাস্থ্যবিমার চাঁদা আয়ের ওপর নির্ভর করে। | Health insurance contributions depend on income.
+= Bei der gesetzlichen Kasse hängen die Beiträge zur Krankenversicherung vom Einkommen ab. | সরকারি বিমায় স্বাস্থ্যবিমার চাঁদা আয়ের ওপর নির্ভর করে। | With statutory insurance, health insurance contributions depend on income.
+s Ich lasse mich jedes Jahr gegen Grippe impfen. | ইশ লাসে মিশ ইয়েডেস ইয়ার গেগেন গ্রিপে ইম্পফেন | আমি প্রতি বছর ফ্লুর টিকা নিই। | I get vaccinated against flu every year.
+= Weil ich in der Pflege arbeite, lasse ich mich jedes Jahr gegen Grippe impfen. | আমি সেবাখাতে কাজ করি বলে প্রতি বছর ফ্লুর টিকা নিই। | Because I work in care, I get vaccinated against flu every year.
+s Auf einen Termin beim Facharzt muss man oft lange warten. | আউফ আইনেন টের্মীন বাইম ফাখআর্ৎসট মুস মান অফট লাঙে ভার্টেন | বিশেষজ্ঞের অ্যাপয়েন্টমেন্টের জন্য প্রায়ই অনেক দিন অপেক্ষা করতে হয়। | You often have to wait a long time for an appointment with a specialist.
+= Auf einen Termin beim Facharzt muss man oft drei Wochen warten. | বিশেষজ্ঞের অ্যাপয়েন্টমেন্টের জন্য প্রায়ই তিন সপ্তাহ অপেক্ষা করতে হয়। | You often have to wait three weeks for an appointment with a specialist.
+s Psychische Krankheiten sind genauso ernst wie körperliche. | প্সুশিশে ক্রাঙ্কহাইটেন জিন্ড গেনাউজো এয়ার্নস্ট ভী ক্যোর্পারলিশে | মানসিক রোগ শারীরিক রোগের মতোই গুরুতর। | Mental illnesses are just as serious as physical ones.
+= Viele wissen inzwischen, dass psychische Krankheiten genauso ernst sind wie körperliche. | অনেকে এখন জানেন যে মানসিক রোগ শারীরিক রোগের মতোই গুরুতর। | Many people now know that mental illnesses are just as serious as physical ones.
+s In Deutschland werden dringend Pflegekräfte gesucht. | ইন ডয়চলান্ট ভের্ডেন ড্রিঙেন্ট প্ফ্লেগেক্রেফটে গেজুখট | জার্মানিতে জরুরি ভিত্তিতে সেবাকর্মী খোঁজা হচ্ছে। | In Germany nurses are urgently needed.
+= In Deutschland werden dringend Pflegekräfte gesucht, auch aus dem Ausland. | জার্মানিতে জরুরি ভিত্তিতে সেবাকর্মী খোঁজা হচ্ছে, বিদেশ থেকেও। | In Germany nurses are urgently needed, from abroad too.
+s Bei Fragen zu Ihrer Versicherung hilft Ihnen unser Team gern weiter. | বাই ফ্রাগেন ৎসু ঈরার ফেয়ারজিশেরুং হিল্ফট ঈনেন উনজার টীম গের্ন ভাইটার | আপনার বিমা নিয়ে প্রশ্ন থাকলে আমাদের দল খুশি হয়ে সাহায্য করবে। | If you have questions about your insurance, our team will be happy to help you.
+= Bei Fragen zu Ihrer Versicherung hilft Ihnen unser Team von Montag bis Freitag gern weiter. | আপনার বিমা নিয়ে প্রশ্ন থাকলে আমাদের দল সোমবার থেকে শুক্রবার খুশি হয়ে সাহায্য করবে। | If you have questions about your insurance, our team will be happy to help you from Monday to Friday.
+
+#L grammar
+T ব্যাকরণ: Genitiv-এর সাথে প্রিপোজিশন | Grammar: Prepositions with the genitive (trotz, aufgrund, innerhalb, statt, mithilfe, bezüglich)
+EB ১) আনুষ্ঠানিক লেখায় (চিঠি, বিমার কাগজ, খবর) কিছু প্রিপোজিশনের পরে Genitiv আসে: trotz (সত্ত্বেও), wegen / aufgrund (কারণে), während (চলাকালে), innerhalb (ভেতরে, মধ্যে), außerhalb (বাইরে), statt / anstatt (বদলে), mithilfe (সাহায্যে), bezüglich (বিষয়ে)।
+EB ২) Genitiv-এর রূপ: পুংলিঙ্গ ও ক্লীবলিঙ্গে des + বিশেষ্যে -s/-es (des Termins, des Hauses), স্ত্রীলিঙ্গ ও বহুবচনে der (der Behandlung, der Kosten)। বিশেষণ: -en (trotz des schlechten Wetters)।
+EB ৩) innerhalb/außerhalb সময় আর জায়গা দুটোর জন্যই: innerhalb einer Woche (এক সপ্তাহের মধ্যে), außerhalb der Sprechstunde (রোগী দেখার সময়ের বাইরে)।
+EB ৪) কথ্য ভাষায় trotz, wegen আর statt-এর পরে প্রায়ই Dativ শোনা যায় (wegen dem Regen) — এটা বুঝবেন, কিন্তু লেখায় Genitiv ব্যবহার করুন।
+EB ৫) trotz = obwohl-এর বিশেষ্যরূপ: Obwohl er krank war, … → Trotz seiner Krankheit …।
+EE 1) In formal writing (letters, insurance papers, news) some prepositions take the genitive: trotz (despite), wegen / aufgrund (because of, due to), während (during), innerhalb (within), außerhalb (outside), statt / anstatt (instead of), mithilfe (with the help of), bezüglich (regarding).
+EE 2) Genitive forms: masculine and neuter des + -s/-es on the noun (des Termins, des Hauses), feminine and plural der (der Behandlung, der Kosten). Adjectives: -en (trotz des schlechten Wetters).
+EE 3) innerhalb/außerhalb work for time and place: innerhalb einer Woche (within a week), außerhalb der Sprechstunde (outside consulting hours).
+EE 4) In spoken German you often hear the dative after trotz, wegen and statt (wegen dem Regen) — understand it, but use the genitive in writing.
+EE 5) trotz is the noun version of obwohl: Obwohl er krank war, … → Trotz seiner Krankheit ….
+TB m / n ; f / Plural
+TB trotz des Termins ; trotz der Behandlung
+TB innerhalb eines Monats ; innerhalb einer Woche
+TB statt des Medikaments ; statt der Tabletten
+p trotz seiner Schmerzen | ট্রৎস জাইনার শমের্ৎসেন | trotz + Genitiv: ব্যথা সত্ত্বেও | trotz + genitive: despite his pain
+= Trotz seiner Schmerzen ist er zur Arbeit gegangen. | ব্যথা সত্ত্বেও তিনি কাজে গেছেন। | Despite his pain he went to work.
+p aufgrund + Genitiv | আউফগ্রুন্ট + গেনিটিফ | aufgrund = কারণে (আনুষ্ঠানিক) | aufgrund = due to (formal)
+= Aufgrund einer Krankheit bleibt die Praxis heute geschlossen. | অসুস্থতার কারণে ডাক্তারখানা আজ বন্ধ থাকবে। | Due to illness the practice is closed today.
+p innerhalb + Genitiv | ইনারহাল্প + গেনিটিফ | innerhalb = মধ্যে (সময় বা জায়গা) | innerhalb = within
+= Bitte reichen Sie die Krankmeldung innerhalb einer Woche ein. | দয়া করে এক সপ্তাহের মধ্যে অসুস্থতার সনদ জমা দিন। | Please hand in the sick note within a week.
+p außerhalb + Genitiv | আউসারহাল্প + গেনিটিফ | außerhalb = বাইরে | außerhalb = outside
+= Außerhalb der Sprechstunde gehen Sie bitte ins Krankenhaus. | রোগী দেখার সময়ের বাইরে দয়া করে হাসপাতালে যান। | Outside consulting hours please go to the hospital.
+p statt + Genitiv | শটাট + গেনিটিফ | statt = বদলে | statt = instead of
+= Statt eines Medikaments soll ich mehr Sport machen. | ওষুধের বদলে আমাকে বেশি খেলাধুলা করতে বলা হয়েছে। | Instead of a medicine I am supposed to do more sport.
+p mithilfe + Genitiv | মিটহিল্ফে + গেনিটিফ | mithilfe = সাহায্যে | mithilfe = with the help of
+= Mithilfe einer App kann man seinen Blutdruck messen. | একটা অ্যাপের সাহায্যে রক্তচাপ মাপা যায়। | With the help of an app you can measure your blood pressure.
+X gap grammar | Genitiv-এর আর্টিকেল লিখুন। | Write the genitive article. | das Wetter (ক্লীব) → des schlechten Wetters। | das Wetter (neuter) → des schlechten Wetters. | Trotz ___ schlechten Wetters sind viele Patienten gekommen. | des
+X gap grammar | Genitiv-এর আর্টিকেল লিখুন। | Write the genitive article. | die Woche (স্ত্রী) → einer Woche। | die Woche (feminine) → einer Woche. | Bitte melden Sie sich innerhalb ___ Woche. | einer
+X mcq grammar | 'Obwohl sie krank war, ist sie gekommen.' — Genitiv দিয়ে কোনটা? | 'Obwohl sie krank war, ist sie gekommen.' — which one uses the genitive? | obwohl → trotz + Genitiv। | obwohl → trotz + genitive. |  | Trotz ihrer Krankheit ist sie gekommen. ;; Wegen ihrer Krankheit ist sie gekommen. ;; Statt ihrer Krankheit ist sie gekommen. | 0
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | Aufgrund + Genitiv দিয়ে শুরু, তারপর ক্রিয়া (bleibt) দ্বিতীয় স্থানে। | Start with aufgrund + genitive, then the verb (bleibt) in second position. | Aufgrund des Feiertags bleibt die Praxis geschlossen.
+
+#L reading
+T পড়া: বিদেশ থেকে আসা সেবাকর্মী | Reading: nurses from abroad
+RT „Hier werde ich gebraucht“ – eine Pflegekraft aus Bangladesch erzählt
+RT Ayesha Begum ist 29 Jahre alt und arbeitet seit zwei Jahren als Pflegefachkraft in einem Krankenhaus in einer kleinen Stadt in Niedersachsen. In Dhaka hatte sie Krankenpflege studiert und sechs Jahre gearbeitet. Aufgrund des Fachkräftemangels suchen deutsche Kliniken schon lange Personal im Ausland – und Ayesha wollte neue Erfahrungen sammeln. Bevor sie kam, musste sie innerhalb eines Jahres Deutsch bis zum Niveau B2 lernen und ihre Ausbildung anerkennen lassen. „Das war die schwierigste Zeit. Tagsüber habe ich gearbeitet, abends gelernt“, erzählt sie. Trotz der guten Vorbereitung war der Anfang hart: Die Kollegen sprachen Dialekt, und viele medizinische Wörter klangen ganz anders als im Lehrbuch. Auch die Aufgaben sind anders: In Bangladesch übernehmen oft die Angehörigen die Grundpflege, in Deutschland machen das die Pflegekräfte. Heute fühlt sich Ayesha im Team wohl. Sie arbeitet im Schichtdienst, was eine Belastung ist, aber sie schätzt das gute Gehalt und die klaren Regeln. „Was mir manchmal fehlt, ist die Zeit für die Patienten. Wir sind zu wenige“, sagt sie. Ihr Rat für andere: „Lernt die Sprache gründlich – nicht nur für die Prüfung, sondern für die Menschen, die ihr pflegt.“
+RB „এখানে আমাকে দরকার“ – বাংলাদেশের এক সেবাকর্মীর গল্প
+RB আয়েশা বেগমের বয়স ২৯ বছর, আর তিনি দুই বছর ধরে নিডারজাখসেনের একটা ছোট শহরের হাসপাতালে নার্স হিসেবে কাজ করছেন। ঢাকায় তিনি নার্সিং পড়েছিলেন আর ছয় বছর কাজ করেছিলেন। দক্ষ কর্মীর ঘাটতির কারণে জার্মান হাসপাতালগুলো অনেক দিন ধরে বিদেশে কর্মী খুঁজছে – আর আয়েশা নতুন অভিজ্ঞতা নিতে চেয়েছিলেন। আসার আগে তাঁকে এক বছরের মধ্যে B2 স্তর পর্যন্ত জার্মান শিখতে আর নিজের শিক্ষার স্বীকৃতি নিতে হয়েছিল। „ওটাই ছিল সবচেয়ে কঠিন সময়। দিনে কাজ করতাম, রাতে পড়তাম“, বলেন তিনি। ভালো প্রস্তুতি সত্ত্বেও শুরুটা কঠিন ছিল: সহকর্মীরা আঞ্চলিক ভাষায় কথা বলতেন, আর অনেক চিকিৎসার শব্দ বইয়ের চেয়ে একদম আলাদা শোনাত। কাজও আলাদা: বাংলাদেশে প্রায়ই রোগীর আত্মীয়রা মৌলিক সেবা করেন, জার্মানিতে সেটা করেন সেবাকর্মীরা। আজ আয়েশা দলের মধ্যে স্বচ্ছন্দ। তিনি শিফটে কাজ করেন, যা একটা চাপ, কিন্তু তিনি ভালো বেতন আর পরিষ্কার নিয়মের কদর করেন। „মাঝে মাঝে যা পাই না, তা হলো রোগীদের জন্য সময়। আমরা সংখ্যায় খুব কম“, বলেন তিনি। অন্যদের জন্য তাঁর পরামর্শ: „ভাষাটা ভালো করে শিখুন – শুধু পরীক্ষার জন্য নয়, যে মানুষদের সেবা করবেন তাঁদের জন্য।“
+RE "I am needed here" – a nurse from Bangladesh tells her story
+RE Ayesha Begum is 29 years old and has been working as a qualified nurse for two years in a hospital in a small town in Lower Saxony. In Dhaka she had studied nursing and worked for six years. Due to the shortage of skilled workers, German clinics have long been looking for staff abroad – and Ayesha wanted to gain new experience. Before she came, she had to learn German up to level B2 within one year and have her training recognised. "That was the hardest time. I worked during the day and studied in the evening," she says. Despite the good preparation the start was hard: her colleagues spoke dialect, and many medical words sounded completely different from the textbook. The tasks are different too: in Bangladesh relatives often do the basic care, in Germany the nurses do it. Today Ayesha feels at home in the team. She works shifts, which is a strain, but she values the good salary and the clear rules. "What I sometimes miss is time for the patients. There are too few of us," she says. Her advice for others: "Learn the language thoroughly – not just for the exam, but for the people you care for."
+v anerkennen | আনএয়ারকেনেন | স্বীকৃতি দেওয়া | to recognise (officially) | erkenne an, erkennst an, erkennt an, erkennen an, erkennt an, erkennen an | anerkannt erkannte
+= Ihr Abschluss aus Bangladesch wurde in Deutschland anerkannt. | তাঁর বাংলাদেশের ডিগ্রি জার্মানিতে স্বীকৃতি পেয়েছে। | Her degree from Bangladesh was recognised in Germany.
+n der Angehörige | ডের আনগেহ্যোরিগে | আত্মীয়, পরিবারের সদস্য | relative, family member | m | die Angehörigen
+= Im Krankenhaus dürfen Angehörige am Nachmittag zu Besuch kommen. | হাসপাতালে আত্মীয়রা বিকেলে দেখা করতে আসতে পারেন। | In the hospital relatives may visit in the afternoon.
+v schätzen | শেৎসেন | কদর করা, মূল্য দেওয়া; আন্দাজ করা | to value; to estimate | schätze, schätzt, schätzt, schätzen, schätzt, schätzen | geschätzt schätzte
+= Ich schätze die Ruhe in der kleinen Stadt sehr. | ছোট শহরের শান্তির আমি খুব কদর করি। | I really value the peace in the small town.
+a gründlich | গ্র্যুন্টলিশ | ভালো করে, পুঙ্খানুপুঙ্খ | thorough
+= Die Ärztin hat mich sehr gründlich untersucht. | ডাক্তার আমাকে খুব ভালো করে পরীক্ষা করেছেন। | The doctor examined me very thoroughly.
+X tf reading | আয়েশা জার্মানিতে আসার আগে কখনো নার্স হিসেবে কাজ করেননি। | Ayesha had never worked as a nurse before coming to Germany. | sechs Jahre gearbeitet — ঢাকায় ছয় বছর কাজ করেছেন। | She worked in Dhaka for six years. | false
+X mcq reading | শুরুতে কী কঠিন ছিল? | What was hard at the beginning? | Die Kollegen sprachen Dialekt — সহকর্মীরা আঞ্চলিক ভাষায় কথা বলতেন। | Her colleagues spoke dialect. |  | das Gehalt ;; der Dialekt der Kollegen ;; die Wohnung | 1
+X mcq reading | আয়েশা মাঝে মাঝে কী পান না? | What does Ayesha sometimes miss? | die Zeit für die Patienten। | time for the patients. |  | Zeit für die Patienten ;; Freunde aus Dhaka ;; klare Regeln | 0
+
+#L listening
+T শোনা: ডাক্তারখানায় ফোন | Listening: a phone call to the practice
+SL A | Praxis Dr. Weber, Sie sprechen mit Frau Klein. Was kann ich für Sie tun? | ডা. ভেবারের চেম্বার, আপনি ফ্রাউ ক্লাইনের সাথে কথা বলছেন। আপনার জন্য কী করতে পারি? | Dr Weber's practice, you're speaking to Ms Klein. What can I do for you?
+SL B | Guten Tag, mein Name ist Habib Rahman. Ich bin 36 und möchte gern eine Vorsorgeuntersuchung machen. | শুভদিন, আমার নাম হাবিব রহমান। আমার বয়স ৩৬, আর আমি একটা আগাম স্বাস্থ্য পরীক্ষা করাতে চাই। | Good day, my name is Habib Rahman. I'm 36 and I'd like to have a check-up.
+SL A | Gern. Der nächste freie Termin ist am Dienstag in drei Wochen um 8 Uhr. Bitte kommen Sie nüchtern, also ohne Frühstück, weil wir Blut abnehmen. | অবশ্যই। পরের খালি সময় তিন সপ্তাহ পরে মঙ্গলবার সকাল ৮টায়। দয়া করে খালি পেটে আসবেন, মানে নাশতা ছাড়া, কারণ আমরা রক্ত নেব। | Certainly. The next free appointment is on Tuesday in three weeks at 8 o'clock. Please come fasting, that is without breakfast, because we will take blood.
+SL B | In Ordnung. Muss ich für die Untersuchung etwas bezahlen? | ঠিক আছে। পরীক্ষার জন্য কি আমাকে কিছু দিতে হবে? | All right. Do I have to pay anything for the examination?
+SL A | Nein, die Kosten übernimmt Ihre Krankenkasse. Bringen Sie bitte nur Ihre Versichertenkarte mit. | না, খরচ আপনার স্বাস্থ্যবিমা দেবে। শুধু আপনার বিমা কার্ডটা নিয়ে আসবেন। | No, your health insurance fund covers the costs. Just bring your insurance card, please.
+SL B | Sehr gut. Und falls ich den Termin absagen muss, rufe ich spätestens einen Tag vorher an. | খুব ভালো। আর যদি অ্যাপয়েন্টমেন্ট বাতিল করতে হয়, আমি অন্তত এক দিন আগে ফোন করব। | Very good. And if I have to cancel the appointment, I'll call at least one day before.
+a nüchtern | ন্যুশটার্ন | খালি পেটে | on an empty stomach, fasting
+= Für die Blutabnahme müssen Sie nüchtern sein. | রক্ত নেওয়ার জন্য আপনাকে খালি পেটে থাকতে হবে। | You must be fasting for the blood test.
+n die Versichertenkarte | ডি ফেয়ারজিশার্টেনকার্টে | বিমা কার্ড | insurance card | f | die Versichertenkarten
+= Bitte bringen Sie immer Ihre Versichertenkarte mit. | দয়া করে সবসময় আপনার বিমা কার্ড নিয়ে আসবেন। | Please always bring your insurance card.
+n die Blutabnahme | ডি ব্লুটআপনামে | রক্ত নেওয়া (পরীক্ষার জন্য) | blood test, taking blood | f | die Blutabnahmen
+= Die Blutabnahme dauert nur fünf Minuten. | রক্ত নিতে মাত্র পাঁচ মিনিট লাগে। | Taking blood only takes five minutes.
+X listen_mcq listening | শুনুন: হাবিব রহমান কী চান? | Listen: what does Habib Rahman want? | eine Vorsorgeuntersuchung। | a check-up. | Ich bin 36 und möchte gern eine Vorsorgeuntersuchung machen. | ein Rezept ;; eine Vorsorgeuntersuchung ;; eine Überweisung | 1
+X listen_mcq listening | শুনুন: অ্যাপয়েন্টমেন্টের দিন সকালে তাঁকে কী মানতে হবে? | Listen: what must he do on the morning of the appointment? | nüchtern, ohne Frühstück। | come fasting, without breakfast. | Bitte kommen Sie nüchtern, also ohne Frühstück, weil wir Blut abnehmen. | nichts essen ;; viel trinken ;; früh Sport machen | 0
+X listen_mcq listening | শুনুন: তাঁকে কী নিয়ে আসতে হবে? | Listen: what does he have to bring? | die Versichertenkarte। | his insurance card. | Bringen Sie bitte nur Ihre Versichertenkarte mit. | 20 Euro ;; seinen Pass ;; die Versichertenkarte | 2
+
+#L writing
+T লেখা: স্বাস্থ্যবিমাকে আনুষ্ঠানিক প্রশ্ন | Writing: a formal question to the health insurance fund
+K আপনার ডাক্তার আপনাকে ফিজিওথেরাপির পরামর্শ দিয়েছেন। আপনার স্বাস্থ্যবিমাকে একটা আনুষ্ঠানিক ইমেইল লিখুন (১০০–১৩০ শব্দ): কেন লিখছেন, আপনার পরিস্থিতি (সাধারণভাবে), খরচ বিমা দেবে কিনা আর কোন কাগজ লাগবে, বাংলাভাষী থেরাপিস্ট পাওয়া যায় কিনা, আর উত্তরের জন্য একটা সময়সীমা। | Your doctor has recommended physiotherapy. Write a formal email to your health insurance fund (100–130 words): why you are writing, your situation (in general), whether the insurance covers the costs and which documents are needed, whether a Bangla-speaking therapist is available, and a deadline for the answer.
+M 100
+CK sehr geehrte | আনুষ্ঠানিক সম্বোধন | Formal greeting
+CK bezüglich; ich schreibe ihnen; ich wende mich | কেন লিখছেন বলেছেন | You said why you are writing
+CK kosten; übernommen; übernehmen; zuzahlung | খরচের প্রশ্ন করেছেন | You asked about the costs
+CK unterlagen; dokumente; formular; verordnung | কাগজের কথা জিজ্ঞেস করেছেন | You asked about documents
+CK mit freundlichen grüßen | আনুষ্ঠানিক সমাপ্তি | Formal closing
+MO Sehr geehrte Damen und Herren, ich schreibe Ihnen bezüglich einer Physiotherapie. Aufgrund starker Rückenschmerzen hat mir meine Hausärztin zehn Termine Physiotherapie verordnet. Ich möchte gern wissen, ob die Kosten von Ihnen übernommen werden und wie hoch meine Zuzahlung ist. Außerdem habe ich folgende Fragen: Welche Unterlagen muss ich Ihnen schicken? Reicht die Verordnung der Ärztin, oder brauche ich ein zusätzliches Formular? Da mein Deutsch im medizinischen Bereich noch nicht perfekt ist, würde ich mich freuen, wenn Sie mir eine Praxis mit einer Bangla sprechenden Therapeutin nennen könnten. Ich wäre Ihnen dankbar, wenn Sie mir innerhalb der nächsten zwei Wochen antworten könnten, damit ich die Termine planen kann. Mit freundlichen Grüßen, Shirin Akter | মাননীয় মহোদয়, আমি ফিজিওথেরাপির বিষয়ে আপনাদের লিখছি। তীব্র পিঠের ব্যথার কারণে আমার পারিবারিক ডাক্তার আমাকে দশ দিনের ফিজিওথেরাপি লিখে দিয়েছেন। আমি জানতে চাই, খরচ আপনারা দেবেন কিনা আর আমার নিজের অংশ কত। তা ছাড়া আমার আরও কিছু প্রশ্ন আছে: কোন কাগজপত্র আপনাদের পাঠাতে হবে? ডাক্তারের প্রেসক্রিপশনই কি যথেষ্ট, নাকি বাড়তি কোনো ফর্ম লাগবে? চিকিৎসার ক্ষেত্রে আমার জার্মান এখনো নিখুঁত নয়, তাই বাংলা বলেন এমন থেরাপিস্ট আছেন এমন একটা চেম্বারের নাম জানালে খুশি হব। পরের দুই সপ্তাহের মধ্যে উত্তর দিলে কৃতজ্ঞ থাকব, যাতে আমি সময়গুলো ঠিক করতে পারি। শুভেচ্ছাসহ, শিরিন আক্তার | Dear Sir or Madam, I am writing to you regarding physiotherapy. Due to severe back pain my family doctor has prescribed ten physiotherapy sessions. I would like to know whether you cover the costs and how much my co-payment is. I also have the following questions: which documents do I have to send you? Is the doctor's prescription enough, or do I need an additional form? As my German in the medical field is not yet perfect, I would be glad if you could name a practice with a Bangla-speaking therapist. I would be grateful if you could answer within the next two weeks so that I can plan the appointments. Yours faithfully, Shirin Akter
+s Ich schreibe Ihnen bezüglich einer Physiotherapie. | ইশ শ্রাইবে ঈনেন বেৎস্যুগলিশ আইনার ফ্যুজিওটেরাপী | আমি ফিজিওথেরাপির বিষয়ে আপনাদের লিখছি। | I am writing to you regarding physiotherapy.
+= Sehr geehrte Damen und Herren, ich schreibe Ihnen bezüglich einer Physiotherapie. | মাননীয় মহোদয়, আমি ফিজিওথেরাপির বিষয়ে আপনাদের লিখছি। | Dear Sir or Madam, I am writing to you regarding physiotherapy.
+s Ich wäre Ihnen dankbar, wenn Sie mir bald antworten könnten. | ইশ ভেরে ঈনেন ডাঙ্কবার, ভেন জী মীর বাল্ট আন্টভোর্টেন ক্যোনটেন | আপনি শিগগির উত্তর দিলে আমি কৃতজ্ঞ থাকব। | I would be grateful if you could answer me soon.
+= Ich wäre Ihnen dankbar, wenn Sie mir innerhalb einer Woche antworten könnten. | আপনি এক সপ্তাহের মধ্যে উত্তর দিলে আমি কৃতজ্ঞ থাকব। | I would be grateful if you could answer me within a week.
+
+#L speaking
+T বলা: মানসিক স্বাস্থ্য নিয়ে আলোচনা | Speaking: a discussion about mental health
+K মাইক চেপে প্রায় ২ মিনিট বলুন: „কাজ আর পড়াশোনার চাপের মধ্যে মানসিক স্বাস্থ্য কীভাবে ভালো রাখা যায়?“ (১) সমস্যাটা কেন জরুরি, (২) দুটো বাস্তব পরামর্শ, (৩) কোথায় সাহায্য পাওয়া যায় (যেমন পরামর্শকেন্দ্র, ডাক্তার), (৪) বাংলাদেশ আর জার্মানিতে বিষয়টা নিয়ে কথা বলার পার্থক্য — আপনার মত। | Hold the mic and speak for about 2 minutes: "How can you look after your mental health under the pressure of work and study?" (1) why the problem matters, (2) two practical tips, (3) where to find help (e.g. an advice centre, a doctor), (4) the difference in talking about it in Bangladesh and Germany — your opinion.
+CK stress; belastung; überfordert; erschöpft | সমস্যাটা ব্যাখ্যা করেছেন | You explained the problem
+CK bewegung; schlaf; pause; freunde | পরামর্শ দিয়েছেন | You gave tips
+CK beratungsstelle; arzt; ärztin; therapie; hausarzt | সাহায্যের জায়গা বলেছেন | You named where to find help
+CK in bangladesch; in deutschland; im vergleich | তুলনা করেছেন | You made a comparison
+MO Psychische Gesundheit ist ein Thema, über das man zu wenig spricht. Viele Menschen sind durch Arbeit, Studium und Familie überfordert, und das kann zu Erschöpfung oder sogar zu einer Depression führen. Zwei Dinge helfen mir persönlich: regelmäßige Bewegung, zum Beispiel ein Spaziergang nach der Arbeit, und genug Schlaf ohne Handy im Bett. Wenn die Belastung zu groß wird, sollte man sich Hilfe suchen, zum Beispiel beim Hausarzt oder bei einer Beratungsstelle, wo alles vertraulich bleibt. Im Vergleich zu Deutschland spricht man in Bangladesch noch weniger offen über psychische Probleme, oft aus Angst vor dem, was die Nachbarn denken. Meiner Ansicht nach muss sich das ändern, denn Hilfe zu suchen ist kein Grund, sich zu schämen. | মানসিক স্বাস্থ্য এমন একটা বিষয়, যা নিয়ে খুব কম কথা হয়। অনেকে কাজ, পড়াশোনা আর পরিবারের চাপে হিমশিম খান, আর তাতে অবসাদ, এমনকি বিষণ্নতাও হতে পারে। আমাকে ব্যক্তিগতভাবে দুটো জিনিস সাহায্য করে: নিয়মিত নড়াচড়া, যেমন কাজের পরে একটু হাঁটা, আর বিছানায় মোবাইল ছাড়া যথেষ্ট ঘুম। চাপ খুব বেশি হয়ে গেলে সাহায্য নেওয়া উচিত, যেমন পারিবারিক ডাক্তার বা পরামর্শকেন্দ্রে, যেখানে সব গোপন থাকে। জার্মানির তুলনায় বাংলাদেশে মানসিক সমস্যা নিয়ে আরও কম খোলাখুলি কথা হয়, প্রায়ই প্রতিবেশীরা কী ভাববে সেই ভয়ে। আমার মতে এটা বদলানো দরকার, কারণ সাহায্য চাওয়ায় লজ্জার কিছু নেই। | Mental health is a topic people talk about too little. Many people are overwhelmed by work, study and family, and that can lead to exhaustion or even depression. Two things help me personally: regular exercise, for example a walk after work, and enough sleep without a phone in bed. When the strain becomes too great, you should look for help, for example from your family doctor or an advice centre, where everything stays confidential. Compared with Germany, people in Bangladesh talk even less openly about mental problems, often out of fear of what the neighbours think. In my view that must change, because looking for help is no reason to be ashamed.
+s Wenn die Belastung zu groß wird, sollte man sich Hilfe suchen. | ভেন ডী বেলাস্টুং ৎসু গ্রোস ভির্ট, জল্টে মান জিশ হিল্ফে জুখেন | চাপ খুব বেশি হয়ে গেলে সাহায্য নেওয়া উচিত। | When the strain becomes too great, you should look for help.
+= Wenn die Belastung zu groß wird, sollte man sich früh Hilfe suchen. | চাপ খুব বেশি হয়ে গেলে আগেভাগে সাহায্য নেওয়া উচিত। | When the strain becomes too great, you should look for help early.
+s Über psychische Probleme spricht man zu wenig. | ঊবার প্সুশিশে প্রোব্লেমে শপ্রিশট মান ৎসু ভেনিশ | মানসিক সমস্যা নিয়ে খুব কম কথা হয়। | People talk too little about mental problems.
+= In vielen Familien spricht man über psychische Probleme zu wenig. | অনেক পরিবারে মানসিক সমস্যা নিয়ে খুব কম কথা হয়। | In many families people talk too little about mental problems.
+
+#TEST
+X mcq vocab | 'die Zuzahlung' মানে কী? | What does 'die Zuzahlung' mean? | Zuzahlung = খরচের যে অংশ রোগী নিজে দেন। | Zuzahlung = the part of the cost the patient pays. |  | নিজের অংশের টাকা / co-payment ;; বেতন / salary ;; জরিমানা / fine | 0
+X mcq vocab | 'die Vorsorgeuntersuchung' মানে কী? | What does 'die Vorsorgeuntersuchung' mean? | Vorsorge = আগেভাগে খেয়াল রাখা। | Vorsorge = taking care in advance. |  | অপারেশন / operation ;; আগাম স্বাস্থ্য পরীক্ষা / check-up ;; জরুরি বিভাগ / emergency room | 1
+X mcq vocab | 'vertraulich' মানে কী? | What does 'vertraulich' mean? | vertraulich = অন্য কেউ জানবে না। | vertraulich = nobody else will know. |  | গোপনীয় / confidential ;; বিনা পয়সায় / free of charge ;; জরুরি / urgent | 0
+X gap vocab | সঠিক শব্দ লিখুন: খালি পেটে = ___ | Write the right word: fasting, on an empty stomach = ___ | nüchtern = নাশতা ছাড়া। | nüchtern = without breakfast. | Für die Blutabnahme müssen Sie ___ sein. | nüchtern ;; nuechtern
+X gap grammar | Genitiv-এর আর্টিকেল লিখুন। | Write the genitive article. | die Sprechstunde (স্ত্রী) → der। | die Sprechstunde (feminine) → der. | Außerhalb ___ Sprechstunde ist die Praxis telefonisch nicht erreichbar. | der
+X mcq grammar | কোন বাক্যটি আনুষ্ঠানিক লেখায় ঠিক? | Which sentence is correct in formal writing? | trotz + Genitiv: trotz des Regens। | trotz + genitive: trotz des Regens. |  | Trotz dem Regen kamen alle. ;; Trotz des Regens kamen alle. ;; Trotz den Regen kamen alle. | 1
+X mcq grammar | 'ওষুধের বদলে' — কোনটা? | 'Instead of a medicine' — which one? | statt + Genitiv: statt eines Medikaments। | statt + genitive: statt eines Medikaments. |  | statt einem Medikament ;; statt ein Medikament ;; statt eines Medikaments | 2
+X mcq grammar | 'এক সপ্তাহের মধ্যে' — কোনটা? | 'Within a week' — which one? | innerhalb + Genitiv (স্ত্রী) → einer Woche। | innerhalb + genitive (feminine) → einer Woche. |  | innerhalb einer Woche ;; außerhalb einer Woche ;; während eine Woche | 0
+X tf reading | পড়ুন: 'Die Kosten für die Vorsorgeuntersuchung ab 35 Jahren übernimmt die gesetzliche Krankenkasse alle drei Jahre.' — প্রতি বছর এই পরীক্ষা বিনা পয়সায় করানো যায়। | Read: 'Die Kosten für die Vorsorgeuntersuchung ab 35 Jahren übernimmt die gesetzliche Krankenkasse alle drei Jahre.' — You can have this check-up free every year. | alle drei Jahre = প্রতি তিন বছরে। | alle drei Jahre = every three years. | false
+X mcq reading | পড়ুন: 'Aufgrund einer Fortbildung ist die Praxis vom 3. bis 7. Juni geschlossen. Vertretung: Dr. Braun, Lindenweg 4.' — এই সময় রোগীরা কোথায় যাবেন? | Read: 'Aufgrund einer Fortbildung ist die Praxis vom 3. bis 7. Juni geschlossen. Vertretung: Dr. Braun, Lindenweg 4.' — Where should patients go during this time? | Vertretung = বদলি ডাক্তার: Dr. Braun। | Vertretung = the stand-in doctor: Dr Braun. |  | ins Krankenhaus ;; zu Dr. Braun ;; zur Apotheke | 1
+X listen_mcq listening | শুনুন: পরামর্শকেন্দ্র কোন দিন খোলা? | Listen: on which day is the advice centre open? | jeden Mittwoch। | every Wednesday. | Unsere Beratungsstelle ist jeden Mittwoch von 14 bis 18 Uhr geöffnet, die Beratung ist kostenlos. | jeden Montag ;; jeden Mittwoch ;; jeden Freitag | 1
+X listen_mcq listening | শুনুন: মহিলা কেন ক্লান্ত? | Listen: why is the woman exhausted? | Nachtschichten und kaum Schlaf। | night shifts and hardly any sleep. | Ich hatte diese Woche vier Nachtschichten und habe kaum geschlafen, ich bin völlig erschöpft. | wegen einer Grippe ;; wegen der Nachtschichten ;; wegen ihrer Kinder | 1
+X type writing | জার্মানে লিখুন: 'এর খরচ কি স্বাস্থ্যবিমা দেবে?' | Write in German: 'Is that covered by the health insurance fund?' | übernehmen → Wird das von der Krankenkasse übernommen? | übernehmen → Wird das von der Krankenkasse übernommen? | Wird das von der Krankenkasse übernommen? ;; Wird das von der Krankenkasse übernommen ;; Übernimmt das die Krankenkasse?
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | Ich schreibe Ihnen + bezüglich + Genitiv। | Ich schreibe Ihnen + bezüglich + genitive. | Ich schreibe Ihnen bezüglich meiner Rechnung.

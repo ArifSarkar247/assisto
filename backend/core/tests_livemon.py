@@ -307,6 +307,48 @@ class DbStatsTests(TestCase):
             self.assertFalse(os.path.exists(os.path.join(self.d, "live_monitor_bn.txt")))
 
 
+class WriteRaceTests(SimpleTestCase):
+    """26 Dec CI flake: every writer used the same "<name>.tmp"; a second
+    writer at the same moment (minute_jobs in two test processes, or a manual
+    run during the cron one) had its temp moved away by the first one's
+    os.replace -> FileNotFoundError -> live_monitor failed -> minute_jobs
+    exit 1. Each writer now has its own temp file."""
+
+    def test_two_writers_at_once_both_succeed(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        self.addCleanup(__import__("shutil").rmtree, d, True)
+        real = os.replace
+        state = {"nested": False}
+
+        def replace(src, dst):
+            # the first writer is about to move its temp: a second writer
+            # runs completely in between (worst-case interleaving)
+            if not state["nested"]:
+                state["nested"] = True
+                LM.write({"bn_line": "second"}, d)
+            return real(src, dst)
+
+        with mock.patch("core.live_monitor.os.replace", side_effect=replace):
+            LM.write({"bn_line": "first"}, d)
+        self.assertTrue(state["nested"])
+        names = sorted(os.listdir(d))
+        self.assertEqual(names, ["live_monitor_bn.txt", "live_monitor_latest.json"])  # no temp left
+        line = open(os.path.join(d, "live_monitor_bn.txt"), encoding="utf-8").read()
+        self.assertIn(line.strip(), ("first", "second"))
+        js = json.load(open(os.path.join(d, "live_monitor_latest.json"), encoding="utf-8"))
+        self.assertIn(js["bn_line"], ("first", "second"))
+
+    def test_failed_write_leaves_no_temp_file(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        self.addCleanup(__import__("shutil").rmtree, d, True)
+        with mock.patch("core.live_monitor.os.replace", side_effect=OSError("disk")):
+            with self.assertRaises(OSError):
+                LM.write({"bn_line": "x"}, d)
+        self.assertEqual(os.listdir(d), [])
+
+
 # ------------------------------------------------------------ Owner Admin card
 from web.tests_o2_owner_admin import OwnerBase  # noqa: E402
 
