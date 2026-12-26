@@ -16,6 +16,7 @@ import '../widgets/rn_bits.dart' show pickCircleMember; // p2plan
 import '../widgets/voice_input.dart'; // p2plan: Bangla voice quick-add
 import '../widgets/reminders_nlp.dart' show parseReminder; // p2plan offline
 import 'day_planner_screen.dart'; // p2plan
+import '../widgets/task_calendar.dart'; // task-calendar (mockup 79)
 
 /// Task Manager (feature #21, SPEC v2.1 §21 ADVANCED).
 ///
@@ -986,6 +987,9 @@ class _ProjectBoardScreenState extends State<_ProjectBoardScreen> {
   // side showed one column and a sliver); a tablet opens the board. The
   // switch in the bar flips it either way.
   bool? _boardPick;
+  // task-calendar (mockup 79): List | Calendar on the project page
+  bool _calendar = false;
+  bool get _calOn => FeatureFlags.instance.isOn('task_calendar');
   bool get _board => _boardPick ?? MediaQuery.sizeOf(context).width >= 600;
   String? _statusFilter;
   String? _assigneeFilter; // '' sentinel = unassigned
@@ -1047,10 +1051,21 @@ class _ProjectBoardScreenState extends State<_ProjectBoardScreen> {
       ),
       body: Column(children: [
         _summaryBar(summary),
+        if (_calOn) _viewSwitch(),
         if (_hasFilter) _activeFilterBar(),
-        Expanded(child: _projectTasks.isEmpty
-            ? _emptyTasks()
-            : (_filtered.isEmpty ? _noMatch() : _content())),
+        Expanded(child: _calOn && _calendar
+            ? TaskCalendarView(
+                tasks: _filtered,
+                now: _now,
+                onOpen: (t) => _openTaskEditor(existing: t),
+                onNewOn: (day) => _openTaskEditor(
+                    prefill: TaskItem(
+                        projectId: widget.project.id,
+                        due: DateTime(day.year, day.month, day.day).toIso8601String())),
+              )
+            : _projectTasks.isEmpty
+                ? _emptyTasks()
+                : (_filtered.isEmpty ? _noMatch() : _content())),
       ]),
       floatingActionButton: FloatingActionButton.extended(
         key: const ValueKey('tm-new-task'), // rel36: E2E handle
@@ -1185,6 +1200,25 @@ class _ProjectBoardScreenState extends State<_ProjectBoardScreen> {
           }))]);
 
   Widget _content() => _board ? _boardView() : _listView();
+
+  Widget _viewSwitch() => Padding(
+        padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, 0),
+        child: SegmentedButton<bool>(
+          key: const ValueKey('tm-view-switch'),
+          segments: [
+            ButtonSegment(
+                value: false,
+                icon: const Icon(Icons.view_list_rounded),
+                label: Text(tmStr(context, 'tmCalList'))),
+            ButtonSegment(
+                value: true,
+                icon: const Icon(Icons.calendar_month_rounded),
+                label: Text(tmStr(context, 'tmCalCalendar'))),
+          ],
+          selected: {_calendar},
+          onSelectionChanged: (s) => setState(() => _calendar = s.first),
+        ),
+      );
 
   Widget _listView() {
     final ordered = orderTasks(_filtered, _now);
