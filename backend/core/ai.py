@@ -302,7 +302,8 @@ def _anthropic_client(key, timeout):
 # pricing-40 chat modes: which thinking setting each model accepts with
 # thinking OFF. Sonnet 5.5 -> {"type": "between_tools"} (effort <= high);
 # Haiku 5.5 -> {"type": "disabled"} (effort <= high); Opus 5.5 can't turn it
-# off (a 400) -> adaptive at low effort.
+# off (a 400) -> adaptive at low effort. router-5-6: Sonnet / Opus 5.6 refuse
+# disabled thinking -> never listed here, so "off" sends adaptive.
 _THINKING_OFF = {"claude-sonnet-5-5": "between_tools", "claude-haiku-5-5": "disabled"}
 _THINK_OFF_EFFORTS = ("low", "medium", "high")
 
@@ -336,7 +337,9 @@ def anthropic_request(model, system, messages, max_tokens, effort="low",
     body = {"model": model, "system": system, "messages": messages,
             "max_tokens": int(max_tokens)}
     if model in C.EFFORT_MODELS:
-        eff = effort if effort in C.EFFORTS else "low"
+        # router-5-6: an explicit effort always; low / medium only on the
+        # always-thinking 5.6 models (thinking can't be turned off there)
+        eff = C.model_effort(model, effort)
         body["output_config"] = {"effort": eff}
         off = _THINKING_OFF.get(model) if thinking == "off" else None
         if off and eff in _THINK_OFF_EFFORTS:

@@ -21,6 +21,8 @@ class Command(BaseCommand):
         for r in bad:
             o = A.options(r, conf)
             alt = ", ".join("%s on %s -> %s" % (o["slot"], m, o[m]["needed"])
-                            for m in ("claude-sonnet-5-5", "claude-haiku-5-5") if m in o)
+                            for m in A.OPTION_MODELS if m in o)
             self.stdout.write("- %s: now %s credits; keep the model -> %s credits; %s" % (
                 r["id"], r["credits"], o["raise_to"], alt or "no cheaper Anthropic model"))
+        self.stdout.write("\nCut-off risk (thinking + answer share max_tokens; low effort):")
+        self.stdout.write(A.cutoff_table(A.cutoff_rows(conf)))

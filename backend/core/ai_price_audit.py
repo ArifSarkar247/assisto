@@ -158,7 +158,8 @@ def route(feature, tier, conf, task_class=None):
     out = []
     for prov in C.ORDER[klass]:
         model = C.model_for(conf, prov, tier, klass)
-        eff = C.effort_for(conf, tier, klass) if model in C.EFFORT_MODELS else None
+        eff = (C.model_effort(model, C.effort_for(conf, tier, klass))
+               if model in C.EFFORT_MODELS else None)
         out.append((prov, model, eff))
     return klass, out
 
@@ -248,7 +249,8 @@ def own_priced_rows(conf, bcfg=None):
     per = []
     for p in C.ORDER["main"]:
         m = C.model_for(conf, p, "medium", "main")
-        e = C.effort_for(conf, "medium", "main") if m in C.EFFORT_MODELS else None
+        e = (C.model_effort(m, C.effort_for(conf, "medium", "main"))
+             if m in C.EFFORT_MODELS else None)
         per.append({"provider": p, "model": m, "effort": e,
                     "cost_usd": round(call_cost_usd(m, e, tin, CA._max_tokens(1), prices), 6)})
     worst = max(per, key=lambda r: r["cost_usd"])
@@ -298,7 +300,7 @@ def options(row, conf, bcfg=None):
     out = {"raise_to": row["needed"], "slot": slot}
     prices = conf.get("prices") or {}
     now = AL.price_of(conf["models"][slot], prices)
-    for m in ("claude-sonnet-5-5", "claude-haiku-5-5"):
+    for m in OPTION_MODELS:
         p = AL.price_of(m, prices)
         if float(p.get("out", 0)) >= float(now.get("out", 0)) or m == conf["models"][slot]:
             continue          # only a CHEAPER model is an option
@@ -310,6 +312,108 @@ def options(row, conf, bcfg=None):
         out[m] = {"needed": r2["needed"], "ok_at_current": r2["ok"],
                   "profit_pct": r2["profit_pct"]}
     return out
+
+
+# ---------------------------------------------------------------- thinking
+# router-5-6 (owner orders 033/034): the worst case above is already
+# thinking-aware — call_cost_usd() bills the WHOLE request ceiling
+# (max_tokens + the router's thinking headroom for the effort, i.e. the
+# max_tokens the API really gets, thinking + answer together) at the output
+# price. The table below adds the CUT-OFF risk: thinking and the answer share
+# that ceiling, so a long think leaves less room for the answer.
+
+OPTION_MODELS = ("claude-sonnet-5-6", "claude-sonnet-5-5", "claude-haiku-5-5")
+THINK_SHARES = (0.3, 0.5, 0.7)
+
+# Typical answer length in output tokens, estimated from each prompt's format
+# (Bangla ~0.75 tokens a character; the measurement command replaces these
+# with real numbers once the owner allows a sample run).
+TYPICAL_ANSWER = {
+    "chat_cheap": (900, "summary + 4-6 numbered steps + next step (owner answer rule)"),
+    "chat_medium": (900, "summary + 4-6 numbered steps + next step (owner answer rule)"),
+    "chat_strong": (1100, "a longer, deeper answer in the same format"),
+    "agent_plan": (350, "a JSON plan of 3-6 steps"),
+    "ielts_writing": (650, "band estimate + 4 criteria, each in English AND Bangla"),
+    "ielts_speaking": (650, "band estimate + 4 criteria, each in English AND Bangla"),
+    "jobs_cv": (600, "a one-page CV"),
+    "jobs_cover": (400, "a 250-300 word letter"),
+    "studio": (600, "a letter / e-mail / caption set"),
+    "crm_proposal": (900, "a short proposal with sections"),
+    "contract_ai": (1500, "1 page: summary + 4-6 clauses x 3 lines + BD context + next step"),
+    "business_reply": (150, "a 2-4 sentence shop reply"),
+    "business_ai_reply": (150, "a 2-4 sentence draft reply"),
+    "circle_ask": (200, "at most 6 short sentences"),
+}
+# medium-slot features on Sonnet 5.6, the three 1-credit replies on Haiku 5.5
+CUTOFF_MODEL = {"business_reply": "claude-haiku-5-5", "business_ai_reply": "claude-haiku-5-5",
+                "circle_ask": "claude-haiku-5-5"}
+CUTOFF_DEFAULT_MODEL = "claude-sonnet-5-6"
+
+
+def ceiling(model, max_out, effort="low"):
+    """The max_tokens the API gets: the answer cap + the thinking headroom
+    for effort models (thinking + answer share it)."""
+    from . import ai as AI
+    from . import ai_config as C
+    if model not in C.EFFORT_MODELS:
+        return int(max_out)
+    eff = C.model_effort(model, effort)
+    return min(AI._MAX_TOKENS_CAP, int(max_out) + AI._THINK_HEADROOM[eff])
+
+
+def _round_up(n, step=100):
+    return int(-(-int(n) // step) * step)
+
+
+def cutoff_rows(conf=None, bcfg=None, effort="low"):
+    """For each medium-slot feature and the three 1-credit replies: the
+    answer room left when thinking takes 30 / 50 / 70 % of the ceiling, the
+    typical answer, the risk, and a max_tokens that keeps the answer whole
+    at 50 % thinking (and its price on that model)."""
+    from . import ai as AI
+    from . import ai_config as C
+    from . import ai_router as R
+    conf = conf or R.cfg()
+    usd_bdt, bcfg = rates(bcfg)
+    prices = conf.get("prices") or {}
+    rows = {r["id"]: r for r in audit(conf, bcfg)}
+    out = []
+    for sid, (typical, why) in TYPICAL_ANSWER.items():
+        r = rows.get(sid)
+        if r is None:
+            continue
+        model = CUTOFF_MODEL.get(sid, CUTOFF_DEFAULT_MODEL)
+        eff = C.model_effort(model, effort) if model in C.EFFORT_MODELS else None
+        ceil_now = ceiling(model, r["max_out"], effort)
+        rooms = {int(sh * 100): int(ceil_now * (1 - sh)) for sh in THINK_SHARES}
+        risk = [pct for pct, room in rooms.items() if room < typical]
+        head = AI._THINK_HEADROOM[eff] if eff else 0
+        safe50 = max(r["max_out"], _round_up(typical / 0.5 - head))
+        safe70 = max(r["max_out"], _round_up(typical / 0.3 - head))
+        cost_now = call_cost_usd(model, eff, r["in_tokens"], r["max_out"], prices)
+        cost50 = call_cost_usd(model, eff, r["in_tokens"], safe50, prices)
+        out.append({"id": sid, "model": model, "effort": eff, "max_out": r["max_out"],
+                    "ceiling": ceil_now, "room": rooms, "typical": typical, "why": why,
+                    "cut_risk_at": risk, "propose_max_tokens": safe50,
+                    "max_tokens_safe_70": safe70, "credits_now": r["credits"],
+                    "needed_now": needed_credits(cost_now, usd_bdt),
+                    "needed_at_proposal": needed_credits(cost50, usd_bdt),
+                    "profit_now": profit_pct(r["credits"], cost_now * usd_bdt)})
+    return out
+
+
+def cutoff_table(rows):
+    lines = ["| id | model | max_tokens → ceiling | room @30/50/70 % thinking | typical | "
+             "cut risk | propose max_tokens (70 % safe) | credits now / needed / at proposal |",
+             "|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        lines.append("| %s | %s | %d → %d | %d / %d / %d | %d | %s | %d (%d) | %d / %d / %d |" % (
+            r["id"], r["model"], r["max_out"], r["ceiling"], r["room"][30], r["room"][50],
+            r["room"][70], r["typical"],
+            ("@" + ",".join("%d%%" % p for p in r["cut_risk_at"])) if r["cut_risk_at"] else "none",
+            r["propose_max_tokens"], r["max_tokens_safe_70"], r["credits_now"], r["needed_now"],
+            r["needed_at_proposal"]))
+    return "\n".join(lines)
 
 
 def table(rows):

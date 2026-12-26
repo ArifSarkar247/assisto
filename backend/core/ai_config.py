@@ -27,10 +27,21 @@ ORDER = {
 }
 
 # The only Anthropic ids the router may send (no date suffixes).
-ANTHROPIC_MODELS = ("claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5")
+# router-5-6 (owner orders 033/034, 26 Dec): the 5.6 models are ACCEPTED in
+# Owner Admin's slot lists; no slot or default uses them until the owner
+# picks one (MODEL_SLOTS below is unchanged).
+ANTHROPIC_MODELS = ("claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5",
+                    "claude-opus-5-6", "claude-sonnet-5-6")
 # Models that take output_config.effort + adaptive thinking (never temperature,
 # never thinking={"type":"disabled"} — both are a 400 on these).
-EFFORT_MODELS = ("claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5")
+EFFORT_MODELS = ("claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5",
+                 "claude-opus-5-6", "claude-sonnet-5-6")
+# Thinking is ALWAYS on for these (adaptive; a request that disables it is
+# refused) and their own default effort is medium: the router always sends
+# thinking=adaptive + an explicit effort of low or medium, never higher, and
+# thinking + answer share max_tokens (both billed as output).
+ALWAYS_THINKING_MODELS = ("claude-opus-5-6", "claude-sonnet-5-6")
+ALWAYS_THINKING_EFFORTS = ("low", "medium")
 # Server-side refusal fallback ("default" form) is offered on Opus/Sonnet only;
 # Haiku 5.5 has none.
 SERVER_FALLBACK_MODELS = ("claude-opus-5-5", "claude-sonnet-5-5")
@@ -69,6 +80,11 @@ DEFAULT_PRICES = {
     "claude-opus-5-5": {"in": 4.00, "out": 20.00, "cache_read": 0.20, "cache_write": 5.00},
     "claude-sonnet-5-5": {"in": 2.00, "out": 10.00, "cache_read": 0.20, "cache_write": 2.50},
     "claude-haiku-5-5": {"in": 0.10, "out": 0.50, "cache_read": 0.01, "cache_write": 0.125},
+    # router-5-6: platform.claude.com pricing, checked 26 Dec 2026 (in / out /
+    # cache read as published; cache write = 1.25 x input, the 5-minute write
+    # rate of the same family)
+    "claude-opus-5-6": {"in": 4.00, "out": 20.00, "cache_read": 0.20, "cache_write": 5.00},
+    "claude-sonnet-5-6": {"in": 2.00, "out": 10.00, "cache_read": 0.10, "cache_write": 2.50},
     "gpt-4o-mini": {"in": 0.15, "out": 0.60, "cache_read": 0.075, "cache_write": 0.0},
     "gemini-2.5-flash": {"in": 0.30, "out": 2.50, "cache_read": 0.075, "cache_write": 0.0},
     # aifinal PART 3 (Normal level): official Gemini API price, checked 3 Nov 2026
@@ -309,6 +325,15 @@ def model_for(cfg, provider, tier, klass=None):
         from .gemini_models import resolve
         return resolve(m["gemini_" + klass], "text", cfg.get("prices"))
     return m["%s_%s" % (provider, klass)]
+
+
+def model_effort(model, effort):
+    """The effort the router really SENDS for `model` (router-5-6: low /
+    medium only on the always-thinking 5.6 models; unknown -> low)."""
+    eff = effort if effort in EFFORTS else "low"
+    if model in ALWAYS_THINKING_MODELS and eff not in ALWAYS_THINKING_EFFORTS:
+        return "medium"
+    return eff
 
 
 def effort_for(cfg, tier, klass):
