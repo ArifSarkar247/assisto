@@ -19,11 +19,13 @@
 All names / phones / places are made up."""
 import math
 import random
+import re
 import time
 from datetime import timedelta
 from unittest import mock
 
 from django.db import connection
+from django.test import SimpleTestCase
 from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 
@@ -434,3 +436,28 @@ class UrgentRequestRateLimitTests(Base):
         far, _ = self.donor("Far", "A+", FAR)
         self.post_req()
         self.assertEqual(self.spy.to(far, "request"), [])
+
+
+class BloodNoChatAppNamesTests(SimpleTestCase):
+    """city-blood-gaps (owner rule, order 029): every text the blood donor
+    server can send (pushes, inbox lines, API messages) names no other chat
+    app — sharing is always the phone's own share sheet."""
+    NAMES = re.compile(r"whats\s*app|facebook|messenger|viber|telegram|\bimo\b|"
+                       r"হোয়াটসঅ্যাপ|ফেসবুক|মেসেঞ্জার|ভাইবার|টেলিগ্রাম", re.I)
+
+    def test_blood_server_strings_name_no_chat_app(self):
+        import io
+        import os
+        import tokenize
+        here = os.path.dirname(os.path.abspath(__file__))
+        seen, bad = 0, []
+        for name in ("blood_panel.py", "blood_banks.py", "blood_views.py"):
+            with open(os.path.join(here, name), encoding="utf-8") as f:
+                src = f.read()
+            for tok in tokenize.generate_tokens(io.StringIO(src).readline):
+                if tok.type == tokenize.STRING:
+                    seen += 1
+                    if self.NAMES.search(tok.string):
+                        bad.append((name, tok.start[0], tok.string[:60]))
+        self.assertGreater(seen, 200)        # the guard really reads the blood texts
+        self.assertEqual(bad, [])

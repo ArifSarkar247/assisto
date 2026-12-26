@@ -1630,6 +1630,8 @@ final mocks = <Mock>[
   const Mock('77_vault_move_prompt', vaultMovePrompt, size: Size(720, 800)),
   const Mock('77_vault_move_confirm', vaultMoveConfirm),
   const Mock('77_vault_move_done', vaultMoveDone),
+  const Mock('86_city_pack_space', cityPackSpace, size: Size(720, 800)),
+  const Mock('86_city_pack_space_ok', cityPackSpaceOk),
 ];
 
 // ---------------------------------------------------------- 19 family ledger
@@ -2329,4 +2331,115 @@ Widget vaultMoveDone(BuildContext c, bool bn) => Stack(children: [
                 'Deleted the old server copies (3). Your documents are on this phone, with an encrypted backup only you can open.')),
           ],
           actions: [FilledButton(onPressed: () {}, child: const Text('OK'))]),
+    ]);
+
+
+// ---------------------------------------------------------- 86 offline Dhaka: free space first
+
+String _bnD(bool bn, String x) {
+  if (!bn) return x;
+  const d = '০১২৩৪৫৬৭৮৯';
+  return x.replaceAllMapped(RegExp(r'[0-9]'), (m) => d[int.parse(m[0]!)]);
+}
+
+/// The City map behind the sheet (dimmed) — a plain stand-in, not a real map.
+Widget _cityMapBehind(BuildContext c) {
+  final t = DsTokens.of(c);
+  return Stack(children: [
+    Positioned.fill(child: Container(color: t.cardAlt)),
+    Center(child: Icon(Icons.map_rounded, size: 96, color: t.muted)),
+    Positioned.fill(child: Container(color: Colors.black.withValues(alpha: 0.45))),
+  ]);
+}
+
+/// The "Save the Dhaka map" sheet, drawn like app/lib/screens/city/city_map_screen.dart
+/// (_OfflineSheet). [state]: 'before' (today), 'low' or 'ok' (mockup 86).
+Widget _cityPackSheet(BuildContext c, bool bn, String state) {
+  final cs = Theme.of(c).colorScheme;
+  final tx = Theme.of(c).textTheme;
+  const mb = '38', keep = '200', freeLow = '120', freeOk = '1840';
+  final low = state == 'low';
+  return Material(
+    color: cs.surface,
+    borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+    child: Padding(
+      padding: const EdgeInsets.all(Gap.lg),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(s(bn, 'ঢাকার ম্যাপ ফোনে রাখুন', 'Save the Dhaka map'),
+            style: tx.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+        const SizedBox(height: Gap.xs),
+        Text(s(bn, 'তাহলে ইন্টারনেট ছাড়াও ম্যাপ খুলবে — রাস্তা, বিল্ডিং আর আমাদের রুট।',
+                'The map then opens without internet — streets, buildings and our routes.'),
+            style: tx.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+        const SizedBox(height: Gap.md),
+        Text(_bnD(bn, s(bn, 'আকার: প্রায় $mb MB', 'Size: about $mb MB')), style: tx.titleMedium),
+        if (state == 'ok')
+          Text(_bnD(bn, s(bn, 'ফোনে খালি আছে: $freeOk MB — যথেষ্ট।', 'Free on this phone: $freeOk MB — enough.')),
+              style: tx.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+        Text(s(bn, 'এই ডাউনলোডের জন্য ওয়াই-ফাই ভালো।', 'Wi-Fi is better for this download.'),
+            style: tx.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+        const SizedBox(height: Gap.sm),
+        if (low)
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(Gap.md),
+            decoration: BoxDecoration(color: cs.errorContainer, borderRadius: BorderRadius.circular(12)),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(Icons.sd_storage_rounded, color: cs.onErrorContainer),
+              const SizedBox(width: Gap.sm),
+              Expanded(
+                child: Text(
+                    _bnD(
+                        bn,
+                        s(bn,
+                            'ফোনে জায়গা কম। ম্যাপের জন্য প্রায় $mb MB লাগবে, আর ফোন ঠিকমতো চলতে আরও $keep MB খালি রাখা দরকার। এখন খালি আছে $freeLow MB। দরকার নেই এমন কিছু ছবি, ভিডিও বা অ্যাপ মুছে আবার দেখুন।',
+                            'Not enough space on this phone. The map needs about $mb MB, and $keep MB more should stay free so the phone keeps working well. Free now: $freeLow MB. Delete some photos, videos or apps you do not need, then check again.')),
+                    style: tx.bodyMedium?.copyWith(color: cs.onErrorContainer)),
+              ),
+            ]),
+          ),
+        const SizedBox(height: Gap.sm),
+        SizedBox(
+          width: double.infinity,
+          child: low
+              ? OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(minimumSize: const Size(48, 52)),
+                  onPressed: () {},
+                  icon: const Icon(Icons.refresh_rounded),
+                  label: Text(s(bn, 'আবার দেখুন', 'Check again')))
+              : FilledButton.icon(
+                  style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
+                  onPressed: () {},
+                  icon: const Icon(Icons.download_rounded),
+                  label: Text(s(bn, 'ডাউনলোড করুন', 'Download'))),
+        ),
+      ]),
+    ),
+  );
+}
+
+/// 86 (before | after): today the download starts even when the phone is
+/// nearly full (and stops half way); after, the sheet says so first.
+Widget cityPackSpace(BuildContext c, bool bn) => Row(children: [
+      _beforeAfterPane(
+          c,
+          s(bn, 'আগে', 'Before'),
+          Stack(children: [
+            _cityMapBehind(c),
+            Align(alignment: Alignment.bottomCenter, child: _cityPackSheet(c, bn, 'before')),
+          ])),
+      VerticalDivider(width: 1, color: DsTokens.of(c).border),
+      _beforeAfterPane(
+          c,
+          s(bn, 'পরে (জায়গা কম)', 'After (low space)'),
+          Stack(children: [
+            _cityMapBehind(c),
+            Align(alignment: Alignment.bottomCenter, child: _cityPackSheet(c, bn, 'low')),
+          ])),
+    ]);
+
+/// 86: enough space — one quiet line, the Download button as today.
+Widget cityPackSpaceOk(BuildContext c, bool bn) => Stack(children: [
+      _cityMapBehind(c),
+      Align(alignment: Alignment.bottomCenter, child: _cityPackSheet(c, bn, 'ok')),
     ]);
