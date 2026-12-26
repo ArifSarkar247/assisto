@@ -474,9 +474,9 @@ jobs:
         if: steps.pre.outputs.run == 'true' && inputs.device_set == 'notif-closed-real'
         run: |
           set -euo pipefail
-          gradle -p tools/testlab/notif_closed :probe:assembleDebug --no-daemon -q
+          gradle -p tools/testlab/notif_closed :uiprobe:assembleDebug --no-daemon -q
           mkdir -p apk
-          cp tools/testlab/notif_closed/probe/build/outputs/apk/debug/probe-debug.apk apk/probe.apk
+          cp tools/testlab/notif_closed/uiprobe/build/outputs/apk/debug/uiprobe-debug.apk apk/probe.apk
           ls -la apk/probe.apk
           echo "### Closed-app probe APK built ($(du -h apk/probe.apk | cut -f1)) — no quota used" >> "$GITHUB_STEP_SUMMARY"
 

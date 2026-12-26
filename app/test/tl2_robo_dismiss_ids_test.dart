@@ -100,6 +100,10 @@ void main() {
       await tester.pumpWidget(_app(RingChecklistScreen(native: n, firstRun: true), lang: lang));
       await _settle(tester);
       final t = await AppLocalizations.delegate.load(Locale(lang));
+      // the buttons sit at the end of a (lazy) list: scroll them into view
+      await tester.scrollUntilVisible(find.byKey(const Key('ring-check-later')), 300,
+          scrollable: find.byType(Scrollable).first);
+      await _settle(tester);
       expect(find.byKey(const Key('ring-check-later')), findsOneWidget);
       _expectTappable(tester, 'tl_ring_later', t.ringCheckLater);
       _expectTappable(tester, 'tl_ring_done', t.done);
