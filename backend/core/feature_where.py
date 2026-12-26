@@ -141,6 +141,10 @@ WHERE = {
     "task_calendar": (
         "Menu ☰ → Work → Task Manager → a project → \"Calendar\"",
         "মেনু ☰ → কাজ → টাস্ক ম্যানেজার → একটি প্রজেক্ট → \"ক্যালেন্ডার\""),
+
+    "shop_offers_public": (
+        "Offers page → shop icon (Shop offers); Business → Offer codes → shop icon (post a shop offer)",
+        "অফার পাতা → দোকানের আইকন (দোকানের অফার); বিজনেস → অফার কোড → দোকানের আইকন (দোকানের অফার দিন)"),
     "assisto_market": (
         "Menu ☰ → Shopping → Assisto Market",
         "মেনু ☰ → কেনাকাটা → Assisto মার্কেট"),

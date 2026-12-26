@@ -170,6 +170,8 @@ const Map<String, bool> kFeatureDefaults = {
   // task-calendar (mockup 79, owner yes inbox 031)
   'task_calendar': false,
   'assisto_market': false,
+  // shop-offers (26 Dec): verified shops' own offers on the Offers page.
+  'shop_offers_public': false,
   // The REAL Unseen World travel feature (owner 27 Oct) - not built yet.
   'unseen_world': false,
   'home_v2': true,

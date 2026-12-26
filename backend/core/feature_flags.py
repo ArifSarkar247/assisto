@@ -266,6 +266,12 @@ REGISTRY = (
     ('vault_phone_first', 'daily_life', 'Documents on this phone (encrypted) + optional E2E backup', 'ডকুমেন্টস এই ফোনে (এনক্রিপ্টেড) + ঐচ্ছিক এন্ড-টু-এন্ড ব্যাকআপ', False, ()),
     # task-calendar (mockup 79, owner yes inbox 031): List | Calendar on a project page; OFF until the lead flips it after green tests
     ('task_calendar', 'work', 'Task manager: calendar view', 'টাস্ক ম্যানেজার: ক্যালেন্ডার ভিউ', False, ()),
+
+    # shop-offers (REMAINING_WORK new-1, 26 Dec): a VERIFIED shop puts its
+    # own offer code on the public Offers page (code, end date, source line,
+    # rough area only; 3 reports hold it). OFF until the owner's yes on
+    # mockup 80; app screens come after that yes.
+    ('shop_offers_public', 'upcoming', 'Shop offers on the Offers page (verified shops)', 'অফার পাতায় দোকানের অফার (যাচাই-করা দোকান)', False, ()),
     ('assisto_market', 'upcoming', 'Assisto Market (post a need, verified sellers offer)', 'Assisto Market (চাহিদা দিন, যাচাই করা বিক্রেতারা অফার দেন)', False, ('market',)),
     # The REAL Unseen World (owner 27 Oct): travel discovery — Bangladesh
     # divisions/districts/spots first, then countries. Not built yet; plan:
