@@ -1,15 +1,18 @@
 """The committed English A2 JSON must equal what the builders produce
 (edit the builder, run build_all.py, commit both). Stdlib unittest, no Django:
-    python3 -m unittest discover -s tools/langcourse/en_a2 -p 'test_*.py'"""
+    python3 -m unittest discover -s tools/langcourse/en_a2 -p 'test_*.py'
+build_all is loaded from this folder by path (the A1 drift test has its own
+build_all module, and both run in the same Django test process)."""
+import importlib.util
 import json
 import os
-import sys
 import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import build_all  # noqa: E402
+_spec = importlib.util.spec_from_file_location("en_a2_build_all", os.path.join(HERE, "build_all.py"))
+build_all = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(build_all)
 
 REAL = os.path.join(HERE, "..", "..", "..", "backend", "core", "data", "courses", "en", "A2")
 

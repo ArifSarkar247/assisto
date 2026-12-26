@@ -138,7 +138,9 @@ L = U.lesson(
         "৪) টিকিট কাটা, দিন-সময় ঠিক করা আয়োজনের জন্য present continuous-ও চলে: I'm leaving on Friday. We're meeting at six।\n"
         "৫) সময়ের শব্দ: tomorrow, tonight, next week, next month, this weekend, soon, on Friday।\n"
         "৬) সাধারণ ভুল: 'I am go to Sylhet tomorrow' (ঠিক: I'm going to Sylhet tomorrow / I'm going to go to Sylhet), "
-        "'She going to buy' (ঠিক: She's going to buy), 'I'm going to visited' (ঠিক: visit)।",
+        "'She going to buy' (ঠিক: She's going to buy), 'I'm going to visited' (ঠিক: visit)।\n"
+        "৭) মনে রাখার সহজ উপায়: পরিকল্পনা আগে থেকেই মাথায় থাকলে going to, আর টিকিট কাটা বা দিন-সময় পাকা করা থাকলে -ing রূপ। "
+        "দুটোই সামনের দিনের কথা বলে; হঠাৎ নেওয়া সিদ্ধান্তের জন্য পরে আমরা will শিখব (ইউনিট ৭)।",
         "1) Plans made before: am/is/are + going to + base form. I'm going to visit Sylhet. She's going to buy a ticket. Bangla "
         "just says 'jabo, kinbo' — in English do not drop be (am/is/are): 'I going to visit' is wrong.\n"
         "2) Negative: I'm not going to …, He isn't going to …, They aren't going to ….\n"
@@ -147,7 +149,9 @@ L = U.lesson(
         "Friday. We're meeting at six.\n"
         "5) Time words: tomorrow, tonight, next week, next month, this weekend, soon, on Friday.\n"
         "6) Common mistakes: 'I am go to Sylhet tomorrow' (right: I'm going to Sylhet tomorrow / I'm going to go to Sylhet), "
-        "'She going to buy' (right: She's going to buy), 'I'm going to visited' (right: visit)."),
+        "'She going to buy' (right: She's going to buy), 'I'm going to visited' (right: visit).\n"
+        "7) An easy way to remember: a plan already in your head → going to; a ticket bought or a day and time fixed → the -ing "
+        "form. Both talk about the future; for quick decisions we learn will later (unit 7)."),
     table=[["plan", "am/is/are + going to + base", "I'm going to visit Sylhet. Are you going to book?"],
            ["negative", "not going to", "She isn't going to come. They aren't going to take the bus."],
            ["arrangement", "am/is/are + -ing + time", "I'm leaving on Friday. We're meeting at six."]])
