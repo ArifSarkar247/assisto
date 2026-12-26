@@ -152,6 +152,8 @@ void main() {
       PsSuggestPrefs.consent: '2026-12-26T04:00:00Z',
       PsSuggestPrefs.apps: ['whatsapp'],
     });
+    await tester.binding.setSurfaceSize(const Size(400, 1600)); // the whole list is built
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(_app(const PsSuggestSettingsScreen()));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const ValueKey('psg-off')));
