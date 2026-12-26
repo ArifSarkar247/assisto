@@ -15,6 +15,7 @@ import '../widgets/bn_day_periods.dart' show appDateLocale; // remhbar
 import 'alarm_plan.dart';
 import 'reminder_alarms.dart';
 import 'package:assisto/widgets/app_sheet.dart';
+import 'package:assisto/widgets/robo_id.dart';
 
 /// remmeter — the honest UI around exact reminder alarms.
 ///
@@ -96,11 +97,14 @@ class _ExactExplainSheet extends StatelessWidget {
             const SizedBox(height: Gap.lg),
             Row(children: [
               Expanded(
-                child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48)),
-                  onPressed: () => Navigator.pop(context, false),
-                  child: Text(t.rmxLater),
+                child: RoboId(id: 'tl_rmx_later', // tl2: Test Lab Robo target
+                  child: OutlinedButton(
+                    key: const Key('rmx-later'),
+                    style: OutlinedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(48)),
+                    onPressed: () => Navigator.pop(context, false),
+                    child: Text(t.rmxLater),
+                  ),
                 ),
               ),
               const SizedBox(width: Gap.md),

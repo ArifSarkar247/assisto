@@ -116,8 +116,16 @@ class AdConsent {
   /// Owner Admin -> Ads -> "Force EEA consent (testing)" and the AdMob
   /// integration's UMP test-device ids; fed from `/ads/config`. Google only
   /// honours debug geography on the listed test devices.
+  /// tl2: the SERVER matches this phone's hashed id against its allow-list
+  /// (`?ump_device=`, sent only when the server asks via
+  /// `consent_debug_probe`) and answers true only for a listed test device.
   bool debugEea = false;
   List<String> testDeviceIds = const [];
+
+  /// tl2: this phone's UMP hashed device id (Google's MD5 of ANDROID_ID,
+  /// upper-case hex), when known. Set by AdsService only while the owner's
+  /// testing switch is on. Known + not in the server's ids -> never debug.
+  String deviceHash = '';
 
   /// true only when UMP says the privacy-options entry point is REQUIRED —
   /// Settings shows "Ad privacy choices" only then.
@@ -161,13 +169,21 @@ class AdConsent {
   bool get active => isRealAppId(appId);
 
   /// Feed the debug knobs from the server's `/ads/config` JSON.
+  /// tl2: EEA debug geography is applied ONLY together with a non-empty
+  /// test-device list (never to a real user), and never when this phone's own
+  /// hash is known and not in that list (defence in depth: the server already
+  /// matched it).
   void applyServerConfig(Map<String, dynamic>? j) {
     if (j == null) return;
-    debugEea = j['consent_debug_eea'] == true;
-    final ids = j['consent_test_devices'];
-    testDeviceIds = ids is List
-        ? ids.map((e) => '$e'.trim()).where((e) => e.isNotEmpty).toList()
-        : const [];
+    final raw = j['consent_test_devices'];
+    final ids = raw is List
+        ? raw.map((e) => '$e'.trim()).where((e) => e.isNotEmpty).toList()
+        : <String>[];
+    final mine = deviceHash.trim().toUpperCase();
+    final listed = mine.isEmpty || ids.any((e) => e.toUpperCase() == mine);
+    final on = j['consent_debug_eea'] == true && ids.isNotEmpty && listed;
+    debugEea = on;
+    testDeviceIds = on ? ids : const [];
   }
 
   /// Call RIGHT BEFORE any ad request (and before MobileAds.initialize).
@@ -244,6 +260,10 @@ class AdConsent {
       if (showForm && _updatedThisSession) await bridge.loadAndShowIfRequired();
       await _readPrivacyStatus();
       await _readConsentStatus();
+      // tl2: one line for the Test Lab "eea-consent" logcat check (no
+      // personal data: the UMP status + whether debug geography was used)
+      debugPrint('ASSISTO_UMP status=${consentStatus.name} debugEea=$debugEea '
+          'form=$showForm updated=$_updatedThisSession');
       // Google: even when the update failed, a consent given in an earlier
       // session may still allow requests — canRequestAds() decides.
       return await bridge
@@ -287,6 +307,7 @@ class AdConsent {
     this.bridge = bridge ?? createConsentBridge();
     debugEea = false;
     testDeviceIds = const [];
+    deviceHash = '';
     privacyOptionsRequired.value = false;
     privacyStatus.value = PrivacyOptionsStatus.unknown;
     consentStatus = UmpConsentStatus.unknown;

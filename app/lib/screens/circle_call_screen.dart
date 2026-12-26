@@ -1446,13 +1446,15 @@ class _CircleCallScreenState extends State<CircleCallScreen>
             Wrap(
               alignment: WrapAlignment.end,
               children: [
-                TextButton(
-                  key: const Key('call-pip-off-later'),
-                  style: TextButton.styleFrom(
-                      foregroundColor: CallInk.text,
-                      minimumSize: const Size(48, 48)),
-                  onPressed: () => setState(() => _pipHintDismissed = true),
-                  child: Text(t.callpipPipLater),
+                RoboId(id: 'tl_call_pip_later', // tl2: Test Lab Robo target
+                  child: TextButton(
+                    key: const Key('call-pip-off-later'),
+                    style: TextButton.styleFrom(
+                        foregroundColor: CallInk.text,
+                        minimumSize: const Size(48, 48)),
+                    onPressed: () => setState(() => _pipHintDismissed = true),
+                    child: Text(t.callpipPipLater),
+                  ),
                 ),
                 TextButton(
                   key: const Key('call-pip-off-turn-on'),

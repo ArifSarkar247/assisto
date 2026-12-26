@@ -269,6 +269,33 @@ def ump_test_devices(value):
     return out[:20]
 
 
+def ump_debug_for(caps, admob_cfg, ump_device=""):
+    """tl2: the UMP debug part of /ads/config for ONE device.
+
+    The owner's "Force EEA consent (testing)" switch applies ONLY to the UMP
+    test-device ids listed in Integrations -> AdMob (ump_test_devices), and
+    only to the device that proves it is one of them by sending its own
+    hashed id (?ump_device=, Google's MD5 of the ANDROID_ID, upper-case hex).
+      * switch off, or no valid id listed -> no debug, no probe;
+      * switch on + ids listed, no ump_device sent -> no debug, but
+        consent_debug_probe=true (the app may ask again WITH its hash; a
+        real user's hash only ever leaves the phone while testing is on);
+      * ump_device listed -> debug EEA with exactly that one id;
+      * ump_device NOT listed -> no debug (a real user never gets EEA debug).
+    The allow-list itself is never sent to any phone."""
+    caps = caps or {}
+    listed = (ump_test_devices((admob_cfg or {}).get("ump_test_devices"))
+              if caps.get("consent_debug_eea") else [])
+    mine = _s(ump_device)
+    mine = mine.upper() if _DEVICE_RE.match(mine) else ""
+    hit = bool(mine) and mine in {d.upper() for d in listed}
+    return {
+        "consent_debug_eea": hit,
+        "consent_test_devices": [mine] if hit else [],
+        "consent_debug_probe": bool(listed) and not mine,
+    }
+
+
 def _csv(value, allowed):
     out = []
     parts = value if isinstance(value, (list, tuple)) else _s(value).split(",")
@@ -305,7 +332,7 @@ def serving_units(caps, admob_cfg=None, admob_working=False, force_test=False):
 
 def client_config(*, plan, paid, admob_cfg, admob_working, flag_rewarded,
                   flag_app_open, ad_caps, hero_refresh=90, ad_control=None,
-                  test_ads_only=False):
+                  test_ads_only=False, ump_device=""):
     """The /ads/config payload.
 
     `configured` (= `real_ids`) is True only after the owner turned
@@ -388,10 +415,11 @@ def client_config(*, plan, paid, admob_cfg, admob_working, flag_rewarded,
         "native_daily_cap": max(0, min(50, int(caps.get("native_daily_cap", 20) or 0))),
         # owner 27 Oct: "compact" (default; unknown -> compact) | "large"
         "home_native_size": home_native_size(caps.get("home_native_size")),
-        # l3-ump: Google UMP debug knobs (Owner Admin -> Ads).
-        "consent_debug_eea": bool(caps.get("consent_debug_eea", False)),
-        "consent_test_devices": ump_test_devices(admob_cfg.get("ump_test_devices"))
-                                if caps.get("consent_debug_eea") else [],
+        # l3-ump + tl2 (26 Dec): Google UMP debug knobs (Owner Admin -> Ads),
+        # SERVER-SIDE allow-list: EEA debug geography only for a device whose
+        # UMP hashed id is listed (see ump_debug_for); every other phone —
+        # every real user — gets false and no ids. The list is never echoed.
+        **ump_debug_for(caps, admob_cfg, ump_device),
         # p2-money: app-open rules (server re-checks every one in /ads/slot)
         "appopen_start_day": max(1, int(caps.get("appopen_start_day", 2) or 1)),
         "appopen_skip_after_s": max(5, min(15, int(caps.get("appopen_skip_after_s", 5) or 5))),

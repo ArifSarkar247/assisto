@@ -103,6 +103,14 @@ def lint(doc, ids=None, filled=False):
                 rid = d.get("resourceId", "")
                 if ids is not None and rid.startswith("tl_") and rid not in ids:
                     errs.append("%s: resourceId %r not found as a Semantics identifier in app/lib" % (w, rid))
+                rrx = d.get("resourceIdRegex", "")
+                if ids is not None and "tl_" in rrx:
+                    try:
+                        hit = [i for i in ids if re.search(rrx, i)]
+                    except re.error:
+                        hit = []
+                    if not hit:
+                        errs.append("%s: resourceIdRegex %r matches no Semantics identifier in app/lib" % (w, rrx))
             if filled and "__TL_" in json.dumps(a):
                 errs.append("%s: unfilled __TL_*__ placeholder" % w)
     return errs
