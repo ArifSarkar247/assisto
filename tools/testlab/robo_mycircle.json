@@ -1,7 +1,7 @@
 [
   {
     "id": 1000,
-    "description": "tl1 My Circle path: language -> login (test account A) -> skip onboarding -> close the one-time background guide -> My Circle -> chat with Call Proof Test B -> type + send -> voice call -> hang up. Each text field is clicked first (Flutter only offers set-text on a focused field). Resource ids are Flutter Semantics identifiers (tl_*) set in app/lib; __TL_*__ placeholders are filled by .github/workflows/testlab.yml from secrets at run time (never committed). Day-0 (run 51615027869): the menu is the home_v2 header button, content description 'Open menu' / 'মেনু খুলুন' (hv2MenuA11y), not Flutter's 'Open navigation menu'; the language tap is retried because the first one did not register. The first-run background guide is a lazy ListView: its Later button (tl_oem_later) is below the fold on Xiaomi (day 0: script ended ELEMENT_NOT_FOUND on that screen), so the script swipes up to it, taps it, then swipes back down (harmless on home if the guide was not shown). Run 51666090491: on the guide Robo saw the Later button as a Button with content description 'Later' but NO resource id (tl_oem_later not exposed there), so it is also matched by its label (oemGuideLater: 'Later' / 'পরে করব').",
+    "description": "tl1 My Circle path: language -> login (test account A) -> skip onboarding -> close the one-time background guide -> My Circle -> chat with Call Proof Test B -> type + send -> voice call -> hang up. Each text field is clicked first (Flutter only offers set-text on a focused field). Resource ids are Flutter Semantics identifiers (tl_*) set in app/lib; __TL_*__ placeholders are filled by .github/workflows/testlab.yml from secrets at run time (never committed). Day-0 (run 51615027869): the menu is the home_v2 header button, content description 'Open menu' / 'মেনু খুলুন' (hv2MenuA11y), not Flutter's 'Open navigation menu'; the language tap is retried because the first one did not register. The first-run background guide is a lazy ListView: its Later button (tl_oem_later) is below the fold on Xiaomi (day 0: script ended ELEMENT_NOT_FOUND on that screen), so the script swipes up to it, taps it, then swipes back down (harmless on home if the guide was not shown). Run 51666090491: on the guide Robo saw the Later button as a Button with content description 'Later' but NO resource id (tl_oem_later not exposed there), so it is also matched by its label (oemGuideLater: 'Later' / 'পরে করব'). Run 51854908684 (25 Dec): the first-run guide is now the call RING CHECKLIST (ringCheckTitle 'Calls ring setup', Later = ringCheckLater 'Later' / 'পরে', no RoboId), followed by the install-day bubbles screen (bbl2Later 'Later'), and the first My Circle open shows the full-screen-calls ask (fsiLater 'Not now') or the bubbles card ('Later') as a modal over the chat list (tl_chat_row hidden -> ELEMENT_NOT_FOUND on a35x). On houji Google's UMP ad-consent form (EEA device) covered the guide. Each is now dismissed by an optional step; every step of the real path (menu, My Circle, chat row, send, call, hang up) stays mandatory.",
     "crawlStage": "crawl",
     "priority": 1,
     "maxNumberOfRuns": 1,
@@ -130,7 +130,35 @@
         "optional": true,
         "elementDescriptors": [
           {
-            "textRegex": "^(Background & notifications|ব্যাকগ্রাউন্ড ও নোটিফিকেশন)$"
+            "textRegex": "^(Calls ring setup|কল বাজার সেটআপ|Background & notifications|ব্যাকগ্রাউন্ড ও নোটিফিকেশন)$"
+          }
+        ]
+      },
+      {
+        "eventType": "WAIT_FOR_ELEMENT",
+        "delayTime": 8000,
+        "optional": true,
+        "elementDescriptors": [
+          {
+            "textRegex": "^(Do not consent|Reject all|Consent|Accept all)$"
+          }
+        ]
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "optional": true,
+        "elementDescriptors": [
+          {
+            "textRegex": "^(Do not consent|Reject all)$"
+          }
+        ]
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "optional": true,
+        "elementDescriptors": [
+          {
+            "textRegex": "^(Consent|Accept all)$"
           }
         ]
       },
@@ -199,7 +227,7 @@
         "optional": true,
         "elementDescriptors": [
           {
-            "contentDescriptionRegex": "^(Later|পরে করব)$"
+            "contentDescriptionRegex": "^(Later|পরে|পরে করব)$"
           }
         ]
       },
@@ -208,7 +236,7 @@
         "optional": true,
         "elementDescriptors": [
           {
-            "contentDescriptionRegex": "^(Later|পরে করব)$"
+            "contentDescriptionRegex": "^(Later|পরে|পরে করব)$"
           }
         ]
       },
@@ -249,6 +277,43 @@
         "elementDescriptors": [
           {
             "className": "android.widget.ScrollView"
+          }
+        ]
+      },
+      {
+        "eventType": "WAIT_FOR_ELEMENT",
+        "delayTime": 10000,
+        "optional": true,
+        "elementDescriptors": [
+          {
+            "contentDescriptionRegex": "^(Later|পরে|পরে করব|Not now|এখন না)$"
+          }
+        ]
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "optional": true,
+        "elementDescriptors": [
+          {
+            "contentDescriptionRegex": "^(Later|পরে|পরে করব|Not now|এখন না)$"
+          }
+        ]
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "optional": true,
+        "elementDescriptors": [
+          {
+            "textRegex": "^(Do not consent|Reject all)$"
+          }
+        ]
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "optional": true,
+        "elementDescriptors": [
+          {
+            "textRegex": "^(Consent|Accept all)$"
           }
         ]
       },
@@ -283,6 +348,25 @@
         "elementDescriptors": [
           {
             "resourceId": "tl_drawer_my_circle"
+          }
+        ]
+      },
+      {
+        "eventType": "WAIT_FOR_ELEMENT",
+        "delayTime": 10000,
+        "optional": true,
+        "elementDescriptors": [
+          {
+            "contentDescriptionRegex": "^(Later|পরে|পরে করব|Not now|এখন না)$"
+          }
+        ]
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "optional": true,
+        "elementDescriptors": [
+          {
+            "contentDescriptionRegex": "^(Later|পরে|পরে করব|Not now|এখন না)$"
           }
         ]
       },
