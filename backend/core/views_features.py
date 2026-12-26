@@ -28,6 +28,11 @@ MIN_BUILD = {
     "career_plus": 10440,
     # owner 030 take-back (switch rule 014 #4): team meetings for internal + closed testers only
     "corporate_meetings": 10448,
+    # owner 037: approved screens 79 / 80 / 81 / 84 for internal + closed from build 10456
+    "task_calendar": 10456,
+    "shop_offers_public": 10456,
+    "sales_setup_interview": 10456,
+    "vehicle_safe_sale": 10456,
     # owner 017/027 (25 Dec): the phone-first vault ships to internal +
     # closed testing only — 10448 is the last build WITHOUT its code, so
     # 10450 is safely the first build that has it.
