@@ -1,0 +1,238 @@
+#U 10
+T শহর, আবাসন আর যাতায়াত | City, housing and mobility
+C শহরের উন্নয়ন, বাসার অভাব আর যানবাহন নিয়ে খবর ও আলোচনা বুঝতে পারবেন; শহর আর গ্রামের জীবনের সুবিধা-অসুবিধা যুক্তি দিয়ে তুলনা করতে পারবেন; Konjunktiv II অতীত (hätte gemacht, wäre gewesen) আর als ob দিয়ে না-ঘটা অতীত আর তুলনা বলতে পারবেন। | Understand news and discussions about urban development, the housing shortage and transport; compare the pros and cons of city and country life with reasons; talk about an unreal past and comparisons with the Konjunktiv II past (hätte gemacht, wäre gewesen) and als ob.
+
+#L vocab
+T শব্দ: শহরে বাসা | Words: housing in the city
+I জার্মানির বড় শহরে বাসা খোঁজা অনেকের জন্য সবচেয়ে কঠিন কাজ — ঢাকার মতোই। এই ইউনিটে আপনি আবাসন, যাতায়াত আর শহর-গ্রামের তুলনা নিয়ে B2 স্তরে কথা বলবেন: খবর বুঝবেন, মত দেবেন, যুক্তি দেখাবেন। | Finding a flat in a big German city is the hardest task for many people — just like in Dhaka. In this unit you talk at B2 level about housing, transport and city versus country: you understand news, give opinions and argue your case.
+n der Wohnraum | ডের ভোনরাউম | বসবাসের জায়গা, আবাসন | living space, housing | m | -
+= In vielen Städten fehlt bezahlbarer Wohnraum. | অনেক শহরে সাধ্যের মধ্যে আবাসনের অভাব। | Many cities lack affordable housing.
+a bezahlbar | বেৎসালবার | সাধ্যের মধ্যে, দামের দিক থেকে নাগালের মধ্যে | affordable
+= Für Familien sind bezahlbare Wohnungen besonders wichtig. | পরিবারের জন্য সাধ্যের মধ্যে বাসা বিশেষভাবে জরুরি। | Affordable flats are especially important for families.
+n die Wohnungsnot | ডি ভোনুংসনোট | বাসার তীব্র অভাব | housing shortage | f | -
+= Die Wohnungsnot ist in großen Städten ein großes Problem. | বড় শহরে বাসার তীব্র অভাব একটা বড় সমস্যা। | The housing shortage is a big problem in large cities.
+n der Wohnungsmarkt | ডের ভোনুংসমার্কট | বাসা ভাড়া ও কেনাবেচার বাজার | housing market | m | die Wohnungsmärkte
+= Auf dem Wohnungsmarkt in München sind die Preise sehr hoch. | মিউনিখের বাসার বাজারে দাম খুব বেশি। | On the housing market in Munich prices are very high.
+n die Nachfrage | ডি নাখফ্রাগে | চাহিদা | demand | f | -
+= Die Nachfrage nach kleinen Wohnungen ist sehr groß. | ছোট বাসার চাহিদা অনেক বেশি। | The demand for small flats is very high.
+n der Stadtrand | ডের শটাটরান্ট | শহরের প্রান্ত, শহরতলি | outskirts | m | die Stadtränder
+= Am Stadtrand sind die Mieten günstiger als im Zentrum. | শহরের প্রান্তে ভাড়া কেন্দ্রের চেয়ে কম। | On the outskirts rents are cheaper than in the centre.
+n das Viertel | ডাস ফিয়ার্টেল | পাড়া, এলাকা | district, neighbourhood | n | die Viertel
+= In unserem Viertel gibt es einen Markt, eine Schule und einen Park. | আমাদের পাড়ায় একটা বাজার, একটা স্কুল আর একটা পার্ক আছে। | In our neighbourhood there is a market, a school and a park.
+n die Sanierung | ডি জানীরুং | সংস্কার (পুরোনো ভবন মেরামত করে আধুনিক করা) | refurbishment, renovation | f | die Sanierungen
+= Nach der Sanierung ist das alte Haus wieder schön. | সংস্কারের পরে পুরোনো বাড়িটা আবার সুন্দর হয়েছে। | After the refurbishment the old house is beautiful again.
+v sanieren | জানীরেন | সংস্কার করা | to refurbish, to renovate | saniere, sanierst, saniert, sanieren, saniert, sanieren | saniert sanierte
+= Die Stadt saniert in diesem Jahr drei alte Schulen. | শহর এই বছর তিনটা পুরোনো স্কুল সংস্কার করছে। | The city is refurbishing three old schools this year.
+v verdrängen | ফেয়ারড্রেঙেন | হটিয়ে দেওয়া, সরে যেতে বাধ্য করা | to push out, to displace | verdränge, verdrängst, verdrängt, verdrängen, verdrängt, verdrängen | verdrängt verdrängte
+= Die Mieten verdrängen viele alte Menschen aus dem Zentrum. | ভাড়ার চাপ অনেক বয়স্ক মানুষকে শহরের কেন্দ্র থেকে সরে যেতে বাধ্য করছে। | Rents are pushing many old people out of the centre.
+n die Lebensqualität | ডি লেবেন্সকভালিটেট | জীবনযাত্রার মান | quality of life | f | -
+= Parks und saubere Luft sind für die Lebensqualität sehr wichtig. | জীবনযাত্রার মানের জন্য পার্ক আর পরিষ্কার বাতাস খুব জরুরি। | Parks and clean air are very important for the quality of life.
+a dicht besiedelt | ডিশট বেজীডেল্ট | ঘনবসতিপূর্ণ | densely populated
+= Dhaka ist eine sehr dicht besiedelte Stadt. | ঢাকা খুব ঘনবসতিপূর্ণ একটা শহর। | Dhaka is a very densely populated city.
+n die Eigentumswohnung | ডি আইগেনটুমসভোনুং | নিজের মালিকানার ফ্ল্যাট | owner-occupied flat | f | die Eigentumswohnungen
+= Eine Eigentumswohnung ist für junge Leute oft zu teuer. | নিজের মালিকানার ফ্ল্যাট তরুণদের জন্য প্রায়ই খুব দামি। | An owner-occupied flat is often too expensive for young people.
+n der Leerstand | ডের লেয়ারশটান্ট | খালি পড়ে থাকা বাড়ি বা দোকান | empty buildings, vacancy | m | -
+= In vielen Dörfern gibt es viel Leerstand. | অনেক গ্রামে অনেক বাড়ি খালি পড়ে আছে। | In many villages there are lots of empty buildings.
+
+#L vocab
+T শব্দ: যানবাহন আর যাতায়াত | Words: transport and getting around
+n die Verkehrswende | ডি ফেয়ারকেয়ার্সভেন্ডে | যাতায়াতে বড় পরিবর্তন (গাড়ি থেকে বাস, ট্রেন আর সাইকেলের দিকে) | transport transition | f | -
+= Für die Verkehrswende braucht man mehr Busse und Bahnen. | যাতায়াতে এই পরিবর্তনের জন্য আরও বাস আর ট্রেন দরকার। | The transport transition needs more buses and trains.
+n der Nahverkehr | ডের নাফেয়ারকেয়ার | স্থানীয় গণপরিবহন (বাস, ট্রাম, লোকাল ট্রেন) | local public transport | m | -
+= Der Nahverkehr in unserer Stadt ist pünktlich und sauber. | আমাদের শহরের স্থানীয় গণপরিবহন সময়মতো চলে আর পরিষ্কার। | Local public transport in our city is punctual and clean.
+v ausbauen | আউসবাউয়েন | সম্প্রসারণ করা, বাড়ানো | to expand, to extend | baue aus, baust aus, baut aus, bauen aus, baut aus, bauen aus | ausgebaut
+= Die Stadt baut die Radwege weiter aus. | শহর সাইকেলের রাস্তা আরও বাড়াচ্ছে। | The city is expanding its cycle paths further.
+n der Radweg | ডের রাটভেগ | সাইকেলের রাস্তা | cycle path | m | die Radwege
+= Auf dem Radweg dürfen keine Autos parken. | সাইকেলের রাস্তায় কোনো গাড়ি পার্ক করা যাবে না। | No cars may park on the cycle path.
+n das Lastenrad | ডাস লাস্টেনরাট | মালবাহী সাইকেল | cargo bike | n | die Lastenräder
+= Mit dem Lastenrad bringe ich die Kinder zur Schule. | মালবাহী সাইকেলে করে আমি বাচ্চাদের স্কুলে নিয়ে যাই। | I take the children to school on the cargo bike.
+n der Pendler | ডের পেন্ডলার | যিনি রোজ দূরের কর্মস্থলে যাওয়া-আসা করেন | commuter | m | die Pendler
+= Jeden Morgen fahren viele Pendler mit dem Zug in die Stadt. | প্রতিদিন সকালে অনেক যাত্রী ট্রেনে করে শহরে কাজে যান। | Every morning many commuters take the train into the city.
+v pendeln | পেন্ডেলন | রোজ দূরের কর্মস্থলে যাওয়া-আসা করা | to commute | pendle, pendelst, pendelt, pendeln, pendelt, pendeln | gependelt
+= Ich pendle jeden Tag eine Stunde zur Arbeit. | আমি প্রতিদিন এক ঘণ্টা যাতায়াত করে কাজে যাই। | I commute an hour to work every day.
+n die Anbindung | ডি আনবিন্ডুং | যাতায়াতের সংযোগ | transport link, connection | f | die Anbindungen
+= Das Dorf hat eine gute Anbindung an die Stadt. | গ্রামটার শহরের সাথে ভালো যোগাযোগ আছে। | The village has a good link to the city.
+a autofrei | আউটোফ্রাই | গাড়িমুক্ত | car-free
+= Die Altstadt ist am Wochenende autofrei. | সপ্তাহান্তে পুরোনো শহর গাড়িমুক্ত থাকে। | The old town is car-free at the weekend.
+n die Fußgängerzone | ডি ফুসগেঙারৎসোনে | শুধু পথচারীদের এলাকা | pedestrian zone | f | die Fußgängerzonen
+= In der Fußgängerzone gibt es viele Geschäfte und Restaurants. | পথচারীদের এলাকায় অনেক দোকান আর রেস্তোরাঁ আছে। | There are many shops and restaurants in the pedestrian zone.
+n das Tempolimit | ডাস টেম্পোলিমিট | গতিসীমা | speed limit | n | die Tempolimits
+= In der Stadt gibt es meistens ein Tempolimit von 50. | শহরে সাধারণত গতিসীমা ৫০ (কিমি/ঘণ্টা)। | In town there is usually a speed limit of 50.
+v verringern | ফেয়াররিঙার্ন | কমানো | to reduce | verringere, verringerst, verringert, verringern, verringert, verringern | verringert verringerte
+= Mehr Busse verringern den Verkehr im Zentrum. | বেশি বাস শহরের কেন্দ্রে যানজট কমায়। | More buses reduce the traffic in the city centre.
+n die Infrastruktur | ডি ইনফ্রাশট্রুকটুর | অবকাঠামো (রাস্তা, রেল, বিদ্যুৎ, ইন্টারনেট) | infrastructure | f | die Infrastrukturen
+= Die Infrastruktur auf dem Land muss besser werden. | গ্রামের অবকাঠামো আরও ভালো হতে হবে। | The infrastructure in the countryside has to get better.
+n der Umstieg | ডের উমশটীগ | এক জিনিস ছেড়ে আরেকটায় যাওয়া, বদল | switch, changeover | m | die Umstiege
+= Der Umstieg vom Auto auf das Fahrrad ist für viele schwer. | গাড়ি ছেড়ে সাইকেলে যাওয়া অনেকের জন্য কঠিন। | Switching from the car to the bike is hard for many people.
+
+#L vocab
+T শব্দ: শহর আর গ্রাম | Words: city and countryside
+a ländlich | লেন্টলিশ | গ্রামীণ | rural
+= Meine Eltern wohnen in einer ländlichen Gegend. | আমার মা-বাবা একটা গ্রামীণ এলাকায় থাকেন। | My parents live in a rural area.
+n die Gegend | ডি গেগেন্ট | এলাকা, অঞ্চল | area, region | f | die Gegenden
+= In dieser Gegend gibt es kaum Arbeit. | এই এলাকায় কাজ প্রায় নেই। | There is hardly any work in this area.
+a städtisch | শটেটিশ | শহুরে; পৌরসভার | urban; municipal |
+= Die städtischen Busse fahren auch in der Nacht. | পৌরসভার বাসগুলো রাতেও চলে। | The municipal buses run at night too.
+n die Abwanderung | ডি আপভান্ডেরুং | এলাকা ছেড়ে অন্যত্র চলে যাওয়া | moving away, exodus | f | -
+= Die Abwanderung junger Menschen ist ein Problem für viele Dörfer. | তরুণদের এলাকা ছেড়ে চলে যাওয়া অনেক গ্রামের জন্য একটা সমস্যা। | Young people moving away is a problem for many villages.
+n die Versorgung | ডি ফেয়ারজর্গুং | সরবরাহ, সেবার ব্যবস্থা (খাবার, চিকিৎসা ইত্যাদি) | supply, provision | f | -
+= Die Versorgung mit Ärzten ist auf dem Land oft schlecht. | গ্রামে ডাক্তারের ব্যবস্থা প্রায়ই খারাপ। | The provision of doctors in the countryside is often poor.
+a überfüllt | ঊবারফ্যুল্ট | উপচে পড়া ভিড়ে ভরা | overcrowded
+= Morgens sind die Busse in Dhaka sehr überfüllt. | সকালে ঢাকার বাসগুলো ভিড়ে উপচে পড়ে। | In the mornings the buses in Dhaka are very overcrowded.
+n die Grünfläche | ডি গ্র্যুনফ্লেশে | সবুজ জায়গা (পার্ক, মাঠ) | green space | f | die Grünflächen
+= Die Stadt plant mehr Grünflächen im Zentrum. | শহর কেন্দ্রে আরও সবুজ জায়গার পরিকল্পনা করছে। | The city is planning more green spaces in the centre.
+n das Umland | ডাস উমলান্ট | শহরের আশপাশের এলাকা | surrounding area | n | -
+= Viele Familien ziehen ins Umland, weil die Mieten dort niedriger sind. | অনেক পরিবার শহরের আশপাশে চলে যায়, কারণ সেখানে ভাড়া কম। | Many families move to the surrounding area because rents are lower there.
+n der Gemeinschaftsgarten | ডের গেমাইনশাফটসগার্টেন | সবাই মিলে করা বাগান | community garden | m | die Gemeinschaftsgärten
+= Im Gemeinschaftsgarten bauen Nachbarn zusammen Gemüse an. | সবার বাগানে প্রতিবেশীরা একসাথে সবজি চাষ করেন। | In the community garden neighbours grow vegetables together.
+a lebenswert | লেবেন্সভের্ট | বসবাসের উপযোগী, যেখানে থাকতে ভালো লাগে | liveable
+= Eine lebenswerte Stadt braucht Parks und gute Busse. | বসবাসের উপযোগী শহরের জন্য পার্ক আর ভালো বাস দরকার। | A liveable city needs parks and good buses.
+n der Arbeitsweg | ডের আর্বাইটসভেগ | কর্মস্থলে যাওয়ার পথ | way to work, commute | m | die Arbeitswege
+= Mein Arbeitsweg dauert mit dem Zug nur zwanzig Minuten. | ট্রেনে আমার কাজে যেতে মাত্র বিশ মিনিট লাগে। | My way to work takes only twenty minutes by train.
+
+#L phrases
+T বাক্যাংশ: শহর আর গ্রাম নিয়ে মত | Phrases: opinions on city and country
+p Dafür spricht, dass … | ডাফ্যুর শপ্রিশট, ডাস … | এর পক্ষে যুক্তি হলো … | One argument for it is that …
+= Autofreie Straßen? Dafür spricht, dass die Luft sauberer ist. | গাড়িমুক্ত রাস্তা? এর পক্ষে যুক্তি হলো, বাতাস বেশি পরিষ্কার। | Car-free streets? One argument for it is that the air is cleaner.
+p Ich könnte mir vorstellen, … zu … | ইশ ক্যোন্টে মীর ফোরশটেলেন … ৎসু … | আমি … করার কথা ভাবতে পারি | I could imagine …-ing
+= Ich könnte mir vorstellen, später auf dem Land zu wohnen. | পরে গ্রামে থাকার কথা আমি ভাবতে পারি। | I could imagine living in the country later.
+p Für mich kommt … nicht in Frage. | ফ্যুর মিশ কম্ট … নিশট ইন ফ্রাগে | আমার জন্য … সম্ভব নয় | For me … is not an option.
+= Ein Leben ohne Internet kommt für mich nicht in Frage. | ইন্টারনেট ছাড়া জীবন আমার জন্য সম্ভব নয়। | For me a life without the internet is not an option.
+p Was mich am meisten stört, ist … | ভাস মিশ আম মাইস্টেন শট্যোর্ট, ইস্ট … | আমাকে সবচেয়ে বেশি বিরক্ত করে … | What bothers me most is …
+= Was mich am meisten stört, ist der Lärm in der Nacht. | আমাকে সবচেয়ে বেশি বিরক্ত করে রাতের কোলাহল। | What bothers me most is the noise at night.
+p unter dem Strich | উন্টার ডেম শট্রিশ | সব মিলিয়ে, শেষ হিসাবে | all things considered
+= Unter dem Strich ist das Leben auf dem Land günstiger. | সব মিলিয়ে গ্রামের জীবনে খরচ কম। | All things considered, life in the country is cheaper.
+p Ich bin hin- und hergerissen. | ইশ বিন হিন উন্ট হেয়ারগেরিসেন | আমি দোটানায় আছি। | I'm torn.
+= Stadt oder Land? Ich bin hin- und hergerissen. | শহর না গ্রাম? আমি দোটানায় আছি। | City or country? I'm torn.
+p auf Dauer | আউফ ডাউয়ার | দীর্ঘমেয়াদে, লম্বা সময় ধরে | in the long run
+= Auf Dauer ist mir die Stadt zu laut. | দীর্ঘমেয়াদে শহরটা আমার কাছে খুব বেশি কোলাহলপূর্ণ। | In the long run the city is too loud for me.
+p Das hat zur Folge, dass … | ডাস হাট ৎসুর ফোলগে, ডাস … | এর ফলে … | As a result, …
+= Die Mieten steigen. Das hat zur Folge, dass viele Familien umziehen. | ভাড়া বাড়ছে। এর ফলে অনেক পরিবার বাসা বদলাচ্ছে। | Rents are rising. As a result, many families are moving.
+
+#L sentences
+T বাক্য: শহরের সমস্যা আর সমাধান | Sentences: city problems and solutions
+s Die Mieten sind in den letzten Jahren stark gestiegen. | ডী মীটেন জিন্ড ইন ডেন লেৎসটেন য়ারেন শটার্ক গেশটীগেন | গত কয়েক বছরে ভাড়া অনেক বেড়েছে। | Rents have risen sharply in recent years.
+= Die Mieten sind in den letzten Jahren stark gestiegen, die Löhne aber kaum. | গত কয়েক বছরে ভাড়া অনেক বেড়েছে, কিন্তু বেতন প্রায় বাড়েনি। | Rents have risen sharply in recent years, but wages hardly at all.
+s Wer in der Stadt wohnt, braucht nicht unbedingt ein Auto. | ভের ইন ডের শটাট ভোন্ট, ব্রাউখট নিশট উনবেডিংট আইন আউটো | যে শহরে থাকে, তার গাড়ি থাকা জরুরি নয়। | If you live in the city, you don't necessarily need a car.
+= Wer in der Stadt wohnt, braucht nicht unbedingt ein Auto, denn die Busse fahren oft. | যে শহরে থাকে, তার গাড়ি থাকা জরুরি নয়, কারণ বাস ঘন ঘন চলে। | If you live in the city, you don't necessarily need a car, because the buses run often.
+s Auf dem Land fährt der Bus oft nur zweimal am Tag. | আউফ ডেম লান্ট ফেয়ার্ট ডের বুস অফট নুর ৎসভাইমাল আম টাগ | গ্রামে বাস প্রায়ই দিনে মাত্র দুবার চলে। | In the country the bus often runs only twice a day.
+= Auf dem Land fährt der Bus oft nur zweimal am Tag, deshalb braucht man ein Auto. | গ্রামে বাস প্রায়ই দিনে মাত্র দুবার চলে, তাই গাড়ি লাগে। | In the country the bus often runs only twice a day, so you need a car.
+s Immer mehr Menschen ziehen vom Land in die Städte. | ইমার মেয়ার মেনশেন ৎসীয়েন ফম লান্ট ইন ডী শটেটে | আরও বেশি মানুষ গ্রাম থেকে শহরে চলে যাচ্ছে। | More and more people are moving from the country to the cities.
+= Immer mehr Menschen ziehen vom Land in die Städte, weil sie dort Arbeit finden. | আরও বেশি মানুষ গ্রাম থেকে শহরে চলে যাচ্ছে, কারণ সেখানে কাজ পাওয়া যায়। | More and more people are moving from the country to the cities because they find work there.
+s In Dhaka steht man oft stundenlang im Stau. | ইন ঢাকা শটেয়েট মান অফট শটুন্ডেনলাং ইম শটাউ | ঢাকায় প্রায়ই ঘণ্টার পর ঘণ্টা যানজটে আটকে থাকতে হয়। | In Dhaka you are often stuck in traffic jams for hours.
+= In Dhaka steht man oft stundenlang im Stau, auch am Wochenende. | ঢাকায় প্রায়ই সপ্তাহান্তেও ঘণ্টার পর ঘণ্টা যানজটে আটকে থাকতে হয়। | In Dhaka you are often stuck in traffic for hours, even at the weekend.
+s Mit guten Bussen und Bahnen braucht man kein eigenes Auto. | মিট গুটেন বুসেন উন্ট বানেন ব্রাউখট মান কাইন আইগেনেস আউটো | ভালো বাস আর ট্রেন থাকলে নিজের গাড়ির দরকার নেই। | With good buses and trains you don't need your own car.
+= Mit guten Bussen und Bahnen braucht man in der Stadt kein eigenes Auto. | ভালো বাস আর ট্রেন থাকলে শহরে নিজের গাড়ির দরকার নেই। | With good buses and trains you don't need your own car in the city.
+s Die Stadt sollte mehr Geld in Radwege investieren. | ডী শটাট জল্টে মেয়ার গেল্ট ইন রাটভেগে ইনভেস্টীরেন | শহরের উচিত সাইকেলের রাস্তায় আরও টাকা বিনিয়োগ করা। | The city should invest more money in cycle paths.
+= Die Stadt sollte mehr Geld in Radwege und Busse investieren. | শহরের উচিত সাইকেলের রাস্তা আর বাসে আরও টাকা বিনিয়োগ করা। | The city should invest more money in cycle paths and buses.
+s Am Stadtrand wohnt man ruhiger, aber der Weg ist länger. | আম শটাটরান্ট ভোন্ট মান রুইগার, আবার ডের ভেগ ইস্ট লেঙার | শহরের প্রান্তে থাকা বেশি শান্ত, কিন্তু পথ বেশি লম্বা। | On the outskirts you live more quietly, but the journey is longer.
+= Am Stadtrand wohnt man ruhiger, aber der Weg zur Arbeit ist länger. | শহরের প্রান্তে থাকা বেশি শান্ত, কিন্তু কাজে যাওয়ার পথ বেশি লম্বা। | On the outskirts you live more quietly, but the way to work is longer.
+
+#L grammar
+T ব্যাকরণ: Konjunktiv II অতীত আর als ob | Grammar: Konjunktiv II past and als ob
+EB ১) Konjunktiv II অতীত = অতীতে যা ঘটেনি, তার কল্পনা বা আফসোস। গঠন: hätte / wäre + Partizip II, বাক্যের শেষে। Wenn ich früher gesucht hätte, hätte ich eine günstige Wohnung gefunden। (আগে খুঁজলে সস্তা বাসা পেতাম — কিন্তু আগে খুঁজিনি।)
+EB ২) hätte না wäre? Perfekt-এর নিয়মই চলে: চলাচল বা অবস্থার পরিবর্তন হলে wäre (Ich wäre gekommen, Er wäre geblieben), বাকি সব ক্ষেত্রে hätte (Ich hätte gewartet)।
+EB ৩) মোডাল ক্রিয়ার সাথে: hätte + মূল ক্রিয়া + মোডাল ক্রিয়া, দুটোই মূল রূপে, একদম শেষে: Wir hätten früher umziehen sollen। Du hättest mich anrufen müssen। এখানে কখনো wäre হয় না।
+EB ৪) als ob + Konjunktiv II = যেন (আসলে তা নয়): Er tut so, als ob er die Stadt kennen würde। als ob-বাক্যে ক্রিয়া শেষে। শুধু als হলে ক্রিয়া সাথে সাথে আসে: Es sieht aus, als hätte es geregnet।
+EB ৫) বাস্তবে কী হয়েছিল, সেটা প্রায়ই পরে বলা হয়: Ich wäre gern mitgekommen, aber ich musste arbeiten।
+EE 1) The Konjunktiv II past = imagining or regretting something that did not happen in the past. Form: hätte / wäre + past participle at the end. Wenn ich früher gesucht hätte, hätte ich eine günstige Wohnung gefunden. (If I had searched earlier, I would have found a cheap flat — but I didn't.)
+EE 2) hätte or wäre? The Perfekt rule applies: movement or change of state takes wäre (Ich wäre gekommen, Er wäre geblieben), everything else takes hätte (Ich hätte gewartet).
+EE 3) With modal verbs: hätte + main verb + modal verb, both in the infinitive, right at the end: Wir hätten früher umziehen sollen. Du hättest mich anrufen müssen. Here it is never wäre.
+EE 4) als ob + Konjunktiv II = as if (but it is not so): Er tut so, als ob er die Stadt kennen würde. In the als ob clause the verb goes to the end. With als alone the verb comes straight after it: Es sieht aus, als hätte es geregnet.
+EE 5) What really happened often follows: Ich wäre gern mitgekommen, aber ich musste arbeiten.
+TB  ; বর্তমান কল্পনা / unreal present ; অতীত কল্পনা / unreal past
+TB haben ; ich hätte Zeit ; ich hätte Zeit gehabt
+TB sein ; ich wäre da ; ich wäre da gewesen
+TB চলাচল / movement ; ich würde kommen ; ich wäre gekommen
+TB মোডাল / modal ; ich müsste gehen ; ich hätte gehen müssen
+p hätte + Partizip II | হেটে + পার্টিৎসীপ ৎসভাই | অতীতে যা হয়নি: hätte আর শেষে Partizip | unreal past: hätte and the participle at the end
+= Wenn ich früher gesucht hätte, hätte ich eine günstige Wohnung gefunden. | আগে খুঁজলে আমি একটা সস্তা বাসা পেতাম। | If I had searched earlier, I would have found a cheap flat.
+p wäre + Partizip II | ভেরে + পার্টিৎসীপ ৎসভাই | চলাচল বা পরিবর্তনে: wäre আর শেষে Partizip | movement or change: wäre and the participle at the end
+= Ohne den Stau wäre ich pünktlich gekommen. | যানজট না থাকলে আমি সময়মতো পৌঁছাতাম। | Without the traffic jam I would have arrived on time.
+p hätte … müssen | হেটে … ম্যুসেন | … করা উচিত ছিল / দরকার ছিল (করা হয়নি) | had to … (unreal past)
+= Wir hätten die Wohnung früher kündigen müssen. | আমাদের আরও আগে বাসা ছাড়ার নোটিশ দেওয়া দরকার ছিল। | We should have given notice on the flat earlier.
+p hätte … sollen | হেটে … জলেন | … করা উচিত ছিল | should have …
+= Die Stadt hätte die Radwege schon früher ausbauen sollen. | শহরের উচিত ছিল সাইকেলের রাস্তা আরও আগেই বাড়ানো। | The city should have expanded the cycle paths earlier.
+p als ob + Konjunktiv II | আলস অপ + কনইউংকটীফ ৎসভাই | যেন (আসলে নয়), ক্রিয়া শেষে | as if (unreal), verb at the end
+= Er tut so, als ob er die ganze Stadt kennen würde. | সে এমন ভাব করে, যেন পুরো শহরটা চেনে। | He acts as if he knew the whole city.
+p als hätte … | আলস হেটে … | যেন … হয়েছে (als-এর পরেই ক্রিয়া) | as if … had (verb right after als)
+= Er sieht aus, als hätte er die ganze Nacht gearbeitet. | তাকে দেখে মনে হচ্ছে, যেন সারা রাত কাজ করেছে। | He looks as if he had worked all night.
+X gap grammar | সঠিক রূপ লিখুন (haben)। | Write the correct form (haben). | wir → hätten। | wir → hätten. | Wenn wir mehr Geld gehabt ___, hätten wir eine Wohnung gekauft. | hätten
+X gap grammar | hätte না wäre? লিখুন। | hätte or wäre? Write it. | kommen চলাচল → wäre। | kommen is movement → wäre. | Ohne den Unfall ___ ich pünktlich gekommen. | wäre
+X mcq grammar | কোন বাক্যটি ঠিক? | Which sentence is correct? | মোডালসহ: hätte + মূল ক্রিয়া + মোডাল, শেষে। | With a modal: hätte + main verb + modal at the end. |  | Ich hätte früher aufstehen müssen. ;; Ich hätte müssen früher aufstehen. ;; Ich wäre früher aufstehen müssen. | 0
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | als-এর পরেই ক্রিয়া (hätte), Partizip শেষে। | The verb (hätte) comes straight after als, the participle at the end. | Er sieht aus, als hätte er nicht geschlafen.
+
+#L reading
+T পড়া: গাড়ি ছাড়া একটা পাড়া? | Reading: a neighbourhood without cars?
+RT Ein Jahr ohne Autos – Bilanz eines Experiments
+RT Vor einem Jahr hat der Stadtrat einer mittelgroßen Stadt in Süddeutschland beschlossen, ein ganzes Viertel für zwölf Monate autofrei zu machen. Die Anwohner durften ihre Autos nur noch in einer Garage am Rand des Viertels parken. Auf den freien Flächen entstanden Bänke, Spielplätze und ein Gemeinschaftsgarten. Am Anfang war das Projekt sehr umstritten. Viele Geschäftsleute befürchteten, dass weniger Kunden kommen würden. Ein Bäcker sagt heute: „Wenn ich gewusst hätte, wie gut es läuft, hätte ich mich nicht so aufgeregt. Die Leute bleiben jetzt länger, als ob sie im Urlaub wären.“ Auch die Luft ist messbar besser geworden, und der Lärm hat deutlich abgenommen. Kritik gibt es trotzdem: Ältere Menschen und Handwerker finden die Wege zu weit. Eine Rentnerin meint: „Man hätte uns früher fragen sollen.“ Jetzt soll eine Umfrage entscheiden, ob das Viertel dauerhaft autofrei bleibt.
+RB গাড়ি ছাড়া এক বছর – একটা পরীক্ষার হিসাব
+RB এক বছর আগে দক্ষিণ জার্মানির একটা মাঝারি শহরের নগর পরিষদ সিদ্ধান্ত নেয়, একটা পুরো পাড়াকে বারো মাসের জন্য গাড়িমুক্ত করা হবে। বাসিন্দারা তাঁদের গাড়ি শুধু পাড়ার প্রান্তের একটা গ্যারেজে রাখতে পারতেন। খালি জায়গায় তৈরি হলো বেঞ্চ, খেলার মাঠ আর সবার একটা বাগান। শুরুতে প্রকল্পটা নিয়ে অনেক বিতর্ক ছিল। অনেক ব্যবসায়ী ভয় পাচ্ছিলেন যে ক্রেতা কমে যাবে। একজন রুটির দোকানদার আজ বলেন: „আমি যদি জানতাম এটা এত ভালো চলবে, তাহলে এত উত্তেজিত হতাম না। মানুষ এখন বেশিক্ষণ থাকে, যেন ছুটিতে আছে।“ বাতাসও মেপে দেখা গেছে আগের চেয়ে ভালো, আর কোলাহল অনেক কমেছে। তবুও সমালোচনা আছে: বয়স্ক মানুষ আর মিস্ত্রিদের কাছে পথ খুব দূর মনে হয়। একজন অবসরপ্রাপ্ত নারী বলেন: „আমাদের আরও আগে জিজ্ঞেস করা উচিত ছিল।“ এখন একটা জরিপের মাধ্যমে ঠিক হবে পাড়াটা স্থায়ীভাবে গাড়িমুক্ত থাকবে কিনা।
+RE One year without cars – results of an experiment
+RE A year ago the town council of a medium-sized town in southern Germany decided to make an entire neighbourhood car-free for twelve months. Residents were only allowed to park their cars in a garage at the edge of the neighbourhood. On the free spaces, benches, playgrounds and a community garden appeared. At first the project was very controversial. Many shopkeepers feared that fewer customers would come. A baker says today: "If I had known how well it would go, I wouldn't have got so worked up. People stay longer now, as if they were on holiday." The air has also become measurably better, and the noise has decreased considerably. There is still criticism, though: older people and tradespeople find the distances too far. A pensioner says: "They should have asked us earlier." Now a survey is to decide whether the neighbourhood stays car-free permanently.
+n der Anwohner | ডের আনভোনার | (কোনো রাস্তা বা এলাকার) বাসিন্দা | resident | m | die Anwohner
+= Die Anwohner haben sich über den Lärm beschwert. | বাসিন্দারা কোলাহল নিয়ে অভিযোগ করেছেন। | The residents complained about the noise.
+X tf reading | প্রকল্পটা শুরু থেকেই সবাই সমর্থন করেছিলেন। | Everyone supported the project from the start. | Am Anfang war das Projekt sehr umstritten — শুরুতে বিতর্ক ছিল। | At first it was very controversial. | false
+X mcq reading | রুটির দোকানদার আজ প্রকল্পটা নিয়ে কী ভাবেন? | What does the baker think about the project today? | „Wenn ich gewusst hätte, wie gut es läuft …“ — তিনি এখন সন্তুষ্ট। | "If I had known how well it would go …" — he is satisfied now. |  | Er ist zufrieden, weil die Leute länger bleiben. ;; Er hat weniger Kunden und ist unzufrieden. ;; Er möchte seinen Laden schließen. | 0
+X mcq reading | অবসরপ্রাপ্ত নারীর সমালোচনা কী? | What is the pensioner's criticism? | „Man hätte uns früher fragen sollen.“ — আগে জিজ্ঞেস করা হয়নি। | "They should have asked us earlier." — they were not asked beforehand. |  | Die Luft ist schlechter geworden. ;; Die Anwohner wurden nicht früh genug gefragt. ;; Es gibt zu viele Spielplätze. | 1
+
+#L listening
+T শোনা: শহর ছেড়ে ছোট শহরে? | Listening: leaving the city for a small town?
+SL A | Tarek, stimmt es, dass ihr aus Frankfurt weggezogen seid? | তারেক, এটা কি সত্যি যে তোমরা ফ্রাঙ্কফুর্ট ছেড়ে চলে গেছ? | Tarek, is it true that you've moved away from Frankfurt?
+SL B | Ja, seit März wohnen wir in einer Kleinstadt im Umland. Für unsere alte Wohnung hätten wir fast tausend Euro mehr zahlen müssen. | হ্যাঁ, মার্চ থেকে আমরা আশপাশের একটা ছোট শহরে থাকি। পুরোনো বাসার জন্য আমাদের প্রায় এক হাজার ইউরো বেশি দিতে হতো। | Yes, since March we've been living in a small town in the surrounding area. For our old flat we would have had to pay almost a thousand euros more.
+SL A | Und wie kommst du jetzt zur Arbeit? Pendelst du jeden Tag? | আর এখন কাজে যাও কীভাবে? প্রতিদিন যাতায়াত করো? | And how do you get to work now? Do you commute every day?
+SL B | Nur dreimal pro Woche, an den anderen Tagen arbeite ich im Homeoffice. Die Fahrzeit mit dem Zug ist ungefähr vierzig Minuten. | সপ্তাহে মাত্র তিনবার, বাকি দিন বাসা থেকে কাজ করি। ট্রেনে যেতে প্রায় চল্লিশ মিনিট লাগে। | Only three times a week; on the other days I work from home. The journey by train takes about forty minutes.
+SL A | Vermisst du die Stadt nicht? Du hast doch immer gesagt, auf dem Land wäre es dir zu langweilig. | শহরের কথা মনে পড়ে না? তুমি তো সবসময় বলতে, গ্রামে তোমার খুব একঘেয়ে লাগবে। | Don't you miss the city? You always said the country would be too boring for you.
+SL B | Ehrlich gesagt, nein. Die Kinder haben einen Garten, und alles ist mit dem Fahrrad erreichbar. Ich hätte nie gedacht, dass ich mich so schnell eingewöhne. | সত্যি বলতে, না। বাচ্চারা একটা বাগান পেয়েছে, আর সবকিছু সাইকেলেই যাওয়া যায়। এত তাড়াতাড়ি মানিয়ে নেব, কখনো ভাবিনি। | Honestly, no. The children have a garden, and everything can be reached by bike. I would never have thought I'd settle in so quickly.
+n die Kleinstadt | ডি ক্লাইনশটাট | ছোট শহর, মফস্বল শহর | small town | f | die Kleinstädte
+= Meine Tante wohnt in einer Kleinstadt in der Nähe von Sylhet. | আমার খালা সিলেটের কাছে একটা ছোট শহরে থাকেন। | My aunt lives in a small town near Sylhet.
+n die Fahrzeit | ডি ফারৎসাইট | যাত্রার সময় | travel time, journey time | f | die Fahrzeiten
+= Die Fahrzeit nach Hamburg beträgt zwei Stunden. | হামবুর্গ যেতে প্রায় দুই ঘণ্টা লাগে। | The journey time to Hamburg is about two hours.
+a erreichbar | এয়াররাইশবার | যাওয়া যায় এমন, পৌঁছানো যায় এমন | reachable, accessible
+= Der Bahnhof ist zu Fuß in fünf Minuten erreichbar. | স্টেশনে হেঁটে পাঁচ মিনিটে পৌঁছানো যায়। | The station can be reached on foot in five minutes.
+X listen_mcq listening | শুনুন: তারেক কেন বাসা বদলেছেন? | Listen: why did Tarek move? | Für unsere alte Wohnung hätten wir fast tausend Euro mehr zahlen müssen — খরচের কারণে। | They would have had to pay much more for the old flat — because of the cost. | Für unsere alte Wohnung hätten wir fast tausend Euro mehr zahlen müssen. | wegen der hohen Miete ;; wegen einer neuen Arbeit ;; wegen der Schule | 0
+X listen_mcq listening | শুনুন: তারেক সপ্তাহে কতবার কাজে যাতায়াত করেন? | Listen: how many times a week does Tarek commute? | Nur dreimal pro Woche। | Only three times a week. | Nur dreimal pro Woche, an den anderen Tagen arbeite ich im Homeoffice. | jeden Tag ;; dreimal pro Woche ;; einmal pro Woche | 1
+X listen_mcq listening | শুনুন: ছোট শহর নিয়ে তারেক কী ভাবেন? | Listen: what does Tarek think about the small town? | Ich hätte nie gedacht, dass ich mich so schnell eingewöhne — তিনি খুশি। | He never thought he would settle in so quickly — he is happy. | Ehrlich gesagt, nein. Die Kinder haben einen Garten, und alles ist mit dem Fahrrad erreichbar. | Es ist ihm zu langweilig. ;; Er möchte zurück nach Frankfurt. ;; Er fühlt sich dort sehr wohl. | 2
+
+#L writing
+T লেখা: অনলাইন ফোরামে মত — শহরের কেন্দ্র কি গাড়িমুক্ত হওয়া উচিত? | Writing: a forum post — should the city centre be car-free?
+K একটা শহরের অনলাইন ফোরামে প্রশ্ন: „শহরের কেন্দ্র কি গাড়িমুক্ত করা উচিত?“ আপনার মত লিখুন (১২০–১৫০ শব্দ): (১) নিজের মত স্পষ্ট বলুন, (২) পক্ষে অন্তত দুটো আর বিপক্ষে একটা যুক্তি দিন, (৩) ঢাকা বা নিজের শহরের একটা অভিজ্ঞতার সাথে তুলনা করুন, (৪) একটা প্রস্তাব দিয়ে শেষ করুন। | A city's online forum asks: "Should the city centre be made car-free?" Write your opinion (120–150 words): (1) state your opinion clearly, (2) give at least two arguments for and one against, (3) compare with an experience from Dhaka or your own city, (4) end with a suggestion.
+M 120
+CK meiner meinung nach; ich finde; ich bin der meinung; meines erachtens | নিজের মত বলেছেন | You stated your opinion
+CK einerseits; andererseits; zwar; dagegen; jedoch | পক্ষে-বিপক্ষে যুক্তি দিয়েছেন | You gave arguments for and against
+CK im vergleich zu; dhaka; in meiner stadt; bei uns | তুলনা করেছেন | You made a comparison
+CK sollte; schlage vor; vorschlag; wäre es gut | প্রস্তাব দিয়েছেন | You made a suggestion
+MO Meiner Meinung nach sollte die Innenstadt autofrei werden. Einerseits wäre die Luft viel sauberer, und der Lärm würde deutlich abnehmen. Andererseits hätten Geschäfte und Familien mehr Platz, denn auf den Parkplätzen könnte man Bänke und Grünflächen bauen. Zwar haben ältere Menschen und Handwerker dann längere Wege, aber man könnte für sie Ausnahmen machen. Im Vergleich zu Dhaka sind die Straßen hier zwar ruhig, doch auch hier steht man morgens im Stau. Als ich in Dhaka gewohnt habe, hätte ich mir oft eine Fußgängerzone gewünscht, in der man in Ruhe spazieren kann. Ich schlage deshalb vor, dass die Stadt das Projekt zuerst ein Jahr lang testet und den Nahverkehr gleichzeitig ausbaut. | আমার মতে শহরের কেন্দ্র গাড়িমুক্ত হওয়া উচিত। একদিকে বাতাস অনেক পরিষ্কার হবে, আর কোলাহল অনেক কমবে। অন্যদিকে দোকান আর পরিবারগুলো বেশি জায়গা পাবে, কারণ পার্কিংয়ের জায়গায় বেঞ্চ আর সবুজ জায়গা বানানো যাবে। অবশ্য বয়স্ক মানুষ আর মিস্ত্রিদের পথ লম্বা হবে, কিন্তু তাঁদের জন্য ব্যতিক্রম রাখা যায়। ঢাকার তুলনায় এখানকার রাস্তা অবশ্য শান্ত, তবু এখানেও সকালে যানজটে আটকে থাকতে হয়। আমি যখন ঢাকায় থাকতাম, প্রায়ই মনে হতো একটা পথচারী এলাকা থাকলে ভালো হতো, যেখানে শান্তিতে হাঁটা যায়। তাই আমার প্রস্তাব, শহর প্রথমে এক বছর প্রকল্পটা পরীক্ষা করুক আর একই সাথে গণপরিবহন বাড়াক। | In my opinion the city centre should become car-free. On the one hand the air would be much cleaner and the noise would decrease considerably. On the other hand shops and families would have more space, because benches and green spaces could be built on the car parks. Older people and tradespeople would admittedly have longer journeys, but exceptions could be made for them. Compared with Dhaka the streets here are quiet, but here too you get stuck in traffic in the mornings. When I lived in Dhaka, I often wished there was a pedestrian zone where you could walk in peace. So I suggest that the city first tests the project for a year and expands local public transport at the same time.
+s Im Vergleich zu Dhaka sind die Straßen hier ruhig. | ইম ফেয়ারগ্লাইশ ৎসু ঢাকা জিন্ড ডী শট্রাসেন হীর রুইশ | ঢাকার তুলনায় এখানকার রাস্তা শান্ত। | Compared with Dhaka the streets here are quiet.
+= Im Vergleich zu Dhaka sind die Straßen hier ruhig, doch auch hier gibt es morgens Stau. | ঢাকার তুলনায় এখানকার রাস্তা শান্ত, তবু এখানেও সকালে যানজট হয়। | Compared with Dhaka the streets here are quiet, but there are traffic jams here in the mornings too.
+s Ich schlage vor, dass die Stadt das Projekt zuerst testet. | ইশ শ্লাগে ফোর, ডাস ডী শটাট ডাস প্রোয়েক্ট ৎসুয়েরস্ট টেস্টেট | আমার প্রস্তাব, শহর প্রথমে প্রকল্পটা পরীক্ষা করুক। | I suggest that the city tests the project first.
+= Ich schlage vor, dass die Stadt das Projekt zuerst ein Jahr lang testet. | আমার প্রস্তাব, শহর প্রথমে এক বছর প্রকল্পটা পরীক্ষা করুক। | I suggest that the city tests the project for a year first.
+
+#L speaking
+T বলা: শহর না গ্রাম — একটা ছোট উপস্থাপনা | Speaking: city or country — a short presentation
+K মাইক চেপে ২–৩ মিনিট বলুন: (১) বিষয়টা পরিচয় করিয়ে দিন (শহর না গ্রাম?), (২) দুই জায়গার দুটো করে সুবিধা-অসুবিধা বলুন, (৩) নিজের জীবন থেকে একটা উদাহরণ দিন — অতীতে অন্যভাবে করলে কী হতো (hätte/wäre …), (৪) উপসংহার আর আপনার সুপারিশ। | Hold the mic and speak for 2–3 minutes: (1) introduce the topic (city or country?), (2) name two pros and cons of each, (3) give an example from your own life — what would have happened if you had done it differently (hätte/wäre …), (4) conclusion and your recommendation.
+CK thema; heute spreche ich; ich möchte über | বিষয় পরিচয় করিয়েছেন | You introduced the topic
+CK vorteil; nachteil; einerseits; andererseits | সুবিধা-অসুবিধা বলেছেন | You named pros and cons
+CK hätte; wäre | Konjunktiv II অতীত ব্যবহার করেছেন | You used the Konjunktiv II past
+CK unter dem strich; zum schluss; deshalb empfehle; ich empfehle | উপসংহার টেনেছেন | You gave a conclusion
+MO Heute spreche ich über die Frage, ob man besser in der Stadt oder auf dem Land wohnt. In der Stadt hat man kurze Wege und viele Angebote, aber die Mieten sind hoch und es ist oft laut. Auf dem Land ist das Leben ruhiger und günstiger, andererseits fährt der Bus selten, und die Versorgung mit Ärzten ist schlechter. Ich selbst bin vor zwei Jahren an den Stadtrand gezogen. Wenn ich im Zentrum geblieben wäre, hätte ich fast doppelt so viel Miete bezahlt. Unter dem Strich empfehle ich jungen Leuten ohne Kinder die Stadt und Familien eher eine Kleinstadt mit guter Anbindung. | আজ আমি এই প্রশ্ন নিয়ে বলব, শহরে থাকা ভালো না গ্রামে। শহরে পথ ছোট আর সুযোগ অনেক, কিন্তু ভাড়া বেশি আর প্রায়ই কোলাহল থাকে। গ্রামে জীবন শান্ত আর খরচ কম, অন্যদিকে বাস কম চলে, আর ডাক্তারের ব্যবস্থাও খারাপ। আমি নিজে দুই বছর আগে শহরের প্রান্তে চলে এসেছি। কেন্দ্রে থেকে গেলে প্রায় দ্বিগুণ ভাড়া দিতাম। সব মিলিয়ে, সন্তান নেই এমন তরুণদের আমি শহরে আর পরিবারগুলোকে বরং ভালো যোগাযোগসহ একটা ছোট শহরে থাকার পরামর্শ দিই। | Today I'm talking about whether it is better to live in the city or in the country. In the city you have short distances and lots on offer, but rents are high and it is often noisy. In the country life is quieter and cheaper; on the other hand the bus runs rarely and the provision of doctors is worse. I myself moved to the outskirts two years ago. If I had stayed in the centre, I would have paid almost twice as much rent. All things considered, I recommend the city to young people without children and rather a small town with good transport links to families.
+s Wenn ich im Zentrum geblieben wäre, hätte ich mehr Miete bezahlt. | ভেন ইশ ইম ৎসেন্ট্রুম গেব্লীবেন ভেরে, হেটে ইশ মেয়ার মীটে বেৎসালট | কেন্দ্রে থেকে গেলে আমি বেশি ভাড়া দিতাম। | If I had stayed in the centre, I would have paid more rent.
+= Wenn ich im Zentrum geblieben wäre, hätte ich viel mehr Miete bezahlt. | কেন্দ্রে থেকে গেলে আমি অনেক বেশি ভাড়া দিতাম। | If I had stayed in the centre, I would have paid much more rent.
+s Unter dem Strich empfehle ich Familien eine Kleinstadt. | উন্টার ডেম শট্রিশ এম্পফেলে ইশ ফামিলিয়েন আইনে ক্লাইনশটাট | সব মিলিয়ে আমি পরিবারগুলোকে ছোট শহরের পরামর্শ দিই। | All things considered, I recommend a small town to families.
+= Unter dem Strich empfehle ich Familien eine Kleinstadt mit einer guten Anbindung. | সব মিলিয়ে আমি পরিবারগুলোকে ভালো যোগাযোগসহ একটা ছোট শহরের পরামর্শ দিই। | All things considered, I recommend a small town with good transport links to families.
+
+#TEST
+X mcq vocab | 'die Wohnungsnot' মানে কী? | What does 'die Wohnungsnot' mean? | Wohnungsnot = বাসার তীব্র অভাব। | Wohnungsnot = housing shortage. |  | বাসার তীব্র অভাব / housing shortage ;; বাসা বদল / moving house ;; বাসার মেরামত / house repair | 0
+X mcq vocab | 'pendeln' মানে কী? | What does 'pendeln' mean? | pendeln = রোজ দূরের কর্মস্থলে যাওয়া-আসা করা। | pendeln = to commute. |  | বাসা বদলানো / to move house ;; রোজ দূরে কাজে যাওয়া-আসা করা / to commute ;; সাইকেল চালানো / to cycle | 1
+X mcq vocab | 'umstritten' মানে কী? | What does 'umstritten' mean? | umstritten = বিতর্কিত। | umstritten = controversial. |  | জনপ্রিয় / popular ;; নিষিদ্ধ / forbidden ;; বিতর্কিত / controversial | 2
+X gap vocab | সঠিক শব্দটি লিখুন। | Write the correct word. | Pendler = যিনি রোজ দূরে কাজে যাতায়াত করেন। | Pendler = commuter. | Jeden Morgen fahren viele ___ mit dem Zug in die Stadt. | Pendler
+X gap grammar | hätte না wäre? লিখুন। | hätte or wäre? Write it. | bleiben (অবস্থা) → wäre। | bleiben takes sein → wäre. | Wenn ich im Zentrum geblieben ___, hätte ich mehr bezahlt. | wäre
+X gap grammar | সঠিক রূপ লিখুন। | Write the correct form. | du → hättest। | du → hättest. | Du ___ mich früher anrufen sollen. | hättest
+X mcq grammar | 'সে এমন ভাব করে যেন সব জানে' — কোনটা? | 'He acts as if he knew everything' — which one? | als ob-এ ক্রিয়া শেষে। | In an als ob clause the verb goes to the end. |  | Er tut so, als ob er alles wüsste. ;; Er tut so, als ob wüsste er alles. ;; Er tut so, ob er alles wüsste. | 0
+X mcq grammar | কোন বাক্যটি ঠিক? | Which sentence is correct? | মোডালের সাথে সবসময় hätte, শেষে দুটো মূল রূপ। | With modals always hätte, two infinitives at the end. |  | Wir wären früher umziehen sollen. ;; Wir hätten früher umziehen sollen. ;; Wir hätten früher umgezogen sollen. | 1
+X listen_mcq listening | শুনুন: মহিলাটি কীভাবে কাজে যান? | Listen: how does the woman get to work? | mit dem Lastenrad। | by cargo bike. | Seit wir das Lastenrad haben, fahre ich jeden Tag damit zur Arbeit und bringe vorher die Kinder in die Kita. | mit dem Auto ;; mit dem Bus ;; mit dem Lastenrad | 2
+X listen_mcq listening | শুনুন: গ্রাম থেকে স্টেশনে যেতে কত সময় লাগে? | Listen: how long does it take from the village to the station? | zwanzig Minuten mit dem Bus। | twenty minutes by bus. | Von unserem Dorf braucht man mit dem Bus zwanzig Minuten bis zum Bahnhof, aber der Bus fährt nur jede Stunde. | zehn Minuten ;; zwanzig Minuten ;; eine Stunde | 1
+X tf reading | পড়ুন: 'Wegen der hohen Mieten ziehen immer mehr Familien ins Umland.' — বেশি ভাড়ার কারণে পরিবারগুলো আশপাশের এলাকায় চলে যাচ্ছে। | Read: 'Wegen der hohen Mieten ziehen immer mehr Familien ins Umland.' — Because of high rents families are moving to the surrounding area. | wegen der hohen Mieten = বেশি ভাড়ার কারণে। | wegen der hohen Mieten = because of the high rents. | true
+X mcq reading | পড়ুন: 'Hätte die Stadt früher in Busse investiert, gäbe es heute weniger Stau.' — বাস্তবে কী হয়েছে? | Read: 'Hätte die Stadt früher in Busse investiert, gäbe es heute weniger Stau.' — What actually happened? | Konjunktiv II অতীত = বাস্তবে বিনিয়োগ হয়নি। | Konjunktiv II past = in reality it did not invest. |  | Die Stadt hat nicht früh genug in Busse investiert. ;; Die Stadt hat viel in Busse investiert. ;; Es gibt heute keinen Stau. | 0
+X type writing | জার্মানে লিখুন: 'এটা নির্ভর করে সন্তান আছে কিনা তার ওপর।' | Write in German: 'That depends on whether you have children.' | Das hängt davon ab, ob … — ক্রিয়া (hat) শেষে। | Das hängt davon ab, ob … — verb (hat) at the end. | Das hängt davon ab, ob man Kinder hat. ;; Das hängt davon ab, ob man Kinder hat ;; Es hängt davon ab, ob man Kinder hat.
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | Wenn-বাক্যে ক্রিয়া শেষে (wäre), তারপর মূলবাক্য hätte দিয়ে শুরু। | Verb at the end of the wenn clause (wäre), then the main clause starts with hätte. | Wenn ich geblieben wäre, hätte ich mehr bezahlt.

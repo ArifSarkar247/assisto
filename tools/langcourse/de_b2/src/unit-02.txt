@@ -1,0 +1,260 @@
+#U 2
+T বিজ্ঞান আর প্রযুক্তি: গবেষণা, ডিজিটাল জীবন আর তথ্যের সুরক্ষা | Science and technology: research, digital life and data protection
+C বিজ্ঞান আর প্রযুক্তি নিয়ে সাধারণ পাঠকের জন্য লেখা প্রবন্ধ বুঝতে পারবেন; কৃত্রিম বুদ্ধিমত্তা আর ডিজিটাল জীবনের সুবিধা-ঝুঁকি নিয়ে যুক্তি দিয়ে মত দিতে পারবেন; নিজের তথ্য নিয়ে আনুষ্ঠানিক চিঠি লিখতে পারবেন; Passiv-এর বিকল্প (sein + zu, sich lassen, -bar) ব্যবহার করতে পারবেন। | Understand articles on science and technology written for the general reader; argue for and against artificial intelligence and digital life; write a formal letter about your own data; use alternatives to the passive (sein + zu, sich lassen, -bar).
+
+#L vocab
+T শব্দ: গবেষণা আর বিজ্ঞান | Words: research and science
+I প্রতিদিনের খবরে বিজ্ঞান: নতুন গবেষণা, নতুন আবিষ্কার, নতুন প্রযুক্তি। এই ইউনিটে আপনি এসব খবর বুঝবেন আর নিজেও আলোচনা করবেন। বৈজ্ঞানিক লেখায় প্রায়ই Passiv-এর বিকল্প থাকে: 'Das Ergebnis lässt sich leicht erklären.' | Science is in the news every day: new studies, new inventions, new technology. In this unit you understand such news and discuss it yourself. Scientific texts often use alternatives to the passive: 'Das Ergebnis lässt sich leicht erklären.'
+n die Forschung | ডি ফর্শুং | গবেষণা | research | f | die Forschungen
+= Die Forschung zu neuen Medikamenten kostet sehr viel Geld. | নতুন ওষুধ নিয়ে গবেষণায় অনেক টাকা খরচ হয়। | Research into new medicines costs a great deal of money.
+n die Wissenschaft | ডি ভিসেনশাফট | বিজ্ঞান | science | f | die Wissenschaften
+= Meine Tochter möchte später in der Wissenschaft arbeiten. | আমার মেয়ে ভবিষ্যতে বিজ্ঞানে কাজ করতে চায়। | My daughter wants to work in science later.
+n der Wissenschaftler | ডের ভিসেনশাফটলার | বিজ্ঞানী | scientist | m | die Wissenschaftler
+= Die Wissenschaftler haben drei Jahre an dem Projekt gearbeitet. | বিজ্ঞানীরা তিন বছর এই প্রকল্পে কাজ করেছেন। | The scientists worked on the project for three years.
+n die Technik | ডি টেশনিক | প্রযুক্তি, কারিগরি | technology, engineering | f | die Techniken
+= Ohne moderne Technik wäre diese Untersuchung nicht möglich. | আধুনিক প্রযুক্তি ছাড়া এই পরীক্ষা সম্ভব হতো না। | Without modern technology this examination would not be possible.
+n die Studie | ডি শটুডিয়ে | গবেষণাপত্র, সমীক্ষা | study | f | die Studien
+= Laut einer neuen Studie schlafen junge Menschen zu wenig. | একটা নতুন সমীক্ষা অনুযায়ী তরুণেরা খুব কম ঘুমায়। | According to a new study young people sleep too little.
+n das Ergebnis | ডাস এয়ারগেপনিস | ফলাফল | result | n | die Ergebnisse
+= Die Ergebnisse der Studie lassen sich leicht erklären. | সমীক্ষার ফলাফল সহজে ব্যাখ্যা করা যায়। | The results of the study are easy to explain.
+n die Erkenntnis | ডি এয়ারকেন্টনিস | জ্ঞান, উপলব্ধি (গবেষণা থেকে) | finding, insight | f | die Erkenntnisse
+= Die neuen Erkenntnisse helfen Ärzten bei der Behandlung. | নতুন উপলব্ধিগুলো চিকিৎসায় ডাক্তারদের সাহায্য করে। | The new findings help doctors with treatment.
+n die Erfindung | ডি এয়ারফিন্ডুং | আবিষ্কার, উদ্ভাবন | invention | f | die Erfindungen
+= Das Telefon war eine sehr wichtige Erfindung. | টেলিফোন ছিল একটা খুব গুরুত্বপূর্ণ আবিষ্কার। | The telephone was a very important invention.
+n die Entwicklung | ডি এন্টভিকলুং | উন্নয়ন, তৈরি, বিকাশ | development | f | die Entwicklungen
+= Die Entwicklung eines neuen Medikaments dauert oft zehn Jahre. | একটা নতুন ওষুধ তৈরি করতে প্রায়ই দশ বছর লাগে। | Developing a new medicine often takes ten years.
+n das Labor | ডাস লাবোর | গবেষণাগার | laboratory | n | die Labore
+= Im Labor wird das Blut genau untersucht. | গবেষণাগারে রক্ত নিখুঁতভাবে পরীক্ষা করা হয়। | The blood is examined closely in the laboratory.
+n die Theorie | ডি টেওরী | তত্ত্ব | theory | f | die Theorien
+= In der Theorie klingt das gut, aber in der Praxis ist es schwierig. | তত্ত্বে এটা ভালো শোনায়, কিন্তু বাস্তবে কঠিন। | In theory that sounds good, but in practice it is difficult.
+v erforschen | এয়ারফর্শেন | গবেষণা করা, খুঁজে দেখা | to research, to investigate | erforsche, erforschst, erforscht, erforschen, erforscht, erforschen | erforscht
+= Das Team erforscht, wie Pflanzen mit wenig Wasser wachsen. | দলটা গবেষণা করছে, কম পানিতে গাছ কীভাবে বাড়ে। | The team is researching how plants grow with little water.
+v erfinden | এয়ারফিন্ডেন | আবিষ্কার করা | to invent | erfinde, erfindest, erfindet, erfinden, erfindet, erfinden | erfunden erfand
+= Wer hat das erste Auto erfunden? | প্রথম গাড়ি কে আবিষ্কার করেছিলেন? | Who invented the first car?
+v entwickeln | এন্টভিকেলন | তৈরি করা, উদ্ভাবন করা | to develop | entwickle, entwickelst, entwickelt, entwickeln, entwickelt, entwickeln | entwickelt
+= Studenten aus Dhaka haben eine App für Bauern entwickelt. | ঢাকার শিক্ষার্থীরা কৃষকদের জন্য একটা অ্যাপ তৈরি করেছেন। | Students from Dhaka have developed an app for farmers.
+v beweisen | বেভাইজেন | প্রমাণ করা | to prove | beweise, beweist, beweist, beweisen, beweist, beweisen | bewiesen
+= Bis jetzt konnte niemand die Theorie beweisen. | এখন পর্যন্ত কেউ তত্ত্বটা প্রমাণ করতে পারেননি। | So far nobody has been able to prove the theory.
+a wissenschaftlich | ভিসেনশাফটলিশ | বৈজ্ঞানিক | scientific
+= Gibt es dafür einen wissenschaftlichen Beweis? | এর পক্ষে কি কোনো বৈজ্ঞানিক প্রমাণ আছে? | Is there scientific proof of that?
+n der Beweis | ডের বেভাইস | প্রমাণ | proof, evidence | m | die Beweise
+= Ein Foto allein ist noch kein Beweis. | শুধু একটা ছবি এখনো কোনো প্রমাণ নয়। | A photo alone is not yet proof.
+a modern | মোডের্ন | আধুনিক | modern
+= Das Krankenhaus hat sehr moderne Geräte. | হাসপাতালটায় খুব আধুনিক যন্ত্র আছে। | The hospital has very modern equipment.
+
+#L vocab
+T শব্দ: ডিজিটাল জীবন আর কৃত্রিম বুদ্ধিমত্তা | Words: digital life and artificial intelligence
+n die Digitalisierung | ডি ডিগিটালিজীরুং | ডিজিটালকরণ | digitalisation | f | -
+= Die Digitalisierung verändert die Schulen und die Arbeit. | ডিজিটালকরণ স্কুল আর কাজ বদলে দিচ্ছে। | Digitalisation is changing schools and work.
+a digital | ডিগিটাল | ডিজিটাল | digital
+= Viele Formulare kann man heute digital ausfüllen. | অনেক ফরম আজ ডিজিটালভাবে পূরণ করা যায়। | Today you can fill in many forms digitally.
+n die künstliche Intelligenz | ডি ক্যুন্সটলিশে ইন্টেলিগেন্ৎস | কৃত্রিম বুদ্ধিমত্তা | artificial intelligence | f | -
+= Künstliche Intelligenz kann heute Briefe schreiben und Bilder erkennen. | কৃত্রিম বুদ্ধিমত্তা আজ চিঠি লিখতে আর ছবি চিনতে পারে। | Artificial intelligence can write letters and recognise images today.
+n der Algorithmus | ডের আলগোরিটমুস | অ্যালগরিদম | algorithm | m | die Algorithmen
+= Ein Algorithmus entscheidet, welche Videos man als Nächstes sieht. | একটা অ্যালগরিদম ঠিক করে, এরপর কোন ভিডিও দেখা যাবে। | An algorithm decides which videos you see next.
+n die Technologie | ডি টেশনোলোগী | প্রযুক্তি | technology | f | die Technologien
+= Neue Technologien machen das Leben leichter, aber nicht immer besser. | নতুন প্রযুক্তি জীবন সহজ করে, কিন্তু সবসময় ভালো করে না। | New technologies make life easier, but not always better.
+n das Gerät | ডাস গেরেট | যন্ত্র, ডিভাইস | device | n | die Geräte
+= Alle Geräte im Haus lassen sich mit dem Handy steuern. | বাসার সব যন্ত্র মোবাইল দিয়ে নিয়ন্ত্রণ করা যায়। | All the devices in the house can be controlled with the mobile phone.
+n die Anwendung | ডি আনভেন্ডুং | ব্যবহার, প্রয়োগ, অ্যাপ্লিকেশন | application, use | f | die Anwendungen
+= Die Anwendung ist kostenlos und leicht zu benutzen. | অ্যাপ্লিকেশনটা বিনামূল্যে আর ব্যবহার করা সহজ। | The application is free and easy to use.
+v nutzen | নুৎসেন | ব্যবহার করা, কাজে লাগানো | to use | nutze, nutzt, nutzt, nutzen, nutzt, nutzen | genutzt
+= Ich nutze das Internet vor allem für die Arbeit. | আমি ইন্টারনেট মূলত কাজের জন্য ব্যবহার করি। | I use the internet mainly for work.
+n der Nutzer | ডের নুৎসার | ব্যবহারকারী | user | m | die Nutzer
+= Die App hat in Bangladesch schon 50.000 Nutzer. | বাংলাদেশে অ্যাপটার ইতিমধ্যে ৫০,০০০ ব্যবহারকারী আছে। | The app already has 50,000 users in Bangladesh.
+n der Roboter | ডের রোবোটার | রোবট | robot | m | die Roboter
+= In der Fabrik arbeiten Roboter Tag und Nacht. | কারখানায় রোবট দিনরাত কাজ করে। | In the factory robots work day and night.
+a automatisch | আউটোমাটিশ | স্বয়ংক্রিয় | automatic
+= Das Licht geht automatisch an. | বাতিটা নিজে নিজে জ্বলে ওঠে। | The light switches on automatically.
+v erkennen | এয়ারকেনেন | চিনতে পারা | to recognise | erkenne, erkennst, erkennt, erkennen, erkennt, erkennen | erkannt
+= Auf dem alten Foto habe ich meinen Vater nicht erkannt. | পুরোনো ছবিতে আমি আমার বাবাকে চিনতে পারিনি। | I didn't recognise my father in the old photo.
+v hochladen | হোখলাডেন | আপলোড করা | to upload | lade hoch, lädst hoch, lädt hoch, laden hoch, ladet hoch, laden hoch | hochgeladen
+= Bitte laden Sie Ihren Lebenslauf als Datei hoch. | দয়া করে আপনার জীবনবৃত্তান্ত ফাইল হিসেবে আপলোড করুন। | Please upload your CV as a file.
+v steuern | শটয়ার্ন | নিয়ন্ত্রণ করা, চালানো | to control, to steer | steuere, steuerst, steuert, steuern, steuert, steuern | gesteuert
+= Die Heizung wird über eine App gesteuert. | হিটার একটা অ্যাপ দিয়ে নিয়ন্ত্রণ করা হয়। | The heating is controlled via an app.
+a abhängig | আপহেঙ্গিশ | নির্ভরশীল, আসক্ত | dependent, addicted
+= Viele junge Leute sind von ihrem Handy abhängig. | অনেক কিশোর-কিশোরী মোবাইলের প্রতি আসক্ত। | Many young people are addicted to their mobile phones.
+n der Zugang | ডের ৎসুগাং | প্রবেশাধিকার, সুযোগ | access | m | die Zugänge
+= Auf dem Land haben nicht alle Zugang zu schnellem Internet. | গ্রামে সবার দ্রুত ইন্টারনেটের সুযোগ নেই। | In the countryside not everyone has access to fast internet.
+
+#L vocab
+T শব্দ: তথ্যের সুরক্ষা আর ঝুঁকি | Words: data protection and risks
+n die Privatsphäre | ডি প্রিভাটস্ফেয়ারে | ব্যক্তিগত গোপনীয়তা | privacy | f | -
+= Im Internet sollte man seine Privatsphäre schützen. | ইন্টারনেটে নিজের ব্যক্তিগত গোপনীয়তা রক্ষা করা উচিত। | You should protect your privacy on the internet.
+n die Einwilligung | ডি আইনভিলিগুং | সম্মতি (লিখিত) | consent | f | die Einwilligungen
+= Ohne Ihre Einwilligung dürfen wir Ihre Daten nicht teilen. | আপনার সম্মতি ছাড়া আমরা আপনার তথ্য শেয়ার করতে পারি না। | Without your consent we may not share your data.
+v verschlüsseln | ফেয়ারশ্ল্যুসেলন | এনক্রিপ্ট করা, সংকেতে রূপান্তর করা | to encrypt | verschlüssle, verschlüsselst, verschlüsselt, verschlüsseln, verschlüsselt, verschlüsseln | verschlüsselt
+= Die Nachrichten werden automatisch verschlüsselt. | বার্তাগুলো স্বয়ংক্রিয়ভাবে এনক্রিপ্ট করা হয়। | The messages are encrypted automatically.
+n die Gefahr | ডি গেফার | বিপদ | danger | f | die Gefahren
+= Die größte Gefahr im Internet sind falsche Nachrichten. | ইন্টারনেটে সবচেয়ে বড় বিপদ হলো ভুল খবর। | The biggest danger on the internet is false news.
+n das Risiko | ডাস রিজিকো | ঝুঁকি | risk | n | die Risiken
+= Jede neue Technologie hat Chancen und Risiken. | প্রতিটি নতুন প্রযুক্তির সুযোগ আর ঝুঁকি দুটোই আছে। | Every new technology has opportunities and risks.
+n der Missbrauch | ডের মিসব্রাউখ | অপব্যবহার | misuse, abuse | m | -
+= Der Missbrauch von Daten ist verboten. | তথ্যের অপব্যবহার নিষিদ্ধ। | The misuse of data is forbidden.
+v überprüfen | ঊবারপ্র্যুফেন | যাচাই করা, পরীক্ষা করে দেখা | to check, to verify | überprüfe, überprüfst, überprüft, überprüfen, überprüft, überprüfen | überprüft
+= Bitte überprüfen Sie regelmäßig Ihre Passwörter. | দয়া করে নিয়মিত আপনার পাসওয়ার্ড যাচাই করুন। | Please check your passwords regularly.
+a fehlerhaft | ফেলারহাফট | ভুলে ভরা, ত্রুটিপূর্ণ | faulty, incorrect
+= Die Software war fehlerhaft und hat viele Probleme gemacht. | সফটওয়্যারটা ত্রুটিপূর্ণ ছিল আর অনেক সমস্যা করেছে। | The software was faulty and caused a lot of problems.
+n die Software | ডি সফটভের | সফটওয়্যার | software | f | -
+= Die neue Software spart uns jeden Tag eine Stunde Arbeit. | নতুন সফটওয়্যার আমাদের প্রতিদিন এক ঘণ্টার কাজ বাঁচায়। | The new software saves us an hour of work every day.
+n die Innovation | ডি ইনোভাৎসিওন | উদ্ভাবন, নতুনত্ব | innovation | f | die Innovationen
+= Viele Innovationen kommen heute aus kleinen Firmen. | অনেক উদ্ভাবন আজ ছোট প্রতিষ্ঠান থেকে আসে। | Many innovations come from small companies today.
+a vertrauenswürdig | ফেয়ারট্রাউয়েন্সভ্যুর্ডিশ | বিশ্বাসযোগ্য | trustworthy
+= Laden Sie Apps nur aus vertrauenswürdigen Quellen herunter. | শুধু বিশ্বাসযোগ্য উৎস থেকে অ্যাপ ডাউনলোড করুন। | Only download apps from trustworthy sources.
+a umstritten | উমশট্রিটেন | বিতর্কিত | controversial
+= Der Einsatz von Robotern in Schulen ist sehr umstritten. | স্কুলে রোবট ব্যবহার খুব বিতর্কিত। | The use of robots in schools is very controversial.
+n der Einsatz | ডের আইনজাৎস | ব্যবহার, প্রয়োগ | use, deployment | m | die Einsätze
+= Der Einsatz von Robotern in der Pflege wird viel diskutiert. | সেবা খাতে রোবট ব্যবহার নিয়ে অনেক আলোচনা হয়। | The use of robots in care is much discussed.
+
+#L phrases
+T বাক্যাংশ: প্রযুক্তি নিয়ে মত দেওয়া | Phrases: giving opinions on technology
+p Es ist fraglich, ob … | এস ইস্ট ফ্রাগলিশ, অপ … | প্রশ্ন থেকে যায় যে … কিনা | it is questionable whether …
+= Es ist fraglich, ob die Technik den Menschen wirklich hilft. | প্রশ্ন থেকে যায়, প্রযুক্তি সত্যিই মানুষকে সাহায্য করে কিনা। | It is questionable whether technology really helps people.
+p Es lässt sich nicht leugnen, dass … | এস লেস্ট জিশ নিশট লয়গনেন, ডাস … | অস্বীকার করা যায় না যে … | It cannot be denied that …
+= Es lässt sich nicht leugnen, dass das Internet unser Leben verändert hat. | অস্বীকার করা যায় না যে ইন্টারনেট আমাদের জীবন বদলে দিয়েছে। | It cannot be denied that the internet has changed our lives.
+p Laut einer Studie … | লাউট আইনার শটুডিয়ে … | একটা সমীক্ষা অনুযায়ী … | according to a study …
+= Laut einer Studie nutzen junge Leute ihr Handy fünf Stunden am Tag. | একটা সমীক্ষা অনুযায়ী কিশোরেরা দিনে পাঁচ ঘণ্টা মোবাইল ব্যবহার করে। | According to a study young people use their mobile phones five hours a day.
+p Das ist ein zweischneidiges Schwert. | ডাস ইস্ট আইন ৎসভাইশ্নাইডিগেস শভের্ট | এর ভালো-মন্দ দুই দিকই আছে। | That is a double-edged sword.
+= Künstliche Intelligenz in der Schule ist ein zweischneidiges Schwert. | স্কুলে কৃত্রিম বুদ্ধিমত্তার ভালো-মন্দ দুই দিকই আছে। | Artificial intelligence at school is a double-edged sword.
+p Ich bin skeptisch, ob … | ইশ বিন স্কেপটিশ, অপ … | আমি সন্দিহান যে … কিনা | I am sceptical whether …
+= Ich bin skeptisch, ob Roboter wirklich Menschen in der Pflege ersetzen können. | আমি সন্দিহান যে রোবট সত্যিই সেবা খাতে মানুষের জায়গা নিতে পারবে কিনা। | I am sceptical whether robots can really replace people in care.
+p Man darf nicht vergessen, dass … | মান ডার্ফ নিশট ফেয়ারগেসেন, ডাস … | ভুলে গেলে চলবে না যে … | One must not forget that …
+= Man darf nicht vergessen, dass nicht alle Menschen ein Handy haben. | ভুলে গেলে চলবে না যে সবার মোবাইল নেই। | One must not forget that not everyone has a mobile phone.
+p Das ist kaum vorstellbar. | ডাস ইস্ট কাউম ফোরশটেলবার | এটা কল্পনা করাই কঠিন। | That is hardly imaginable.
+= Ein Leben ohne Internet? Das ist heute kaum vorstellbar. | ইন্টারনেট ছাড়া জীবন? আজ এটা কল্পনা করাই কঠিন। | A life without the internet? That is hardly imaginable today.
+p im Großen und Ganzen | ইম গ্রোসেন উন্ট গান্ৎসেন | মোটের ওপর | on the whole
+= Im Großen und Ganzen bin ich mit der neuen Software zufrieden. | মোটের ওপর আমি নতুন সফটওয়্যার নিয়ে সন্তুষ্ট। | On the whole I am satisfied with the new software.
+
+#L sentences
+T বাক্য: প্রযুক্তির সুবিধা আর ঝুঁকি | Sentences: benefits and risks of technology
+s Die Technik entwickelt sich immer schneller. | ডি টেশনিক এন্টভিকেল্ট জিশ ইমার শ্নেলার | প্রযুক্তি দিন দিন আরও দ্রুত এগোচ্ছে। | Technology is developing faster and faster.
+= Die Technik entwickelt sich immer schneller, und viele ältere Menschen kommen nicht mehr mit. | প্রযুক্তি দিন দিন আরও দ্রুত এগোচ্ছে, আর অনেক বয়স্ক মানুষ তাল মেলাতে পারছেন না। | Technology is developing faster and faster, and many older people can no longer keep up.
+s Meine Daten gehören mir. | মাইনে ডাটেন গেহ্যোরেন মীর | আমার তথ্য আমার নিজের। | My data belongs to me.
+= Meine Daten gehören mir, deshalb lese ich die Bedingungen genau. | আমার তথ্য আমার নিজের, তাই আমি শর্তগুলো মনোযোগ দিয়ে পড়ি। | My data belongs to me, so I read the terms carefully.
+s Ohne Internet läuft heute fast nichts mehr. | ওনে ইন্টারনেট লয়ফট হয়টে ফাস্ট নিশটস মের | ইন্টারনেট ছাড়া আজ প্রায় কিছুই চলে না। | Almost nothing works without the internet today.
+= Ohne Internet läuft heute fast nichts mehr, weder in der Bank noch im Büro. | ইন্টারনেট ছাড়া আজ প্রায় কিছুই চলে না, ব্যাংকেও না, অফিসেও না। | Almost nothing works without the internet today, in the bank or in the office.
+s Das Problem lässt sich mit einem Update lösen. | ডাস প্রোব্লেম লেস্ট জিশ মিট আইনেম আপডেট ল্যোজেন | সমস্যাটা একটা আপডেট দিয়ে সমাধান করা যায়। | The problem can be solved with an update.
+= Das Problem lässt sich zum Glück mit einem kleinen Update lösen. | ভাগ্য ভালো, সমস্যাটা একটা ছোট আপডেট দিয়ে সমাধান করা যায়। | Luckily the problem can be solved with a small update.
+s Die Folgen sind noch nicht abzusehen. | ডি ফোলগেন জিন্ড নখ নিশট আপৎসুজেয়েন | ফলাফল এখনো আগে থেকে বোঝা যাচ্ছে না। | The consequences cannot be foreseen yet.
+= Die Folgen der neuen Technologie sind noch nicht abzusehen. | নতুন প্রযুক্তির ফলাফল এখনো আগে থেকে বোঝা যাচ্ছে না। | The consequences of the new technology cannot be foreseen yet.
+s Technik kann Menschen helfen, aber nicht ersetzen. | টেশনিক কান মেনশেন হেলফেন, আবার নিশট এয়ারজেৎসেন | প্রযুক্তি মানুষকে সাহায্য করতে পারে, কিন্তু তাদের জায়গা নিতে পারে না। | Technology can help people, but cannot replace them.
+= Gerade in der Pflege kann Technik Menschen helfen, aber nicht ersetzen. | বিশেষ করে সেবা খাতে প্রযুক্তি মানুষকে সাহায্য করতে পারে, কিন্তু তাদের জায়গা নিতে পারে না। | Especially in care, technology can help people but cannot replace them.
+
+#L grammar
+T ব্যাকরণ: Passiv-এর বিকল্প | Grammar: Passive alternatives: sein + zu, lassen + sich, -bar
+EB ১) sein + zu + Infinitiv = "করতে হবে" বা "করা যায়": Das Formular ist bis Freitag abzugeben (= muss abgegeben werden)। Das Problem ist leicht zu lösen (= kann gelöst werden)। প্রসঙ্গ দেখে বুঝবেন — নির্দেশ ও নিয়মে সাধারণত "করতে হবে"।
+EB ২) sich lassen + Infinitiv = "করা যায়" (kann … werden): Das Gerät lässt sich leicht bedienen। Das lässt sich nicht ändern। কর্তা একবচন হলে lässt sich, বহুবচন হলে lassen sich।
+EB ৩) -bar দিয়ে বিশেষণ = "… করা যায় এমন": machen → machbar, lösen → lösbar, erkennen → erkennbar, vorstellen → vorstellbar। না-বোধক করতে un-: unlösbar, unvorstellbar।
+EB ৪) সাধারণ কথায় man + সক্রিয় বাক্যও Passiv-এর বিকল্প: Man kann das Problem lösen। তবে বৈজ্ঞানিক আর সরকারি লেখায় sein + zu আর sich lassen বেশি দেখবেন — তাই চিনে রাখা জরুরি।
+EB ৫) মনে রাখুন: separable ক্রিয়ায় zu মাঝখানে বসে: abgeben → abzugeben, absehen → abzusehen।
+EE 1) sein + zu + infinitive = "must be done" or "can be done": Das Formular ist bis Freitag abzugeben (= muss abgegeben werden). Das Problem ist leicht zu lösen (= kann gelöst werden). The context tells you which — in instructions and rules it usually means "must".
+EE 2) sich lassen + infinitive = "can be done" (kann … werden): Das Gerät lässt sich leicht bedienen. Das lässt sich nicht ändern. Singular subject → lässt sich, plural → lassen sich.
+EE 3) Adjectives with -bar = "that can be …": machen → machbar, lösen → lösbar, erkennen → erkennbar, vorstellen → vorstellbar. For the negative add un-: unlösbar, unvorstellbar.
+EE 4) In everyday speech man + active is also an alternative: Man kann das Problem lösen. But in scientific and official texts you will see sein + zu and sich lassen more often — so it is important to recognise them.
+EE 5) Remember: in separable verbs zu goes in the middle: abgeben → abzugeben, absehen → abzusehen.
+TB Passiv ; বিকল্প / alternative ; উদাহরণ / example
+TB muss … werden ; sein + zu ; Das ist sofort zu erledigen.
+TB kann … werden ; sich lassen ; Das lässt sich reparieren.
+TB kann … werden ; -bar ; Das ist machbar.
+p ist … zu + Infinitiv | ইস্ট … ৎসু + ইনফিনিটিফ | করতে হবে / করা যায় | must be / can be done
+= Die Rechnung ist bis Ende des Monats zu bezahlen. | বিলটা মাসের শেষের মধ্যে পরিশোধ করতে হবে। | The bill must be paid by the end of the month.
+p lässt sich + Infinitiv | লেস্ট জিশ + ইনফিনিটিফ | করা যায় | can be done
+= Das Gerät lässt sich ganz leicht benutzen. | যন্ত্রটা খুব সহজে চালানো যায়। | The device is very easy to operate.
+a machbar | মাখবার | করা সম্ভব | feasible, doable
+= Das Projekt ist teuer, aber machbar. | প্রকল্পটা ব্যয়বহুল, কিন্তু করা সম্ভব। | The project is expensive but doable.
+a lösbar | ল্যোসবার | সমাধানযোগ্য | solvable
+= Jedes Problem ist lösbar, wenn man genug Zeit hat. | যথেষ্ট সময় থাকলে প্রতিটি সমস্যার সমাধান করা যায়। | Every problem is solvable if you have enough time.
+a erkennbar | এয়ারকেনবার | চেনা যায় এমন, বোঝা যায় এমন | recognisable
+= Auf dem alten Foto ist mein Vater kaum erkennbar. | পুরোনো ছবিতে আমার বাবাকে প্রায় চেনাই যায় না। | My father is hardly recognisable in the old photo.
+a vorstellbar | ফোরশটেলবার | কল্পনা করা যায় এমন | imaginable
+= Autos ohne Fahrer sind heute schon gut vorstellbar. | চালক ছাড়া গাড়ি আজ ভালোভাবেই কল্পনা করা যায়। | Cars without drivers are already quite imaginable today.
+X gap grammar | sich lassen-এর সঠিক রূপ লিখুন। | Write the correct form of sich lassen. | কর্তা একবচন (das Problem) → lässt। | Singular subject (das Problem) → lässt. | Das Problem ___ sich leicht lösen. | lässt
+X mcq grammar | 'Das Formular muss heute ausgefüllt werden' — একই অর্থ কোনটার? | 'Das Formular muss heute ausgefüllt werden' — which has the same meaning? | sein + zu = করতে হবে। | sein + zu = must be done. |  | Das Formular ist heute auszufüllen. ;; Das Formular lässt heute ausfüllen. ;; Das Formular ist heute ausgefüllt. | 0
+X gap grammar | -bar দিয়ে বিশেষণ লিখুন। | Write the adjective with -bar. | machen → machbar। | machen → machbar. | Das kann man machen. = Das ist ___. | machbar
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | separable ক্রিয়ায় zu মাঝখানে: abzugeben। | In separable verbs zu goes in the middle: abzugeben. | Die Unterlagen sind bis Freitag abzugeben.
+
+#L reading
+T পড়া: মোবাইলের ছবিতে গাছের রোগ চেনা | Reading: recognising plant diseases from a phone photo
+RT Eine App gegen kranke Pflanzen
+RT Ein Forschungsteam einer Universität in Süddeutschland hat zusammen mit Studierenden aus Bangladesch eine App entwickelt, die Krankheiten bei Reis erkennen soll. Bauern machen einfach ein Foto von einem Blatt, und nach wenigen Sekunden zeigt die App, ob die Pflanze krank ist und was zu tun ist. Grundlage ist künstliche Intelligenz: Der Algorithmus wurde mit über 50.000 Fotos trainiert. Laut den Wissenschaftlern ist die Krankheit in neun von zehn Fällen richtig erkennbar. Das Besondere: Die App lässt sich auch ohne Internet nutzen, denn auf dem Land ist das Netz oft schwach. Die Daten der Bauern werden nicht weitergegeben, betont die Projektleiterin. Trotzdem gibt es Kritik. Manche Fachleute warnen, dass sich Bauern zu sehr auf die Technik verlassen könnten. Eine falsche Diagnose sei nie ganz auszuschließen, und eine Beratung durch Fachleute lasse sich durch eine App nicht ersetzen. Das Team will die App deshalb zunächst ein Jahr lang in drei Dörfern testen, bevor sie für alle zugänglich gemacht wird.
+RB গাছের রোগের বিরুদ্ধে একটা অ্যাপ
+RB দক্ষিণ জার্মানির একটা বিশ্ববিদ্যালয়ের গবেষক দল বাংলাদেশের শিক্ষার্থীদের সাথে মিলে একটা অ্যাপ তৈরি করেছে, যা ধানের রোগ চিনতে পারার কথা। কৃষকেরা শুধু একটা পাতার ছবি তোলেন, আর কয়েক সেকেন্ডের মধ্যে অ্যাপ দেখায় গাছটা অসুস্থ কিনা আর কী করতে হবে। এর ভিত্তি কৃত্রিম বুদ্ধিমত্তা: অ্যালগরিদমটাকে ৫০,০০০-এর বেশি ছবি দিয়ে শেখানো হয়েছে। বিজ্ঞানীদের কথায়, দশটার মধ্যে নয়টা ক্ষেত্রে রোগ সঠিকভাবে চেনা যায়। বিশেষ ব্যাপার হলো: অ্যাপটা ইন্টারনেট ছাড়াও ব্যবহার করা যায়, কারণ গ্রামে নেটওয়ার্ক প্রায়ই দুর্বল। প্রকল্পপ্রধান জোর দিয়ে বলেন, কৃষকদের তথ্য অন্য কাউকে দেওয়া হয় না। তবুও সমালোচনা আছে। কিছু বিশেষজ্ঞ সতর্ক করেন, কৃষকেরা প্রযুক্তির ওপর বেশি নির্ভর করে ফেলতে পারেন। ভুল রোগনির্ণয় কখনো পুরোপুরি বাদ দেওয়া যায় না, আর বিশেষজ্ঞের পরামর্শের জায়গা একটা অ্যাপ নিতে পারে না। তাই দলটা অ্যাপটা সবার জন্য খুলে দেওয়ার আগে প্রথমে তিনটা গ্রামে এক বছর পরীক্ষা করতে চায়।
+RE An app against sick plants
+RE A research team from a university in southern Germany has developed, together with students from Bangladesh, an app that is meant to recognise diseases in rice. Farmers simply take a photo of a leaf, and after a few seconds the app shows whether the plant is sick and what needs to be done. It is based on artificial intelligence: the algorithm was trained with over 50,000 photos. According to the scientists, the disease can be correctly recognised in nine out of ten cases. What is special: the app can also be used without the internet, because the network in the countryside is often weak. The farmers' data is not passed on, the project leader stresses. Still, there is criticism. Some experts warn that farmers could rely too much on the technology. A wrong diagnosis can never be completely ruled out, and advice from experts cannot be replaced by an app. The team therefore wants to test the app in three villages for a year first, before it is made available to everyone.
+n die Grundlage | ডি গ্রুন্টলাগে | ভিত্তি | basis, foundation | f | die Grundlagen
+= Grundlage der App ist künstliche Intelligenz. | অ্যাপটার ভিত্তি কৃত্রিম বুদ্ধিমত্তা। | The app is based on artificial intelligence.
+v betonen | বেটোনেন | জোর দিয়ে বলা | to stress, to emphasise | betone, betonst, betont, betonen, betont, betonen | betont
+= Das Team betont, dass die Daten sicher sind. | দলটা জোর দিয়ে বলে যে তথ্য নিরাপদ। | The team stresses that the data is safe.
+v vertrauen | ফেয়ারট্রাউয়েন | বিশ্বাস করা, ভরসা করা | to trust | vertraue, vertraust, vertraut, vertrauen, vertraut, vertrauen | vertraut
+= Viele Bauern vertrauen der App schon heute. | অনেক কৃষক আজই অ্যাপটার ওপর ভরসা করেন। | Many farmers already trust the app today.
+n die Pflanze | ডি প্ফলান্ৎসে | গাছ, উদ্ভিদ | plant | f | die Pflanzen
+= Im Sommer brauchen die Pflanzen viel Wasser. | গরমে গাছের অনেক পানি লাগে। | In summer the plants need a lot of water.
+n der Bauer | ডের বাউয়ার | কৃষক | farmer | m | die Bauern
+= Der Bauer macht ein Foto von seinen Pflanzen. | কৃষক তাঁর গাছের ছবি তোলেন। | The farmer takes a photo of his plants.
+a zugänglich | ৎসুগেংলিশ | সবার জন্য খোলা, পাওয়া যায় এমন | accessible, available
+= Die Ergebnisse sollen für alle zugänglich sein. | ফলাফল সবার জন্য খোলা থাকার কথা। | The results are supposed to be accessible to everyone.
+X tf reading | অ্যাপটা চালাতে সবসময় ইন্টারনেট লাগে। | The app always needs the internet to work. | lässt sich auch ohne Internet nutzen — ইন্টারনেট ছাড়াও চলে। | It can also be used without the internet. | false
+X mcq reading | বিজ্ঞানীদের মতে অ্যাপটা কতটা সঠিক? | How accurate is the app according to the scientists? | in neun von zehn Fällen — দশে নয়। | In nine out of ten cases. |  | Sie ist immer richtig. ;; Sie ist in 90 Prozent der Fälle richtig. ;; Sie ist in der Hälfte der Fälle richtig. | 1
+X mcq reading | বিশেষজ্ঞেরা কী নিয়ে সতর্ক করেন? | What do the experts warn about? | Bauern könnten sich zu sehr auf die Technik verlassen। | Farmers could rely too much on the technology. |  | Die App ist zu teuer. ;; Die Bauern könnten der Technik zu sehr vertrauen. ;; Die Fotos sind schlecht. | 1
+
+#L listening
+T শোনা: পডকাস্ট: দৈনন্দিন জীবনে কৃত্রিম বুদ্ধিমত্তা | Listening: podcast: artificial intelligence in everyday life
+SL Moderatorin | Willkommen zu unserem Podcast. Heute geht es um künstliche Intelligenz im Alltag. Herr Krüger, Sie forschen seit Jahren dazu. Wo begegnet uns KI schon heute? | আমাদের পডকাস্টে স্বাগতম। আজকের বিষয় দৈনন্দিন জীবনে কৃত্রিম বুদ্ধিমত্তা। মি. ক্র্যুগার, আপনি বহু বছর ধরে এ নিয়ে গবেষণা করছেন। আজ কোথায় কোথায় আমরা কৃত্রিম বুদ্ধিমত্তার দেখা পাই? | Welcome to our podcast. Today it's about artificial intelligence in everyday life. Mr Krüger, you have been researching this for years. Where do we already meet AI today?
+SL Herr Krüger | Fast überall. Der Sprachassistent im Handy, die Übersetzung im Browser, sogar die Kamera, die Gesichter erkennt – das alles ist KI. | প্রায় সব জায়গায়। মোবাইলের ভয়েস সহকারী, ব্রাউজারের অনুবাদ, এমনকি মুখ চিনতে পারা ক্যামেরা – এসবই কৃত্রিম বুদ্ধিমত্তা। | Almost everywhere. The voice assistant on your phone, the translation in the browser, even the camera that recognises faces – that is all AI.
+SL Moderatorin | Viele Menschen finden das bequem, andere haben Angst. Wie sehen Sie das? | অনেকের কাছে এটা আরামদায়ক, অন্যরা ভয় পান। আপনি বিষয়টা কীভাবে দেখেন? | Many people find that convenient, others are afraid. How do you see it?
+SL Herr Krüger | Ich bin weder begeistert noch ängstlich. Die Technik lässt sich gut nutzen, aber man sollte kritisch bleiben. Eine Übersetzung kann zum Beispiel fehlerhaft sein. | আমি উচ্ছ্বসিতও নই, ভীতও নই। প্রযুক্তিটা ভালোভাবে ব্যবহার করা যায়, কিন্তু সমালোচনামূলক দৃষ্টি রাখা উচিত। যেমন, একটা অনুবাদ ভুলে ভরা হতে পারে। | I am neither enthusiastic nor fearful. The technology can be used well, but you should stay critical. A translation can be faulty, for example.
+SL Moderatorin | Und was raten Sie den Hörerinnen und Hörern? | আর শ্রোতাদের আপনি কী পরামর্শ দেন? | And what do you advise our listeners?
+SL Herr Krüger | Wichtige Informationen sind immer zu überprüfen, am besten in einer zweiten Quelle. Und man sollte sich fragen, welche Daten man der App eigentlich gibt. | গুরুত্বপূর্ণ তথ্য সবসময় যাচাই করতে হবে, সবচেয়ে ভালো আরেকটা উৎসে। আর নিজেকে জিজ্ঞেস করা উচিত, অ্যাপকে আসলে কোন তথ্য দেওয়া হচ্ছে। | Important information must always be checked, ideally in a second source. And you should ask yourself what data you are actually giving the app.
+n der Sprachassistent | ডের শপ্রাখআসিস্টেন্ট | ভয়েস সহকারী | voice assistant | m | die Sprachassistenten
+= Mein Sprachassistent spielt morgens die Nachrichten ab. | আমার ভয়েস সহকারী সকালে খবর বাজিয়ে শোনায়। | My voice assistant plays the news in the morning.
+a kritisch | ক্রিটিশ | সমালোচনামূলক | critical
+= Bei Informationen aus dem Internet sollte man kritisch bleiben. | ইন্টারনেটের তথ্যের ব্যাপারে সমালোচনামূলক দৃষ্টি রাখা উচিত। | You should stay critical about information from the internet.
+a begeistert | বেগাইস্টার্ট | উচ্ছ্বসিত | enthusiastic
+= Meine Kinder sind von dem neuen Roboter begeistert. | আমার বাচ্চারা নতুন রোবটটা নিয়ে উচ্ছ্বসিত। | My children are enthusiastic about the new robot.
+X listen_mcq listening | শুনুন: হের ক্র্যুগার কৃত্রিম বুদ্ধিমত্তা নিয়ে কেমন বোধ করেন? | Listen: how does Herr Krüger feel about AI? | weder begeistert noch ängstlich — দুটোর কোনোটাই নন। | He is neither enthusiastic nor fearful. | Ich bin weder begeistert noch ängstlich. Die Technik lässt sich gut nutzen, aber man sollte kritisch bleiben. | sehr begeistert ;; sehr ängstlich ;; neutral und kritisch | 2
+X listen_mcq listening | শুনুন: কোনটা উদাহরণ হিসেবে বলা হয়নি? | Listen: which example is not mentioned? | ভয়েস সহকারী, অনুবাদ আর ক্যামেরার কথা বলা হয়েছে; গাড়ির কথা নয়। | Voice assistant, translation and camera are mentioned; cars are not. | Der Sprachassistent im Handy, die Übersetzung im Browser, sogar die Kamera, die Gesichter erkennt – das alles ist KI. | der Sprachassistent ;; das selbstfahrende Auto ;; die Übersetzung | 1
+X listen_mcq listening | শুনুন: তাঁর পরামর্শ কী? | Listen: what is his advice? | Wichtige Informationen sind immer zu überprüfen। | Important information must always be checked. | Wichtige Informationen sind immer zu überprüfen, am besten in einer zweiten Quelle. | keine Apps nutzen ;; Informationen in einer zweiten Quelle prüfen ;; nur Bücher lesen | 1
+
+#L writing
+T লেখা: আনুষ্ঠানিক চিঠি: নিজের তথ্য মুছে ফেলার অনুরোধ | Writing: a formal letter: asking for your data to be removed
+K আপনি একটা অনলাইন দোকানের অ্যাকাউন্ট আর ব্যবহার করেন না। প্রতিষ্ঠানটাকে আনুষ্ঠানিক ইমেইল লিখুন (১০০–১২০ শব্দ): কারণ বলুন, আপনার সব তথ্য মুছে ফেলার অনুরোধ করুন, লিখিত নিশ্চয়তা চান, আর একটা সময়সীমা দিন। Passiv-এর অন্তত একটা বিকল্প (sein + zu, sich lassen) ব্যবহার করুন। | You no longer use your account at an online shop. Write a formal email to the company (100–120 words): give your reason, ask for all your data to be removed, ask for written confirmation, and set a deadline. Use at least one passive alternative (sein + zu, sich lassen).
+M 100
+CK sehr geehrte; sehr geehrter | আনুষ্ঠানিক সম্বোধন | Formal greeting
+CK daten; konto; account | তথ্য বা অ্যাকাউন্টের কথা লিখেছেন | You wrote about the data or the account
+CK bitte; ich bitte; ich möchte | অনুরোধ করেছেন | You made a request
+CK bis zum; innerhalb; frist | সময়সীমা দিয়েছেন | You set a deadline
+CK mit freundlichen grüßen | আনুষ্ঠানিক সমাপ্তি | Formal closing
+MO Sehr geehrte Damen und Herren, seit drei Jahren habe ich bei Ihnen ein Kundenkonto. Da ich inzwischen in einem anderen Geschäft einkaufe, nutze ich das Konto nicht mehr. Ich bitte Sie daher, mein Konto zu schließen und alle meine persönlichen Daten vollständig zu löschen, auch meine Adresse und meine Telefonnummer. Laut Ihren Bedingungen ist eine solche Anfrage innerhalb eines Monats zu bearbeiten. Bitte bestätigen Sie mir schriftlich, dass die Löschung durchgeführt wurde. Falls sich das nicht bis zum 30. April erledigen lässt, bitte ich um eine kurze Nachricht mit dem Grund. Vielen Dank für Ihre Hilfe. Mit freundlichen Grüßen, Tanvir Hossain | প্রিয় মহোদয়/মহোদয়া, তিন বছর ধরে আপনাদের কাছে আমার একটা গ্রাহক অ্যাকাউন্ট আছে। যেহেতু এখন আমি অন্য দোকান থেকে কেনাকাটা করি, অ্যাকাউন্টটা আর ব্যবহার করি না। তাই অনুরোধ করছি, আমার অ্যাকাউন্ট বন্ধ করুন আর আমার সব ব্যক্তিগত তথ্য পুরোপুরি মুছে ফেলুন, আমার ঠিকানা আর ফোন নম্বরসহ। আপনাদের শর্ত অনুযায়ী এমন অনুরোধ এক মাসের মধ্যে সম্পন্ন করতে হবে। দয়া করে লিখিতভাবে নিশ্চিত করুন যে তথ্য মুছে ফেলা হয়েছে। যদি এটা ৩০ এপ্রিলের মধ্যে করা না যায়, তাহলে কারণসহ একটা ছোট বার্তা পাঠানোর অনুরোধ রইল। সাহায্যের জন্য অনেক ধন্যবাদ। শুভেচ্ছান্তে, তানভীর হোসেন | Dear Sir or Madam, I have had a customer account with you for three years. As I now shop at another store, I no longer use the account. I therefore ask you to close my account and to remove all my personal data completely, including my address and my phone number. According to your terms, such a request must be handled within one month. Please confirm in writing that the removal has been carried out. If this cannot be done by 30 April, I would ask for a short message with the reason. Thank you very much for your help. Yours faithfully, Tanvir Hossain
+s Ich bitte Sie, alle meine Daten zu löschen. | ইশ বিটে জী, আলে মাইনে ডাটেন ৎসু ল্যোশেন | আমি আপনাদের অনুরোধ করছি, আমার সব তথ্য মুছে ফেলুন। | I ask you to remove all my data.
+= Ich bitte Sie, alle meine Daten sofort zu löschen. | আমি আপনাদের অনুরোধ করছি, আমার সব তথ্য এখনই মুছে ফেলুন। | I ask you to remove all my data immediately.
+s Bitte bestätigen Sie mir das schriftlich. | বিটে বেশটেটিগেন জী মীর ডাস শ্রিফটলিশ | দয়া করে আমাকে এটা লিখিতভাবে নিশ্চিত করুন। | Please confirm this to me in writing.
+= Bitte bestätigen Sie mir das schriftlich bis Ende der Woche. | দয়া করে সপ্তাহের শেষের মধ্যে আমাকে এটা লিখিতভাবে নিশ্চিত করুন। | Please confirm this to me in writing by the end of the week.
+
+#L speaking
+T বলা: ছোট বক্তৃতা: স্কুলে কৃত্রিম বুদ্ধিমত্তা | Speaking: a short talk: artificial intelligence at school
+K মাইক চেপে প্রায় তিন মিনিটের একটা ছোট বক্তৃতা দিন: „Künstliche Intelligenz in der Schule – Chance oder Risiko?“ (১) বিষয়ের পরিচয় দিন, (২) একটা সুবিধা আর একটা ঝুঁকি উদাহরণসহ বলুন, (৩) বাংলাদেশ বা আপনার দেশের অবস্থা বলুন, (৪) নিজের মত দিয়ে শেষ করুন। | Hold the mic and give a short talk of about three minutes: „Künstliche Intelligenz in der Schule – Chance oder Risiko?“ (1) introduce the topic, (2) give one advantage and one risk with examples, (3) describe the situation in Bangladesh or your country, (4) end with your own opinion.
+CK thema; es geht um; ich möchte über | বিষয়ের পরিচয় দিয়েছেন | You introduced the topic
+CK vorteil; chance; einerseits | সুবিধা বলেছেন | You named an advantage
+CK risiko; gefahr; nachteil; andererseits | ঝুঁকি বলেছেন | You named a risk
+CK meiner meinung nach; ich finde; zum schluss | নিজের মত দিয়ে শেষ করেছেন | You ended with your opinion
+MO Ich möchte heute über künstliche Intelligenz in der Schule sprechen. Einerseits ist KI eine große Chance: Ein Programm kann jedem Schüler genau die Aufgaben geben, die zu seinem Niveau passen, und Fehler lassen sich sofort erklären. Andererseits gibt es Risiken. Wenn Schüler ihre Hausaufgaben von einer KI schreiben lassen, lernen sie selbst nichts. Außerdem ist nicht klar, was mit den Daten der Kinder passiert. In Bangladesch haben viele Schulen auf dem Land noch nicht einmal stabiles Internet, deshalb wäre der Zugang sehr ungleich. Meiner Meinung nach sollte KI den Unterricht unterstützen, aber Lehrerinnen und Lehrer sind nicht zu ersetzen. | আজ আমি স্কুলে কৃত্রিম বুদ্ধিমত্তা নিয়ে কথা বলতে চাই। একদিকে কৃত্রিম বুদ্ধিমত্তা একটা বড় সুযোগ: একটা প্রোগ্রাম প্রতিটি শিক্ষার্থীকে ঠিক তার মানের উপযোগী কাজ দিতে পারে, আর ভুলগুলো সাথে সাথে ব্যাখ্যা করা যায়। অন্যদিকে ঝুঁকিও আছে। শিক্ষার্থীরা যদি বাড়ির কাজ কৃত্রিম বুদ্ধিমত্তাকে দিয়ে লিখিয়ে নেয়, তাহলে নিজেরা কিছুই শেখে না। এছাড়া বাচ্চাদের তথ্যের কী হয়, তা স্পষ্ট নয়। বাংলাদেশে গ্রামের অনেক স্কুলে এখনো স্থিতিশীল ইন্টারনেটও নেই, তাই সুযোগ খুব অসমান হতো। আমার মতে কৃত্রিম বুদ্ধিমত্তা পড়ানোয় সাহায্য করুক, কিন্তু শিক্ষকদের জায়গা নেওয়া যায় না। | Today I would like to talk about artificial intelligence at school. On the one hand AI is a great opportunity: a program can give every pupil exactly the tasks that suit their level, and mistakes can be explained immediately. On the other hand there are risks. If pupils let an AI write their homework, they learn nothing themselves. Besides, it is not clear what happens to the children's data. In Bangladesh many schools in the countryside do not even have stable internet yet, so access would be very unequal. In my opinion AI should support teaching, but teachers cannot be replaced.
+s Fehler lassen sich sofort erklären. | ফেলার লাসেন জিশ জোফোর্ট এয়ারক্লেয়ারেন | ভুলগুলো সাথে সাথে ব্যাখ্যা করা যায়। | Mistakes can be explained immediately.
+= Mit einem guten Programm lassen sich Fehler sofort erklären. | একটা ভালো প্রোগ্রাম দিয়ে ভুলগুলো সাথে সাথে ব্যাখ্যা করা যায়। | With a good program mistakes can be explained immediately.
+s Lehrerinnen und Lehrer sind nicht zu ersetzen. | লেরারিনেন উন্ট লেরার জিন্ড নিশট ৎসু এয়ারজেৎসেন | শিক্ষকদের জায়গা নেওয়া যায় না। | Teachers cannot be replaced.
+= Technik hilft im Unterricht, aber Lehrerinnen und Lehrer sind nicht zu ersetzen. | প্রযুক্তি পড়ানোয় সাহায্য করে, কিন্তু শিক্ষকদের জায়গা নেওয়া যায় না। | Technology helps in lessons, but teachers cannot be replaced.
+
+#TEST
+X mcq vocab | 'die Erkenntnis' মানে কী? | What does 'die Erkenntnis' mean? | Erkenntnis = গবেষণা থেকে পাওয়া জ্ঞান। | Erkenntnis = finding, insight. |  | উপলব্ধি / finding ;; আবিষ্কারক / inventor ;; যন্ত্র / device | 0
+X mcq vocab | 'verschlüsseln' মানে কী? | What does 'verschlüsseln' mean? | verschlüsseln = সংকেতে রূপান্তর করা। | verschlüsseln = to encrypt. |  | মুছে ফেলা / to delete ;; এনক্রিপ্ট করা / to encrypt ;; আপলোড করা / to upload | 1
+X mcq vocab | 'umstritten' মানে কী? | What does 'umstritten' mean? | umstritten = বিতর্কিত। | umstritten = controversial. |  | জনপ্রিয় / popular ;; নিরাপদ / safe ;; বিতর্কিত / controversial | 2
+X gap vocab | সঠিক শব্দ লিখুন। | Write the correct word. | die Einwilligung = সম্মতি। | die Einwilligung = consent. | Ohne Ihre ___ geben wir keine Daten weiter. | Einwilligung
+X gap grammar | sein + zu: সঠিক রূপ লিখুন। | sein + zu: write the correct form. | ausfüllen → auszufüllen (zu মাঝখানে)। | ausfüllen → auszufüllen (zu in the middle). | Das Formular ist bis Montag ___. | auszufüllen
+X gap grammar | sich lassen-এর সঠিক রূপ লিখুন। | Write the correct form of sich lassen. | কর্তা বহুবচন (die Geräte) → lassen। | Plural subject (die Geräte) → lassen. | Die Geräte ___ sich mit dem Handy steuern. | lassen
+X mcq grammar | 'Das Problem kann gelöst werden' — একই অর্থ কোনটার? | 'Das Problem kann gelöst werden' — which has the same meaning? | -bar = করা যায় এমন। | -bar = can be done. |  | Das Problem ist lösbar. ;; Das Problem ist gelöst. ;; Das Problem löst. | 0
+X mcq grammar | কোন বাক্যটি ঠিক? | Which sentence is correct? | sich lassen + Infinitiv (Partizip নয়)। | sich lassen + infinitive (not the participle). |  | Das lässt sich ändern. ;; Das lässt sich geändert. ;; Das lässt sich zu ändern. | 0
+X listen_mcq listening | শুনুন: অ্যাপটা কী করে? | Listen: what does the app do? | sie übersetzt Gespräche — কথোপকথন অনুবাদ করে। | It translates conversations. | Die neue App übersetzt Gespräche in Echtzeit und lässt sich auch ohne Internet nutzen. | sie bezahlt Rechnungen ;; sie übersetzt Gespräche ;; sie steuert die Heizung | 1
+X listen_mcq listening | শুনুন: মহিলা কেন অ্যাপটা মুছে ফেললেন? | Listen: why did the woman remove the app? | sie wollte zu viele Daten — খুব বেশি তথ্য চাইছিল। | It wanted too much data. | Ich habe die App wieder gelöscht, weil sie Zugang zu allen meinen Kontakten wollte. | sie war zu teuer ;; sie wollte zu viele Daten ;; sie war fehlerhaft | 1
+X tf reading | পড়ুন: 'Laut einer Studie lassen sich 40 Prozent der Aufgaben im Büro automatisieren.' — অফিসের সব কাজ স্বয়ংক্রিয় করা যায়। | Read: 'Laut einer Studie lassen sich 40 Prozent der Aufgaben im Büro automatisieren.' — All office tasks can be automated. | 40 Prozent = ৪০ শতাংশ, সব নয়। | 40 percent, not all. | false
+X mcq reading | পড়ুন: 'Die Passwörter sind alle drei Monate zu ändern.' — এর মানে কী? | Read: 'Die Passwörter sind alle drei Monate zu ändern.' — What does it mean? | sein + zu = করতে হবে। | sein + zu = must be done. |  | Man kann die Passwörter nicht ändern. ;; Man muss die Passwörter alle drei Monate ändern. ;; Die Passwörter sind schon geändert. | 1
+X type writing | জার্মানে লিখুন: 'এটা করা সম্ভব।' (-bar) | Write in German: 'That is doable.' (-bar) | machen → machbar। | machen → machbar. | Das ist machbar. ;; Das ist machbar ;; Das ist machbar!
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | Einerseits-এর পরে ক্রিয়া, andererseits-এর পরেও ক্রিয়া। | Verb after einerseits, and again after andererseits. | Einerseits ist das praktisch, andererseits ist es riskant.
