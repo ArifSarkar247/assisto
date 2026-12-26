@@ -286,6 +286,13 @@ REGISTRY = (
     # animal / produce; buyers send a contact request; phones shared only
     # after the farmer accepts. OFF until the owner's yes on mockup 83.
     ('farmer_listing', 'upcoming', 'Farmer listings (contact by request)', 'কৃষকের বিজ্ঞাপন (অনুরোধে যোগাযোগ)', False, ()),
+
+    # vehicle-sale (REMAINING_WORK new-11, 26 Dec): sell a vehicle safely —
+    # one-time code/QR, the tracker moves only when the buyer accepts, the
+    # seller's history never reaches the buyer, blocked after a theft-like
+    # signal (7 days), engine cut-off after the new owner re-verifies the
+    # label. OFF until the owner's yes on mockup 84.
+    ('vehicle_safe_sale', 'upcoming', 'Sell a vehicle safely (tracker hand-over)', 'গাড়ি নিরাপদে বিক্রি (ট্র্যাকার হস্তান্তর)', False, ()),
     ('assisto_market', 'upcoming', 'Assisto Market (post a need, verified sellers offer)', 'Assisto Market (চাহিদা দিন, যাচাই করা বিক্রেতারা অফার দেন)', False, ('market',)),
     # The REAL Unseen World (owner 27 Oct): travel discovery — Bangladesh
     # divisions/districts/spots first, then countries. Not built yet; plan:

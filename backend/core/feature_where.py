@@ -157,6 +157,10 @@ WHERE = {
     "farmer_listing": (
         "Menu ☰ → Farmer mode → shop icon (Farmers' market: prices, list, mine)",
         "মেনু ☰ → কৃষক মোড → দোকানের আইকন (কৃষকের বাজার: বাজারদর, তালিকা, আমার)"),
+
+    "vehicle_safe_sale": (
+        "Menu ☰ → Vehicle tracking → a vehicle → Sell safely (seller); Vehicle tracking → key icon → Receive a vehicle (buyer)",
+        "মেনু ☰ → গাড়ি ট্র্যাকিং → একটি গাড়ি → নিরাপদে বিক্রি (বিক্রেতা); গাড়ি ট্র্যাকিং → চাবির আইকন → গাড়ি গ্রহণ (ক্রেতা)"),
     "assisto_market": (
         "Menu ☰ → Shopping → Assisto Market",
         "মেনু ☰ → কেনাকাটা → Assisto মার্কেট"),

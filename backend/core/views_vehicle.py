@@ -607,6 +607,13 @@ class TrackerCommandView(APIView):
             return R({"reason": "feature_off", "ok": False}, status=403)
         if t.state != "paired":
             return R({"reason": "not_paired", "ok": False}, status=409)
+        if kind == "engine_cut":
+            # vehicle-sale (new-11): a vehicle that changed hands gets engine
+            # cut-off only after the new owner re-verifies the device label
+            from . import vehicle_sale as VSALE
+            if VSALE.cut_needs_reverify(t):
+                VS.audit(t, "command_denied", actor=request.user, kind=kind, reason="cut_reverify")
+                return R({"reason": "cut_reverify", "ok": False}, status=409)
         bad = _verify_requester_pin(request)
         if bad is not None:
             VS.audit(t, "command_denied", actor=request.user, kind=kind,

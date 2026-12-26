@@ -181,6 +181,9 @@ const Map<String, bool> kFeatureDefaults = {
 
   // farm-listing (26 Dec): farmer listings, contact by request.
   'farmer_listing': false,
+
+  // vehicle-sale (26 Dec): sell a vehicle safely (tracker hand-over).
+  'vehicle_safe_sale': false,
   // The REAL Unseen World travel feature (owner 27 Oct) - not built yet.
   'unseen_world': false,
   'home_v2': true,
