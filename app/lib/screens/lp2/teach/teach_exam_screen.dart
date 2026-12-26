@@ -62,7 +62,7 @@ class _TeachExamScreenState extends State<TeachExamScreen> {
     try {
       final run = await TeachApi(context.read<AppState>().api).examStart(widget.examId, '${m['id']}');
       if (!mounted) return;
-      await Navigator.of(context).push(MaterialPageRoute(builder: (_) => TeachExamModuleScreen(run: run)));
+      await Navigator.of(context).push(MaterialPageRoute(builder: (_) => TeachExamModuleScreen(run: run, lang: ltLangOf(widget.examId))));
       if (mounted) _load();
     } catch (e) {
       if (!mounted) return;
@@ -208,7 +208,8 @@ class _TeachExamScreenState extends State<TeachExamScreen> {
 
 class TeachExamModuleScreen extends StatefulWidget {
   final Map<String, dynamic> run;
-  const TeachExamModuleScreen({super.key, required this.run});
+  final String lang; // course language (the exam id's prefix): the phone voice / speech locale
+  const TeachExamModuleScreen({super.key, required this.run, this.lang = 'de'});
 
   @override
   State<TeachExamModuleScreen> createState() => _TeachExamModuleScreenState();
@@ -344,7 +345,7 @@ class _TeachExamModuleScreenState extends State<TeachExamModuleScreen> {
             TeachQuestion(
               key: ValueKey('lt-eq-${q['id']}'),
               q: q,
-              locale: 'de-DE',
+              locale: ltTtsLocale(widget.lang),
               answer: _answers['${q['id']}'],
               onAnswer: (a) => setState(() => _answers['${q['id']}'] = a),
             ),
@@ -363,7 +364,7 @@ class _TeachExamModuleScreenState extends State<TeachExamModuleScreen> {
                   const SizedBox(height: Gap.sm),
                   if (_speaking)
                     LpHoldToSpeak(
-                      voice: _voice ??= teachVoice('de-DE'),
+                      voice: _voice ??= teachVoice(ltSttLocale(widget.lang)),
                       heard: _ctl('${p['id']}'),
                       label: tr.ltHoldToSpeak,
                       onDone: (_) => setState(() {}),
@@ -374,7 +375,9 @@ class _TeachExamModuleScreenState extends State<TeachExamModuleScreen> {
                     controller: _ctl('${p['id']}'),
                     minLines: 4,
                     maxLines: 10,
-                    decoration: InputDecoration(hintText: _speaking ? tr.ltSpokenHere : tr.ltWriteHere),
+                    decoration: InputDecoration(
+                      hintText: _speaking ? tr.ltSpokenHere : tr.ltWriteHere(ltInLang(tr, widget.lang)),
+                    ),
                   ),
                 ],
               ),

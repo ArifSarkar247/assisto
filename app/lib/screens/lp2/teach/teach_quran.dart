@@ -241,6 +241,11 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
     final kind = '${it['check_kind'] ?? 'meaning'}';
     final trace = it['write_mode'] == 'trace';
     final hideTarget = _writing && !_writeOk && !trace;
+    // owner inbox 028: while the ayah/word is hidden for building, nothing gives
+    // it away — the Bangla reading, the meaning pair, the "say" name and the
+    // example stay hidden until the learner presses Check once (the licensed
+    // recitation for the card itself stays).
+    final hideAnswer = hideTarget && _tilesOk == null;
     final showPron = _reveal || _checkOk || _review && _choiceOk != null;
     final done = _review ? _choiceOk != null : _passed;
     return ListView(
@@ -311,7 +316,13 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
                   Icon(Icons.record_voice_over_outlined, size: 18, color: t.primaryInk),
                   const SizedBox(width: Gap.xs),
                   Expanded(
-                    child: showPron
+                    child: hideAnswer
+                        ? Text(
+                            tr.ltHiddenUntilCheck,
+                            key: ValueKey('qs-pron-hidden-$_id'),
+                            style: AType.bodyMedium.copyWith(color: t.muted),
+                          )
+                        : showPron
                         ? Text(
                             '${it['pron_bn']}',
                             key: ValueKey('qs-pron-$_id'),
@@ -331,7 +342,7 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
               const SizedBox(height: Gap.md),
               if (_type == 'ayah' && ref.isNotEmpty)
                 QsMeaning(surah: tInt(ref['s']), ayah: tInt(ref['a']))
-              else if (showPron || kind == 'pron')
+              else if ((showPron || kind == 'pron') && !hideAnswer)
                 QsBoth(pair: it, strongBangla: true),
             ],
           ),
@@ -428,7 +439,7 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
         ],
         const SizedBox(height: Gap.md),
         // ---- Speak (Arabic speech-to-text, letters only — honest note)
-        if ('${it['say'] ?? ''}'.isNotEmpty && '${it['say']}' != '${it['target']}') ...[
+        if (!hideAnswer && '${it['say'] ?? ''}'.isNotEmpty && '${it['say']}' != '${it['target']}') ...[
           Text(
             tr.qsSayName('${it['say']}'),
             key: ValueKey('qs-sayname-$_id'),
@@ -473,7 +484,15 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
           const SizedBox(height: Gap.xs),
           QsBoth(key: const Key('qs-speak-note'), pair: widget.speakNote, style: AType.bodySmall),
         ],
-        if (ex.isNotEmpty) ...[
+        if (ex.isNotEmpty && hideAnswer) ...[
+          const SizedBox(height: Gap.md),
+          DsCard(
+            key: ValueKey('qs-example-hidden-$_id'),
+            padding: const EdgeInsets.all(Gap.md),
+            child: Text(tr.ltHiddenUntilCheck, style: AType.bodyMedium.copyWith(color: t.muted)),
+          ),
+        ],
+        if (ex.isNotEmpty && !hideAnswer) ...[
           const SizedBox(height: Gap.md),
           DsCard(
             key: ValueKey('qs-example-$_id'),
@@ -509,6 +528,14 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
         ),
         if (it['check_prompt'] != null) QsBoth(pair: it['check_prompt'], style: AType.bodyMedium),
         const SizedBox(height: Gap.sm),
+        // the reading choices would read the ayah aloud while it is being built
+        if (hideAnswer && kind == 'pron')
+          Text(
+            tr.ltHiddenUntilCheck,
+            key: ValueKey('qs-check-hidden-$_id'),
+            style: AType.bodyMedium.copyWith(color: t.muted),
+          )
+        else
         for (final (i, o) in tList(it['check']).indexed)
           Padding(
             padding: const EdgeInsets.only(bottom: Gap.sm),

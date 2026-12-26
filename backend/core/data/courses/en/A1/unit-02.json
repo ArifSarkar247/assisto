@@ -1,0 +1,1684 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A1",
+ "unit": 2,
+ "id": "en-a1-u02",
+ "version": 1,
+ "title": {
+  "bn": "সংখ্যা, বয়স, ফোন নম্বর ও টাকা",
+  "en": "Numbers, age, phone numbers and taka"
+ },
+ "can_do": {
+  "bn": "০ থেকে ১০০ এবং hundred, thousand পর্যন্ত গুনতে পারবেন; বয়স বলতে ও জিজ্ঞেস করতে পারবেন; ফোন নম্বর অঙ্ক ধরে ধরে বলতে ও বুঝতে পারবেন; দোকানে দাম জিজ্ঞেস করে টাকায় দাম বুঝতে পারবেন; এক আর একাধিক জিনিসের জন্য নামের সঠিক রূপ (book, books) ব্যবহার করতে পারবেন।",
+  "en": "Count from 0 to 100 and use hundred and thousand; ask and say ages; say and understand phone numbers digit by digit; ask prices in a shop and understand prices in taka; use the right noun form for one and for more than one (book, books)."
+ },
+ "lessons": [
+  {
+   "id": "en-a1-u02-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সংখ্যা",
+    "en": "Words: numbers"
+   },
+   "intro": {
+    "bn": "দাম, বয়স, ফোন নম্বর, বাসের নম্বর — সব জায়গায় সংখ্যা লাগে। সবচেয়ে বড় ফাঁদ: thirteen (১৩) আর thirty (৩০), fifteen (১৫) আর fifty (৫০)। -teen-এ শেষের অংশ লম্বা ও জোরে (থার্টিন), -ty-তে প্রথম অংশ জোরে (থার্টি)।",
+    "en": "Prices, ages, phone numbers, bus numbers — numbers are everywhere. The biggest trap: thirteen (13) and thirty (30), fifteen (15) and fifty (50). In -teen the end is long and strong (thir-TEEN); in -ty the start is strong (THIR-ty)."
+   },
+   "items": [
+    {
+     "id": "en-a1-u02-v01",
+     "type": "word",
+     "pos": "num",
+     "target": "one",
+     "pron_bn": "ওয়ান",
+     "bn": "এক (১)",
+     "en": "the number 1",
+     "example": {
+      "target": "I have one brother.",
+      "bn": "আমার একজন ভাই আছে।",
+      "en": "There is just a single brother in my family."
+     }
+    },
+    {
+     "id": "en-a1-u02-v02",
+     "type": "word",
+     "pos": "num",
+     "target": "two",
+     "pron_bn": "টু",
+     "bn": "দুই (২)",
+     "en": "the number 2",
+     "example": {
+      "target": "Two teas, please.",
+      "bn": "দুই কাপ চা, দয়া করে।",
+      "en": "A pair of teas, please."
+     }
+    },
+    {
+     "id": "en-a1-u02-v03",
+     "type": "word",
+     "pos": "num",
+     "target": "three",
+     "pron_bn": "থ্রি",
+     "bn": "তিন (৩)",
+     "en": "the number 3",
+     "example": {
+      "target": "I have three sisters.",
+      "bn": "আমার তিন বোন আছে।",
+      "en": "There are three girls in my family besides me."
+     }
+    },
+    {
+     "id": "en-a1-u02-v04",
+     "type": "word",
+     "pos": "num",
+     "target": "eleven",
+     "pron_bn": "ইলেভেন",
+     "bn": "এগারো (১১)",
+     "en": "the number 11",
+     "example": {
+      "target": "Eleven students are in my class.",
+      "bn": "আমার ক্লাসে এগারোজন ছাত্রছাত্রী।",
+      "en": "My class has eleven students."
+     }
+    },
+    {
+     "id": "en-a1-u02-v05",
+     "type": "word",
+     "pos": "num",
+     "target": "twelve",
+     "pron_bn": "টুয়েলভ",
+     "bn": "বারো (১২)",
+     "en": "the number 12, also called a dozen",
+     "example": {
+      "target": "I have twelve eggs.",
+      "bn": "আমার কাছে বারোটা ডিম আছে।",
+      "en": "There are twelve eggs with me."
+     }
+    },
+    {
+     "id": "en-a1-u02-v06",
+     "type": "word",
+     "pos": "num",
+     "target": "thirteen",
+     "pron_bn": "থার্টিন",
+     "bn": "তেরো (১৩)",
+     "en": "the number 13 — the stress is on -teen",
+     "example": {
+      "target": "My sister is thirteen years old.",
+      "bn": "আমার বোনের বয়স তেরো বছর।",
+      "en": "My sister's age is thirteen."
+     }
+    },
+    {
+     "id": "en-a1-u02-v07",
+     "type": "word",
+     "pos": "num",
+     "target": "thirty",
+     "pron_bn": "থার্টি",
+     "bn": "ত্রিশ (৩০)",
+     "en": "the number 30 — the stress is on thir-",
+     "example": {
+      "target": "The rickshaw is thirty taka.",
+      "bn": "রিকশাভাড়া ত্রিশ টাকা।",
+      "en": "You pay thirty taka for the rickshaw."
+     }
+    },
+    {
+     "id": "en-a1-u02-v08",
+     "type": "word",
+     "pos": "num",
+     "target": "fourteen",
+     "pron_bn": "ফোর্টিন",
+     "bn": "চৌদ্দ (১৪)",
+     "en": "the number 14",
+     "example": {
+      "target": "My brother is fourteen years old.",
+      "bn": "আমার ভাইয়ের বয়স চৌদ্দ বছর।",
+      "en": "My brother's age is fourteen."
+     }
+    },
+    {
+     "id": "en-a1-u02-v09",
+     "type": "word",
+     "pos": "num",
+     "target": "forty",
+     "pron_bn": "ফোর্টি",
+     "bn": "চল্লিশ (৪০) — বানানে u নেই (fourty ভুল)",
+     "en": "the number 40 — spelt without u",
+     "example": {
+      "target": "My father is forty years old.",
+      "bn": "আমার বাবার বয়স চল্লিশ বছর।",
+      "en": "My father's age is forty."
+     }
+    },
+    {
+     "id": "en-a1-u02-v10",
+     "type": "word",
+     "pos": "num",
+     "target": "fifteen",
+     "pron_bn": "ফিফটিন",
+     "bn": "পনেরো (১৫)",
+     "en": "the number 15",
+     "example": {
+      "target": "My cousin is fifteen years old.",
+      "bn": "আমার কাজিনের বয়স পনেরো বছর।",
+      "en": "My cousin's age is fifteen."
+     }
+    },
+    {
+     "id": "en-a1-u02-v11",
+     "type": "word",
+     "pos": "num",
+     "target": "fifty",
+     "pron_bn": "ফিফটি",
+     "bn": "পঞ্চাশ (৫০)",
+     "en": "the number 50",
+     "example": {
+      "target": "One kilo of potatoes is fifty taka.",
+      "bn": "এক কেজি আলু পঞ্চাশ টাকা।",
+      "en": "Potatoes cost fifty taka a kilo."
+     }
+    },
+    {
+     "id": "en-a1-u02-v12",
+     "type": "word",
+     "pos": "num",
+     "target": "twenty-five",
+     "pron_bn": "টুয়েন্টি-ফাইভ",
+     "bn": "পঁচিশ (২৫) — দশক আর একক মাঝে হাইফেন দিয়ে",
+     "en": "the number 25, written with a hyphen",
+     "example": {
+      "target": "I am twenty-five years old.",
+      "bn": "আমার বয়স পঁচিশ বছর।",
+      "en": "My age is twenty-five."
+     }
+    },
+    {
+     "id": "en-a1-u02-v13",
+     "type": "word",
+     "pos": "num",
+     "target": "hundred",
+     "pron_bn": "হান্ড্রেড",
+     "bn": "একশো (১০০) — two hundred, কখনো two hundreds নয়",
+     "en": "the number 100; two hundred keeps the same form",
+     "example": {
+      "target": "The bag is two hundred taka.",
+      "bn": "ব্যাগটা দুইশো টাকা।",
+      "en": "You pay two hundred taka for the bag."
+     }
+    },
+    {
+     "id": "en-a1-u02-v14",
+     "type": "word",
+     "pos": "num",
+     "target": "thousand",
+     "pron_bn": "থাউজ্যান্ড",
+     "bn": "হাজার (১,০০০)",
+     "en": "the number 1,000",
+     "example": {
+      "target": "This phone is ten thousand taka.",
+      "bn": "এই ফোনটা দশ হাজার টাকা।",
+      "en": "The price of this mobile is ten thousand taka."
+     }
+    },
+    {
+     "id": "en-a1-u02-v15",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "one hundred thousand",
+     "pron_bn": "ওয়ান হান্ড্রেড থাউজ্যান্ড",
+     "bn": "এক লাখ (১,০০,০০০) — ইংরেজিতে বলে one hundred thousand",
+     "en": "100,000; in Bangladesh people also say one lakh",
+     "example": {
+      "target": "The fridge is one hundred thousand taka.",
+      "bn": "ফ্রিজটা এক লাখ টাকা।",
+      "en": "The price of the fridge is one lakh taka."
+     }
+    },
+    {
+     "id": "en-a1-u02-v16",
+     "type": "word",
+     "pos": "num",
+     "target": "million",
+     "pron_bn": "মিলিয়ন",
+     "bn": "দশ লাখ (১০,০০,০০০); ১ কোটি = ten million",
+     "en": "the number 1,000,000; ten million is one crore",
+     "example": {
+      "target": "Dhaka has many million people.",
+      "bn": "ঢাকায় কয়েক কোটি মানুষ থাকে।",
+      "en": "A huge number of people live in Dhaka."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u02-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: বয়স, ফোন ও টাকা",
+    "en": "Words: age, phone and money"
+   },
+   "items": [
+    {
+     "id": "en-a1-u02-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "year",
+     "pron_bn": "ইয়ার",
+     "bn": "বছর",
+     "en": "a period of twelve months",
+     "plural": "years",
+     "example": {
+      "target": "My son is six years old.",
+      "bn": "আমার ছেলের বয়স ছয় বছর।",
+      "en": "My son's age is six."
+     }
+    },
+    {
+     "id": "en-a1-u02-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "age",
+     "pron_bn": "এজ",
+     "bn": "বয়স",
+     "en": "how many years old someone is",
+     "plural": "ages",
+     "example": {
+      "target": "Please write your age here.",
+      "bn": "দয়া করে এখানে আপনার বয়স লিখুন।",
+      "en": "Write how old you are in this box."
+     }
+    },
+    {
+     "id": "en-a1-u02-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "number",
+     "pron_bn": "নাম্বার",
+     "bn": "সংখ্যা, নম্বর",
+     "en": "a figure such as 7 or 25; also a phone number",
+     "plural": "numbers",
+     "example": {
+      "target": "What is your number?",
+      "bn": "আপনার নম্বর কত?",
+      "en": "Which phone number can I call?"
+     }
+    },
+    {
+     "id": "en-a1-u02-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "money",
+     "pron_bn": "মানি",
+     "bn": "টাকা-পয়সা",
+     "en": "what you use to buy things",
+     "plural": "-",
+     "example": {
+      "target": "I have no money today.",
+      "bn": "আজ আমার কাছে টাকা নেই।",
+      "en": "My wallet is empty today; I have nothing to pay with."
+     }
+    },
+    {
+     "id": "en-a1-u02-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "taka",
+     "pron_bn": "টাকা",
+     "bn": "টাকা (বাংলাদেশের মুদ্রা) — বহুবচনেও taka, takas নয়",
+     "en": "the money of Bangladesh; the plural is also taka",
+     "plural": "taka",
+     "example": {
+      "target": "It is ten taka.",
+      "bn": "এটা দশ টাকা।",
+      "en": "The price is ten taka."
+     }
+    },
+    {
+     "id": "en-a1-u02-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "price",
+     "pron_bn": "প্রাইস",
+     "bn": "দাম",
+     "en": "how much money you pay for something",
+     "plural": "prices",
+     "example": {
+      "target": "The price is good.",
+      "bn": "দামটা ভালো।",
+      "en": "That is a fair amount to pay."
+     }
+    },
+    {
+     "id": "en-a1-u02-n07",
+     "type": "word",
+     "pos": "adj",
+     "target": "cheap",
+     "pron_bn": "চিপ",
+     "bn": "সস্তা",
+     "en": "low in price",
+     "example": {
+      "target": "Potatoes are cheap today.",
+      "bn": "আজ আলু সস্তা।",
+      "en": "Potatoes cost little today."
+     }
+    },
+    {
+     "id": "en-a1-u02-n08",
+     "type": "word",
+     "pos": "adj",
+     "target": "expensive",
+     "pron_bn": "এক্সপেনসিভ",
+     "bn": "দামি",
+     "en": "high in price",
+     "example": {
+      "target": "This phone is expensive.",
+      "bn": "এই ফোনটা দামি।",
+      "en": "This mobile costs a lot."
+     }
+    },
+    {
+     "id": "en-a1-u02-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "buy",
+     "pron_bn": "বাই",
+     "bn": "কেনা",
+     "en": "to get something by paying money",
+     "conj": {
+      "base": "buy",
+      "s3": "buys",
+      "ing": "buying",
+      "past": "bought"
+     },
+     "example": {
+      "target": "I buy eggs and potatoes here.",
+      "bn": "আমি এখান থেকে ডিম আর আলু কিনি।",
+      "en": "I get my eggs and potatoes in this place."
+     }
+    },
+    {
+     "id": "en-a1-u02-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "pay",
+     "pron_bn": "পে",
+     "bn": "টাকা দেওয়া, দাম দেওয়া",
+     "en": "to give money for something",
+     "conj": {
+      "base": "pay",
+      "s3": "pays",
+      "ing": "paying",
+      "past": "paid"
+     },
+     "example": {
+      "target": "I pay the shopkeeper.",
+      "bn": "আমি দোকানদারকে টাকা দিই।",
+      "en": "I give the money to the shop owner."
+     }
+    },
+    {
+     "id": "en-a1-u02-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "child",
+     "pron_bn": "চাইল্ড",
+     "bn": "শিশু, সন্তান — বহুবচন children",
+     "en": "a young boy or girl; the plural is children",
+     "plural": "children",
+     "example": {
+      "target": "They have one child.",
+      "bn": "তাদের একটা সন্তান।",
+      "en": "That couple has a single son or daughter."
+     }
+    },
+    {
+     "id": "en-a1-u02-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "person",
+     "pron_bn": "পার্সন",
+     "bn": "মানুষ, ব্যক্তি — বহুবচন people",
+     "en": "one man, woman or child; the plural is people",
+     "plural": "people",
+     "example": {
+      "target": "Only one person is here.",
+      "bn": "এখানে মাত্র একজন মানুষ আছে।",
+      "en": "There is just a single human here."
+     }
+    },
+    {
+     "id": "en-a1-u02-n13",
+     "type": "word",
+     "pos": "noun",
+     "target": "box",
+     "pron_bn": "বক্স",
+     "bn": "বাক্স",
+     "en": "a container with flat sides",
+     "plural": "boxes",
+     "example": {
+      "target": "I have two boxes.",
+      "bn": "আমার দুটো বাক্স আছে।",
+      "en": "There is a pair of boxes with me."
+     }
+    },
+    {
+     "id": "en-a1-u02-n14",
+     "type": "word",
+     "pos": "noun",
+     "target": "baby",
+     "pron_bn": "বেবি",
+     "bn": "ছোট বাচ্চা, শিশু",
+     "en": "a very young child",
+     "plural": "babies",
+     "example": {
+      "target": "The babies are very small.",
+      "bn": "বাচ্চাগুলো খুব ছোট।",
+      "en": "The little ones are tiny."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u02-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: বয়স, ফোন নম্বর ও দাম",
+    "en": "Phrases: age, phone numbers and prices"
+   },
+   "items": [
+    {
+     "id": "en-a1-u02-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How old are you?",
+     "pron_bn": "হাউ ওল্ড আর ইউ",
+     "bn": "আপনার বয়স কত?",
+     "en": "What is your age?",
+     "example": {
+      "target": "Hi, Sakib! How old are you?",
+      "bn": "হাই সাকিব! তোমার বয়স কত?",
+      "en": "Hello, Sakib! What is your age?"
+     }
+    },
+    {
+     "id": "en-a1-u02-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I am twenty years old.",
+     "pron_bn": "আই অ্যাম টুয়েন্টি ইয়ার্স ওল্ড",
+     "bn": "আমার বয়স বিশ বছর। (I have twenty years ভুল)",
+     "en": "My age is twenty.",
+     "example": {
+      "target": "I am twenty years old and I am a student.",
+      "bn": "আমার বয়স বিশ বছর, আমি একজন ছাত্র।",
+      "en": "My age is twenty and I study."
+     }
+    },
+    {
+     "id": "en-a1-u02-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What is your phone number?",
+     "pron_bn": "হোয়াট ইজ ইওর ফোন নাম্বার",
+     "bn": "আপনার ফোন নম্বর কত?",
+     "en": "Which number can I call you on?",
+     "example": {
+      "target": "Excuse me, what is your phone number?",
+      "bn": "শুনছেন, আপনার ফোন নম্বর কত?",
+      "en": "Sorry, which number can I call you on?"
+     }
+    },
+    {
+     "id": "en-a1-u02-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "My number is 01711 234567.",
+     "pron_bn": "মাই নাম্বার ইজ জিরো ওয়ান সেভেন ওয়ান ওয়ান, টু থ্রি ফোর ফাইভ সিক্স সেভেন",
+     "bn": "আমার নম্বর 01711 234567।",
+     "en": "You can call me on 01711 234567.",
+     "example": {
+      "target": "Hello, Rafi! My number is 01711 234567.",
+      "bn": "হ্যালো রাফি! আমার নম্বর 01711 234567।",
+      "en": "Hi, Rafi! You can reach me on 01711 234567."
+     }
+    },
+    {
+     "id": "en-a1-u02-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "double five",
+     "pron_bn": "ডাবল ফাইভ",
+     "bn": "দুটো পাঁচ পরপর (৫৫) — ফোন নম্বরে একই অঙ্ক দুবার থাকলে",
+     "en": "two fives in a row (55), said in phone numbers",
+     "example": {
+      "target": "My number is zero one seven double five.",
+      "bn": "আমার নম্বর ০১৭৫৫।",
+      "en": "The digits of my number are zero, one, seven, five and five."
+     }
+    },
+    {
+     "id": "en-a1-u02-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Can you say that again, please?",
+     "pron_bn": "ক্যান ইউ সে দ্যাট অ্যাগেইন, প্লিজ",
+     "bn": "আরেকবার বলবেন, দয়া করে?",
+     "en": "Could you repeat it, please?",
+     "example": {
+      "target": "Sorry, can you say that again, please?",
+      "bn": "দুঃখিত, আরেকবার বলবেন, দয়া করে?",
+      "en": "Sorry, could you repeat it, please?"
+     }
+    },
+    {
+     "id": "en-a1-u02-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How much is it?",
+     "pron_bn": "হাউ মাচ ইজ ইট",
+     "bn": "এটার দাম কত?",
+     "en": "What is the price?",
+     "example": {
+      "target": "This bag is nice. How much is it?",
+      "bn": "ব্যাগটা সুন্দর। দাম কত?",
+      "en": "I like this bag. What is the price?"
+     }
+    },
+    {
+     "id": "en-a1-u02-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "It's 250 taka.",
+     "pron_bn": "ইটস টু হান্ড্রেড অ্যান্ড ফিফটি টাকা",
+     "bn": "এটা ২৫০ টাকা।",
+     "en": "The price is 250 taka.",
+     "example": {
+      "target": "The bag? It's 250 taka.",
+      "bn": "ব্যাগটা? এটা ২৫০ টাকা।",
+      "en": "That bag costs 250 taka."
+     }
+    },
+    {
+     "id": "en-a1-u02-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "That's too expensive.",
+     "pron_bn": "দ্যাটস টু এক্সপেনসিভ",
+     "bn": "এটা খুব বেশি দামি।",
+     "en": "The price is higher than I want to pay.",
+     "example": {
+      "target": "Five hundred taka? That's too expensive.",
+      "bn": "পাঁচশো টাকা? খুব বেশি দাম।",
+      "en": "Five hundred taka is more than I want to pay."
+     }
+    },
+    {
+     "id": "en-a1-u02-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Can I pay with bKash?",
+     "pron_bn": "ক্যান আই পে উইথ বিকাশ",
+     "bn": "আমি কি বিকাশে টাকা দিতে পারি?",
+     "en": "Is it OK to use bKash for the money?",
+     "example": {
+      "target": "Can I pay with bKash or Nagad?",
+      "bn": "আমি কি বিকাশ বা নগদে টাকা দিতে পারি?",
+      "en": "Is it OK to use bKash or Nagad?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u02-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: বয়স, দাম ও নম্বর",
+    "en": "Sentences: ages, prices and numbers"
+   },
+   "items": [
+    {
+     "id": "en-a1-u02-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mina is nineteen years old.",
+     "pron_bn": "মিনা ইজ নাইনটিন ইয়ার্স ওল্ড",
+     "bn": "মিনার বয়স উনিশ বছর।",
+     "en": "Mina's age is nineteen.",
+     "example": {
+      "target": "Mina is nineteen years old and her brother is fifteen.",
+      "bn": "মিনার বয়স উনিশ বছর, তার ভাইয়ের পনেরো।",
+      "en": "Mina's age is nineteen; her brother's age is fifteen."
+     }
+    },
+    {
+     "id": "en-a1-u02-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The rickshaw is 60 taka.",
+     "pron_bn": "দ্য রিকশা ইজ সিক্সটি টাকা",
+     "bn": "রিকশাভাড়া ৬০ টাকা।",
+     "en": "You pay 60 taka for the rickshaw ride.",
+     "example": {
+      "target": "The rickshaw is 60 taka to New Market.",
+      "bn": "নিউ মার্কেট পর্যন্ত রিকশাভাড়া ৬০ টাকা।",
+      "en": "A rickshaw to New Market costs 60 taka."
+     }
+    },
+    {
+     "id": "en-a1-u02-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Twelve eggs are 150 taka.",
+     "pron_bn": "টুয়েলভ এগস আর ওয়ান হান্ড্রেড অ্যান্ড ফিফটি টাকা",
+     "bn": "বারোটা ডিম ১৫০ টাকা।",
+     "en": "A dozen eggs cost 150 taka.",
+     "example": {
+      "target": "Twelve eggs are 150 taka today.",
+      "bn": "আজ বারোটা ডিম ১৫০ টাকা।",
+      "en": "Today a dozen eggs cost 150 taka."
+     }
+    },
+    {
+     "id": "en-a1-u02-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "There are 40 students in my class.",
+     "pron_bn": "দেয়ার আর ফোর্টি স্টুডেন্টস ইন মাই ক্লাস",
+     "bn": "আমার ক্লাসে ৪০ জন ছাত্রছাত্রী।",
+     "en": "My class has 40 students.",
+     "example": {
+      "target": "There are 40 students in my class and one teacher.",
+      "bn": "আমার ক্লাসে ৪০ জন ছাত্রছাত্রী আর একজন শিক্ষক।",
+      "en": "My class has 40 students and a single teacher."
+     }
+    },
+    {
+     "id": "en-a1-u02-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My phone number is 01819 456789.",
+     "pron_bn": "মাই ফোন নাম্বার ইজ জিরো ওয়ান এইট ওয়ান নাইন, ফোর ফাইভ সিক্স সেভেন এইট নাইন",
+     "bn": "আমার ফোন নম্বর 01819 456789।",
+     "en": "You can reach me on 01819 456789.",
+     "example": {
+      "target": "Mina, my phone number is 01819 456789.",
+      "bn": "মিনা, আমার ফোন নম্বর 01819 456789।",
+      "en": "Mina, you can reach me on 01819 456789."
+     }
+    },
+    {
+     "id": "en-a1-u02-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I have two children.",
+     "pron_bn": "আই হ্যাভ টু চিলড্রেন",
+     "bn": "আমার দুটো সন্তান।",
+     "en": "I am the parent of a son or daughter and one more.",
+     "example": {
+      "target": "I have two children, a son and a daughter.",
+      "bn": "আমার দুটো সন্তান, একটা ছেলে আর একটা মেয়ে।",
+      "en": "I am a parent of a boy and a girl."
+     }
+    },
+    {
+     "id": "en-a1-u02-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "This bag is 1,200 taka.",
+     "pron_bn": "দিস ব্যাগ ইজ ওয়ান থাউজ্যান্ড টু হান্ড্রেড টাকা",
+     "bn": "এই ব্যাগটা ১,২০০ টাকা।",
+     "en": "The price of this bag is 1,200 taka.",
+     "example": {
+      "target": "This bag is 1,200 taka, but that bag is cheap.",
+      "bn": "এই ব্যাগটা ১,২০০ টাকা, কিন্তু ওই ব্যাগটা সস্তা।",
+      "en": "This bag costs 1,200 taka; the other one costs little."
+     }
+    },
+    {
+     "id": "en-a1-u02-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Three people are in the shop.",
+     "pron_bn": "থ্রি পিপল আর ইন দ্য শপ",
+     "bn": "দোকানে তিনজন মানুষ আছে।",
+     "en": "The shop has three customers inside.",
+     "example": {
+      "target": "Three people are in the shop now.",
+      "bn": "এখন দোকানে তিনজন মানুষ আছে।",
+      "en": "At the moment the shop has three people inside."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u02-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: এক আর একাধিক — book, books",
+    "en": "Grammar: one and more than one — book, books"
+   },
+   "explain": {
+    "bn": "১) বাংলায় সংখ্যার পরে নাম বদলায় না: 'দুইটা বই'। ইংরেজিতে একের বেশি হলে নামের রূপ বদলায়: one book, two books। 'two book' বা 'many student' ভুল।\n২) বেশিরভাগ নামের শেষে -s: book → books, friend → friends।\n৩) শেষে s, x, sh, ch থাকলে -es: bus → buses, box → boxes, class → classes।\n৪) ব্যঞ্জন + y থাকলে y বাদ দিয়ে -ies: city → cities, baby → babies। কিন্তু স্বর + y হলে শুধু -s: boy → boys।\n৫) কয়েকটা নিজের মতো বদলায় — মুখস্থ করুন: man → men, woman → women, child → children, person → people।\n৬) taka-র বহুবচন নেই: one taka, fifty taka — 'fifty takas' ভুল। hundred আর thousand-ও সংখ্যার পরে বদলায় না: two hundred, five thousand।\n৭) one-এর পরে এক রূপ: one book; a/an-এর পরেও এক রূপ: a book — 'a books' ভুল।",
+    "en": "1) Bangla does not change the noun after a number ('duita boi'). English changes the noun for more than one: one book, two books. 'two book' and 'many student' are wrong.\n2) Most nouns add -s: book → books, friend → friends.\n3) After s, x, sh, ch add -es: bus → buses, box → boxes, class → classes.\n4) Consonant + y: drop y, add -ies: city → cities, baby → babies. Vowel + y just adds -s: boy → boys.\n5) Some change in their own way — learn them: man → men, woman → women, child → children, person → people.\n6) taka has no plural: one taka, fifty taka — 'fifty takas' is wrong. hundred and thousand do not change after a number: two hundred, five thousand.\n7) After one use the singular: one book; after a/an too: a book — 'a books' is wrong."
+   },
+   "table": [
+    [
+     "one (একটা)",
+     "two, many (একাধিক)",
+     "rule"
+    ],
+    [
+     "book",
+     "books",
+     "+ s"
+    ],
+    [
+     "bus, box",
+     "buses, boxes",
+     "+ es"
+    ],
+    [
+     "city, baby",
+     "cities, babies",
+     "y → ies"
+    ],
+    [
+     "man, woman",
+     "men, women",
+     "own form"
+    ],
+    [
+     "child, person",
+     "children, people",
+     "own form"
+    ],
+    [
+     "taka",
+     "taka",
+     "no change"
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a1-u02-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "one book · two books",
+     "pron_bn": "ওয়ান বুক · টু বুকস",
+     "bn": "একটা বই · দুটো বই — বেশিরভাগ নামের শেষে -s",
+     "en": "most nouns add -s when there is more than one",
+     "example": {
+      "target": "I have one book, but Rafi has two books.",
+      "bn": "আমার একটা বই আছে, কিন্তু রাফির দুটো বই আছে।",
+      "en": "Rafi owns a pair of books; I own a single one."
+     }
+    },
+    {
+     "id": "en-a1-u02-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "one bus · two buses",
+     "pron_bn": "ওয়ান বাস · টু বাসেস",
+     "bn": "একটা বাস · দুটো বাস — s, x, sh, ch-এর পরে -es",
+     "en": "after s, x, sh or ch add -es",
+     "example": {
+      "target": "Two buses are at the station.",
+      "bn": "স্টেশনে দুটো বাস আছে।",
+      "en": "A pair of buses is waiting at the station."
+     }
+    },
+    {
+     "id": "en-a1-u02-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "one city · two cities",
+     "pron_bn": "ওয়ান সিটি · টু সিটিজ",
+     "bn": "একটা শহর · দুটো শহর — ব্যঞ্জন + y হলে -ies",
+     "en": "a consonant before y: change y to -ies",
+     "example": {
+      "target": "Dhaka and Khulna are two big cities.",
+      "bn": "ঢাকা আর খুলনা দুটো বড় শহর।",
+      "en": "Dhaka and Khulna are both large towns."
+     }
+    },
+    {
+     "id": "en-a1-u02-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "one child · two children",
+     "pron_bn": "ওয়ান চাইল্ড · টু চিলড্রেন",
+     "bn": "একটা শিশু · দুটো শিশু — নিজের মতো রূপ (man → men, woman → women)",
+     "en": "some plurals have their own form: child, children",
+     "example": {
+      "target": "My aunt has one child and my uncle has three children.",
+      "bn": "আমার খালার একটা সন্তান আর মামার তিনটা সন্তান।",
+      "en": "My aunt is the mother of a single child; my uncle is the father of three."
+     }
+    },
+    {
+     "id": "en-a1-u02-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "one person · five people",
+     "pron_bn": "ওয়ান পার্সন · ফাইভ পিপল",
+     "bn": "একজন মানুষ · পাঁচজন মানুষ — person-এর বহুবচন people",
+     "en": "the plural of person is people",
+     "example": {
+      "target": "Five people are in my family.",
+      "bn": "আমার পরিবারে পাঁচজন মানুষ।",
+      "en": "My family has five members."
+     }
+    },
+    {
+     "id": "en-a1-u02-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "one taka · ten taka",
+     "pron_bn": "ওয়ান টাকা · টেন টাকা",
+     "bn": "এক টাকা · দশ টাকা — taka-র কোনো -s নেই",
+     "en": "taka stays the same for more than one",
+     "example": {
+      "target": "The pen is ten taka.",
+      "bn": "কলমটা দশ টাকা।",
+      "en": "That pen costs ten taka."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u02-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "বন্ধনীর শব্দের সঠিক রূপ লিখুন: (child)",
+      "en": "Write the correct form of the word in brackets: (child)"
+     },
+     "explain": {
+      "bn": "child-এর বহুবচন children — childs নয়।",
+      "en": "The plural of child is children, not childs."
+     },
+     "target": "I have two ___.",
+     "answer": [
+      "children"
+     ]
+    },
+    {
+     "id": "en-a1-u02-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "তিনের পরে বহুবচন; book-এ শুধু -s।",
+      "en": "After three use the plural; book just adds -s."
+     },
+     "options": [
+      "three bookes",
+      "three book",
+      "three books"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a1-u02-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "দোকানদার দাম বলছেন — কোনটা ঠিক?",
+      "en": "The shopkeeper says the price — which is correct?"
+     },
+     "explain": {
+      "bn": "taka-র বহুবচন নেই: 100 taka।",
+      "en": "taka has no plural: 100 taka."
+     },
+     "options": [
+      "It's 100 taka.",
+      "It's 100 takaes.",
+      "It's 100 takas."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a1-u02-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order to make a sentence."
+     },
+     "explain": {
+      "bn": "four-এর পরে person নয়, people।",
+      "en": "After four use people, not person."
+     },
+     "answer": [
+      "Four",
+      "people",
+      "live",
+      "here."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u02-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: শুক্রবারের বাজার",
+    "en": "Reading: the Friday bazaar"
+   },
+   "text": {
+    "target": "Rafi is twenty-three years old. He is a student in Dhaka. Every Friday he goes to the bazaar with his mother. Today they buy rice, eggs and vegetables. One kilo of rice is 70 taka. Twelve eggs are 150 taka. The vegetables are cheap today, only 80 taka. The total is 300 taka. Rafi pays the shopkeeper with bKash. His mother is happy, because the prices are good. Then they take a rickshaw home. The rickshaw is 50 taka.",
+    "bn": "রাফির বয়স তেইশ বছর। সে ঢাকায় একজন ছাত্র। প্রতি শুক্রবার সে মায়ের সাথে বাজারে যায়। আজ তারা চাল, ডিম আর সবজি কেনে। এক কেজি চাল ৭০ টাকা। বারোটা ডিম ১৫০ টাকা। আজ সবজি সস্তা, মাত্র ৮০ টাকা। মোট ৩০০ টাকা। রাফি দোকানদারকে বিকাশে টাকা দেয়। তার মা খুশি, কারণ দাম ভালো। তারপর তারা রিকশায় বাসায় ফেরে। রিকশাভাড়া ৫০ টাকা।",
+    "en": "Rafi, a 23-year-old student, shops at the bazaar with his mother every Friday. Rice, eggs and vegetables cost 300 taka in all, and he pays with bKash. The rickshaw home costs 50 taka."
+   },
+   "items": [
+    {
+     "id": "en-a1-u02-r01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "every Friday",
+     "pron_bn": "এভরি ফ্রাইডে",
+     "bn": "প্রতি শুক্রবার",
+     "en": "on each Friday of the week",
+     "example": {
+      "target": "I buy eggs every Friday.",
+      "bn": "আমি প্রতি শুক্রবার ডিম কিনি।",
+      "en": "Each Friday I get eggs."
+     }
+    },
+    {
+     "id": "en-a1-u02-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "kilo",
+     "pron_bn": "কিলো",
+     "bn": "কেজি",
+     "en": "a kilogram, 1,000 grams",
+     "plural": "kilos",
+     "example": {
+      "target": "Two kilos of potatoes, please.",
+      "bn": "দুই কেজি আলু, দয়া করে।",
+      "en": "I would like a pair of kilos of potatoes."
+     }
+    },
+    {
+     "id": "en-a1-u02-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "total",
+     "pron_bn": "টোটাল",
+     "bn": "মোট",
+     "en": "all the amounts added together",
+     "plural": "totals",
+     "example": {
+      "target": "The total is 500 taka.",
+      "bn": "মোট ৫০০ টাকা।",
+      "en": "Everything together costs 500 taka."
+     }
+    },
+    {
+     "id": "en-a1-u02-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "shopkeeper",
+     "pron_bn": "শপকিপার",
+     "bn": "দোকানদার",
+     "en": "a person who has a shop and sells things",
+     "plural": "shopkeepers",
+     "example": {
+      "target": "The shopkeeper is very kind.",
+      "bn": "দোকানদার খুব ভালো মানুষ।",
+      "en": "The man who runs the shop is nice."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u02-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "রাফির বয়স ২৩ বছর।",
+      "en": "Rafi is 23 years old."
+     },
+     "explain": {
+      "bn": "লেখায় আছে twenty-three years old = ২৩ বছর।",
+      "en": "The text says twenty-three years old."
+     },
+     "answer": true
+    },
+    {
+     "id": "en-a1-u02-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "বারোটা ডিমের দাম কত?",
+      "en": "How much are twelve eggs?"
+     },
+     "explain": {
+      "bn": "Twelve eggs are 150 taka।",
+      "en": "Twelve eggs are 150 taka."
+     },
+     "options": [
+      "50 taka",
+      "150 taka",
+      "300 taka"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u02-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "রাফি দোকানদারকে ক্যাশ টাকা দেয়।",
+      "en": "Rafi pays the shopkeeper in cash."
+     },
+     "explain": {
+      "bn": "লেখায় আছে, রাফি দোকানদারকে বিকাশে টাকা দেয়।",
+      "en": "The text says he pays with bKash."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u02-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: মোবাইলের দোকানে নতুন সিম",
+    "en": "Listening: a new SIM card at a mobile shop"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Hello! What is your name, please?",
+     "bn": "হ্যালো! আপনার নাম কী, দয়া করে?",
+     "en": "Hi! Can you tell me your name?"
+    },
+    {
+     "spk": "B",
+     "text": "My name is Polash Sarkar.",
+     "bn": "আমার নাম পলাশ সরকার।",
+     "en": "I am Polash Sarkar."
+    },
+    {
+     "spk": "A",
+     "text": "How old are you, Mr Sarkar?",
+     "bn": "জনাব সরকার, আপনার বয়স কত?",
+     "en": "What is your age, Mr Sarkar?"
+    },
+    {
+     "spk": "B",
+     "text": "I am thirty-four years old.",
+     "bn": "আমার বয়স ৩৪ বছর।",
+     "en": "My age is 34."
+    },
+    {
+     "spk": "A",
+     "text": "And what is your phone number now?",
+     "bn": "আর এখন আপনার ফোন নম্বর কত?",
+     "en": "Which number do you use at the moment?"
+    },
+    {
+     "spk": "B",
+     "text": "It's 01552 908877. Zero one double five two, nine zero eight, double eight, double seven.",
+     "bn": "নম্বর 01552 908877।",
+     "en": "The number is 01552 908877."
+    },
+    {
+     "spk": "A",
+     "text": "Thank you. The new SIM card is 300 taka.",
+     "bn": "ধন্যবাদ। নতুন সিম কার্ড ৩০০ টাকা।",
+     "en": "Thanks. The new SIM costs 300 taka."
+    },
+    {
+     "spk": "B",
+     "text": "Can I pay with bKash?",
+     "bn": "আমি কি বিকাশে টাকা দিতে পারি?",
+     "en": "Is bKash OK for the money?"
+    },
+    {
+     "spk": "A",
+     "text": "Of course. Please fill in this form too.",
+     "bn": "অবশ্যই। দয়া করে এই ফর্মটাও পূরণ করুন।",
+     "en": "Sure. Please complete this paper as well."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a1-u02-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "SIM card",
+     "pron_bn": "সিম কার্ড",
+     "bn": "সিম কার্ড",
+     "en": "the small chip in a phone that gives it a number",
+     "plural": "SIM cards",
+     "example": {
+      "target": "This is my new SIM card.",
+      "bn": "এটা আমার নতুন সিম কার্ড।",
+      "en": "I got this phone chip recently."
+     }
+    },
+    {
+     "id": "en-a1-u02-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Of course.",
+     "pron_bn": "অফ কোর্স",
+     "bn": "অবশ্যই।",
+     "en": "Yes, certainly.",
+     "example": {
+      "target": "Can I pay with bKash? Of course.",
+      "bn": "আমি কি বিকাশে দিতে পারি? অবশ্যই।",
+      "en": "Is bKash OK? Yes, certainly."
+     }
+    },
+    {
+     "id": "en-a1-u02-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "form",
+     "pron_bn": "ফর্ম",
+     "bn": "ফর্ম (পূরণ করার কাগজ)",
+     "en": "a paper with boxes where you write your details",
+     "plural": "forms",
+     "example": {
+      "target": "Please write your name on the form.",
+      "bn": "দয়া করে ফর্মে আপনার নাম লিখুন।",
+      "en": "Put your name on the paper with boxes, please."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u02-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: পলাশের বয়স কত?",
+      "en": "Listen: how old is Polash?"
+     },
+     "explain": {
+      "bn": "thirty-four = ৩৪।",
+      "en": "thirty-four = 34."
+     },
+     "tts": "I am thirty-four years old.",
+     "options": [
+      "34",
+      "43",
+      "24"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a1-u02-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তার ফোন নম্বর কোনটা?",
+      "en": "Listen: which is his phone number?"
+     },
+     "explain": {
+      "bn": "double five = ৫৫, double eight = ৮৮, double seven = ৭৭।",
+      "en": "double five = 55, double eight = 88, double seven = 77."
+     },
+     "tts": "It's 01552 908877. Zero one double five two, nine zero eight, double eight, double seven.",
+     "options": [
+      "01552 980877",
+      "01552 908877",
+      "01525 908877"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u02-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: নতুন সিম কার্ডের দাম কত?",
+      "en": "Listen: how much is the new SIM card?"
+     },
+     "explain": {
+      "bn": "three hundred = ৩০০।",
+      "en": "three hundred = 300."
+     },
+     "tts": "Thank you. The new SIM card is 300 taka.",
+     "options": [
+      "3,000 taka",
+      "30 taka",
+      "300 taka"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u02-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: নিজের তথ্য ও আজকের কেনাকাটা",
+    "en": "Writing: my details and today's shopping"
+   },
+   "task": {
+    "bn": "৫টি বাক্য লিখুন: আপনার নাম, বয়স (years old দিয়ে), ফোন নম্বর, কোথায় থাকেন, আর আজ কী কিনলেন ও দাম কত টাকা। সংখ্যার পরে নামের বহুবচন খেয়াল করুন।",
+    "en": "Write 5 sentences: your name, your age (with years old), your phone number, where you live, and something you buy today with its price in taka. Watch the plural after numbers."
+   },
+   "min_words": 25,
+   "checks": [
+    {
+     "any": [
+      "my name is",
+      "i am",
+      "i'm"
+     ],
+     "bn": "নাম লিখেছেন",
+     "en": "You wrote your name"
+    },
+    {
+     "any": [
+      "years old"
+     ],
+     "bn": "বয়স লিখেছেন (years old)",
+     "en": "You wrote your age (years old)"
+    },
+    {
+     "any": [
+      "number is",
+      "phone number"
+     ],
+     "bn": "ফোন নম্বর লিখেছেন",
+     "en": "You wrote your phone number"
+    },
+    {
+     "any": [
+      "i live in"
+     ],
+     "bn": "কোথায় থাকেন লিখেছেন",
+     "en": "You wrote where you live"
+    },
+    {
+     "any": [
+      "taka"
+     ],
+     "bn": "দাম টাকায় লিখেছেন",
+     "en": "You wrote a price in taka"
+    }
+   ],
+   "model": {
+    "target": "My name is Ruma Begum. I am thirty-two years old. My phone number is 01913 552244. I live in Mohammadpur. Today I buy two kilos of potatoes for 60 taka.",
+    "bn": "আমার নাম রুমা বেগম। আমার বয়স বত্রিশ বছর। আমার ফোন নম্বর 01913 552244। আমি মোহাম্মদপুরে থাকি। আজ আমি ৬০ টাকায় দুই কেজি আলু কিনি।",
+    "en": "Ruma Begum, 32, lives in Mohammadpur; her number is 01913 552244, and today she buys potatoes for 60 taka."
+   },
+   "items": [
+    {
+     "id": "en-a1-u02-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I am thirty years old.",
+     "pron_bn": "আই অ্যাম থার্টি ইয়ার্স ওল্ড",
+     "bn": "আমার বয়স ত্রিশ বছর।",
+     "en": "My age is thirty.",
+     "example": {
+      "target": "I am thirty years old and my wife is twenty-eight.",
+      "bn": "আমার বয়স ত্রিশ বছর, আর আমার স্ত্রীর আটাশ।",
+      "en": "My age is thirty; my wife's age is twenty-eight."
+     }
+    },
+    {
+     "id": "en-a1-u02-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Two kilos of potatoes are 60 taka.",
+     "pron_bn": "টু কিলোস অফ পটেটোজ আর সিক্সটি টাকা",
+     "bn": "দুই কেজি আলু ৬০ টাকা।",
+     "en": "You pay 60 taka for two kilos of potatoes.",
+     "example": {
+      "target": "Today two kilos of potatoes are 60 taka.",
+      "bn": "আজ দুই কেজি আলু ৬০ টাকা।",
+      "en": "At the bazaar today, potatoes cost 60 taka for two kilos."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u02-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: দোকানে দরদাম করুন",
+    "en": "Speaking: ask the price in a shop"
+   },
+   "task": {
+    "bn": "দোকানে একটা জিনিসের দাম জিজ্ঞেস করুন (How much is it?), দাম বেশি হলে বলুন, কম দামে রাজি হতে বলুন, তারপর কীভাবে টাকা দেবেন বলুন এবং ধন্যবাদ দিন।",
+    "en": "In a shop, ask the price of something (How much is it?), say if it is too expensive, ask for a lower price, then say how you will pay and say thank you."
+   },
+   "checks": [
+    {
+     "any": [
+      "how much"
+     ],
+     "bn": "দাম জিজ্ঞেস করেছেন",
+     "en": "You asked the price"
+    },
+    {
+     "any": [
+      "taka"
+     ],
+     "bn": "টাকার অঙ্ক বলেছেন",
+     "en": "You said an amount in taka"
+    },
+    {
+     "any": [
+      "too expensive",
+      "expensive"
+     ],
+     "bn": "দাম বেশি বলেছেন",
+     "en": "You said it is expensive"
+    },
+    {
+     "any": [
+      "can i pay",
+      "i pay",
+      "bkash",
+      "nagad",
+      "cash"
+     ],
+     "bn": "কীভাবে টাকা দেবেন বলেছেন",
+     "en": "You said how you pay"
+    },
+    {
+     "any": [
+      "thank you",
+      "thanks"
+     ],
+     "bn": "ধন্যবাদ দিয়েছেন",
+     "en": "You said thank you"
+    }
+   ],
+   "model": {
+    "target": "Excuse me, how much is this bag? Eight hundred taka? That's too expensive. Please make it six hundred taka. OK, thank you. Can I pay with bKash?",
+    "bn": "শুনছেন, এই ব্যাগটার দাম কত? আটশো টাকা? খুব বেশি দাম। দয়া করে ছয়শো টাকা করুন। ঠিক আছে, ধন্যবাদ। আমি কি বিকাশে টাকা দিতে পারি?",
+    "en": "A buyer asks the price of a bag, says eight hundred taka is too much, offers six hundred taka and asks to pay with bKash."
+   },
+   "items": [
+    {
+     "id": "en-a1-u02-k01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Please make it 400 taka.",
+     "pron_bn": "প্লিজ মেক ইট ফোর হান্ড্রেড টাকা",
+     "bn": "দয়া করে ৪০০ টাকা করুন।",
+     "en": "Can you lower the price to 400 taka, please?",
+     "example": {
+      "target": "It's 500? Please make it 400 taka.",
+      "bn": "৫০০? দয়া করে ৪০০ টাকা করুন।",
+      "en": "Is it 500? Can you lower it to 400 taka?"
+     }
+    },
+    {
+     "id": "en-a1-u02-k02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Here you are.",
+     "pron_bn": "হিয়ার ইউ আর",
+     "bn": "এই নিন। (কিছু হাতে দেওয়ার সময়)",
+     "en": "words you say when you give something to someone",
+     "example": {
+      "target": "Here you are, 400 taka.",
+      "bn": "এই নিন, ৪০০ টাকা।",
+      "en": "Take this, it is 400 taka."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a1-u02-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'forty' কত?",
+     "en": "What number is 'forty'?"
+    },
+    "explain": {
+     "bn": "forty = ৪০; fourteen = ১৪।",
+     "en": "forty = 40; fourteen = 14."
+    },
+    "options": [
+     "14",
+     "40",
+     "44"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u02-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "১৫ ইংরেজিতে কী?",
+     "en": "What is 15 in English?"
+    },
+    "explain": {
+     "bn": "fifteen = ১৫, fifty = ৫০।",
+     "en": "fifteen = 15, fifty = 50."
+    },
+    "options": [
+     "fifteen",
+     "five",
+     "fifty"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u02-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'expensive' মানে কী?",
+     "en": "What does 'expensive' mean?"
+    },
+    "explain": {
+     "bn": "expensive = দামি।",
+     "en": "expensive = high in price."
+    },
+    "options": [
+     "সস্তা / low in price",
+     "মোট / all together",
+     "দামি / high in price"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u02-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বন্ধনীর শব্দের সঠিক রূপ লিখুন: (box)",
+     "en": "Write the correct form of the word in brackets: (box)"
+    },
+    "explain": {
+     "bn": "x-এর পরে -es: boxes।",
+     "en": "After x add -es: boxes."
+    },
+    "target": "There are three ___ on the table.",
+    "answer": [
+     "boxes"
+    ]
+   },
+   {
+    "id": "en-a1-u02-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বন্ধনীর শব্দের সঠিক রূপ লিখুন: (woman)",
+     "en": "Write the correct form of the word in brackets: (woman)"
+    },
+    "explain": {
+     "bn": "woman-এর বহুবচন women।",
+     "en": "The plural of woman is women."
+    },
+    "target": "Two ___ are at the door.",
+    "answer": [
+     "women"
+    ]
+   },
+   {
+    "id": "en-a1-u02-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বয়স বলতে কোনটা ঠিক?",
+     "en": "Which sentence gives an age correctly?"
+    },
+    "explain": {
+     "bn": "বয়স বলতে be + years old: I am twenty years old।",
+     "en": "For age use be + years old: I am twenty years old."
+    },
+    "options": [
+     "I have twenty years.",
+     "I am twenty years old.",
+     "I am twenty year old."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u02-q07",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: দাম কত?",
+     "en": "Listen: what is the price?"
+    },
+    "explain": {
+     "bn": "four hundred and fifty = ৪৫০।",
+     "en": "four hundred and fifty = 450."
+    },
+    "tts": "This shirt is four hundred and fifty taka.",
+    "options": [
+     "450 taka",
+     "540 taka",
+     "405 taka"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u02-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: নম্বরটা কোনটা?",
+     "en": "Listen: which is the number?"
+    },
+    "explain": {
+     "bn": "double one = ১১, double six = ৬৬।",
+     "en": "double one = 11, double six = 66."
+    },
+    "tts": "My number is zero one seven double one, three four double six.",
+    "options": [
+     "01771 3466",
+     "01711 3446",
+     "01711 3466"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u02-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মেয়েটির বয়স কত?",
+     "en": "Listen: how old is the girl?"
+    },
+    "explain": {
+     "bn": "thirteen = ১৩ (শেষের -teen জোরে)।",
+     "en": "thirteen = 13 (strong -teen)."
+    },
+    "tts": "My daughter is thirteen years old.",
+    "options": [
+     "30",
+     "3",
+     "13"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u02-q10",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Onions: 50 taka a kilo. Potatoes: 30 taka a kilo.' — আলু পেঁয়াজের চেয়ে সস্তা।",
+     "en": "Read: 'Onions: 50 taka a kilo. Potatoes: 30 taka a kilo.' — Potatoes are cheaper than onions."
+    },
+    "explain": {
+     "bn": "আলু ৩০ টাকা, পেঁয়াজ ৫০ টাকা — আলু সস্তা।",
+     "en": "Potatoes are 30 taka and onions 50 taka, so potatoes are cheaper."
+    },
+    "answer": true
+   },
+   {
+    "id": "en-a1-u02-q11",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Name: Selim Khan. Age: 45. Phone: 01611 223344.' — সেলিমের বয়স কত?",
+     "en": "Read: 'Name: Selim Khan. Age: 45. Phone: 01611 223344.' — How old is Selim?"
+    },
+    "explain": {
+     "bn": "Age = বয়স: 45।",
+     "en": "Age: 45."
+    },
+    "options": [
+     "45",
+     "54",
+     "44"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u02-q12",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'এটার দাম কত?'",
+     "en": "Write in English: 'How much is it?'"
+    },
+    "explain": {
+     "bn": "How much is it?",
+     "en": "How much is it?"
+    },
+    "answer": [
+     "How much is it?",
+     "How much is it"
+    ]
+   },
+   {
+    "id": "en-a1-u02-q13",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+     "en": "Put the words in order to make a question."
+    },
+    "explain": {
+     "bn": "How old + be + কর্তা?",
+     "en": "How old + be + subject?"
+    },
+    "answer": [
+     "How",
+     "old",
+     "are",
+     "you?"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,960 @@
+{
+ "format": "assisto.lp.exam/1",
+ "id": "en-a1-exam-1",
+ "lang": "en",
+ "level": "A1",
+ "version": 1,
+ "title": {
+  "bn": "ইংরেজি A1 প্র্যাকটিস পরীক্ষা ১",
+  "en": "English A1 practice exam 1"
+ },
+ "label": {
+  "bn": "প্র্যাকটিস পরীক্ষা — Assisto-র নিজের লেখা, অফিসিয়াল পরীক্ষা বা সার্টিফিকেট নয়",
+  "en": "Practice exam — written by Assisto, not an official exam or certificate"
+ },
+ "pass_pct": 60,
+ "modules": [
+  {
+   "id": "listening",
+   "skill": "listening",
+   "minutes": 20,
+   "title": {
+    "bn": "শোনা",
+    "en": "Listening"
+   },
+   "parts": [
+    {
+     "id": "h1",
+     "plays": 2,
+     "instructions": {
+      "bn": "ছয়টা ছোট কথোপকথন শুনবেন, প্রতিটা দুইবার। প্রতিটা প্রশ্নে সঠিক উত্তরটা বেছে নিন।",
+      "en": "You will hear six short conversations, each twice. Choose the correct answer for each question."
+     },
+     "questions": [
+      {
+       "id": "h1-1",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: Excuse me, how much is this shirt?\nB: It is five hundred taka.\nA: Five hundred? OK, I will take it.",
+       "prompt": {
+        "bn": "দোকানে শার্টের দাম কত?",
+        "en": "How much is the shirt in the shop?"
+       },
+       "options": [
+        "550 taka",
+        "150 taka",
+        "500 taka"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "বিক্রেতা বলেন \"It is five hundred taka\" — পাঁচশো টাকা।",
+        "en": "The seller says \"It is five hundred taka\"."
+       }
+      },
+      {
+       "id": "h1-2",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: Excuse me, where is the bank?\nB: Go straight and turn left. The bank is next to the pharmacy.\nA: Next to the pharmacy. Thank you!",
+       "prompt": {
+        "bn": "ব্যাংক কোথায়?",
+        "en": "Where is the bank?"
+       },
+       "options": [
+        "opposite the school",
+        "behind the mosque",
+        "next to the pharmacy"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "\"The bank is next to the pharmacy\" — ফার্মেসির পাশে।",
+        "en": "\"The bank is next to the pharmacy\"."
+       }
+      },
+      {
+       "id": "h1-3",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: What time is the meeting today?\nB: It is at half past ten.\nA: Half past ten? Not at ten?\nB: No, at half past ten.",
+       "prompt": {
+        "bn": "আজ মিটিং কয়টায়?",
+        "en": "What time is the meeting today?"
+       },
+       "options": [
+        "10:30",
+        "11:30",
+        "10:00"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "\"half past ten\" = সাড়ে দশটা, মানে ১০:৩০।",
+        "en": "\"half past ten\" = 10:30."
+       }
+      },
+      {
+       "id": "h1-4",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: Hello, Rafi! How is your family?\nB: Fine, thanks. My sister is a doctor now. She works in a hospital in Sylhet.\nA: That is great!",
+       "prompt": {
+        "bn": "রাফির বোন কোথায় কাজ করেন?",
+        "en": "Where does Rafi's sister work?"
+       },
+       "options": [
+        "in a school in Sylhet",
+        "in a hospital in Sylhet",
+        "in a bank in Dhaka"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "\"She works in a hospital in Sylhet\" — সিলেটের একটা হাসপাতালে।",
+        "en": "\"She works in a hospital in Sylhet\"."
+       }
+      },
+      {
+       "id": "h1-5",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: Can I have a cup of tea, please?\nB: Sorry, we have no tea today. We have coffee and juice.\nA: OK, a juice, please.",
+       "prompt": {
+        "bn": "লোকটা শেষে কী নেন?",
+        "en": "What does the man have in the end?"
+       },
+       "options": [
+        "coffee",
+        "juice",
+        "tea"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "চা নেই, তাই তিনি বলেন \"a juice, please\" — জুস।",
+        "en": "There is no tea, so he says \"a juice, please\"."
+       }
+      },
+      {
+       "id": "h1-6",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: When is your English class?\nB: It is on Sunday and Tuesday.\nA: In the morning?\nB: No, in the evening, at six o'clock.",
+       "prompt": {
+        "bn": "ইংরেজি ক্লাস কবে?",
+        "en": "When is the English class?"
+       },
+       "options": [
+        "Sunday and Tuesday evening",
+        "Sunday and Thursday morning",
+        "Saturday and Tuesday evening"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "\"on Sunday and Tuesday\" আর \"in the evening, at six o'clock\" — রবিবার ও মঙ্গলবার সন্ধ্যায়।",
+        "en": "\"on Sunday and Tuesday\" and \"in the evening, at six o'clock\"."
+       }
+      }
+     ]
+    },
+    {
+     "id": "h2",
+     "plays": 1,
+     "instructions": {
+      "bn": "চারটা ঘোষণা শুনবেন (স্টেশন, দোকান, এয়ারপোর্ট, মেট্রো), প্রতিটা একবার। বাক্যটা সত্য না মিথ্যা বলুন।",
+      "en": "You will hear four public announcements (station, shop, airport, metro), each once. Say whether the sentence is true or false."
+     },
+     "questions": [
+      {
+       "id": "h2-1",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Attention, please. The train to Chattogram is thirty minutes late today. It leaves from platform five. We are sorry.",
+       "prompt": {
+        "bn": "কমলাপুর স্টেশনের ঘোষণা। সত্য না মিথ্যা: চট্টগ্রামের ট্রেন আজ সময়মতো ছাড়ছে।",
+        "en": "Announcement at Kamalapur station. True or false: the train to Chattogram is on time today."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "\"thirty minutes late\" — ট্রেন ৩০ মিনিট দেরিতে, তাই মিথ্যা।",
+        "en": "\"thirty minutes late\" — the train is late, so false."
+       }
+      },
+      {
+       "id": "h2-2",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Dear customers, today all rice is ten percent cheaper. You can pay with cash, card or bKash.",
+       "prompt": {
+        "bn": "দোকানের ঘোষণা। সত্য না মিথ্যা: আজ চালের দাম কম।",
+        "en": "Announcement in a shop. True or false: rice is cheaper today."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "\"all rice is ten percent cheaper\" — চাল ১০% সস্তা, তাই সত্য।",
+        "en": "\"all rice is ten percent cheaper\" — so true."
+       }
+      },
+      {
+       "id": "h2-3",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Passengers for the flight to Cox's Bazar, please go to gate number three. The flight leaves at four o'clock.",
+       "prompt": {
+        "bn": "শাহজালাল এয়ারপোর্টের ঘোষণা। সত্য না মিথ্যা: কক্সবাজারের ফ্লাইট গেট ৩ থেকে।",
+        "en": "Announcement at Shahjalal airport. True or false: the flight to Cox's Bazar leaves from gate 3."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "\"go to gate number three\" — গেট ৩, তাই সত্য।",
+        "en": "\"go to gate number three\" — so true."
+       }
+      },
+      {
+       "id": "h2-4",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "The next train to Motijheel comes in two minutes. Please stand behind the yellow line.",
+       "prompt": {
+        "bn": "মেট্রো স্টেশনের ঘোষণা। সত্য না মিথ্যা: পরের ট্রেন ১০ মিনিট পরে আসবে।",
+        "en": "Announcement at a metro station. True or false: the next train comes in 10 minutes."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "\"in two minutes\" — দুই মিনিট পরে, দশ নয়; তাই মিথ্যা।",
+        "en": "\"in two minutes\" — not ten, so false."
+       }
+      }
+     ]
+    },
+    {
+     "id": "h3",
+     "plays": 2,
+     "instructions": {
+      "bn": "পাঁচটা ফোন বা ভয়েস মেসেজ শুনবেন, প্রতিটা দুইবার। সঠিক উত্তরটা বেছে নিন।",
+      "en": "You will hear five phone or voice messages, each twice. Choose the correct answer."
+     },
+     "questions": [
+      {
+       "id": "h3-1",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Hello, Ms Akter. This is City Language Centre. Your class on Monday is not at nine o'clock. It is at eleven o'clock. Thank you.",
+       "prompt": {
+        "bn": "ভয়েস মেসেজ শুনুন। সোমবার ক্লাস কয়টায়?",
+        "en": "Listen to the voice message. What time is the class on Monday?"
+       },
+       "options": [
+        "at nine o'clock",
+        "at ten o'clock",
+        "at eleven o'clock"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "\"It is at eleven o'clock\" — এগারোটায়; নয়টায় নয়।",
+        "en": "\"It is at eleven o'clock\" — not nine."
+       }
+      },
+      {
+       "id": "h3-2",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Hi, Tania. It is Mina. I am at the market now. Do you need eggs or bread? Please call me back. Bye!",
+       "prompt": {
+        "bn": "ভয়েস মেসেজ শুনুন। মিনা এখন কোথায়?",
+        "en": "Listen to the voice message. Where is Mina now?"
+       },
+       "options": [
+        "at home",
+        "at the market",
+        "at work"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "\"I am at the market now\" — বাজারে।",
+        "en": "\"I am at the market now\"."
+       }
+      },
+      {
+       "id": "h3-3",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Good afternoon. This is Dr Rahman's office. Your appointment is on Wednesday, the fifth of March, at three o'clock.",
+       "prompt": {
+        "bn": "ভয়েস মেসেজ শুনুন। ডাক্তারের অ্যাপয়েন্টমেন্ট কবে?",
+        "en": "Listen to the voice message. When is the doctor's appointment?"
+       },
+       "options": [
+        "Thursday at three o'clock",
+        "Wednesday at five o'clock",
+        "Wednesday at three o'clock"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "\"on Wednesday … at three o'clock\" — বুধবার তিনটায়। fifth = মাসের ৫ তারিখ, সময় নয়।",
+        "en": "\"on Wednesday … at three o'clock\". The fifth is the date, not the time."
+       }
+      },
+      {
+       "id": "h3-4",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Hello, Karim. This is your delivery man. I am outside your house in Mirpur. Your parcel is two hundred and fifty taka. Please come down.",
+       "prompt": {
+        "bn": "ভয়েস মেসেজ শুনুন। পার্সেলের জন্য কত টাকা দিতে হবে?",
+        "en": "Listen to the voice message. How much is the parcel?"
+       },
+       "options": [
+        "250 taka",
+        "520 taka",
+        "205 taka"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "\"two hundred and fifty taka\" = ২৫০ টাকা।",
+        "en": "\"two hundred and fifty taka\" = 250 taka."
+       }
+      },
+      {
+       "id": "h3-5",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Hi, Nabil. It is Sakib. I am sorry, I am ill today. I cannot come to work. I am at home. See you tomorrow.",
+       "prompt": {
+        "bn": "ভয়েস মেসেজ শুনুন। সাকিব আজ কাজে আসছেন না কেন?",
+        "en": "Listen to the voice message. Why is Sakib not coming to work today?"
+       },
+       "options": [
+        "He is ill.",
+        "He is on holiday.",
+        "His bus is late."
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "\"I am ill today\" — তিনি অসুস্থ।",
+        "en": "\"I am ill today\"."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "skill": "reading",
+   "minutes": 25,
+   "title": {
+    "bn": "পড়া",
+    "en": "Reading"
+   },
+   "parts": [
+    {
+     "id": "l1",
+     "instructions": {
+      "bn": "দুটো ছোট ই-মেইল পড়ুন। প্রতিটা বাক্য সত্য না মিথ্যা বলুন।",
+      "en": "Read the two short e-mails. Say whether each sentence is true or false."
+     },
+     "text": {
+      "target": "Dear Nadia,\nI have no English class tomorrow. My teacher is ill. In the morning I go to the bank. In the afternoon I am free. Do you want to have tea with me at four o'clock? The tea shop is near the bus stop.\nBest wishes,\nRupa\nHi Rupa,\nYes, I would love to! But at four o'clock I am still at work. Is five o'clock OK? My brother Imran comes too. He wants to learn English!\nSee you tomorrow,\nNadia",
+      "bn": "প্রিয় নাদিয়া,\nকাল আমার ইংরেজি ক্লাস নেই। আমার শিক্ষক অসুস্থ। সকালে আমি ব্যাংকে যাব। বিকেলে আমি ফ্রি। চারটায় আমার সাথে চা খাবে? চায়ের দোকানটা বাসস্ট্যান্ডের কাছে।\nশুভেচ্ছা,\nরুপা\nহাই রুপা,\nহ্যাঁ, খুব ভালো লাগবে! কিন্তু চারটায় আমি তখনো কাজে থাকব। পাঁচটায় হবে? আমার ভাই ইমরানও আসবে। সে ইংরেজি শিখতে চায়!\nকাল দেখা হবে,\nনাদিয়া",
+      "en": "Rupa has no class tomorrow and invites Nadia for tea at four near the bus stop. Nadia works until later, asks for five o'clock and will bring her brother Imran, who wants to learn English."
+     },
+     "questions": [
+      {
+       "id": "l1-1",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "সত্য না মিথ্যা: কাল রুপার ইংরেজি ক্লাস নেই।",
+        "en": "True or false: Rupa has no English class tomorrow."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "\"I have no English class tomorrow\" — শিক্ষক অসুস্থ।",
+        "en": "\"I have no English class tomorrow\" — the teacher is ill."
+       }
+      },
+      {
+       "id": "l1-2",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "সত্য না মিথ্যা: রুপা বিকেলে ব্যাংকে যায়।",
+        "en": "True or false: Rupa goes to the bank in the afternoon."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "\"In the morning I go to the bank\" — সকালে; বিকেলে সে ফ্রি।",
+        "en": "\"In the morning I go to the bank\" — in the afternoon she is free."
+       }
+      },
+      {
+       "id": "l1-3",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "সত্য না মিথ্যা: চায়ের দোকান বাসস্ট্যান্ডের কাছে।",
+        "en": "True or false: the tea shop is near the bus stop."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "\"The tea shop is near the bus stop\"।",
+        "en": "\"The tea shop is near the bus stop\"."
+       }
+      },
+      {
+       "id": "l1-4",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "সত্য না মিথ্যা: নাদিয়া চারটায় আসতে পারবে।",
+        "en": "True or false: Nadia can come at four o'clock."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "\"at four o'clock I am still at work\" — সে পাঁচটায় আসতে চায়।",
+        "en": "\"at four o'clock I am still at work\" — she asks for five."
+       }
+      },
+      {
+       "id": "l1-5",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "সত্য না মিথ্যা: ইমরান ইংরেজি শিখতে চায়।",
+        "en": "True or false: Imran wants to learn English."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "\"He wants to learn English!\"",
+        "en": "\"He wants to learn English!\""
+       }
+      }
+     ]
+    },
+    {
+     "id": "l2",
+     "instructions": {
+      "bn": "পাঁচটা পরিস্থিতি। প্রতিটার জন্য দুটো ছোট বিজ্ঞাপন পড়ুন এবং ঠিকটা বেছে নিন।",
+      "en": "Five situations. For each, read the two small ads and choose the right one."
+     },
+     "questions": [
+      {
+       "id": "l2-1",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "আপনি দিনে কাজ করেন, তাই সন্ধ্যায় ইংরেজি শিখতে চান। কোন বিজ্ঞাপনটা আপনার জন্য?",
+        "en": "You work during the day, so you want to learn English in the evening. Which ad is for you?"
+       },
+       "options": [
+        "English class: Sunday to Thursday, 9 am to 12 noon.",
+        "Evening English: Monday and Wednesday, 7 pm to 9 pm."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "সন্ধ্যার ক্লাস: 7 pm to 9 pm — সন্ধ্যা ৭টা থেকে ৯টা।",
+        "en": "The evening class is 7 pm to 9 pm."
+       }
+      },
+      {
+       "id": "l2-2",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "আপনি ছাত্র, বিশ্ববিদ্যালয়ের কাছে একটা সস্তা রুম খুঁজছেন। কোনটা?",
+        "en": "You are a student looking for a cheap room near the university. Which one?"
+       },
+       "options": [
+        "Big family flat, 3 bedrooms, 35,000 taka a month, with a garden.",
+        "Room for a student, 4,000 taka a month, 5 minutes to the university."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "৪,০০০ টাকার রুম, বিশ্ববিদ্যালয় থেকে ৫ মিনিট — ছাত্রের জন্য সস্তা ও কাছে।",
+        "en": "The 4,000 taka room is cheap and 5 minutes from the university."
+       }
+      },
+      {
+       "id": "l2-3",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "আপনার মোবাইল ফোন ভেঙে গেছে, শুক্রবার ঠিক করাতে চান। কোন দোকান?",
+        "en": "Your mobile phone is broken and you want to fix it on Friday. Which shop?"
+       },
+       "options": [
+        "Phone repair: open every day, Friday too, 10 am to 10 pm.",
+        "Phone repair: Saturday to Thursday only. Closed on Friday."
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "যে দোকানের বিজ্ঞাপনে লেখা \"open every day, Friday too\" — সেটা শুক্রবারও খোলা।",
+        "en": "The shop whose ad says \"open every day, Friday too\" is open on Friday."
+       }
+      },
+      {
+       "id": "l2-4",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "আপনি বিকাশে টাকা দিতে চান, ক্যাশ নেই। কোন রেস্তোরাঁ?",
+        "en": "You want to pay with bKash; you have no cash. Which restaurant?"
+       },
+       "options": [
+        "Rice and curry, 120 taka. Cash only.",
+        "Rice and curry, 130 taka. Pay with cash, card or bKash."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "দ্বিতীয় বিজ্ঞাপনে লেখা আছে, ক্যাশ, কার্ড বা বিকাশে দেওয়া যায়; প্রথমটায় শুধু ক্যাশ (Cash only)।",
+        "en": "The second ad says \"Pay with cash, card or bKash\"."
+       }
+      },
+      {
+       "id": "l2-5",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "আপনি ড্রাইভার হিসেবে কাজ খুঁজছেন। কোন বিজ্ঞাপন?",
+        "en": "You are looking for work as a driver. Which ad?"
+       },
+       "options": [
+        "We need a driver for an office in Gulshan. Call 01711-000000.",
+        "We need a cook for a restaurant in Banani. Call 01811-000000."
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "\"We need a driver\" — ড্রাইভার দরকার; দ্বিতীয়টা রাঁধুনির জন্য।",
+        "en": "\"We need a driver\" — the second ad is for a cook."
+       }
+      }
+     ]
+    },
+    {
+     "id": "l3",
+     "instructions": {
+      "bn": "পাঁচটা সাইন বা নোটিশ পড়ুন। বাক্যটা সত্য না মিথ্যা বলুন।",
+      "en": "Read the five signs or notices. Say whether the sentence is true or false."
+     },
+     "questions": [
+      {
+       "id": "l3-1",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "অফিসের সাইন: \"Reception: 2nd floor, Room 204\"। সত্য না মিথ্যা: রিসেপশন নিচতলায়।",
+        "en": "Sign in an office: \"Reception: 2nd floor, Room 204\". True or false: reception is on the ground floor."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "2nd floor = দোতলার ওপরের তলা (ব্রিটিশ নিয়মে নিচতলা ground floor, তার ওপরে 1st floor)। তাই মিথ্যা।",
+        "en": "2nd floor is two floors above the ground floor, so false."
+       }
+      },
+      {
+       "id": "l3-2",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "ক্লিনিকের দরজায়: \"Closed on Friday\"। সত্য না মিথ্যা: শুক্রবার আপনি ডাক্তার দেখাতে পারবেন।",
+        "en": "On a clinic door: \"Closed on Friday\". True or false: you can see the doctor on Friday."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "closed = বন্ধ, শুক্রবার ক্লিনিক বন্ধ।",
+        "en": "closed means the clinic does not open on Friday."
+       }
+      },
+      {
+       "id": "l3-3",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "বাসে: \"Seats 1 to 6 are for women, children and older people\"। সত্য না মিথ্যা: এই আসনগুলো মহিলাদের জন্যও।",
+        "en": "On a bus: \"Seats 1 to 6 are for women, children and older people\". True or false: these seats are also for women."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "\"for women, children and older people\" — মহিলা, শিশু ও বয়স্কদের জন্য।",
+        "en": "\"for women, children and older people\"."
+       }
+      },
+      {
+       "id": "l3-4",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "দোকানে: \"Today 20% off all shoes\"। সত্য না মিথ্যা: আজ জুতার দাম বেশি।",
+        "en": "In a shop: \"Today 20% off all shoes\". True or false: shoes are more expensive today."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "20% off = ২০% ছাড়, দাম কম।",
+        "en": "20% off means the price is lower."
+       }
+      },
+      {
+       "id": "l3-5",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "পার্কে: \"Please do not walk on the grass\"। সত্য না মিথ্যা: ঘাসের ওপর হাঁটা নিষেধ।",
+        "en": "In a park: \"Please do not walk on the grass\". True or false: you must not walk on the grass."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "\"do not walk on the grass\" — ঘাসে হাঁটবেন না।",
+        "en": "\"do not walk on the grass\"."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "writing",
+   "skill": "writing",
+   "minutes": 20,
+   "title": {
+    "bn": "লেখা",
+    "en": "Writing"
+   },
+   "parts": [
+    {
+     "id": "s1",
+     "instructions": {
+      "bn": "টেক্সটটা পড়ুন। জাসিমের জন্য ভাষা কোর্সের ভর্তি ফর্মের পাঁচটা ঘর পূরণ করুন।",
+      "en": "Read the text. Fill in five boxes of the language course registration form for Jasim."
+     },
+     "text": {
+      "target": "Jasim Uddin is from Rangpur. He is 26 years old and lives in Dhaka now, at House 12, Road 5, Mohammadpur. His mobile number is 01711-000000. He speaks Bangla and a little English. Jasim works in a garment factory in the day. He wants an English class in the evening.",
+      "bn": "জাসিম উদ্দিন রংপুর থেকে এসেছেন। তার বয়স ২৬ বছর, এখন তিনি ঢাকায় থাকেন, বাড়ি ১২, রোড ৫, মোহাম্মদপুর। তার মোবাইল নম্বর 01711-000000। তিনি বাংলা আর একটু ইংরেজি বলেন। জাসিম দিনে একটা পোশাক কারখানায় কাজ করেন। তিনি সন্ধ্যায় একটা ইংরেজি ক্লাস চান।",
+      "en": "Jasim Uddin, 26, from Rangpur, now lives in Mohammadpur, Dhaka. His mobile is 01711-000000. He speaks Bangla and some English, works in a garment factory by day and wants an evening English class."
+     },
+     "questions": [
+      {
+       "id": "s1-1",
+       "type": "type",
+       "skill": "writing",
+       "prompt": {
+        "bn": "ফর্ম: First name (প্রথম নাম) — কী লিখবেন?",
+        "en": "Form: First name — what do you write?"
+       },
+       "answer": [
+        "Jasim"
+       ],
+       "explain": {
+        "bn": "First name = প্রথম নাম: Jasim। Surname (পদবি) হলো Uddin।",
+        "en": "First name: Jasim. The surname is Uddin."
+       }
+      },
+      {
+       "id": "s1-2",
+       "type": "type",
+       "skill": "writing",
+       "prompt": {
+        "bn": "ফর্ম: Surname (পদবি, শেষ নাম) — কী লিখবেন?",
+        "en": "Form: Surname — what do you write?"
+       },
+       "answer": [
+        "Uddin"
+       ],
+       "explain": {
+        "bn": "Surname = পদবি, শেষ নাম: Uddin।",
+        "en": "Surname = family name: Uddin."
+       }
+      },
+      {
+       "id": "s1-3",
+       "type": "type",
+       "skill": "writing",
+       "prompt": {
+        "bn": "ফর্ম: Home town (নিজের জেলা/শহর) — কী লিখবেন?",
+        "en": "Form: Home town — what do you write?"
+       },
+       "answer": [
+        "Rangpur"
+       ],
+       "explain": {
+        "bn": "\"Jasim Uddin is from Rangpur\" — বড় হাতের R দিয়ে Rangpur।",
+        "en": "\"Jasim Uddin is from Rangpur\" — with a capital R."
+       }
+      },
+      {
+       "id": "s1-4",
+       "type": "type",
+       "skill": "writing",
+       "prompt": {
+        "bn": "ফর্ম: Mobile number — কী লিখবেন?",
+        "en": "Form: Mobile number — what do you write?"
+       },
+       "answer": [
+        "01711-000000",
+        "01711000000",
+        "01711 000000"
+       ],
+       "explain": {
+        "bn": "\"His mobile number is 01711-000000\"।",
+        "en": "\"His mobile number is 01711-000000\"."
+       }
+      },
+      {
+       "id": "s1-5",
+       "type": "type",
+       "skill": "writing",
+       "prompt": {
+        "bn": "ফর্ম: Class time (morning / evening) — কী লিখবেন?",
+        "en": "Form: Class time (morning / evening) — what do you write?"
+       },
+       "answer": [
+        "evening",
+        "Evening",
+        "in the evening"
+       ],
+       "explain": {
+        "bn": "\"He wants an English class in the evening\" — সন্ধ্যায়, কারণ দিনে তিনি কাজ করেন।",
+        "en": "\"He wants an English class in the evening\" — he works in the day."
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "instructions": {
+      "bn": "একটা ছোট ই-মেইল লিখুন (প্রায় ৩০ শব্দ)। তিনটা বিষয়ই লিখতে হবে। শুরুতে সম্বোধন আর শেষে শুভেচ্ছা দিন।",
+      "en": "Write a short e-mail (about 30 words). Cover all three points. Start with a greeting and end with a closing."
+     },
+     "task": {
+      "bn": "আপনি অসুস্থ, কাল ইংরেজি ক্লাসে যেতে পারবেন না। আপনার শিক্ষক Mr Hasan-কে লিখুন: (১) কেন আসতে পারবেন না, (২) হোমওয়ার্ক কী জানতে চান, (৩) কবে আবার আসবেন।",
+      "en": "You are ill and cannot come to your English class tomorrow. Write to your teacher, Mr Hasan: (1) why you cannot come, (2) ask about the homework, (3) when you will come back."
+     },
+     "min_words": 30,
+     "checks": [
+      {
+       "any": [
+        "dear mr hasan",
+        "dear sir",
+        "hello mr hasan",
+        "hi mr hasan"
+       ],
+       "bn": "সম্বোধন (Dear Mr Hasan)",
+       "en": "Greeting (Dear Mr Hasan)"
+      },
+      {
+       "any": [
+        "i am ill",
+        "i'm ill",
+        "i am sick",
+        "i'm sick",
+        "i have a fever",
+        "cannot come",
+        "can't come"
+       ],
+       "bn": "কেন আসতে পারবেন না (I am ill …)",
+       "en": "Why you cannot come (I am ill …)"
+      },
+      {
+       "any": [
+        "homework"
+       ],
+       "bn": "হোমওয়ার্কের প্রশ্ন",
+       "en": "Asks about the homework"
+      },
+      {
+       "any": [
+        "next week",
+        "on monday",
+        "on sunday",
+        "on tuesday",
+        "on wednesday",
+        "on thursday",
+        "on saturday",
+        "come back",
+        "see you"
+       ],
+       "bn": "কবে আবার আসবেন",
+       "en": "When you will come back"
+      }
+     ],
+     "model": {
+      "target": "Dear Mr Hasan,\nI am sorry, but I cannot come to class tomorrow. I am ill and I have a fever. What is the homework, please? I can come back on Sunday.\nBest wishes,\nMitu",
+      "bn": "প্রিয় জনাব হাসান,\nদুঃখিত, কাল আমি ক্লাসে আসতে পারব না। আমি অসুস্থ, আমার জ্বর। দয়া করে বলবেন, হোমওয়ার্ক কী? আমি রবিবার আবার আসতে পারব।\nশুভেচ্ছা,\nমিতু",
+      "en": "Mitu writes to Mr Hasan: she has a fever and will miss tomorrow's class, asks for the homework and says she will return on Sunday."
+     }
+    }
+   ]
+  },
+  {
+   "id": "speaking",
+   "skill": "speaking",
+   "minutes": 15,
+   "title": {
+    "bn": "বলা",
+    "en": "Speaking"
+   },
+   "parts": [
+    {
+     "id": "k1",
+     "instructions": {
+      "bn": "নিজের পরিচয় দিন। পরীক্ষক শুনছেন — স্পষ্ট করে, পুরো বাক্যে বলুন।",
+      "en": "Introduce yourself. The examiner is listening — speak clearly, in full sentences."
+     },
+     "task": {
+      "bn": "এই বিষয়গুলো বলুন: নাম, বয়স, কোথা থেকে এসেছেন, কোথায় থাকেন, ভাষা, পেশা, শখ।",
+      "en": "Talk about: name, age, where you are from, where you live, languages, job, hobby."
+     },
+     "checks": [
+      {
+       "any": [
+        "my name is",
+        "i am",
+        "i'm"
+       ],
+       "bn": "নাম বলা (My name is …)",
+       "en": "Says the name (My name is …)"
+      },
+      {
+       "any": [
+        "years old"
+       ],
+       "bn": "বয়স বলা (I am … years old.)",
+       "en": "Says the age (I am … years old.)"
+      },
+      {
+       "any": [
+        "i am from",
+        "i'm from",
+        "i live in"
+       ],
+       "bn": "কোথা থেকে / কোথায় থাকেন",
+       "en": "Where from / where you live"
+      },
+      {
+       "any": [
+        "i speak",
+        "i work",
+        "i am a",
+        "i'm a",
+        "i like"
+       ],
+       "bn": "ভাষা, পেশা বা শখ",
+       "en": "Languages, job or hobby"
+      }
+     ],
+     "model": {
+      "target": "Hello! My name is Shirin Akter. I am twenty-four years old. I am from Jashore, but I live in Dhaka now. I speak Bangla and a little English. I am a nurse. I like cooking and reading.",
+      "bn": "হ্যালো! আমার নাম শিরিন আক্তার। আমার বয়স ২৪ বছর। আমি যশোর থেকে এসেছি, কিন্তু এখন ঢাকায় থাকি। আমি বাংলা আর একটু ইংরেজি বলি। আমি একজন নার্স। আমি রান্না করতে আর পড়তে ভালোবাসি।",
+      "en": "Shirin Akter, 24, from Jashore, lives in Dhaka, speaks Bangla and some English, works as a nurse and enjoys cooking and reading."
+     }
+    },
+    {
+     "id": "k2",
+     "instructions": {
+      "bn": "বিষয়: \"Food and shopping\"। কার্ডের শব্দ দিয়ে সঙ্গীকে প্রশ্ন করুন, তারপর সঙ্গীর প্রশ্নের উত্তর দিন।",
+      "en": "Topic: \"Food and shopping\". Ask your partner a question with each word card, then answer your partner's question."
+     },
+     "task": {
+      "bn": "শব্দ কার্ড: breakfast · favourite food · cook · market · drink। অন্তত দুটো প্রশ্ন করুন আর দুটো উত্তর দিন।",
+      "en": "Word cards: breakfast · favourite food · cook · market · drink. Ask at least two questions and give two answers."
+     },
+     "checks": [
+      {
+       "any": [
+        "what do you",
+        "do you",
+        "where do you",
+        "what is your"
+       ],
+       "bn": "প্রশ্ন করা (What do you …? Do you …?)",
+       "en": "Asks a question (What do you …? Do you …?)"
+      },
+      {
+       "any": [
+        "breakfast",
+        "favourite food",
+        "favorite food"
+       ],
+       "bn": "খাবারের শব্দ কার্ড ব্যবহার",
+       "en": "Uses a food word card"
+      },
+      {
+       "any": [
+        "market",
+        "cook",
+        "drink"
+       ],
+       "bn": "বাজার/রান্না/পানীয়ের কার্ড ব্যবহার",
+       "en": "Uses the market, cook or drink card"
+      },
+      {
+       "any": [
+        "i eat",
+        "i like",
+        "i drink",
+        "i cook",
+        "i buy",
+        "i go"
+       ],
+       "bn": "উত্তর দেওয়া (I eat … / I like …)",
+       "en": "Gives an answer (I eat … / I like …)"
+      }
+     ],
+     "model": {
+      "target": "What do you eat for breakfast? I eat bread and eggs. What is your favourite food? My favourite food is rice and fish curry. Where do you buy vegetables? I go to the market on Friday.",
+      "bn": "সকালের নাশতায় আপনি কী খান? আমি রুটি আর ডিম খাই। আপনার প্রিয় খাবার কী? আমার প্রিয় খাবার ভাত আর মাছের তরকারি। আপনি সবজি কোথায় কেনেন? আমি শুক্রবার বাজারে যাই।",
+      "en": "Two people ask and answer about breakfast (bread and eggs), favourite food (rice and fish curry) and shopping (the market on Friday)."
+     }
+    },
+    {
+     "id": "k3",
+     "instructions": {
+      "bn": "ছবির কার্ড দেখে ভদ্রভাবে অনুরোধ করুন। সঙ্গী উত্তর দেবেন; আপনিও সঙ্গীর অনুরোধের উত্তর দিন।",
+      "en": "Look at the picture cards and make polite requests. Your partner answers; you also answer your partner's request."
+     },
+     "task": {
+      "bn": "ছবির কার্ড: জানালা খোলা · কলম দেওয়া · আবার বলা · আস্তে বলা। \"Can you … please?\" দিয়ে অনুরোধ করুন, উত্তর দিন, ধন্যবাদ দিন।",
+      "en": "Picture cards: open the window · give a pen · say it again · speak slowly. Ask with \"Can you … please?\", answer, and say thank you."
+     },
+     "checks": [
+      {
+       "any": [
+        "can you",
+        "could you"
+       ],
+       "bn": "ভদ্র অনুরোধ (Can you …?)",
+       "en": "Polite request (Can you …?)"
+      },
+      {
+       "any": [
+        "please"
+       ],
+       "bn": "please বলা",
+       "en": "Says please"
+      },
+      {
+       "any": [
+        "yes, of course",
+        "of course",
+        "sure",
+        "no problem",
+        "here you are"
+       ],
+       "bn": "অনুরোধের উত্তর (Of course!)",
+       "en": "Answers a request (Of course!)"
+      },
+      {
+       "any": [
+        "thank you",
+        "thanks"
+       ],
+       "bn": "ধন্যবাদ দেওয়া",
+       "en": "Says thank you"
+      }
+     ],
+     "model": {
+      "target": "Can you open the window, please? Yes, of course. Thank you! Can you speak slowly, please? Sure, no problem. Can you give me a pen, please? Here you are. Thanks!",
+      "bn": "দয়া করে জানালাটা খুলবেন? জি, অবশ্যই। ধন্যবাদ! দয়া করে আস্তে বলবেন? অবশ্যই, কোনো সমস্যা নেই। দয়া করে আমাকে একটা কলম দেবেন? এই নিন। ধন্যবাদ!",
+      "en": "Three polite requests (open the window, speak slowly, give a pen), each answered kindly and followed by thanks."
+     }
+    }
+   ]
+  }
+ ]
+}

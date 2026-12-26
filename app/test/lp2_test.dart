@@ -174,8 +174,16 @@ void main() {
       expect(find.text("Today's goal"), findsOneWidget);
       expect(find.text('3-day streak'), findsOneWidget);
       expect(find.text('10 of 15 minutes today'), findsOneWidget);
+      // mockup 78 (YES, inbox 028): the English course has its own card, first under the goal
+      expect(find.byKey(const Key('lp2-en-course')), findsOneWidget);
+      expect(find.text('English course'), findsOneWidget);
+      expect(find.byKey(const Key('lp2-level-badge')), findsOneWidget);
+      expect(find.text('A1'), findsWidgets);
+      final sc = find.byType(Scrollable).first;
+      await t.scrollUntilVisible(find.byKey(const Key('lp2-ielts')), 200, scrollable: sc);
       expect(find.text('Last mock: band 6.5'), findsOneWidget);
       expect(find.byKey(const Key('lp2-ielts')), findsOneWidget);
+      await t.scrollUntilVisible(find.byKey(const Key('lp2-life')), 200, scrollable: sc);
       expect(find.byKey(const Key('lp2-life')), findsOneWidget);
       expect(find.text('2 of 10 situations practised'), findsOneWidget);
       await t.scrollUntilVisible(find.text('Other languages'), 200, scrollable: find.byType(Scrollable).first);

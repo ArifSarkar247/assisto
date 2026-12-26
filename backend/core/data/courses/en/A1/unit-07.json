@@ -1,0 +1,1725 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A1",
+ "unit": 7,
+ "id": "en-a1-u07",
+ "version": 1,
+ "title": {
+  "bn": "ঢাকায় পথ খোঁজা ও যাতায়াত",
+  "en": "Finding your way in Dhaka: directions and transport"
+ },
+ "can_do": {
+  "bn": "শহরের জায়গার নাম বলতে পারবেন (bank, mosque, pharmacy, metro station …), ভদ্রভাবে পথ জিজ্ঞেস করতে পারবেন, সহজ নির্দেশনা বুঝতে ও দিতে পারবেন (turn left, go straight), জায়গা বোঝাতে near, next to, opposite, between, behind, in front of ব্যবহার করতে পারবেন, আর রিকশা, সিএনজি, বাস ও মেট্রোরেলে যাতায়াতের সহজ কথা বলতে পারবেন।",
+  "en": "Name places in the city (bank, mosque, pharmacy, metro station …), ask the way politely, understand and give simple directions (turn left, go straight), say where things are with near, next to, opposite, between, behind and in front of, and talk simply about travelling by rickshaw, CNG, bus and Metro Rail."
+ },
+ "lessons": [
+  {
+   "id": "en-a1-u07-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: শহরের জায়গা",
+    "en": "Words: places in the city"
+   },
+   "intro": {
+    "bn": "ঢাকায় পথ জিজ্ঞেস করলে মানুষ সাধারণত কাছের পরিচিত জায়গা দিয়ে বোঝায় — ব্যাংক, মসজিদ, ফার্মেসি, মার্কেট। এই নামগুলো ইংরেজিতে শিখুন; অনেকগুলো বাংলাতেও ইংরেজি নামেই চলে।",
+    "en": "When you ask the way in Dhaka, people usually explain with well-known places nearby — a bank, a mosque, a pharmacy, a market. Learn these names in English; many are used in Bangla too."
+   },
+   "items": [
+    {
+     "id": "en-a1-u07-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "bank",
+     "pron_bn": "ব্যাংক",
+     "bn": "ব্যাংক",
+     "en": "a place that keeps your money safe",
+     "plural": "banks",
+     "example": {
+      "target": "The bank is on this road.",
+      "bn": "ব্যাংকটা এই রাস্তায়।",
+      "en": "You can find the bank along this road."
+     }
+    },
+    {
+     "id": "en-a1-u07-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "mosque",
+     "pron_bn": "মস্ক",
+     "bn": "মসজিদ",
+     "en": "a building where Muslims pray",
+     "plural": "mosques",
+     "example": {
+      "target": "The mosque is opposite the market.",
+      "bn": "মসজিদটা মার্কেটের উল্টো দিকে।",
+      "en": "The mosque faces the market across the road."
+     }
+    },
+    {
+     "id": "en-a1-u07-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "market",
+     "pron_bn": "মার্কেট",
+     "bn": "মার্কেট, বাজার",
+     "en": "a place with many shops",
+     "plural": "markets",
+     "example": {
+      "target": "New Market is a big market in Dhaka.",
+      "bn": "নিউ মার্কেট ঢাকার একটা বড় মার্কেট।",
+      "en": "New Market in Dhaka has lots of shops."
+     }
+    },
+    {
+     "id": "en-a1-u07-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "bus stop",
+     "pron_bn": "বাস স্টপ",
+     "bn": "বাস স্ট্যান্ড, বাস থামার জায়গা",
+     "en": "the place where a bus stops for people",
+     "plural": "bus stops",
+     "example": {
+      "target": "Wait at the bus stop.",
+      "bn": "বাস স্ট্যান্ডে অপেক্ষা করুন।",
+      "en": "Stand at the place where the bus stops."
+     }
+    },
+    {
+     "id": "en-a1-u07-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "metro station",
+     "pron_bn": "মেট্রো স্টেশন",
+     "bn": "মেট্রো স্টেশন",
+     "en": "a stop of the Metro Rail in Dhaka",
+     "plural": "metro stations",
+     "example": {
+      "target": "The metro station is near Farmgate.",
+      "bn": "মেট্রো স্টেশনটা ফার্মগেটের কাছে।",
+      "en": "You can find the station close to Farmgate."
+     }
+    },
+    {
+     "id": "en-a1-u07-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "pharmacy",
+     "pron_bn": "ফার্মেসি",
+     "bn": "ফার্মেসি, ওষুধের দোকান",
+     "en": "a shop that sells medicine",
+     "plural": "pharmacies",
+     "example": {
+      "target": "Is there a pharmacy near here?",
+      "bn": "কাছে কি কোনো ফার্মেসি আছে?",
+      "en": "Can I buy medicine close to this place?"
+     }
+    },
+    {
+     "id": "en-a1-u07-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "road",
+     "pron_bn": "রোড",
+     "bn": "রাস্তা",
+     "en": "a way for cars, buses and rickshaws",
+     "plural": "roads",
+     "example": {
+      "target": "This road is very busy.",
+      "bn": "এই রাস্তায় খুব ভিড়।",
+      "en": "Lots of traffic uses this road."
+     }
+    },
+    {
+     "id": "en-a1-u07-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "restaurant",
+     "pron_bn": "রেস্টুরেন্ট",
+     "bn": "রেস্টুরেন্ট",
+     "en": "a place where you pay to eat a meal",
+     "plural": "restaurants",
+     "example": {
+      "target": "We eat lunch at a restaurant in Dhanmondi.",
+      "bn": "আমরা ধানমন্ডির একটা রেস্টুরেন্টে দুপুরের খাবার খাই।",
+      "en": "We have our midday meal at an eating place in Dhanmondi."
+     }
+    },
+    {
+     "id": "en-a1-u07-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "post office",
+     "pron_bn": "পোস্ট অফিস",
+     "bn": "পোস্ট অফিস, ডাকঘর",
+     "en": "a place where you send letters and parcels",
+     "plural": "post offices",
+     "example": {
+      "target": "The post office is behind the bank.",
+      "bn": "পোস্ট অফিসটা ব্যাংকের পেছনে।",
+      "en": "Go round the bank and you find the post office."
+     }
+    },
+    {
+     "id": "en-a1-u07-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "police station",
+     "pron_bn": "পুলিশ স্টেশন",
+     "bn": "থানা",
+     "en": "the office of the police in an area",
+     "plural": "police stations",
+     "example": {
+      "target": "The police station is next to the school.",
+      "bn": "থানাটা স্কুলের পাশে।",
+      "en": "The police office and the school stand side by side."
+     }
+    },
+    {
+     "id": "en-a1-u07-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "corner",
+     "pron_bn": "কর্নার",
+     "bn": "মোড়, কোণ",
+     "en": "the place where two roads meet",
+     "plural": "corners",
+     "example": {
+      "target": "The pharmacy is on the corner.",
+      "bn": "ফার্মেসিটা মোড়ে।",
+      "en": "You find the pharmacy where the two roads meet."
+     }
+    },
+    {
+     "id": "en-a1-u07-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "traffic jam",
+     "pron_bn": "ট্রাফিক জ্যাম",
+     "bn": "যানজট",
+     "en": "a long line of cars and buses that move very slowly",
+     "plural": "traffic jams",
+     "example": {
+      "target": "There is a big traffic jam in Mohakhali.",
+      "bn": "মহাখালীতে বড় যানজট।",
+      "en": "Cars hardly move in Mohakhali now."
+     }
+    },
+    {
+     "id": "en-a1-u07-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "footbridge",
+     "pron_bn": "ফুটব্রিজ",
+     "bn": "ফুটওভার ব্রিজ",
+     "en": "a bridge for people to walk over a busy road",
+     "plural": "footbridges",
+     "example": {
+      "target": "Take the footbridge over the road.",
+      "bn": "ফুটওভার ব্রিজ দিয়ে রাস্তা পার হোন।",
+      "en": "Walk over the road on the bridge for people."
+     }
+    },
+    {
+     "id": "en-a1-u07-v14",
+     "type": "word",
+     "pos": "noun",
+     "target": "shopping mall",
+     "pron_bn": "শপিং মল",
+     "bn": "শপিং মল",
+     "en": "a large building with many shops inside",
+     "plural": "shopping malls",
+     "example": {
+      "target": "Bashundhara has a very big shopping mall.",
+      "bn": "বসুন্ধরায় একটা খুব বড় শপিং মল আছে।",
+      "en": "There is a huge building full of shops in Bashundhara."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u07-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: যানবাহন ও দিক",
+    "en": "Words: transport and directions"
+   },
+   "intro": {
+    "bn": "ঢাকায় রিকশা, সিএনজি, বাস আর মেট্রোরেল — সবকিছুর ইংরেজি শিখুন, আর পথ বোঝানোর ছোট শব্দগুলো: left, right, straight, near, next to, opposite।",
+    "en": "Rickshaw, CNG, bus and Metro Rail — learn the English for getting around Dhaka, and the small direction words: left, right, straight, near, next to, opposite."
+   },
+   "items": [
+    {
+     "id": "en-a1-u07-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "rickshaw",
+     "pron_bn": "রিকশা",
+     "bn": "রিকশা",
+     "en": "a small vehicle with three wheels that a man pedals",
+     "plural": "rickshaws",
+     "example": {
+      "target": "I take a rickshaw to school.",
+      "bn": "আমি রিকশায় স্কুলে যাই।",
+      "en": "A rickshaw carries me to school."
+     }
+    },
+    {
+     "id": "en-a1-u07-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "CNG",
+     "pron_bn": "সিএনজি",
+     "bn": "সিএনজি অটোরিকশা",
+     "en": "a green three-wheeler taxi that runs on gas",
+     "plural": "CNGs",
+     "example": {
+      "target": "A CNG is fast, but a rickshaw is cheap.",
+      "bn": "সিএনজি দ্রুত, কিন্তু রিকশা সস্তা।",
+      "en": "A CNG gets you there quickly; a rickshaw costs less."
+     }
+    },
+    {
+     "id": "en-a1-u07-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "metro",
+     "pron_bn": "মেট্রো",
+     "bn": "মেট্রোরেল",
+     "en": "the electric train in Dhaka that runs above the road",
+     "plural": "metros",
+     "example": {
+      "target": "The metro is very fast.",
+      "bn": "মেট্রোরেল খুব দ্রুত।",
+      "en": "The electric train is very quick."
+     }
+    },
+    {
+     "id": "en-a1-u07-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "ticket",
+     "pron_bn": "টিকিট",
+     "bn": "টিকিট",
+     "en": "a paper or card that shows you paid for a trip",
+     "plural": "tickets",
+     "example": {
+      "target": "I buy a ticket at the metro station.",
+      "bn": "আমি মেট্রো স্টেশনে টিকিট কিনি।",
+      "en": "I pay for my trip at the station."
+     }
+    },
+    {
+     "id": "en-a1-u07-n05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "turn left",
+     "pron_bn": "টার্ন লেফট",
+     "bn": "বাঁ দিকে ঘুরুন",
+     "en": "go to the left side",
+     "example": {
+      "target": "Turn left at the mosque.",
+      "bn": "মসজিদের কাছে বাঁ দিকে ঘুরুন।",
+      "en": "At the mosque, go to the left."
+     }
+    },
+    {
+     "id": "en-a1-u07-n06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "turn right",
+     "pron_bn": "টার্ন রাইট",
+     "bn": "ডান দিকে ঘুরুন",
+     "en": "go to the right side",
+     "example": {
+      "target": "Turn right after the bank.",
+      "bn": "ব্যাংকের পরে ডান দিকে ঘুরুন।",
+      "en": "Past the bank, go to the right."
+     }
+    },
+    {
+     "id": "en-a1-u07-n07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "go straight",
+     "pron_bn": "গো স্ট্রেইট",
+     "bn": "সোজা যান",
+     "en": "keep moving forward without turning",
+     "example": {
+      "target": "Go straight for five minutes.",
+      "bn": "পাঁচ মিনিট সোজা যান।",
+      "en": "Walk forward for 5 minutes."
+     }
+    },
+    {
+     "id": "en-a1-u07-n08",
+     "type": "word",
+     "pos": "prep",
+     "target": "near",
+     "pron_bn": "নিয়ার",
+     "bn": "কাছে",
+     "en": "a short way from",
+     "example": {
+      "target": "The school is near the bus stop.",
+      "bn": "স্কুলটা বাস স্ট্যান্ডের কাছে।",
+      "en": "The school is a short walk from the bus stop."
+     }
+    },
+    {
+     "id": "en-a1-u07-n09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "next to",
+     "pron_bn": "নেক্সট টু",
+     "bn": "পাশে",
+     "en": "right beside",
+     "example": {
+      "target": "The pharmacy is next to the bank.",
+      "bn": "ফার্মেসিটা ব্যাংকের পাশে।",
+      "en": "The pharmacy and the bank stand side by side."
+     }
+    },
+    {
+     "id": "en-a1-u07-n10",
+     "type": "word",
+     "pos": "prep",
+     "target": "opposite",
+     "pron_bn": "অপোজিট",
+     "bn": "উল্টো দিকে, মুখোমুখি",
+     "en": "on the other side of the road, facing",
+     "example": {
+      "target": "The hospital is opposite the park.",
+      "bn": "হাসপাতালটা পার্কের উল্টো দিকে।",
+      "en": "The hospital faces the park across the road."
+     }
+    },
+    {
+     "id": "en-a1-u07-n11",
+     "type": "word",
+     "pos": "prep",
+     "target": "between",
+     "pron_bn": "বিটুইন",
+     "bn": "মাঝখানে",
+     "en": "in the middle of two things",
+     "example": {
+      "target": "The bank is between the mosque and the school.",
+      "bn": "ব্যাংকটা মসজিদ আর স্কুলের মাঝখানে।",
+      "en": "The mosque is on one side of the bank and the school on the other."
+     }
+    },
+    {
+     "id": "en-a1-u07-n12",
+     "type": "word",
+     "pos": "prep",
+     "target": "behind",
+     "pron_bn": "বিহাইন্ড",
+     "bn": "পেছনে",
+     "en": "at the back of",
+     "example": {
+      "target": "The bus stop is behind the market.",
+      "bn": "বাস স্ট্যান্ডটা মার্কেটের পেছনে।",
+      "en": "Go round the market to find the bus stop."
+     }
+    },
+    {
+     "id": "en-a1-u07-n13",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in front of",
+     "pron_bn": "ইন ফ্রন্ট অফ",
+     "bn": "সামনে",
+     "en": "at the front of; facing",
+     "example": {
+      "target": "Wait in front of the bank.",
+      "bn": "ব্যাংকের সামনে অপেক্ষা করুন।",
+      "en": "Stand at the front of the bank."
+     }
+    },
+    {
+     "id": "en-a1-u07-n14",
+     "type": "word",
+     "pos": "verb",
+     "target": "wait",
+     "pron_bn": "ওয়েট",
+     "bn": "অপেক্ষা করা",
+     "en": "to stay until someone comes or something happens",
+     "conj": {
+      "base": "wait",
+      "s3": "waits",
+      "ing": "waiting",
+      "past": "waited"
+     },
+     "example": {
+      "target": "I wait for the bus at eight o'clock.",
+      "bn": "আমি আটটায় বাসের জন্য অপেক্ষা করি।",
+      "en": "At 8:00 I stand at the stop for the bus."
+     }
+    },
+    {
+     "id": "en-a1-u07-n15",
+     "type": "word",
+     "pos": "adj",
+     "target": "fast",
+     "pron_bn": "ফাস্ট",
+     "bn": "দ্রুত",
+     "en": "moving quickly",
+     "example": {
+      "target": "The metro is fast, but the bus is slow.",
+      "bn": "মেট্রো দ্রুত, কিন্তু বাস ধীরে চলে।",
+      "en": "The train is quick; the bus takes time."
+     }
+    },
+    {
+     "id": "en-a1-u07-n16",
+     "type": "word",
+     "pos": "noun",
+     "target": "fare",
+     "pron_bn": "ফেয়ার",
+     "bn": "ভাড়া (যাত্রার)",
+     "en": "the money you pay for a ride",
+     "plural": "fares",
+     "example": {
+      "target": "The rickshaw fare is fifty taka.",
+      "bn": "রিকশাভাড়া পঞ্চাশ টাকা।",
+      "en": "You pay 50 taka for the rickshaw ride."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u07-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: পথ জিজ্ঞেস করা ও বোঝানো",
+    "en": "Phrases: asking and giving directions"
+   },
+   "items": [
+    {
+     "id": "en-a1-u07-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Excuse me, how do I get to the bank?",
+     "pron_bn": "এক্সকিউজ মি, হাউ ডু আই গেট টু দ্য ব্যাংক",
+     "bn": "শুনছেন, ব্যাংকে কীভাবে যাব?",
+     "en": "Sorry to bother you — which way is the bank?",
+     "example": {
+      "target": "Excuse me, how do I get to the bank on Mirpur Road?",
+      "bn": "শুনছেন, মিরপুর রোডের ব্যাংকে কীভাবে যাব?",
+      "en": "Sorry, which way is the bank on Mirpur Road?"
+     }
+    },
+    {
+     "id": "en-a1-u07-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Where is the nearest pharmacy?",
+     "pron_bn": "হোয়্যার ইজ দ্য নিয়ারেস্ট ফার্মেসি",
+     "bn": "সবচেয়ে কাছের ফার্মেসি কোথায়?",
+     "en": "Which pharmacy is closest to here?",
+     "example": {
+      "target": "Excuse me, where is the nearest pharmacy?",
+      "bn": "শুনছেন, সবচেয়ে কাছের ফার্মেসি কোথায়?",
+      "en": "Sorry, which pharmacy is closest to here?"
+     }
+    },
+    {
+     "id": "en-a1-u07-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Is it far?",
+     "pron_bn": "ইজ ইট ফার",
+     "bn": "এটা কি দূরে?",
+     "en": "Is it a long way from here?",
+     "example": {
+      "target": "Is it far from here?",
+      "bn": "এটা কি এখান থেকে দূরে?",
+      "en": "Is it a long way from this place?"
+     }
+    },
+    {
+     "id": "en-a1-u07-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "It's about ten minutes on foot.",
+     "pron_bn": "ইটস অ্যাবাউট টেন মিনিটস অন ফুট",
+     "bn": "হেঁটে প্রায় দশ মিনিট।",
+     "en": "You can walk there in around 10 minutes.",
+     "example": {
+      "target": "It's about ten minutes on foot from the bus stop.",
+      "bn": "বাস স্ট্যান্ড থেকে হেঁটে প্রায় দশ মিনিট।",
+      "en": "From the bus stop you can walk there in around 10 minutes."
+     }
+    },
+    {
+     "id": "en-a1-u07-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Take the second road on the left.",
+     "pron_bn": "টেক দ্য সেকেন্ড রোড অন দ্য লেফট",
+     "bn": "বাঁ দিকের দ্বিতীয় রাস্তায় ঢুকুন।",
+     "en": "Go into road number two on your left.",
+     "example": {
+      "target": "Go straight and take the second road on the left.",
+      "bn": "সোজা গিয়ে বাঁ দিকের দ্বিতীয় রাস্তায় ঢুকুন।",
+      "en": "Walk forward, then go into road number two on your left."
+     }
+    },
+    {
+     "id": "en-a1-u07-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Don't cross here.",
+     "pron_bn": "ডোন্ট ক্রস হিয়ার",
+     "bn": "এখানে রাস্তা পার হবেন না।",
+     "en": "Do not go over the road at this place.",
+     "example": {
+      "target": "Don't cross here. Go to the corner.",
+      "bn": "এখানে পার হবেন না। মোড়ে যান।",
+      "en": "Do not go over the road at this spot; use the corner."
+     }
+    },
+    {
+     "id": "en-a1-u07-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How much is it to Gulshan?",
+     "pron_bn": "হাউ মাচ ইজ ইট টু গুলশান",
+     "bn": "গুলশান যেতে কত ভাড়া?",
+     "en": "What is the fare to Gulshan?",
+     "example": {
+      "target": "Rickshaw! How much is it to Gulshan?",
+      "bn": "এই রিকশা! গুলশান কত?",
+      "en": "Rickshaw driver, what is the fare to Gulshan?"
+     }
+    },
+    {
+     "id": "en-a1-u07-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Please stop here.",
+     "pron_bn": "প্লিজ স্টপ হিয়ার",
+     "bn": "এখানে থামুন, দয়া করে।",
+     "en": "I want to get off at this place.",
+     "example": {
+      "target": "Please stop here, next to the pharmacy.",
+      "bn": "দয়া করে এখানে, ফার্মেসির পাশে থামুন।",
+      "en": "I want to get off at this place, beside the pharmacy."
+     }
+    },
+    {
+     "id": "en-a1-u07-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Which bus goes to Motijheel?",
+     "pron_bn": "হুইচ বাস গোজ টু মতিঝিল",
+     "bn": "কোন বাস মতিঝিল যায়?",
+     "en": "What bus can take me to Motijheel?",
+     "example": {
+      "target": "Excuse me, which bus goes to Motijheel?",
+      "bn": "শুনছেন, কোন বাস মতিঝিল যায়?",
+      "en": "Sorry, what bus can take me to Motijheel?"
+     }
+    },
+    {
+     "id": "en-a1-u07-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'm lost.",
+     "pron_bn": "আইম লস্ট",
+     "bn": "আমি পথ হারিয়ে ফেলেছি।",
+     "en": "I have lost my way.",
+     "example": {
+      "target": "Sorry, I'm lost. Where is the metro station?",
+      "bn": "দুঃখিত, আমি পথ হারিয়ে ফেলেছি। মেট্রো স্টেশন কোথায়?",
+      "en": "Sorry, I have lost my way. Which way is the station?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u07-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: কোথায় কী আছে",
+    "en": "Sentences: where things are"
+   },
+   "items": [
+    {
+     "id": "en-a1-u07-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The bank is next to the hospital.",
+     "pron_bn": "দ্য ব্যাংক ইজ নেক্সট টু দ্য হসপিটাল",
+     "bn": "ব্যাংকটা হাসপাতালের পাশে।",
+     "en": "The bank and the hospital stand side by side.",
+     "example": {
+      "target": "The bank is next to the hospital, on Mirpur Road.",
+      "bn": "ব্যাংকটা মিরপুর রোডে, হাসপাতালের পাশে।",
+      "en": "On Mirpur Road, the bank and the hospital stand side by side."
+     }
+    },
+    {
+     "id": "en-a1-u07-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The mosque is opposite the school.",
+     "pron_bn": "দ্য মস্ক ইজ অপোজিট দ্য স্কুল",
+     "bn": "মসজিদটা স্কুলের উল্টো দিকে।",
+     "en": "The mosque faces the school across the road.",
+     "example": {
+      "target": "The mosque is opposite the school, near the park.",
+      "bn": "মসজিদটা স্কুলের উল্টো দিকে, পার্কের কাছে।",
+      "en": "The mosque faces the school across the road, close to the park."
+     }
+    },
+    {
+     "id": "en-a1-u07-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Go straight and turn right at the corner.",
+     "pron_bn": "গো স্ট্রেইট অ্যান্ড টার্ন রাইট অ্যাট দ্য কর্নার",
+     "bn": "সোজা গিয়ে মোড়ে ডান দিকে ঘুরুন।",
+     "en": "Walk forward, then go right where the roads meet.",
+     "example": {
+      "target": "Go straight and turn right at the corner, then stop.",
+      "bn": "সোজা গিয়ে মোড়ে ডান দিকে ঘুরুন, তারপর থামুন।",
+      "en": "Walk forward, go right where the roads meet, and then wait there."
+     }
+    },
+    {
+     "id": "en-a1-u07-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I take the metro to work.",
+     "pron_bn": "আই টেক দ্য মেট্রো টু ওয়ার্ক",
+     "bn": "আমি মেট্রোতে করে কাজে যাই।",
+     "en": "The electric train carries me to my job.",
+     "example": {
+      "target": "I take the metro to work because it is fast.",
+      "bn": "আমি মেট্রোতে কাজে যাই, কারণ এটা দ্রুত।",
+      "en": "The electric train is quick, so I use it to get to my job."
+     }
+    },
+    {
+     "id": "en-a1-u07-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The bus stop is in front of the market.",
+     "pron_bn": "দ্য বাস স্টপ ইজ ইন ফ্রন্ট অফ দ্য মার্কেট",
+     "bn": "বাস স্ট্যান্ডটা মার্কেটের সামনে।",
+     "en": "You find the bus stop at the front of the market.",
+     "example": {
+      "target": "The bus stop is in front of the market, opposite the bank.",
+      "bn": "বাস স্ট্যান্ডটা মার্কেটের সামনে, ব্যাংকের উল্টো দিকে।",
+      "en": "You find the bus stop at the front of the market, facing the bank."
+     }
+    },
+    {
+     "id": "en-a1-u07-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "There is a pharmacy between the bank and the restaurant.",
+     "pron_bn": "দেয়ার ইজ আ ফার্মেসি বিটুইন দ্য ব্যাংক অ্যান্ড দ্য রেস্টুরেন্ট",
+     "bn": "ব্যাংক আর রেস্টুরেন্টের মাঝখানে একটা ফার্মেসি আছে।",
+     "en": "You can find a pharmacy with the bank on one side and the restaurant on the other.",
+     "example": {
+      "target": "Yes, there is a pharmacy between the bank and the restaurant.",
+      "bn": "হ্যাঁ, ব্যাংক আর রেস্টুরেন্টের মাঝখানে একটা ফার্মেসি আছে।",
+      "en": "Yes, a pharmacy stands with the bank on one side and the restaurant on the other."
+     }
+    },
+    {
+     "id": "en-a1-u07-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My office is behind the post office.",
+     "pron_bn": "মাই অফিস ইজ বিহাইন্ড দ্য পোস্ট অফিস",
+     "bn": "আমার অফিস পোস্ট অফিসের পেছনে।",
+     "en": "Go round the post office and you find my office.",
+     "example": {
+      "target": "My office is behind the post office, in a new building.",
+      "bn": "আমার অফিস পোস্ট অফিসের পেছনে, একটা নতুন দালানে।",
+      "en": "Go round the post office and you find my office in a recently built block."
+     }
+    },
+    {
+     "id": "en-a1-u07-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Rickshaws are slow, but they are cheap.",
+     "pron_bn": "রিকশজ আর স্লো, বাট দে আর চিপ",
+     "bn": "রিকশা ধীরে চলে, কিন্তু সস্তা।",
+     "en": "A rickshaw takes time, but it costs little.",
+     "example": {
+      "target": "Rickshaws are slow in a traffic jam, but they are cheap.",
+      "bn": "যানজটে রিকশা ধীরে চলে, কিন্তু সস্তা।",
+      "en": "In heavy traffic a rickshaw takes time, but it costs little."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u07-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: জায়গা বোঝানোর শব্দ ও নির্দেশনা",
+    "en": "Grammar: prepositions of place and instructions"
+   },
+   "explain": {
+    "bn": "১) জায়গা বোঝাতে: in (ভেতরে: in Dhaka, in the bank), on (রাস্তার ধারে বা ওপরে: on Mirpur Road, on the corner), at (নির্দিষ্ট জায়গায়: at the bus stop), near (কাছে), next to (ঠিক পাশে), opposite (উল্টো দিকে), between A and B (দুটোর মাঝখানে), behind (পেছনে), in front of (সামনে)।\n২) বাংলায় এই শব্দ পরে বসে ('ব্যাংকের পাশে'), কিন্তু ইংরেজিতে আগে: next to the bank। 'the bank next to' ভুল।\n৩) next to-তে to লাগে, in front of-এ of লাগে; কিন্তু opposite, behind, near-এর পরে আর কিছু লাগে না: 'opposite of the school' ভুল, 'opposite the school' ঠিক।\n৪) নির্দেশনা দিতে ক্রিয়ার মূল রূপ দিয়ে বাক্য শুরু করুন (imperative): Turn left. Go straight. Stop here. শুরুতে you লাগে না।\n৫) নিষেধ করতে Don't + ক্রিয়া: Don't cross here. ভদ্রভাবে বলতে please যোগ করুন: Please turn right.\n৬) অপরিচিত কাউকে পথ জিজ্ঞেস করার আগে Excuse me বলুন: Excuse me, how do I get to the metro station?",
+    "en": "1) To say where: in (inside: in Dhaka, in the bank), on (along a road or on top: on Mirpur Road, on the corner), at (a point: at the bus stop), near, next to (right beside), opposite (facing, across), between A and B, behind, in front of.\n2) Bangla puts this word after the place ('banker pashe'); English puts it before: next to the bank. 'the bank next to' is wrong.\n3) next to needs to and in front of needs of, but opposite, behind and near need nothing more: 'opposite of the school' is wrong, 'opposite the school' is right.\n4) To give directions, start with the base verb (imperative): Turn left. Go straight. Stop here. You need no 'you'.\n5) To tell someone to stop doing something, use Don't + verb: Don't cross here. Add please to be polite: Please turn right.\n6) Before you ask a stranger the way, say Excuse me: Excuse me, how do I get to the metro station?"
+   },
+   "table": [
+    [
+     "next to",
+     "next to the bank",
+     "ব্যাংকের পাশে"
+    ],
+    [
+     "opposite",
+     "opposite the bank",
+     "ব্যাংকের উল্টো দিকে"
+    ],
+    [
+     "between",
+     "between the bank and the school",
+     "ব্যাংক আর স্কুলের মাঝখানে"
+    ],
+    [
+     "behind",
+     "behind the bank",
+     "ব্যাংকের পেছনে"
+    ],
+    [
+     "in front of",
+     "in front of the bank",
+     "ব্যাংকের সামনে"
+    ],
+    [
+     "imperative",
+     "Turn left. / Don't cross here.",
+     "বাঁ দিকে ঘুরুন। / এখানে পার হবেন না।"
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a1-u07-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "next to the bank",
+     "pron_bn": "নেক্সট টু দ্য ব্যাংক",
+     "bn": "ব্যাংকের পাশে",
+     "en": "right beside the bank",
+     "example": {
+      "target": "My shop is next to the bank.",
+      "bn": "আমার দোকান ব্যাংকের পাশে।",
+      "en": "My shop and the bank are side by side."
+     }
+    },
+    {
+     "id": "en-a1-u07-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "opposite the school",
+     "pron_bn": "অপোজিট দ্য স্কুল",
+     "bn": "স্কুলের উল্টো দিকে",
+     "en": "across the road, facing the school",
+     "example": {
+      "target": "The bus stop is opposite the school.",
+      "bn": "বাস স্ট্যান্ডটা স্কুলের উল্টো দিকে।",
+      "en": "The bus stop faces the school across the road."
+     }
+    },
+    {
+     "id": "en-a1-u07-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "between the bank and the mosque",
+     "pron_bn": "বিটুইন দ্য ব্যাংক অ্যান্ড দ্য মস্ক",
+     "bn": "ব্যাংক আর মসজিদের মাঝখানে",
+     "en": "with the bank on one side and the mosque on the other",
+     "example": {
+      "target": "The post office is between the bank and the mosque.",
+      "bn": "পোস্ট অফিসটা ব্যাংক আর মসজিদের মাঝখানে।",
+      "en": "The post office stands with the bank on one side and the mosque on the other."
+     }
+    },
+    {
+     "id": "en-a1-u07-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in front of the hospital",
+     "pron_bn": "ইন ফ্রন্ট অফ দ্য হসপিটাল",
+     "bn": "হাসপাতালের সামনে",
+     "en": "at the front of the hospital",
+     "example": {
+      "target": "CNGs wait in front of the hospital.",
+      "bn": "হাসপাতালের সামনে সিএনজি দাঁড়িয়ে থাকে।",
+      "en": "CNG taxis stand at the front of the hospital."
+     }
+    },
+    {
+     "id": "en-a1-u07-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Turn left. Go straight.",
+     "pron_bn": "টার্ন লেফট · গো স্ট্রেইট",
+     "bn": "বাঁ দিকে ঘুরুন। সোজা যান। (ক্রিয়া দিয়ে শুরু)",
+     "en": "instructions begin with the verb, without 'you'",
+     "example": {
+      "target": "Turn left. Go straight. The bank is on the corner.",
+      "bn": "বাঁ দিকে ঘুরুন। সোজা যান। ব্যাংকটা মোড়ে।",
+      "en": "Go to the left, then forward; the bank is where the roads meet."
+     }
+    },
+    {
+     "id": "en-a1-u07-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Don't stop here.",
+     "pron_bn": "ডোন্ট স্টপ হিয়ার",
+     "bn": "এখানে থামবেন না।",
+     "en": "Do not stop at this place.",
+     "example": {
+      "target": "Don't stop here, please. Stop at the corner.",
+      "bn": "দয়া করে এখানে থামবেন না। মোড়ে থামুন।",
+      "en": "Please do not stop at this spot; stop where the roads meet."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u07-g-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "opposite-এর পরে of লাগে না।",
+      "en": "opposite needs no of."
+     },
+     "options": [
+      "The bank opposite is the school.",
+      "The bank is opposite of the school.",
+      "The bank is opposite the school."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a1-u07-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "খালি জায়গায় সঠিক শব্দ লিখুন।",
+      "en": "Write the missing word."
+     },
+     "explain": {
+      "bn": "in front of — of লাগবে।",
+      "en": "in front of — you need of."
+     },
+     "target": "The bus stop is in front ___ the market.",
+     "answer": [
+      "of"
+     ]
+    },
+    {
+     "id": "en-a1-u07-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "রিকশাওয়ালাকে বাঁ দিকে যেতে বলবেন। কোনটা ঠিক?",
+      "en": "You tell a rickshaw puller to go left. Which is correct?"
+     },
+     "explain": {
+      "bn": "নির্দেশনা ক্রিয়ার মূল রূপ দিয়ে শুরু: Turn left, please।",
+      "en": "Instructions start with the base verb: Turn left, please."
+     },
+     "options": [
+      "Turn left, please.",
+      "Turning left please.",
+      "You turn left please."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a1-u07-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order to make a sentence."
+     },
+     "explain": {
+      "bn": "জায়গার শব্দ (next to) জায়গার নামের আগে বসে।",
+      "en": "The place word (next to) goes before the place."
+     },
+     "answer": [
+      "The",
+      "pharmacy",
+      "is",
+      "next",
+      "to",
+      "the",
+      "bank."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u07-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: বন্ধুর বাসায় যাওয়ার পথ",
+    "en": "Reading: the way to a friend's flat"
+   },
+   "text": {
+    "target": "Hi Nabil! Welcome to Dhaka. My flat is in Dhanmondi. Take the metro from Uttara to Farmgate. At Farmgate, take a CNG or a rickshaw to Dhanmondi Road 8. The fare is about one hundred and fifty taka. Tell the driver to stop at the traffic light in front of the big mosque. Then walk. Go straight for two minutes and turn left at the corner. My building is on the right. It is next to a pharmacy and opposite a small park. There is a good restaurant behind my building. Call me if you are lost! Mehedi",
+    "bn": "হাই নাবিল! ঢাকায় স্বাগতম। আমার ফ্ল্যাট ধানমন্ডিতে। উত্তরা থেকে ফার্মগেট পর্যন্ত মেট্রোতে আসো। ফার্মগেট থেকে সিএনজি বা রিকশা নিয়ে ধানমন্ডি রোড ৮-এ আসো। ভাড়া প্রায় ১৫০ টাকা। চালককে বড় মসজিদের সামনের ট্রাফিক বাতিতে থামতে বলো। তারপর হাঁটো। দুই মিনিট সোজা গিয়ে মোড়ে বাঁ দিকে ঘোরো। আমার দালানটা ডান দিকে। এটা একটা ফার্মেসির পাশে আর একটা ছোট পার্কের উল্টো দিকে। আমার দালানের পেছনে একটা ভালো রেস্টুরেন্ট আছে। পথ হারালে আমাকে ফোন কোরো! মেহেদি",
+    "en": "Mehedi tells Nabil how to reach his flat in Dhanmondi: metro to Farmgate, then a CNG or rickshaw to Road 8, stop at the traffic light by the big mosque, walk straight, turn left; the building is next to a pharmacy and opposite a park."
+   },
+   "items": [
+    {
+     "id": "en-a1-u07-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "traffic light",
+     "pron_bn": "ট্রাফিক লাইট",
+     "bn": "ট্রাফিক বাতি, সিগন্যাল",
+     "en": "lights that tell cars when to stop and when to go",
+     "plural": "traffic lights",
+     "example": {
+      "target": "Stop at the traffic light.",
+      "bn": "ট্রাফিক বাতিতে থামুন।",
+      "en": "Wait where the red light is."
+     }
+    },
+    {
+     "id": "en-a1-u07-r02",
+     "type": "word",
+     "pos": "verb",
+     "target": "cross",
+     "pron_bn": "ক্রস",
+     "bn": "পার হওয়া (রাস্তা)",
+     "en": "to go from one side of a road to the other",
+     "conj": {
+      "base": "cross",
+      "s3": "crosses",
+      "ing": "crossing",
+      "past": "crossed"
+     },
+     "example": {
+      "target": "Cross the road at the traffic light.",
+      "bn": "ট্রাফিক বাতিতে রাস্তা পার হোন।",
+      "en": "Go over the road where the lights are."
+     }
+    },
+    {
+     "id": "en-a1-u07-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "tell",
+     "pron_bn": "টেল",
+     "bn": "বলা (কাউকে কিছু)",
+     "en": "to give information to someone",
+     "conj": {
+      "base": "tell",
+      "s3": "tells",
+      "ing": "telling",
+      "past": "told"
+     },
+     "example": {
+      "target": "Tell the driver to stop here.",
+      "bn": "চালককে এখানে থামতে বলুন।",
+      "en": "Ask the driver to pull up at this spot."
+     }
+    },
+    {
+     "id": "en-a1-u07-r04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "on the right",
+     "pron_bn": "অন দ্য রাইট",
+     "bn": "ডান দিকে",
+     "en": "at your right-hand side",
+     "example": {
+      "target": "The bank is on the right.",
+      "bn": "ব্যাংকটা ডান দিকে।",
+      "en": "You see the bank at your right-hand side."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u07-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "মেহেদির বাসা উত্তরায়।",
+      "en": "Mehedi's flat is in Uttara."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: My flat is in Dhanmondi — ধানমন্ডিতে।",
+      "en": "The text says: My flat is in Dhanmondi."
+     },
+     "answer": false
+    },
+    {
+     "id": "en-a1-u07-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "মেহেদির দালানের পাশে কী?",
+      "en": "What is next to Mehedi's building?"
+     },
+     "explain": {
+      "bn": "It is next to a pharmacy — পার্কটা উল্টো দিকে, রেস্টুরেন্ট পেছনে।",
+      "en": "It is next to a pharmacy; the park is opposite, the restaurant behind."
+     },
+     "options": [
+      "a restaurant",
+      "a pharmacy",
+      "a park"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u07-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নাবিল উত্তরা থেকে ফার্মগেট পর্যন্ত মেট্রোতে যাবে।",
+      "en": "Nabil takes the metro from Uttara to Farmgate."
+     },
+     "explain": {
+      "bn": "Take the metro from Uttara to Farmgate।",
+      "en": "Take the metro from Uttara to Farmgate."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u07-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: হাসপাতালের পথ",
+    "en": "Listening: the way to the hospital"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Excuse me, how do I get to the hospital?",
+     "bn": "শুনছেন, হাসপাতালে কীভাবে যাব?",
+     "en": "Sorry, which way is the hospital?"
+    },
+    {
+     "spk": "B",
+     "text": "The hospital? Go straight on this road.",
+     "bn": "হাসপাতাল? এই রাস্তা ধরে সোজা যান।",
+     "en": "The hospital? Walk forward along this road."
+    },
+    {
+     "spk": "A",
+     "text": "Is it far?",
+     "bn": "এটা কি দূরে?",
+     "en": "Is it a long way?"
+    },
+    {
+     "spk": "B",
+     "text": "No, it's about five minutes on foot.",
+     "bn": "না, হেঁটে প্রায় পাঁচ মিনিট।",
+     "en": "Not really; you can walk there in around 5 minutes."
+    },
+    {
+     "spk": "B",
+     "text": "Turn right at the second corner.",
+     "bn": "দ্বিতীয় মোড়ে ডান দিকে ঘুরুন।",
+     "en": "Go right where the second road meets this one."
+    },
+    {
+     "spk": "A",
+     "text": "Turn right at the second corner. OK.",
+     "bn": "দ্বিতীয় মোড়ে ডানে। ঠিক আছে।",
+     "en": "Right at the second corner. Got it."
+    },
+    {
+     "spk": "B",
+     "text": "The hospital is opposite a big park, next to a bank.",
+     "bn": "হাসপাতালটা একটা বড় পার্কের উল্টো দিকে, একটা ব্যাংকের পাশে।",
+     "en": "The hospital faces a big park and stands beside a bank."
+    },
+    {
+     "spk": "A",
+     "text": "Thanks a lot!",
+     "bn": "অনেক ধন্যবাদ!",
+     "en": "Many thanks!"
+    },
+    {
+     "spk": "B",
+     "text": "You're welcome.",
+     "bn": "কোনো ব্যাপার না।",
+     "en": "It was a pleasure to help."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a1-u07-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "You're welcome.",
+     "pron_bn": "ইউআর ওয়েলকাম",
+     "bn": "কোনো ব্যাপার না। (ধন্যবাদের উত্তরে)",
+     "en": "a polite answer when someone thanks you",
+     "example": {
+      "target": "Thanks a lot! You're welcome.",
+      "bn": "অনেক ধন্যবাদ! কোনো ব্যাপার না।",
+      "en": "Many thanks! It was a pleasure."
+     }
+    },
+    {
+     "id": "en-a1-u07-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Thanks a lot!",
+     "pron_bn": "থ্যাংকস আ লট",
+     "bn": "অনেক ধন্যবাদ!",
+     "en": "Many thanks!",
+     "example": {
+      "target": "Thanks a lot, Karim!",
+      "bn": "অনেক ধন্যবাদ, করিম!",
+      "en": "Many thanks, Karim!"
+     }
+    },
+    {
+     "id": "en-a1-u07-h03",
+     "type": "word",
+     "pos": "adj",
+     "target": "far",
+     "pron_bn": "ফার",
+     "bn": "দূরে",
+     "en": "a long way away",
+     "example": {
+      "target": "The hospital is not far from here.",
+      "bn": "হাসপাতালটা এখান থেকে দূরে না।",
+      "en": "The hospital is not a long way from this place."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u07-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: হাসপাতাল হেঁটে কত দূর?",
+      "en": "Listen: how far is the hospital on foot?"
+     },
+     "explain": {
+      "bn": "about five minutes on foot = হেঁটে প্রায় ৫ মিনিট।",
+      "en": "about five minutes on foot."
+     },
+     "tts": "No, it's about five minutes on foot.",
+     "options": [
+      "50 minutes",
+      "5 minutes",
+      "15 minutes"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u07-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কোথায় ডান দিকে ঘুরতে হবে?",
+      "en": "Listen: where do you turn right?"
+     },
+     "explain": {
+      "bn": "at the second corner = দ্বিতীয় মোড়ে।",
+      "en": "at the second corner."
+     },
+     "tts": "Turn right at the second corner.",
+     "options": [
+      "at the bank",
+      "at the first corner",
+      "at the second corner"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a1-u07-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: হাসপাতালের উল্টো দিকে কী?",
+      "en": "Listen: what is opposite the hospital?"
+     },
+     "explain": {
+      "bn": "opposite a big park = একটা বড় পার্কের উল্টো দিকে; ব্যাংকটা পাশে।",
+      "en": "opposite a big park; the bank is next to it."
+     },
+     "tts": "The hospital is opposite a big park, next to a bank.",
+     "options": [
+      "a park",
+      "a mosque",
+      "a bank"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u07-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: বাসার পথের নির্দেশনা",
+    "en": "Writing: directions to your home"
+   },
+   "task": {
+    "bn": "একজন বন্ধুকে মেসেজ লিখুন: বাস স্ট্যান্ড বা মেট্রো স্টেশন থেকে আপনার বাসায় কীভাবে আসবে। সোজা যাওয়া, ডানে/বাঁয়ে ঘোরা, কত মিনিট, আর বাসার পাশে বা সামনে কী আছে — সব লিখুন।",
+    "en": "Write a message to a friend: how to get to your home from the bus stop or metro station. Include going straight, turning right or left, how many minutes, and what is next to or in front of your home."
+   },
+   "min_words": 30,
+   "checks": [
+    {
+     "any": [
+      "go straight"
+     ],
+     "bn": "go straight লিখেছেন",
+     "en": "You wrote go straight"
+    },
+    {
+     "any": [
+      "turn left",
+      "turn right"
+     ],
+     "bn": "ডানে/বাঁয়ে ঘোরার কথা লিখেছেন",
+     "en": "You wrote turn left/right"
+    },
+    {
+     "any": [
+      "next to",
+      "opposite",
+      "between",
+      "behind",
+      "in front of",
+      "near"
+     ],
+     "bn": "জায়গার শব্দ ব্যবহার করেছেন",
+     "en": "You used a place word"
+    },
+    {
+     "any": [
+      "rickshaw",
+      "cng",
+      "metro",
+      "bus",
+      "on foot",
+      "walk"
+     ],
+     "bn": "কীভাবে আসবে লিখেছেন",
+     "en": "You wrote how to travel"
+    },
+    {
+     "any": [
+      "minutes"
+     ],
+     "bn": "কত মিনিট লিখেছেন",
+     "en": "You wrote how many minutes"
+    }
+   ],
+   "model": {
+    "target": "Hi Rafi! Get off the bus at Mirpur 10. Go straight for five minutes and turn left at the pharmacy. My home is in the building opposite the mosque, next to a small shop. You can also take a rickshaw from the bus stop. See you soon!",
+    "bn": "হাই রাফি! মিরপুর ১০-এ বাস থেকে নামো। পাঁচ মিনিট সোজা গিয়ে ফার্মেসির কাছে বাঁ দিকে ঘোরো। আমার বাসা মসজিদের উল্টো দিকের দালানে, একটা ছোট দোকানের পাশে। বাস স্ট্যান্ড থেকে রিকশাও নিতে পারো। শিগগির দেখা হবে!",
+    "en": "The writer tells Rafi to get off at Mirpur 10, walk straight, turn left at the pharmacy and find the building opposite the mosque, or take a rickshaw."
+   },
+   "items": [
+    {
+     "id": "en-a1-u07-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Get off the bus at Farmgate.",
+     "pron_bn": "গেট অফ দ্য বাস অ্যাট ফার্মগেট",
+     "bn": "ফার্মগেটে বাস থেকে নামুন।",
+     "en": "Leave the bus when it stops at Farmgate.",
+     "example": {
+      "target": "Get off the bus at Farmgate and take a rickshaw.",
+      "bn": "ফার্মগেটে বাস থেকে নেমে একটা রিকশা নিন।",
+      "en": "Leave the bus at Farmgate, then ride a rickshaw."
+     }
+    },
+    {
+     "id": "en-a1-u07-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My home is near the metro station.",
+     "pron_bn": "মাই হোম ইজ নিয়ার দ্য মেট্রো স্টেশন",
+     "bn": "আমার বাসা মেট্রো স্টেশনের কাছে।",
+     "en": "I live a short walk from the station.",
+     "example": {
+      "target": "My home is near the metro station in Mirpur.",
+      "bn": "আমার বাসা মিরপুরের মেট্রো স্টেশনের কাছে।",
+      "en": "I live a short walk from the Mirpur station."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u07-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: পথ জিজ্ঞেস করুন",
+    "en": "Speaking: ask the way"
+   },
+   "task": {
+    "bn": "আপনি একজন অপরিচিত মানুষের কাছে পথ জিজ্ঞেস করছেন — জোরে বলুন: Excuse me দিয়ে শুরু করুন, একটা জায়গায় কীভাবে যাবেন জিজ্ঞেস করুন, দূরে কি না জিজ্ঞেস করুন, শোনা নির্দেশনা আবার বলে মিলিয়ে নিন, শেষে ধন্যবাদ দিন।",
+    "en": "You are asking a stranger the way — say aloud: start with Excuse me, ask how to get to a place, ask if it is far, repeat the directions you heard to check, and say thank you."
+   },
+   "checks": [
+    {
+     "any": [
+      "excuse me"
+     ],
+     "bn": "Excuse me দিয়ে শুরু করেছেন",
+     "en": "You started with Excuse me"
+    },
+    {
+     "any": [
+      "how do i get to",
+      "where is"
+     ],
+     "bn": "পথ জিজ্ঞেস করেছেন",
+     "en": "You asked the way"
+    },
+    {
+     "any": [
+      "is it far"
+     ],
+     "bn": "দূরে কি না জিজ্ঞেস করেছেন",
+     "en": "You asked if it is far"
+    },
+    {
+     "any": [
+      "turn left",
+      "turn right",
+      "go straight"
+     ],
+     "bn": "নির্দেশনা বলেছেন",
+     "en": "You said the directions"
+    },
+    {
+     "any": [
+      "thank you",
+      "thanks"
+     ],
+     "bn": "ধন্যবাদ দিয়েছেন",
+     "en": "You said thank you"
+    }
+   ],
+   "model": {
+    "target": "Excuse me, how do I get to the metro station? Is it far? So I go straight and turn right at the bank. The station is opposite the market. Thank you very much!",
+    "bn": "শুনছেন, মেট্রো স্টেশনে কীভাবে যাব? এটা কি দূরে? তাহলে আমি সোজা গিয়ে ব্যাংকের কাছে ডান দিকে ঘুরব। স্টেশনটা মার্কেটের উল্টো দিকে। অনেক ধন্যবাদ!",
+    "en": "The speaker asks the way to the metro station, asks if it is far, repeats the directions and says thanks."
+   },
+   "items": [
+    {
+     "id": "en-a1-u07-k01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Can you show me on the map?",
+     "pron_bn": "ক্যান ইউ শো মি অন দ্য ম্যাপ",
+     "bn": "ম্যাপে একটু দেখিয়ে দেবেন?",
+     "en": "Could you point to it on the map?",
+     "example": {
+      "target": "Excuse me, can you show me on the map?",
+      "bn": "শুনছেন, ম্যাপে একটু দেখিয়ে দেবেন?",
+      "en": "Sorry, could you point to it on the map?"
+     }
+    },
+    {
+     "id": "en-a1-u07-k02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "So I turn right at the bank?",
+     "pron_bn": "সো আই টার্ন রাইট অ্যাট দ্য ব্যাংক",
+     "bn": "তাহলে আমি ব্যাংকের কাছে ডান দিকে ঘুরব?",
+     "en": "Do you mean I go right at the bank?",
+     "example": {
+      "target": "So I go straight and turn right at the bank?",
+      "bn": "তাহলে আমি সোজা গিয়ে ব্যাংকের কাছে ডান দিকে ঘুরব?",
+      "en": "Do you mean I walk forward and go right at the bank?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a1-u07-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'pharmacy' মানে কী?",
+     "en": "What does 'pharmacy' mean?"
+    },
+    "explain": {
+     "bn": "pharmacy = ফার্মেসি, ওষুধের দোকান।",
+     "en": "pharmacy = a shop that sells medicine."
+    },
+    "options": [
+     "ব্যাংক / a place for money",
+     "ওষুধের দোকান / a shop that sells medicine",
+     "হাসপাতাল / a place for sick people"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u07-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'opposite' মানে কী?",
+     "en": "What does 'opposite' mean?"
+    },
+    "explain": {
+     "bn": "opposite = উল্টো দিকে, মুখোমুখি।",
+     "en": "opposite = on the other side, facing."
+    },
+    "options": [
+     "পেছনে / at the back",
+     "পাশে / right beside",
+     "উল্টো দিকে / on the other side, facing"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u07-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "ঢাকায় উঁচু লাইনে চলা দ্রুত বৈদ্যুতিক ট্রেনকে কী বলে?",
+     "en": "What is the fast electric train in Dhaka called?"
+    },
+    "explain": {
+     "bn": "metro = মেট্রোরেল।",
+     "en": "metro = the Metro Rail."
+    },
+    "options": [
+     "metro",
+     "rickshaw",
+     "CNG"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u07-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "খালি জায়গায় সঠিক শব্দ লিখুন।",
+     "en": "Write the missing word."
+    },
+    "explain": {
+     "bn": "next to — to লাগবে।",
+     "en": "next to — you need to."
+    },
+    "target": "The bus stop is next ___ the bank.",
+    "answer": [
+     "to"
+    ]
+   },
+   {
+    "id": "en-a1-u07-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "opposite-এর পরে সরাসরি জায়গা, of নয়।",
+     "en": "opposite is followed directly by the place, with no of."
+    },
+    "options": [
+     "The mosque the park opposite is.",
+     "The mosque is opposite of the park.",
+     "The mosque is opposite the park."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u07-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "রিকশাওয়ালাকে এখানে থামতে বলুন। কোনটা ঠিক?",
+     "en": "Ask the rickshaw puller to stop here. Which is correct?"
+    },
+    "explain": {
+     "bn": "নির্দেশনা: please + ক্রিয়ার মূল রূপ।",
+     "en": "Instruction: please + base verb."
+    },
+    "options": [
+     "Please stopping here.",
+     "Please stop here.",
+     "You stops here."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u07-q07",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "নিষেধ করুন: খালি জায়গায় লিখুন।",
+     "en": "Tell someone not to do it: write the missing word."
+    },
+    "explain": {
+     "bn": "নিষেধ = Don't + ক্রিয়া।",
+     "en": "To tell someone not to: Don't + verb."
+    },
+    "target": "___ cross the road here.",
+    "answer": [
+     "Don't",
+     "Do not"
+    ]
+   },
+   {
+    "id": "en-a1-u07-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মসজিদের কাছে কোন দিকে যেতে হবে?",
+     "en": "Listen: which way do you go at the mosque?"
+    },
+    "explain": {
+     "bn": "turn left at the mosque = মসজিদের কাছে বাঁ দিকে।",
+     "en": "turn left at the mosque."
+    },
+    "tts": "Go straight and turn left at the mosque.",
+    "options": [
+     "left",
+     "right",
+     "straight"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u07-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ফার্মেসি কোথায়?",
+     "en": "Listen: where is the pharmacy?"
+    },
+    "explain": {
+     "bn": "between the bank and the restaurant = ব্যাংক আর রেস্টুরেন্টের মাঝখানে।",
+     "en": "between the bank and the restaurant."
+    },
+    "tts": "The pharmacy is between the bank and the restaurant.",
+    "options": [
+     "behind the bank",
+     "between the bank and the restaurant",
+     "opposite the restaurant"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u07-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: রিকশাভাড়া কত?",
+     "en": "Listen: what is the rickshaw fare?"
+    },
+    "explain": {
+     "bn": "eighty = ৮০।",
+     "en": "eighty = 80."
+    },
+    "tts": "Rickshaw to Banani? That's eighty taka.",
+    "options": [
+     "8 taka",
+     "18 taka",
+     "80 taka"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u07-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Metro: Uttara North to Motijheel. First train 7:10 am.' — মেট্রো উত্তরা থেকে মতিঝিল যায়।",
+     "en": "Read: 'Metro: Uttara North to Motijheel. First train 7:10 am.' — The metro goes from Uttara to Motijheel."
+    },
+    "explain": {
+     "bn": "Uttara North to Motijheel = উত্তরা থেকে মতিঝিল।",
+     "en": "Uttara North to Motijheel."
+    },
+    "answer": true
+   },
+   {
+    "id": "en-a1-u07-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'The post office is behind the school.' — পোস্ট অফিস কোথায়?",
+     "en": "Read: 'The post office is behind the school.' — Where is the post office?"
+    },
+    "explain": {
+     "bn": "behind = পেছনে।",
+     "en": "behind = at the back of."
+    },
+    "options": [
+     "স্কুলের পেছনে / behind the school",
+     "স্কুলের পাশে / next to the school",
+     "স্কুলের সামনে / in front of the school"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u07-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'ডান দিকে ঘুরুন।'",
+     "en": "Write in English: tell someone to go to the right."
+    },
+    "explain": {
+     "bn": "Turn right.",
+     "en": "Turn right."
+    },
+    "answer": [
+     "Turn right.",
+     "Turn right"
+    ]
+   },
+   {
+    "id": "en-a1-u07-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+     "en": "Put the words in order to make a question."
+    },
+    "explain": {
+     "bn": "Excuse me দিয়ে শুরু, তারপর where + is + জায়গা।",
+     "en": "Start with Excuse me, then where + is + place."
+    },
+    "answer": [
+     "Excuse",
+     "me,",
+     "where",
+     "is",
+     "the",
+     "bank?"
+    ]
+   }
+  ]
+ }
+}

@@ -113,4 +113,51 @@ void registerLpTeachFlows() {
       });
     },
   );
+
+  // English A1 (mockup 78 — YES, inbox 028): its own course card first on the
+  // Language Partner start page -> the English path from the server -> the
+  // first lesson card; "write from memory" hides the pronunciation and the
+  // example until Check, then shows them again.
+  realityFlow(
+    'lp2_teach_en_a1_card',
+    'Language Partner',
+    'English course card -> course path -> lesson card: write from memory hides the answer until Check',
+    (f) async {
+      await f.home();
+      await f.step('open Language Partner -> English course card -> course path from the server', () async {
+        await f.openFeature(f.t.lpTitle, 'language_partner');
+        final card = find.byKey(const Key('lp2-en-course'));
+        await f.scrollToBuilt(card, what: 'the English course card');
+        final mark = f.httpMark;
+        await f.tap(card, settleSeconds: 4);
+        await f.waitFor(find.byKey(const Key('lt-path')), seconds: 25, what: 'the English course path');
+        f.expectHttp('GET', '/lp/teach/catalog', since: mark);
+        f.expectHttp('GET', '/lp/teach/path/en/', since: mark);
+        await f.shot('lt-en-path');
+      });
+      await f.step('first lesson -> intro -> the first card (v: van)', () async {
+        await f.tap(find.byKey(const ValueKey('lt-lesson-en-a1-u01-l01')), settleSeconds: 4);
+        await f.waitFor(find.byKey(const Key('lt-intro-start')), seconds: 20, what: 'the lesson intro');
+        await f.tap(find.byKey(const Key('lt-intro-start')));
+        await f.waitFor(find.byKey(const ValueKey('lt-target-en-a1-u01-a01')), what: 'card v: van');
+        await f.waitFor(find.byKey(const ValueKey('lt-pron-en-a1-u01-a01')), what: 'Bangla pronunciation');
+        await f.shot('lt-en-card');
+      });
+      await f.step('write from memory: pronunciation + example hidden until Check', () async {
+        await f.tap(find.byKey(const ValueKey('lt-write-en-a1-u01-a01')));
+        expect(find.byKey(const ValueKey('lt-pron-en-a1-u01-a01')), findsNothing);
+        await f.waitFor(find.byKey(const ValueKey('lt-pron-hidden-en-a1-u01-a01')), what: 'pronunciation hidden');
+        final field = find.byKey(const ValueKey('lt-type-en-a1-u01-a01'));
+        await f.scrollToBuilt(field);
+        expect(find.byKey(const ValueKey('lt-example-listen-en-a1-u01-a01')), findsNothing);
+        await f.tester.enterText(field, 'van');
+        final mark = f.httpMark;
+        await f.tap(find.byKey(const ValueKey('lt-type-check-en-a1-u01-a01')), settleSeconds: 2);
+        f.expectHttp('POST', '/lp/teach/card', since: mark);
+        await f.waitFor(find.text(f.t.ltWriteExact), what: 'exact write feedback');
+        await f.scrollToBuilt(find.byKey(const ValueKey('lt-example-en-a1-u01-a01')), what: 'the example, shown again');
+        await f.shot('lt-en-card-checked');
+      });
+    },
+  );
 }

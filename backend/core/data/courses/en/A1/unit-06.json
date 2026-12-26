@@ -1,0 +1,1713 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A1",
+ "unit": 6,
+ "id": "en-a1-u06",
+ "version": 1,
+ "title": {
+  "bn": "বাজারে: খাবার ও কেনাকাটা",
+  "en": "At the bazaar: food and shopping"
+ },
+ "can_do": {
+  "bn": "খাবার ও পানীয়ের নাম বলতে পারবেন, বাজারে দাম জিজ্ঞেস করতে ও টাকায় দাম বুঝতে পারবেন (How much is …?), ভদ্রভাবে জিনিস চাইতে পারবেন (Can I have …?), কেজি ও আধা কেজি বলতে পারবেন, আর গোনা যায় ও গোনা যায় না এমন শব্দের সাথে some, any, how much ও how many ঠিকভাবে ব্যবহার করতে পারবেন।",
+  "en": "Name food and drinks, ask for prices at the bazaar and understand prices in taka (How much is …?), ask for things politely (Can I have …?), say a kilo and half a kilo, and use some, any, how much and how many correctly with countable and uncountable words."
+ },
+ "lessons": [
+  {
+   "id": "en-a1-u06-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: খাবার ও পানীয়",
+    "en": "Words: food and drink"
+   },
+   "intro": {
+    "bn": "ভাত, মাছ, ডাল — প্রতিদিনের খাবারের ইংরেজি নাম শিখুন। খেয়াল করুন: rice, milk, sugar, tea, bread গোনা যায় না, তাই এদের শেষে -s হয় না।",
+    "en": "Rice, fish, dal — learn the English names of everyday food. Note: rice, milk, sugar, tea and bread are uncountable, so they never take -s."
+   },
+   "items": [
+    {
+     "id": "en-a1-u06-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "rice",
+     "pron_bn": "রাইস",
+     "bn": "ভাত, চাল",
+     "en": "the grain we cook and eat with curry; the main food in Bangladesh",
+     "plural": "-",
+     "example": {
+      "target": "Rice is cheap today.",
+      "bn": "আজ চালের দাম কম।",
+      "en": "Today you pay less for rice."
+     }
+    },
+    {
+     "id": "en-a1-u06-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "fish",
+     "pron_bn": "ফিশ",
+     "bn": "মাছ",
+     "en": "an animal from the river or sea that we eat",
+     "plural": "fish",
+     "example": {
+      "target": "I buy fish at the bazaar.",
+      "bn": "আমি বাজার থেকে মাছ কিনি।",
+      "en": "I get fish from the market."
+     }
+    },
+    {
+     "id": "en-a1-u06-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "chicken",
+     "pron_bn": "চিকেন",
+     "bn": "মুরগি, মুরগির মাংস",
+     "en": "a farm bird; also its meat",
+     "plural": "chickens",
+     "example": {
+      "target": "Chicken is expensive this week.",
+      "bn": "এই সপ্তাহে মুরগির দাম বেশি।",
+      "en": "You pay a lot for chicken now."
+     }
+    },
+    {
+     "id": "en-a1-u06-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "egg",
+     "pron_bn": "এগ",
+     "bn": "ডিম",
+     "en": "a round food from a hen",
+     "plural": "eggs",
+     "example": {
+      "target": "Can I have twelve eggs, please?",
+      "bn": "আমাকে বারোটা ডিম দেবেন, দয়া করে?",
+      "en": "Please may I buy a dozen eggs?"
+     }
+    },
+    {
+     "id": "en-a1-u06-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "dal",
+     "pron_bn": "ডাল",
+     "bn": "ডাল",
+     "en": "lentils, cooked like a thick soup",
+     "plural": "-",
+     "example": {
+      "target": "My mother cooks dal every day.",
+      "bn": "আমার মা প্রতিদিন ডাল রান্না করেন।",
+      "en": "Mum makes lentil soup each day."
+     }
+    },
+    {
+     "id": "en-a1-u06-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "vegetable",
+     "pron_bn": "ভেজিটেবল",
+     "bn": "সবজি",
+     "en": "a plant we cook or eat, like a potato or an onion",
+     "plural": "vegetables",
+     "example": {
+      "target": "Fresh vegetables are good for you.",
+      "bn": "তাজা সবজি আপনার জন্য ভালো।",
+      "en": "New green food from the farm is healthy."
+     }
+    },
+    {
+     "id": "en-a1-u06-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "potato",
+     "pron_bn": "পটেটো",
+     "bn": "আলু",
+     "en": "a round vegetable from under the ground",
+     "plural": "potatoes",
+     "example": {
+      "target": "Two kilos of potatoes, please.",
+      "bn": "দুই কেজি আলু দিন, দয়া করে।",
+      "en": "I would like 2 kg of potatoes."
+     }
+    },
+    {
+     "id": "en-a1-u06-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "onion",
+     "pron_bn": "অনিয়ন",
+     "bn": "পেঁয়াজ",
+     "en": "a vegetable with a strong smell that can make you cry",
+     "plural": "onions",
+     "example": {
+      "target": "Onions are expensive now.",
+      "bn": "এখন পেঁয়াজের দাম বেশি।",
+      "en": "You pay a lot for onions at the moment."
+     }
+    },
+    {
+     "id": "en-a1-u06-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "fruit",
+     "pron_bn": "ফ্রুট",
+     "bn": "ফল",
+     "en": "food from a tree or plant, like a mango or a banana",
+     "plural": "fruit",
+     "example": {
+      "target": "I eat fruit after lunch.",
+      "bn": "আমি দুপুরের খাবারের পরে ফল খাই।",
+      "en": "After my midday meal I have a mango or a banana."
+     }
+    },
+    {
+     "id": "en-a1-u06-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "mango",
+     "pron_bn": "ম্যাঙ্গো",
+     "bn": "আম",
+     "en": "a sweet yellow summer fruit",
+     "plural": "mangoes",
+     "example": {
+      "target": "These mangoes are from Rajshahi.",
+      "bn": "এই আমগুলো রাজশাহীর।",
+      "en": "This fruit comes from Rajshahi."
+     }
+    },
+    {
+     "id": "en-a1-u06-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "banana",
+     "pron_bn": "বানানা",
+     "bn": "কলা",
+     "en": "a long yellow fruit",
+     "plural": "bananas",
+     "example": {
+      "target": "Six bananas, please.",
+      "bn": "ছয়টা কলা দিন, দয়া করে।",
+      "en": "I would like half a dozen bananas."
+     }
+    },
+    {
+     "id": "en-a1-u06-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "tea",
+     "pron_bn": "টি",
+     "bn": "চা",
+     "en": "a hot drink made with leaves and water",
+     "plural": "-",
+     "example": {
+      "target": "I drink tea with milk and sugar.",
+      "bn": "আমি দুধ-চিনি দিয়ে চা খাই।",
+      "en": "My tea has milk and sugar in it."
+     }
+    },
+    {
+     "id": "en-a1-u06-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "milk",
+     "pron_bn": "মিল্ক",
+     "bn": "দুধ",
+     "en": "the white drink that comes from a cow",
+     "plural": "-",
+     "example": {
+      "target": "We need milk for the tea.",
+      "bn": "চায়ের জন্য আমাদের দুধ লাগবে।",
+      "en": "We must get milk to make tea."
+     }
+    },
+    {
+     "id": "en-a1-u06-v14",
+     "type": "word",
+     "pos": "noun",
+     "target": "sugar",
+     "pron_bn": "সুগার",
+     "bn": "চিনি",
+     "en": "the sweet white thing you put in tea",
+     "plural": "-",
+     "example": {
+      "target": "No sugar, please.",
+      "bn": "চিনি দেবেন না, দয়া করে।",
+      "en": "Please give me my tea with no sugar."
+     }
+    },
+    {
+     "id": "en-a1-u06-v15",
+     "type": "word",
+     "pos": "noun",
+     "target": "bread",
+     "pron_bn": "ব্রেড",
+     "bn": "পাউরুটি, রুটি",
+     "en": "food made from flour and baked in an oven",
+     "plural": "-",
+     "example": {
+      "target": "I eat bread and eggs for breakfast.",
+      "bn": "আমি নাশতায় রুটি আর ডিম খাই।",
+      "en": "My morning meal is bread with eggs."
+     }
+    },
+    {
+     "id": "en-a1-u06-v16",
+     "type": "word",
+     "pos": "verb",
+     "target": "drink",
+     "pron_bn": "ড্রিংক",
+     "bn": "পান করা, খাওয়া (পানীয়)",
+     "en": "to take water, tea or milk into your mouth",
+     "conj": {
+      "base": "drink",
+      "s3": "drinks",
+      "ing": "drinking",
+      "past": "drank"
+     },
+     "example": {
+      "target": "We drink tea in the evening.",
+      "bn": "আমরা সন্ধ্যায় চা খাই।",
+      "en": "Each evening we have tea."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u06-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: বাজারে কেনাকাটা",
+    "en": "Words: shopping at the bazaar"
+   },
+   "intro": {
+    "bn": "বাজারে দাম বলা হয় টাকায়, ওজন কেজিতে। ইংরেজিতে taka-র শেষে -s হয় না: fifty taka (fifty takas নয়)।",
+    "en": "At the bazaar prices are in taka and weight is in kilos. In English taka takes no -s: fifty taka, not fifty takas."
+   },
+   "items": [
+    {
+     "id": "en-a1-u06-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "bazaar",
+     "pron_bn": "বাজার",
+     "bn": "বাজার",
+     "en": "a place with many small shops where people buy food",
+     "plural": "bazaars",
+     "example": {
+      "target": "I go to the bazaar on Friday.",
+      "bn": "আমি শুক্রবারে বাজারে যাই।",
+      "en": "Each Friday I visit the market."
+     }
+    },
+    {
+     "id": "en-a1-u06-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "litre",
+     "pron_bn": "লিটার",
+     "bn": "লিটার",
+     "en": "a measure for milk, water or oil",
+     "plural": "litres",
+     "example": {
+      "target": "One litre of milk is ninety taka.",
+      "bn": "এক লিটার দুধ নব্বই টাকা।",
+      "en": "You pay 90 taka for a litre of milk."
+     }
+    },
+    {
+     "id": "en-a1-u06-n03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "half a kilo",
+     "pron_bn": "হাফ আ কিলো",
+     "bn": "আধা কেজি",
+     "en": "five hundred grams",
+     "example": {
+      "target": "Half a kilo of onions, please.",
+      "bn": "আধা কেজি পেঁয়াজ দিন, দয়া করে।",
+      "en": "I would like 500 grams of onions."
+     }
+    },
+    {
+     "id": "en-a1-u06-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "cup",
+     "pron_bn": "কাপ",
+     "bn": "কাপ",
+     "en": "a small bowl with a handle for tea",
+     "plural": "cups",
+     "example": {
+      "target": "Two cups of tea, please.",
+      "bn": "দুই কাপ চা দিন, দয়া করে।",
+      "en": "I would like tea for two people."
+     }
+    },
+    {
+     "id": "en-a1-u06-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "note",
+     "pron_bn": "নোট",
+     "bn": "টাকার নোট",
+     "en": "a piece of paper money",
+     "plural": "notes",
+     "example": {
+      "target": "I only have a one thousand taka note.",
+      "bn": "আমার কাছে শুধু এক হাজার টাকার নোট আছে।",
+      "en": "My smallest money is a 1,000 taka note."
+     }
+    },
+    {
+     "id": "en-a1-u06-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "sell",
+     "pron_bn": "সেল",
+     "bn": "বিক্রি করা",
+     "en": "to give something to someone who pays you for it",
+     "conj": {
+      "base": "sell",
+      "s3": "sells",
+      "ing": "selling",
+      "past": "sold"
+     },
+     "example": {
+      "target": "This shop sells fish and chicken.",
+      "bn": "এই দোকানে মাছ আর মুরগি বিক্রি হয়।",
+      "en": "You can get fish and chicken in this shop."
+     }
+    },
+    {
+     "id": "en-a1-u06-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "cost",
+     "pron_bn": "কস্ট",
+     "bn": "দাম হওয়া",
+     "en": "to have a price",
+     "conj": {
+      "base": "cost",
+      "s3": "costs",
+      "ing": "costing",
+      "past": "cost"
+     },
+     "example": {
+      "target": "Mangoes cost more in June.",
+      "bn": "জুন মাসে আমের দাম বেশি হয়।",
+      "en": "In June you pay more for mangoes."
+     }
+    },
+    {
+     "id": "en-a1-u06-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "need",
+     "pron_bn": "নিড",
+     "bn": "দরকার হওয়া, লাগা",
+     "en": "to have to get something because you must have it",
+     "conj": {
+      "base": "need",
+      "s3": "needs",
+      "ing": "needing",
+      "past": "needed"
+     },
+     "example": {
+      "target": "We need rice and dal.",
+      "bn": "আমাদের চাল আর ডাল লাগবে।",
+      "en": "We must buy rice and dal."
+     }
+    },
+    {
+     "id": "en-a1-u06-n09",
+     "type": "word",
+     "pos": "adj",
+     "target": "ripe",
+     "pron_bn": "রাইপ",
+     "bn": "পাকা (ফল)",
+     "en": "ready to eat, soft and sweet",
+     "example": {
+      "target": "These bananas are ripe.",
+      "bn": "এই কলাগুলো পাকা।",
+      "en": "This fruit is soft and ready to eat."
+     }
+    },
+    {
+     "id": "en-a1-u06-n10",
+     "type": "word",
+     "pos": "adj",
+     "target": "sweet",
+     "pron_bn": "সুইট",
+     "bn": "মিষ্টি",
+     "en": "tasting like sugar",
+     "example": {
+      "target": "Mangoes from Rajshahi are very sweet.",
+      "bn": "রাজশাহীর আম খুব মিষ্টি।",
+      "en": "Rajshahi mangoes taste like sugar."
+     }
+    },
+    {
+     "id": "en-a1-u06-n11",
+     "type": "word",
+     "pos": "adj",
+     "target": "fresh",
+     "pron_bn": "ফ্রেশ",
+     "bn": "তাজা",
+     "en": "new and good, just from the farm or the river",
+     "example": {
+      "target": "Is the fish fresh?",
+      "bn": "মাছটা কি তাজা?",
+      "en": "Did the fish come from the river today?"
+     }
+    },
+    {
+     "id": "en-a1-u06-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "bag",
+     "pron_bn": "ব্যাগ",
+     "bn": "ব্যাগ, থলে",
+     "en": "a thing you carry your shopping in",
+     "plural": "bags",
+     "example": {
+      "target": "Can I have a bag, please?",
+      "bn": "আমাকে একটা ব্যাগ দেবেন, দয়া করে?",
+      "en": "Please may I get a bag to carry these?"
+     }
+    },
+    {
+     "id": "en-a1-u06-n13",
+     "type": "word",
+     "pos": "noun",
+     "target": "packet",
+     "pron_bn": "প্যাকেট",
+     "bn": "প্যাকেট",
+     "en": "a small paper or plastic box or bag for food",
+     "plural": "packets",
+     "example": {
+      "target": "Can I have a packet of tea?",
+      "bn": "আমাকে এক প্যাকেট চা দেবেন?",
+      "en": "Please may I buy one pack of tea?"
+     }
+    },
+    {
+     "id": "en-a1-u06-n14",
+     "type": "word",
+     "pos": "noun",
+     "target": "dozen",
+     "pron_bn": "ডজন",
+     "bn": "ডজন (১২টা)",
+     "en": "a group of twelve",
+     "plural": "dozens",
+     "example": {
+      "target": "A dozen eggs is one hundred and fifty taka.",
+      "bn": "এক ডজন ডিম ১৫০ টাকা।",
+      "en": "Twelve eggs cost 150 taka."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u06-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: দাম জিজ্ঞেস করা ও দরদাম",
+    "en": "Phrases: asking prices and bargaining"
+   },
+   "items": [
+    {
+     "id": "en-a1-u06-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How much is this?",
+     "pron_bn": "হাউ মাচ ইজ দিস",
+     "bn": "এটার দাম কত?",
+     "en": "What is the price of this?",
+     "example": {
+      "target": "Excuse me, how much is this fish?",
+      "bn": "শুনছেন, এই মাছটার দাম কত?",
+      "en": "Sorry, what is the price of this fish?"
+     }
+    },
+    {
+     "id": "en-a1-u06-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How much are the mangoes?",
+     "pron_bn": "হাউ মাচ আর দ্য ম্যাঙ্গোজ",
+     "bn": "আমগুলোর দাম কত?",
+     "en": "What do the mangoes cost?",
+     "example": {
+      "target": "How much are the mangoes today?",
+      "bn": "আজ আমগুলোর দাম কত?",
+      "en": "What is the price of the mangoes now?"
+     }
+    },
+    {
+     "id": "en-a1-u06-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "It's sixty taka a kilo.",
+     "pron_bn": "ইটস সিক্সটি টাকা আ কিলো",
+     "bn": "কেজি ষাট টাকা।",
+     "en": "One kilogram costs 60 taka.",
+     "example": {
+      "target": "The onions? It's sixty taka a kilo.",
+      "bn": "পেঁয়াজ? কেজি ষাট টাকা।",
+      "en": "The onions cost 60 taka per kilogram."
+     }
+    },
+    {
+     "id": "en-a1-u06-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Can I have some rice, please?",
+     "pron_bn": "ক্যান আই হ্যাভ সাম রাইস, প্লিজ",
+     "bn": "আমাকে একটু ভাত দেবেন, দয়া করে?",
+     "en": "Please may I get some rice?",
+     "example": {
+      "target": "Can I have some rice and dal, please?",
+      "bn": "আমাকে একটু ভাত আর ডাল দেবেন, দয়া করে?",
+      "en": "Please may I get some rice and dal?"
+     }
+    },
+    {
+     "id": "en-a1-u06-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Is that your best price?",
+     "pron_bn": "ইজ দ্যাট ইওর বেস্ট প্রাইস",
+     "bn": "এটাই কি শেষ দাম?",
+     "en": "Can you give me a lower price than that?",
+     "example": {
+      "target": "Five hundred taka? Is that your best price?",
+      "bn": "পাঁচশো টাকা? এটাই কি শেষ দাম?",
+      "en": "500 taka? Can you give me a lower price?"
+     }
+    },
+    {
+     "id": "en-a1-u06-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Can you make it cheaper?",
+     "pron_bn": "ক্যান ইউ মেক ইট চিপার",
+     "bn": "একটু কমানো যায়?",
+     "en": "Can you lower the price a little? (bargaining)",
+     "example": {
+      "target": "It's a lot. Can you make it cheaper?",
+      "bn": "অনেক দাম। একটু কমানো যায়?",
+      "en": "That is high. Can you lower the price?"
+     }
+    },
+    {
+     "id": "en-a1-u06-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Here's your change.",
+     "pron_bn": "হিয়ার্স ইওর চেঞ্জ",
+     "bn": "এই নিন আপনার ফেরত টাকা।",
+     "en": "This is the money you get back.",
+     "example": {
+      "target": "Thank you. Here's your change.",
+      "bn": "ধন্যবাদ। এই নিন আপনার ফেরত টাকা।",
+      "en": "Thanks. This is the money you get back."
+     }
+    },
+    {
+     "id": "en-a1-u06-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Anything else?",
+     "pron_bn": "এনিথিং এলস",
+     "bn": "আর কিছু লাগবে?",
+     "en": "Do you want more things?",
+     "example": {
+      "target": "Anything else? No, thank you.",
+      "bn": "আর কিছু লাগবে? না, ধন্যবাদ।",
+      "en": "Do you want more? Not today, thanks."
+     }
+    },
+    {
+     "id": "en-a1-u06-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'd like half a kilo of dal.",
+     "pron_bn": "আইড লাইক হাফ আ কিলো অফ ডাল",
+     "bn": "আমাকে আধা কেজি ডাল দিন।",
+     "en": "Please give me 500 grams of lentils.",
+     "example": {
+      "target": "I'd like half a kilo of dal and one kilo of rice.",
+      "bn": "আমাকে আধা কেজি ডাল আর এক কেজি চাল দিন।",
+      "en": "Please give me 500 g of dal and 1 kg of rice."
+     }
+    },
+    {
+     "id": "en-a1-u06-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Do you have fresh fish?",
+     "pron_bn": "ডু ইউ হ্যাভ ফ্রেশ ফিশ",
+     "bn": "আপনার কাছে কি তাজা মাছ আছে?",
+     "en": "Is there any fresh fish in your shop?",
+     "example": {
+      "target": "Do you have fresh fish today?",
+      "bn": "আজ কি তাজা মাছ আছে?",
+      "en": "Is there fresh fish in your shop today?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u06-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: বাজারের কেনাকাটা",
+    "en": "Sentences: shopping at the bazaar"
+   },
+   "items": [
+    {
+     "id": "en-a1-u06-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I go to the bazaar every Friday.",
+     "pron_bn": "আই গো টু দ্য বাজার এভ্রি ফ্রাইডে",
+     "bn": "আমি প্রতি শুক্রবার বাজারে যাই।",
+     "en": "Each Friday I visit the market.",
+     "example": {
+      "target": "I go to the bazaar every Friday with my friend Rafi.",
+      "bn": "আমি প্রতি শুক্রবার বন্ধু রাফির সাথে বাজারে যাই।",
+      "en": "Each Friday my friend Rafi and I visit the market."
+     }
+    },
+    {
+     "id": "en-a1-u06-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We need some onions and potatoes.",
+     "pron_bn": "উই নিড সাম অনিয়নস অ্যান্ড পটেটোজ",
+     "bn": "আমাদের কিছু পেঁয়াজ আর আলু লাগবে।",
+     "en": "We must buy a few onions and potatoes.",
+     "example": {
+      "target": "We need some onions and potatoes for dinner.",
+      "bn": "রাতের খাবারের জন্য আমাদের কিছু পেঁয়াজ আর আলু লাগবে।",
+      "en": "We must buy a few onions and potatoes to cook the evening meal."
+     }
+    },
+    {
+     "id": "en-a1-u06-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "There isn't any milk at home.",
+     "pron_bn": "দেয়ার ইজন্ট এনি মিল্ক অ্যাট হোম",
+     "bn": "বাসায় একটুও দুধ নেই।",
+     "en": "We have no milk in the house.",
+     "example": {
+      "target": "There isn't any milk at home, so I buy some.",
+      "bn": "বাসায় একটুও দুধ নেই, তাই আমি কিনি।",
+      "en": "We have no milk in the house, so I get some."
+     }
+    },
+    {
+     "id": "en-a1-u06-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Fish is expensive this week.",
+     "pron_bn": "ফিশ ইজ এক্সপেনসিভ দিস উইক",
+     "bn": "এই সপ্তাহে মাছের দাম বেশি।",
+     "en": "You pay a lot for fish these days.",
+     "example": {
+      "target": "Fish is expensive this week, but chicken is cheap.",
+      "bn": "এই সপ্তাহে মাছের দাম বেশি, কিন্তু মুরগি সস্তা।",
+      "en": "You pay a lot for fish these days, but little for chicken."
+     }
+    },
+    {
+     "id": "en-a1-u06-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I pay with bKash at the bazaar.",
+     "pron_bn": "আই পে উইথ বিকাশ অ্যাট দ্য বাজার",
+     "bn": "আমি বাজারে বিকাশে টাকা দিই।",
+     "en": "In the market I use my bKash wallet for payments.",
+     "example": {
+      "target": "I pay with bKash at the bazaar and at the shop.",
+      "bn": "আমি বাজারে আর দোকানে বিকাশে টাকা দিই।",
+      "en": "In the market and in shops I use my bKash wallet."
+     }
+    },
+    {
+     "id": "en-a1-u06-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "How many eggs do you need?",
+     "pron_bn": "হাউ মেনি এগস ডু ইউ নিড",
+     "bn": "আপনার কয়টা ডিম লাগবে?",
+     "en": "What number of eggs do you want?",
+     "example": {
+      "target": "How many eggs do you need this week?",
+      "bn": "এই সপ্তাহে আপনার কয়টা ডিম লাগবে?",
+      "en": "What number of eggs do you want for this week?"
+     }
+    },
+    {
+     "id": "en-a1-u06-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "How much rice do we have?",
+     "pron_bn": "হাউ মাচ রাইস ডু উই হ্যাভ",
+     "bn": "আমাদের কতটুকু চাল আছে?",
+     "en": "What amount of rice is in the house?",
+     "example": {
+      "target": "How much rice do we have at home?",
+      "bn": "বাসায় আমাদের কতটুকু চাল আছে?",
+      "en": "What amount of rice is in our house?"
+     }
+    },
+    {
+     "id": "en-a1-u06-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My mother buys fresh vegetables every morning.",
+     "pron_bn": "মাই মাদার বাইজ ফ্রেশ ভেজিটেবলস এভ্রি মর্নিং",
+     "bn": "আমার মা প্রতিদিন সকালে তাজা সবজি কেনেন।",
+     "en": "Mum gets new vegetables from the market each morning.",
+     "example": {
+      "target": "My mother buys fresh vegetables every morning at the bazaar.",
+      "bn": "আমার মা প্রতিদিন সকালে বাজার থেকে তাজা সবজি কেনেন।",
+      "en": "Mum gets new vegetables from the market each morning."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u06-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: গোনা যায় ও যায় না — some, any, how much, how many",
+    "en": "Grammar: countable and uncountable — some, any, how much, how many"
+   },
+   "explain": {
+    "bn": "১) গোনা যায় এমন জিনিস (countable): an egg, two eggs; a mango, three mangoes। একটা হলে a/an, একের বেশি হলে শেষে -s/-es।\n২) গোনা যায় না এমন জিনিস (uncountable): rice, water, milk, sugar, tea, bread, money। এদের শেষে -s হয় না, আগে a/an বসে না। বাংলাভাষীদের সাধারণ ভুল: 'two rices', 'breads', 'a rice'। পরিমাণ বলতে মাপের শব্দ লাগে: a kilo of rice, a cup of tea, two kilos of sugar।\n৩) some = কিছু, হ্যাঁ-বোধক বাক্যে: I need some eggs. We have some milk.\n৪) any = কোনো / একটুও, না-বোধক বাক্যে ও প্রশ্নে: We don't have any sugar. Do you have any fish?\n৫) কয়টা (গোনা যায়) = How many + বহুবচন: How many eggs? কতটুকু (গোনা যায় না) = How much: How much rice? দাম জানতে How much is …? 'How much eggs' ভুল, 'How many eggs' ঠিক।\n৬) টাকা গোনার শব্দ হলেও taka-র শেষে -s হয় না: fifty taka।",
+    "en": "1) Countable things: an egg, two eggs; a mango, three mangoes. For one use a/an; for more than one add -s/-es.\n2) Uncountable things: rice, water, milk, sugar, tea, bread, money. They take no -s and no a/an. Common Bangla-speaker mistakes: 'two rices', 'breads', 'a rice'. To give an amount use a measure word: a kilo of rice, a cup of tea, two kilos of sugar.\n3) some = a number or an amount, in positive sentences: I need some eggs. We have some milk.\n4) any = in negative sentences and questions: We don't have any sugar. Do you have any fish?\n5) How many + plural for things you count: How many eggs? How much for things you measure: How much rice? For a price: How much is …? 'How much eggs' is wrong; 'How many eggs' is right.\n6) taka never takes -s: fifty taka."
+   },
+   "table": [
+    [
+     "countable",
+     "an egg",
+     "two eggs",
+     "How many eggs?"
+    ],
+    [
+     "uncountable",
+     "rice",
+     "a kilo of rice",
+     "How much rice?"
+    ],
+    [
+     "some / any",
+     "I need some milk.",
+     "We don't have any milk.",
+     "Do you have any milk?"
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a1-u06-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "an egg · two eggs",
+     "pron_bn": "অ্যান এগ · টু এগস",
+     "bn": "একটা ডিম · দুটো ডিম (গোনা যায়)",
+     "en": "countable: a or an for one, -s for more",
+     "example": {
+      "target": "I eat an egg and two bananas.",
+      "bn": "আমি একটা ডিম আর দুটো কলা খাই।",
+      "en": "I have one egg and a pair of bananas."
+     }
+    },
+    {
+     "id": "en-a1-u06-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "rice · water · milk",
+     "pron_bn": "রাইস · ওয়াটার · মিল্ক",
+     "bn": "চাল/ভাত · পানি · দুধ — এগুলো গোনা যায় না",
+     "en": "uncountable: these words stay without -s and without a/an",
+     "example": {
+      "target": "We need rice, water and milk.",
+      "bn": "আমাদের চাল, পানি আর দুধ লাগবে।",
+      "en": "We must buy rice, water and milk."
+     }
+    },
+    {
+     "id": "en-a1-u06-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "a kilo of rice · a cup of tea",
+     "pron_bn": "আ কিলো অফ রাইস · আ কাপ অফ টি",
+     "bn": "এক কেজি চাল · এক কাপ চা (মাপের শব্দ দিয়ে)",
+     "en": "a measure word lets you count an uncountable thing",
+     "example": {
+      "target": "Can I have a cup of tea and a kilo of sugar?",
+      "bn": "আমাকে এক কাপ চা আর এক কেজি চিনি দেবেন?",
+      "en": "Please may I get one cup of tea and one kg of sugar?"
+     }
+    },
+    {
+     "id": "en-a1-u06-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "some milk · some eggs",
+     "pron_bn": "সাম মিল্ক · সাম এগস",
+     "bn": "কিছু দুধ · কিছু ডিম (হ্যাঁ-বোধক বাক্যে)",
+     "en": "some: a number or amount, in positive sentences",
+     "example": {
+      "target": "I need some milk and some eggs.",
+      "bn": "আমার কিছু দুধ আর কিছু ডিম লাগবে।",
+      "en": "I must buy a little milk and a few eggs."
+     }
+    },
+    {
+     "id": "en-a1-u06-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "We don't have any sugar.",
+     "pron_bn": "উই ডোন্ট হ্যাভ এনি সুগার",
+     "bn": "আমাদের কোনো চিনি নেই। (না-বোধক বাক্যে any)",
+     "en": "We have no sugar (any in a negative sentence).",
+     "example": {
+      "target": "Sorry, we don't have any sugar today.",
+      "bn": "দুঃখিত, আজ আমাদের কোনো চিনি নেই।",
+      "en": "Sorry, there is no sugar in the shop today."
+     }
+    },
+    {
+     "id": "en-a1-u06-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How many eggs? · How much rice?",
+     "pron_bn": "হাউ মেনি এগস · হাউ মাচ রাইস",
+     "bn": "কয়টা ডিম? · কতটুকু চাল?",
+     "en": "how many for things you count, how much for things you measure — How many eggs?",
+     "example": {
+      "target": "How many eggs and how much rice do you need?",
+      "bn": "আপনার কয়টা ডিম আর কতটুকু চাল লাগবে?",
+      "en": "What number of eggs and what amount of rice do you want?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u06-g-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "bread গোনা যায় না — -s বা a বসে না; some bread ঠিক।",
+      "en": "bread is uncountable — no -s and no a; some bread is right."
+     },
+     "options": [
+      "I want a bread.",
+      "I want two breads.",
+      "I want some bread."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a1-u06-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "some না any? লিখুন।",
+      "en": "some or any? Write it."
+     },
+     "explain": {
+      "bn": "প্রশ্নে any: Do you have any fish?",
+      "en": "In a question use any: Do you have any fish?"
+     },
+     "target": "Do you have ___ fish today?",
+     "answer": [
+      "any"
+     ]
+    },
+    {
+     "id": "en-a1-u06-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "খালি জায়গায় কোনটা বসবে? 'How ___ eggs do you need?'",
+      "en": "Which word fits? 'How ___ eggs do you need?'"
+     },
+     "explain": {
+      "bn": "eggs গোনা যায় (বহুবচন), তাই How many।",
+      "en": "eggs are countable (plural), so How many."
+     },
+     "options": [
+      "many",
+      "any",
+      "much"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a1-u06-g-x4",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "some না any? লিখুন।",
+      "en": "some or any? Write it."
+     },
+     "explain": {
+      "bn": "হ্যাঁ-বোধক বাক্যে some।",
+      "en": "In a positive sentence use some."
+     },
+     "target": "We need ___ onions for dinner.",
+     "answer": [
+      "some"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u06-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: কারওয়ান বাজারে কেনাকাটা",
+    "en": "Reading: shopping at Karwan Bazar"
+   },
+   "text": {
+    "target": "Every Friday morning, Karim and his wife Shirin go to Karwan Bazar. They need food for the week. First they buy five kilos of rice and one kilo of dal. Rice is cheap this week, but onions are expensive. They buy half a kilo of onions and two kilos of potatoes. Then they go to the fish market. The fish is fresh, but it is very expensive. Karim asks, 'Can you make it cheaper?' The shopkeeper says, 'OK, five hundred taka.' They don't buy any chicken this week. Shirin pays with bKash.",
+    "bn": "প্রতি শুক্রবার সকালে করিম আর তাঁর স্ত্রী শিরিন কারওয়ান বাজারে যান। তাঁদের সপ্তাহের খাবার লাগে। প্রথমে তাঁরা পাঁচ কেজি চাল আর এক কেজি ডাল কেনেন। এই সপ্তাহে চাল সস্তা, কিন্তু পেঁয়াজের দাম বেশি। তাঁরা আধা কেজি পেঁয়াজ আর দুই কেজি আলু কেনেন। তারপর মাছের বাজারে যান। মাছ তাজা, কিন্তু খুব দামি। করিম জিজ্ঞেস করেন, 'একটু কমানো যায়?' দোকানদার বলেন, 'ঠিক আছে, পাঁচশো টাকা।' এই সপ্তাহে তাঁরা কোনো মুরগি কেনেন না। শিরিন বিকাশে টাকা দেন।",
+    "en": "Karim and Shirin shop at Karwan Bazar every Friday: rice and dal, a few onions and potatoes, and fresh fish after bargaining to 500 taka. They buy no chicken, and Shirin pays with bKash."
+   },
+   "items": [
+    {
+     "id": "en-a1-u06-r01",
+     "type": "word",
+     "pos": "verb",
+     "target": "ask",
+     "pron_bn": "আস্ক",
+     "bn": "জিজ্ঞেস করা",
+     "en": "to say a question to someone",
+     "conj": {
+      "base": "ask",
+      "s3": "asks",
+      "ing": "asking",
+      "past": "asked"
+     },
+     "example": {
+      "target": "Karim asks the price.",
+      "bn": "করিম দাম জিজ্ঞেস করেন।",
+      "en": "Karim wants to know how much it costs."
+     }
+    },
+    {
+     "id": "en-a1-u06-r02",
+     "type": "word",
+     "pos": "adv",
+     "target": "first",
+     "pron_bn": "ফার্স্ট",
+     "bn": "প্রথমে",
+     "en": "before everything else",
+     "example": {
+      "target": "First we buy rice, then fish.",
+      "bn": "প্রথমে আমরা চাল কিনি, তারপর মাছ।",
+      "en": "We get rice before we get fish."
+     }
+    },
+    {
+     "id": "en-a1-u06-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "food",
+     "pron_bn": "ফুড",
+     "bn": "খাবার",
+     "en": "things people eat",
+     "plural": "-",
+     "example": {
+      "target": "We buy food for the week.",
+      "bn": "আমরা সপ্তাহের খাবার কিনি।",
+      "en": "We get enough to eat for seven days."
+     }
+    },
+    {
+     "id": "en-a1-u06-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "list",
+     "pron_bn": "লিস্ট",
+     "bn": "তালিকা",
+     "en": "words written one under the other, like a shopping plan",
+     "plural": "lists",
+     "example": {
+      "target": "Here is my list: rice, dal and eggs.",
+      "bn": "এই আমার তালিকা: চাল, ডাল আর ডিম।",
+      "en": "This is what I must buy: rice, dal and eggs."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u06-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "করিম আর শিরিন রবিবার বাজারে যান।",
+      "en": "Karim and Shirin go to the bazaar on Sunday."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: Every Friday morning — প্রতি শুক্রবার।",
+      "en": "The text says: Every Friday morning."
+     },
+     "answer": false
+    },
+    {
+     "id": "en-a1-u06-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "এই সপ্তাহে কোনটা সস্তা?",
+      "en": "What is cheap this week?"
+     },
+     "explain": {
+      "bn": "Rice is cheap this week, but onions are expensive।",
+      "en": "Rice is cheap this week, but onions are expensive."
+     },
+     "options": [
+      "fish",
+      "rice",
+      "onions"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u06-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তাঁরা এই সপ্তাহে মুরগি কেনেন না।",
+      "en": "They do not buy chicken this week."
+     },
+     "explain": {
+      "bn": "They don't buy any chicken this week — কোনো মুরগি কেনেন না।",
+      "en": "They don't buy any chicken this week."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u06-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ফলের দোকানে",
+    "en": "Listening: at the fruit stall"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Good morning! How much are the mangoes?",
+     "bn": "শুভ সকাল! আমগুলোর দাম কত?",
+     "en": "Morning! What is the price of the mangoes?"
+    },
+    {
+     "spk": "B",
+     "text": "They are one hundred and twenty taka a kilo.",
+     "bn": "কেজি একশো বিশ টাকা।",
+     "en": "They cost 120 taka per kilogram."
+    },
+    {
+     "spk": "A",
+     "text": "That's too expensive. Can you make it cheaper?",
+     "bn": "এটা বেশি দামি। একটু কমানো যায়?",
+     "en": "That price is high. Can you lower it?"
+    },
+    {
+     "spk": "B",
+     "text": "OK, one hundred taka a kilo. How many kilos do you need?",
+     "bn": "ঠিক আছে, কেজি একশো টাকা। কত কেজি লাগবে?",
+     "en": "Fine, 100 taka per kilogram. What weight do you want?"
+    },
+    {
+     "spk": "A",
+     "text": "Two kilos, please. And do you have any bananas?",
+     "bn": "দুই কেজি দিন। আর কলা আছে?",
+     "en": "Two kilograms. Are there bananas too?"
+    },
+    {
+     "spk": "B",
+     "text": "Sorry, we don't have any bananas today. Anything else?",
+     "bn": "দুঃখিত, আজ কোনো কলা নেই। আর কিছু লাগবে?",
+     "en": "Sorry, there are no bananas today. Do you want more?"
+    },
+    {
+     "spk": "A",
+     "text": "No, thank you. Here you are, two hundred taka.",
+     "bn": "না, ধন্যবাদ। এই নিন, দুইশো টাকা।",
+     "en": "Not today, thanks. Take this: 200 taka."
+    },
+    {
+     "spk": "B",
+     "text": "Thank you. Have a nice day!",
+     "bn": "ধন্যবাদ। আপনার দিন ভালো কাটুক!",
+     "en": "Thanks. I hope your day goes well!"
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a1-u06-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Have a nice day!",
+     "pron_bn": "হ্যাভ আ নাইস ডে",
+     "bn": "আপনার দিন ভালো কাটুক!",
+     "en": "I hope your day goes well!",
+     "example": {
+      "target": "Thank you, have a nice day!",
+      "bn": "ধন্যবাদ, আপনার দিন ভালো কাটুক!",
+      "en": "Thanks, I hope your day goes well!"
+     }
+    },
+    {
+     "id": "en-a1-u06-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Two kilos, please.",
+     "pron_bn": "টু কিলোজ, প্লিজ",
+     "bn": "দুই কেজি দিন, দয়া করে।",
+     "en": "I would like 2 kg.",
+     "example": {
+      "target": "Two kilos, please, and one bag.",
+      "bn": "দুই কেজি দিন, আর একটা ব্যাগ।",
+      "en": "I would like 2 kg and a bag."
+     }
+    },
+    {
+     "id": "en-a1-u06-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "one hundred and twenty",
+     "pron_bn": "ওয়ান হান্ড্রেড অ্যান্ড টুয়েন্টি",
+     "bn": "একশো বিশ (১২০)",
+     "en": "the number 120",
+     "example": {
+      "target": "The mangoes are one hundred and twenty taka a kilo.",
+      "bn": "আমের কেজি একশো বিশ টাকা।",
+      "en": "One kilogram of mangoes costs 120 taka."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u06-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: দরদামের পরে আমের কেজি কত?",
+      "en": "Listen: after bargaining, how much is a kilo of mangoes?"
+     },
+     "explain": {
+      "bn": "one hundred taka a kilo = কেজি ১০০ টাকা।",
+      "en": "one hundred taka a kilo = 100 taka."
+     },
+     "tts": "OK, one hundred taka a kilo. How many kilos do you need?",
+     "options": [
+      "100 taka",
+      "200 taka",
+      "120 taka"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a1-u06-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ক্রেতা কত কেজি আম নেন?",
+      "en": "Listen: how many kilos of mangoes does the buyer take?"
+     },
+     "explain": {
+      "bn": "Two kilos = দুই কেজি।",
+      "en": "Two kilos."
+     },
+     "tts": "Two kilos, please. And do you have any bananas?",
+     "options": [
+      "one kilo",
+      "two kilos",
+      "half a kilo"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u06-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: আজ দোকানে কী নেই?",
+      "en": "Listen: what is there none of in the shop today?"
+     },
+     "explain": {
+      "bn": "we don't have any bananas = কোনো কলা নেই।",
+      "en": "we don't have any bananas."
+     },
+     "tts": "Sorry, we don't have any bananas today. Anything else?",
+     "options": [
+      "onions",
+      "mangoes",
+      "bananas"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u06-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: বাজারের জন্য মেসেজ",
+    "en": "Writing: a message about the bazaar"
+   },
+   "task": {
+    "bn": "পরিবারের একজনকে মেসেজ লিখুন: বাজার থেকে কী কী আনতে হবে (some দিয়ে), কতটুকু (kilo, half a kilo), বাসায় কী নেই (any দিয়ে), আর একটা জিনিসের দাম জিজ্ঞেস করতে বলুন। শেষে please আর ধন্যবাদ লিখুন।",
+    "en": "Write a message to someone in your family: what to buy at the bazaar (with some), how much (kilo, half a kilo), what there is none of at home (with any), and ask them to check one price. Use please and say thanks."
+   },
+   "min_words": 25,
+   "checks": [
+    {
+     "any": [
+      "some"
+     ],
+     "bn": "some ব্যবহার করেছেন",
+     "en": "You used some"
+    },
+    {
+     "any": [
+      "kilo",
+      "half a kilo"
+     ],
+     "bn": "পরিমাণ লিখেছেন (kilo)",
+     "en": "You wrote an amount (kilo)"
+    },
+    {
+     "any": [
+      "any"
+     ],
+     "bn": "any ব্যবহার করেছেন",
+     "en": "You used any"
+    },
+    {
+     "any": [
+      "how much",
+      "taka",
+      "price"
+     ],
+     "bn": "দামের কথা লিখেছেন",
+     "en": "You wrote about a price"
+    },
+    {
+     "any": [
+      "please"
+     ],
+     "bn": "please লিখেছেন",
+     "en": "You wrote please"
+    }
+   ],
+   "model": {
+    "target": "Hi Rafi, please go to the bazaar after work. We need some rice, two kilos of potatoes and half a kilo of onions. We don't have any milk, so please buy some. Ask how much the fish is. Thanks!",
+    "bn": "হাই রাফি, কাজের পরে দয়া করে বাজারে যেও। আমাদের কিছু চাল, দুই কেজি আলু আর আধা কেজি পেঁয়াজ লাগবে। বাসায় একটুও দুধ নেই, তাই কিছু দুধ কিনো। মাছের দাম কত, জিজ্ঞেস কোরো। ধন্যবাদ!",
+    "en": "The message asks Rafi to buy rice, potatoes, onions and milk after work and to ask the price of fish."
+   },
+   "items": [
+    {
+     "id": "en-a1-u06-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Please buy some milk and bread.",
+     "pron_bn": "প্লিজ বাই সাম মিল্ক অ্যান্ড ব্রেড",
+     "bn": "দয়া করে কিছু দুধ আর পাউরুটি কিনবেন।",
+     "en": "Get a little milk and bread from the shop, please.",
+     "example": {
+      "target": "Please buy some milk and bread after work.",
+      "bn": "কাজের পরে দয়া করে কিছু দুধ আর পাউরুটি কিনবেন।",
+      "en": "After your job, please get a little milk and bread."
+     }
+    },
+    {
+     "id": "en-a1-u06-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We don't have any eggs.",
+     "pron_bn": "উই ডোন্ট হ্যাভ এনি এগস",
+     "bn": "আমাদের কোনো ডিম নেই।",
+     "en": "There are no eggs in the house.",
+     "example": {
+      "target": "We don't have any eggs, so please buy a dozen.",
+      "bn": "আমাদের কোনো ডিম নেই, তাই দয়া করে এক ডজন কিনবেন।",
+      "en": "There are no eggs in the house, so please get twelve."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u06-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: দোকানে কেনাকাটা",
+    "en": "Speaking: buying at a shop"
+   },
+   "task": {
+    "bn": "আপনি বাজারে দোকানদারের সাথে কথা বলছেন — জোরে বলুন: সম্ভাষণ দিন, দুটো জিনিসের দাম জিজ্ঞেস করুন, ভদ্রভাবে কিনতে চান (Can I have … / I'd like …), কেজিতে পরিমাণ বলুন, শেষে ধন্যবাদ দিন।",
+    "en": "You are talking to a shopkeeper at the bazaar — say aloud: greet, ask the price of two things, ask politely to buy (Can I have … / I'd like …), give the amount in kilos, and say thank you."
+   },
+   "checks": [
+    {
+     "any": [
+      "good morning",
+      "hello",
+      "excuse me",
+      "good afternoon",
+      "good evening"
+     ],
+     "bn": "সম্ভাষণ দিয়েছেন",
+     "en": "You greeted"
+    },
+    {
+     "any": [
+      "how much is",
+      "how much are"
+     ],
+     "bn": "দাম জিজ্ঞেস করেছেন",
+     "en": "You asked a price"
+    },
+    {
+     "any": [
+      "can i have",
+      "i'd like",
+      "i would like"
+     ],
+     "bn": "ভদ্রভাবে চেয়েছেন",
+     "en": "You asked politely"
+    },
+    {
+     "any": [
+      "kilo"
+     ],
+     "bn": "কেজিতে পরিমাণ বলেছেন",
+     "en": "You said an amount in kilos"
+    },
+    {
+     "any": [
+      "thank you",
+      "thanks"
+     ],
+     "bn": "ধন্যবাদ দিয়েছেন",
+     "en": "You said thank you"
+    }
+   ],
+   "model": {
+    "target": "Good morning! How much are the potatoes? And how much is the fish? Can I have two kilos of potatoes, please? I'd like half a kilo of onions too. Here you are. Thank you!",
+    "bn": "শুভ সকাল! আলুর দাম কত? আর মাছের দাম কত? আমাকে দুই কেজি আলু দেবেন? আধা কেজি পেঁয়াজও দিন। এই নিন। ধন্যবাদ!",
+    "en": "The speaker greets, asks two prices, buys potatoes and onions politely, pays and says thanks."
+   },
+   "items": [
+    {
+     "id": "en-a1-u06-k01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Is this fish fresh?",
+     "pron_bn": "ইজ দিস ফিশ ফ্রেশ",
+     "bn": "এই মাছটা কি তাজা?",
+     "en": "Was this fish caught today?",
+     "example": {
+      "target": "Excuse me, is this fish fresh?",
+      "bn": "শুনছেন, এই মাছটা কি তাজা?",
+      "en": "Sorry, was this fish caught today?"
+     }
+    },
+    {
+     "id": "en-a1-u06-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I'd like one kilo of chicken.",
+     "pron_bn": "আইড লাইক ওয়ান কিলো অফ চিকেন",
+     "bn": "আমাকে এক কেজি মুরগি দিন।",
+     "en": "Please give me 1 kg of chicken.",
+     "example": {
+      "target": "I'd like one kilo of chicken and a dozen eggs.",
+      "bn": "আমাকে এক কেজি মুরগি আর এক ডজন ডিম দিন।",
+      "en": "Please give me 1 kg of chicken and twelve eggs."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a1-u06-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'onion' মানে কী?",
+     "en": "What does 'onion' mean?"
+    },
+    "explain": {
+     "bn": "onion = পেঁয়াজ।",
+     "en": "onion = a vegetable with a strong smell."
+    },
+    "options": [
+     "পেঁয়াজ / a vegetable with a strong smell",
+     "আলু / a round vegetable from under the ground",
+     "আম / a sweet yellow fruit"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u06-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'half a kilo' কতটুকু?",
+     "en": "How much is 'half a kilo'?"
+    },
+    "explain": {
+     "bn": "half a kilo = আধা কেজি = ৫০০ গ্রাম।",
+     "en": "half a kilo = 500 grams."
+    },
+    "options": [
+     "1000 g",
+     "500 g",
+     "250 g"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u06-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "দাম কম হলে ইংরেজিতে কী বলে?",
+     "en": "When the price is low, the thing is…"
+    },
+    "explain": {
+     "bn": "cheap = সস্তা; expensive = দামি।",
+     "en": "cheap = costing little; expensive = costing a lot."
+    },
+    "options": [
+     "fresh",
+     "expensive",
+     "cheap"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u06-q04",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "rice গোনা যায় না, তাই মাপের শব্দ লাগে: two kilos of rice।",
+     "en": "rice is uncountable, so use a measure: two kilos of rice."
+    },
+    "options": [
+     "Can I have two rices?",
+     "Can I have two kilos of rice?",
+     "Can I have two kilo rice?"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u06-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "much না many? লিখুন।",
+     "en": "much or many? Write it."
+    },
+    "explain": {
+     "bn": "দাম জানতে How much is …?",
+     "en": "To ask a price: How much is …?"
+    },
+    "target": "How ___ is the fish?",
+    "answer": [
+     "much"
+    ]
+   },
+   {
+    "id": "en-a1-u06-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "some না any? লিখুন।",
+     "en": "some or any? Write it."
+    },
+    "explain": {
+     "bn": "না-বোধক বাক্যে any।",
+     "en": "In a negative sentence use any."
+    },
+    "target": "We don't have ___ milk.",
+    "answer": [
+     "any"
+    ]
+   },
+   {
+    "id": "en-a1-u06-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "eggs গোনা যায়: How many + বহুবচন (eggs)।",
+     "en": "eggs are countable: How many + plural (eggs)."
+    },
+    "options": [
+     "How many egg do you need?",
+     "How much eggs do you need?",
+     "How many eggs do you need?"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u06-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মুরগির কেজি কত?",
+     "en": "Listen: how much is a kilo of chicken?"
+    },
+    "explain": {
+     "bn": "two hundred and fifty = ২৫০।",
+     "en": "two hundred and fifty = 250."
+    },
+    "tts": "The chicken is two hundred and fifty taka a kilo.",
+    "options": [
+     "250 taka",
+     "205 taka",
+     "150 taka"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u06-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কতটুকু চাল চাইছে?",
+     "en": "Listen: how much rice does she ask for?"
+    },
+    "explain": {
+     "bn": "two kilos of rice = দুই কেজি চাল; আধা কেজি হলো ডাল।",
+     "en": "two kilos of rice; half a kilo is the dal."
+    },
+    "tts": "Can I have half a kilo of dal and two kilos of rice, please?",
+    "options": [
+     "one kilo",
+     "two kilos",
+     "half a kilo"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u06-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: আজ কী নেই?",
+     "en": "Listen: what is there none of today?"
+    },
+    "explain": {
+     "bn": "we don't have any fresh fish = তাজা মাছ নেই।",
+     "en": "we don't have any fresh fish."
+    },
+    "tts": "Sorry, we don't have any fresh fish today.",
+    "options": [
+     "eggs",
+     "milk",
+     "fish"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u06-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Eggs: 150 taka a dozen. Milk: 90 taka a litre.' — এক ডজন ডিম ৯০ টাকা।",
+     "en": "Read: 'Eggs: 150 taka a dozen. Milk: 90 taka a litre.' — A dozen eggs is 90 taka."
+    },
+    "explain": {
+     "bn": "এক ডজন ডিম ১৫০ টাকা; ৯০ টাকা হলো এক লিটার দুধ।",
+     "en": "A dozen eggs is 150 taka; 90 taka is a litre of milk."
+    },
+    "answer": false
+   },
+   {
+    "id": "en-a1-u06-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Shopping list: rice 5 kg, dal 1 kg, onions half a kilo.' — কতটুকু পেঁয়াজ?",
+     "en": "Read: 'Shopping list: rice 5 kg, dal 1 kg, onions half a kilo.' — How much onion?"
+    },
+    "explain": {
+     "bn": "onions half a kilo = আধা কেজি পেঁয়াজ।",
+     "en": "onions: half a kilo."
+    },
+    "options": [
+     "half a kilo",
+     "5 kg",
+     "1 kg"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u06-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'এটার দাম কত?'",
+     "en": "Write in English: ask the price of this thing."
+    },
+    "explain": {
+     "bn": "How much is this?",
+     "en": "How much is this?"
+    },
+    "answer": [
+     "How much is this?",
+     "How much is it?"
+    ]
+   },
+   {
+    "id": "en-a1-u06-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে ভদ্র অনুরোধ বানান।",
+     "en": "Put the words in order to make a polite request."
+    },
+    "explain": {
+     "bn": "Can I have + জিনিস + please?",
+     "en": "Can I have + thing + please?"
+    },
+    "answer": [
+     "Can",
+     "I",
+     "have",
+     "some",
+     "tea,",
+     "please?"
+    ]
+   }
+  ]
+ }
+}

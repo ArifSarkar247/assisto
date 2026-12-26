@@ -232,7 +232,7 @@ class _TeachQuestionState extends State<TeachQuestion> {
             enableSuggestions: false,
             textCapitalization: TextCapitalization.sentences,
             decoration: InputDecoration(
-              hintText: type == 'gap' ? tr.ltGapHint : tr.ltTypeHint,
+              hintText: type == 'gap' ? tr.ltGapHint : tr.ltTypeHint(ltInLang(tr, ltLangOf(widget.locale))),
               suffixIcon: widget.correct == null
                   ? null
                   : Icon(

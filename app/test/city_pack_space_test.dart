@@ -1,8 +1,8 @@
-// city-blood-gaps (board row 61, CITY_BENCH gap 8; mockup 79): before the
+// city-blood-gaps (board row 61, CITY_BENCH gap 8; mockup 85): before the
 // offline Dhaka download the phone's free space is checked. The pack must fit
 // AND 200 MB must stay free. Unknown free space (older build, other OS, the
 // platform call failed) never blocks. The check stays OFF until the owner's
-// yes on mockup 79.
+// yes on mockup 85.
 import 'package:assisto/city/map/city_map_style.dart';
 import 'package:assisto/screens/city/city_map_screen.dart' show kCityPackSpaceCheck;
 import 'package:flutter_test/flutter_test.dart';
@@ -33,7 +33,7 @@ void main() {
     expect(CityMapStyle.mbDown(-5), 0);
   });
 
-  test('hidden until the owner says yes on mockup 79', () {
+  test('hidden until the owner says yes on mockup 85', () {
     expect(kCityPackSpaceCheck, isFalse);
   });
 }

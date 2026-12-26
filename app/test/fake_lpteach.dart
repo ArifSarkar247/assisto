@@ -52,6 +52,30 @@ final _items = <Map<String, dynamic>>[
 ];
 const _right = {'de-a1-u01-v01': 1, 'de-a1-u01-n06': 2};
 
+// English A1 sample cards (mockup 78), same shape as the server's.
+final _enItems = <Map<String, dynamic>>[
+  {
+    'id': 'en-a1-u01-v03',
+    'type': 'phrase',
+    'pos': 'phrase',
+    'target': 'Good morning!',
+    'pron_bn': 'গুড মর্নিং',
+    'bn': 'শুভ সকাল! (দুপুর ১২টার আগে)',
+    'en': 'a greeting before 12 noon',
+    'say': 'Good morning!',
+    'write': 'Good morning!',
+    'review': 'auto',
+    'state': 'ok',
+    'example': _x('Good morning, Mr Rahman!', 'শুভ সকাল, জনাব রহমান!', 'Hello, Mr Rahman (in the morning)!'),
+    'check': [
+      {'bn': 'শুভ রাত্রি!', 'en': 'said when you leave at night'},
+      {'bn': 'শুভ সকাল! (দুপুর ১২টার আগে)', 'en': 'a greeting before 12 noon'},
+      {'bn': 'ধন্যবাদ।', 'en': 'words that show you are grateful'},
+      {'bn': 'দুঃখিত!', 'en': 'a word that says you feel bad about a mistake'},
+    ],
+  },
+];
+
 final Map<String, Map<String, bool>> _cards = {};
 
 Map<String, dynamic> _progress() {
@@ -214,6 +238,24 @@ Map<String, dynamic> fakeLpTeachPath({bool bn = false}) => {
 };
 
 Map<String, dynamic> fakeLpTeachLesson(String id) {
+  if (id.startsWith('en-')) {
+    return {
+      'unit': {
+        'id': 'en-a1-u01',
+        'title': {'bn': 'হ্যালো! ইংরেজি ধ্বনি, সম্ভাষণ ও পরিচয়', 'en': 'Hello! English sounds, greetings and introductions'},
+      },
+      'level': 'A1',
+      'tts_locale': 'en-GB',
+      'stt_locale': 'en-IN',
+      'script_kind': 'latin',
+      'progress': _progress(),
+      'id': id,
+      'kind': 'vocab',
+      'title': {'bn': 'শব্দ: সম্ভাষণ ও ভদ্রতা', 'en': 'Words: greetings and polite words'},
+      'items': _enItems,
+      'exercises': const [],
+    };
+  }
   final base = {
     'unit': {
       'id': 'de-a1-u01',
