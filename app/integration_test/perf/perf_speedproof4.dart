@@ -22,6 +22,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:assisto/ds/ds_feedback.dart' show DsSkeleton;
@@ -223,6 +224,30 @@ bool _bloodList() {
           .isNotEmpty;
 }
 
+// TEMP diagnostic (city-blood-gaps, sz46 6-min hang): prints the frame
+// state every 5 s from a timer that runs even while a pump waits.
+String _szStage = '';
+Timer? _szDiag;
+void _szDiagStart() {
+  final sw = Stopwatch()..start();
+  _szDiag?.cancel();
+  _szDiag = Timer.periodic(const Duration(seconds: 5), (_) {
+    final b = SchedulerBinding.instance;
+    final top = PerfFlowCtx.topRoute();
+    // ignore: avoid_print
+    print('SZ46DIAG t=${sw.elapsed.inSeconds}s stage=$_szStage framesEnabled=${b.framesEnabled} '
+        'life=${b.lifecycleState} phase=${b.schedulerPhase} scheduled=${b.hasScheduledFrame} '
+        'transient=${b.transientCallbackCount} top=${top?.settings.name ?? top.runtimeType} '
+        'anim=${top is ModalRoute ? top.animation?.status : null}');
+  });
+}
+
+void _szMark(String s) {
+  _szStage = s;
+  // ignore: avoid_print
+  print('SZ46DIAG stage=$s');
+}
+
 void registerSpeedproofSzFlows() {
   // ------------------------------------------------- row 53: Nearby
   perfFlow(
@@ -386,8 +411,11 @@ void registerSpeedproofSzFlows() {
         'urgent request form',
     (p) async {
       final f = p.f;
+      _szDiagStart();
+      _szMark('backToHome');
       await f.backToHome();
       for (final k in const ['cold', 'warm']) {
+        _szMark('hub_$k');
         await _guard(p, 'blood_hub_$k', () async {
           await _push(p, 'blood_hub_$k', const BloodHubScreen(), _bloodList);
         });
@@ -396,7 +424,9 @@ void registerSpeedproofSzFlows() {
           await f.pumpFor(const Duration(milliseconds: 600));
         }
       }
+      _szMark('after_hubs');
       await f.pumpFor(const Duration(seconds: 1));
+      _szMark('group_switch');
       // another group (O-): the server searches again -> new list + numbers
       await _guard(p, 'blood_group_switch', () async {
         final from = f.h.recorder.hits.length;
@@ -411,9 +441,12 @@ void registerSpeedproofSzFlows() {
           sameRoute: true,
         );
       });
+      _szMark('after_switch');
       await f.pumpFor(const Duration(milliseconds: 600));
+      _szMark('request_form');
       // the urgent request form ("Need blood urgently")
       await _guard(p, 'blood_request_form', () async {
+        _szMark('request_form_found_btn');
         final btn = f.tester.widget<ButtonStyleButton>(find.byKey(const ValueKey('bp-hero-request')));
         await _timed(
           p,
@@ -424,9 +457,14 @@ void registerSpeedproofSzFlows() {
               find.byKey(const ValueKey('bp-req-hospital')).evaluate().isNotEmpty,
         );
       });
+      _szMark('pop1');
       await _pop(f);
+      _szMark('pop2');
       await _pop(f);
+      _szMark('memory');
       await p.memory('after');
+      _szMark('done');
+      _szDiag?.cancel();
     },
   );
 }
