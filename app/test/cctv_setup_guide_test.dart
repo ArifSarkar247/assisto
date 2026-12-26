@@ -36,8 +36,8 @@ void _phone(WidgetTester tester, {double h = 800}) {
 }
 
 void main() {
-  test('the guides are OFF in a normal build (owner yes pending)', () {
-    expect(kCctvSetupGuides, isFalse);
+  test('the guides are ON in a normal build (owner yes on 87, inbox 037)', () {
+    expect(kCctvSetupGuides, isTrue);
   });
 
   test('every brand-cloud provider maps to its guide; brand names are plain text', () {

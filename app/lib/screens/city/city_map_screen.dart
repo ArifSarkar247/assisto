@@ -518,7 +518,7 @@ class _OptionScreen extends StatelessWidget {
 /// city-blood-gaps — mockup 86 (offline Dhaka pack: check the phone's free
 /// space BEFORE the download). OFF until the owner says yes; with it off the
 /// sheet is exactly as before.
-const bool kCityPackSpaceCheck = false;
+const bool kCityPackSpaceCheck = true; // owner yes on mockup 86 (inbox 037)
 
 /// Free bytes on the app's own storage (Android StatFs over the existing
 /// com.assisto/shopbox channel). null = unknown (older build, other OS) —

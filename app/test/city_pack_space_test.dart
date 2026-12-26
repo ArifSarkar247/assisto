@@ -33,7 +33,7 @@ void main() {
     expect(CityMapStyle.mbDown(-5), 0);
   });
 
-  test('hidden until the owner says yes on mockup 86', () {
-    expect(kCityPackSpaceCheck, isFalse);
+  test('on after the owner said yes on mockup 86 (inbox 037)', () {
+    expect(kCityPackSpaceCheck, isTrue);
   });
 }

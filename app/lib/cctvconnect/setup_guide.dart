@@ -14,7 +14,8 @@ import '../screens/watchman/watchman_source.dart' show wmDigits;
 import '../screens/watchman/watchman_widgets.dart' show wmLang;
 import '../theme.dart';
 
-const bool kCctvSetupGuides = bool.fromEnvironment('CCTV_SETUP_GUIDES');
+// owner yes on mockup 87 (inbox 037): on by default; --dart-define=CCTV_SETUP_GUIDES=false turns it off
+const bool kCctvSetupGuides = bool.fromEnvironment('CCTV_SETUP_GUIDES', defaultValue: true);
 
 /// The guides, in the order shown.
 const kSetupGuideBrands = ['imou', 'ezviz', 'dahua', 'hikvision'];
