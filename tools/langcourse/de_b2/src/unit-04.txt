@@ -1,0 +1,248 @@
+#U 4
+T সমাজ আর রাজনীতি: গণতন্ত্রে অংশ নেওয়া | Society and politics: taking part in a democracy
+C গণতন্ত্র, নির্বাচন, নাগরিকদের অংশগ্রহণ, স্বেচ্ছাসেবা আর সমান অধিকার নিয়ে খবর ও আলোচনা বুঝতে পারবেন; যুক্তি দিয়ে নিজের মত বলতে ও লিখতে পারবেন; Nominalisierung (wählen → die Wahl, bei der Wahl) দিয়ে আনুষ্ঠানিক লেখা বুঝতে ও লিখতে পারবেন। | Understand news and discussions about democracy, elections, citizens' participation, volunteering and equal rights; give and write your opinion with arguments; understand and write formal texts with nominalisation (wählen → die Wahl, bei der Wahl).
+
+#L vocab
+T শব্দ: গণতন্ত্র আর নির্বাচন | Words: democracy and elections
+I B2-তে আপনি খবর, পত্রিকা আর আলোচনায় সমাজ ও রাজনীতির কথা বুঝবেন — কোনো দল বা নেতার পক্ষে নয়, সাধারণভাবে: গণতন্ত্র কীভাবে কাজ করে, নাগরিক কীভাবে অংশ নেন। | At B2 you understand society and politics in the news, in newspapers and in discussions — not for or against any party or leader, but in general: how a democracy works and how citizens take part.
+n die Demokratie | ডি ডেমোক্রাটী | গণতন্ত্র | democracy | f | die Demokratien
+= In einer Demokratie entscheiden die Bürger, wer das Land regiert. | গণতন্ত্রে নাগরিকরা ঠিক করেন কে দেশ চালাবে। | In a democracy the citizens decide who governs the country.
+n die Wahl | ডি ভাল | নির্বাচন; বেছে নেওয়া | election; choice | f | die Wahlen
+= Die nächste Wahl findet im Herbst statt. | পরের নির্বাচন শরৎকালে হবে। | The next election takes place in autumn.
+n der Bürger | ডের ব্যুর্গার | নাগরিক | citizen | m | die Bürger
+= Alle Bürger über 18 Jahre dürfen wählen. | ১৮ বছরের বেশি বয়সী সব নাগরিক ভোট দিতে পারেন। | All citizens over 18 may vote.
+n die Partei | ডি পার্টাই | রাজনৈতিক দল | political party | f | die Parteien
+= Vor der Wahl stellen die Parteien ihre Ziele vor. | নির্বাচনের আগে দলগুলো তাদের লক্ষ্য তুলে ধরে। | Before the election the parties present their goals.
+n die Regierung | ডি রেগীরুং | সরকার | government | f | die Regierungen
+= Die Regierung hat ein neues Gesetz vorgeschlagen. | সরকার একটা নতুন আইনের প্রস্তাব দিয়েছে। | The government has proposed a new law.
+n das Parlament | ডাস পার্লামেন্ট | সংসদ | parliament | n | die Parlamente
+= Das Parlament diskutiert heute über die Steuern. | সংসদ আজ কর নিয়ে আলোচনা করছে। | Parliament is discussing taxes today.
+n das Gesetz | ডাস গেজেৎস | আইন | law | n | die Gesetze
+= Das neue Gesetz gilt ab dem 1. Januar. | নতুন আইনটা ১ জানুয়ারি থেকে কার্যকর। | The new law applies from 1 January.
+n die Verfassung | ডি ফেয়ারফাসুং | সংবিধান | constitution | f | die Verfassungen
+= Die Verfassung schützt die Rechte aller Menschen. | সংবিধান সব মানুষের অধিকার রক্ষা করে। | The constitution protects the rights of all people.
+n die Mehrheit | ডি মেয়ারহাইট | সংখ্যাগরিষ্ঠতা, বেশির ভাগ | majority | f | die Mehrheiten
+= Die Mehrheit der Bürger war für den neuen Park. | বেশির ভাগ নাগরিক নতুন পার্কের পক্ষে ছিলেন। | The majority of citizens were in favour of the new park.
+n die Minderheit | ডি মিন্ডারহাইট | সংখ্যালঘু | minority | f | die Minderheiten
+= Auch die Rechte von Minderheiten müssen geschützt werden. | সংখ্যালঘুদের অধিকারও রক্ষা করতে হবে। | The rights of minorities must be protected too.
+n der Kandidat | ডের কান্ডিডাট | প্রার্থী | candidate | m | die Kandidaten
+= In unserer Stadt gibt es fünf Kandidaten. | আমাদের শহরে পাঁচজন প্রার্থী আছেন। | There are five candidates in our town.
+n die Wahlbeteiligung | ডি ভালবেটাইলিগুং | ভোটার উপস্থিতি, ভোটের হার | voter turnout | f | die Wahlbeteiligungen
+= Die Wahlbeteiligung war 76 Prozent. | ভোটের হার ছিল ৭৬ শতাংশ। | Voter turnout was 76 per cent.
+v regieren | রেগীরেন | শাসন করা, (দেশ) চালানো | to govern, to rule | regiere, regierst, regiert, regieren, regiert, regieren | regiert regierte
+= Wer nach der Wahl regiert, ist noch nicht sicher. | নির্বাচনের পরে কে দেশ চালাবে, এখনো নিশ্চিত নয়। | Who will govern after the election is not certain yet.
+v abstimmen | আপশটিমেন | ভোট দিয়ে সিদ্ধান্ত নেওয়া | to vote (on something) | stimme ab, stimmst ab, stimmt ab, stimmen ab, stimmt ab, stimmen ab | abgestimmt stimmte
+= Morgen stimmt das Parlament über das Gesetz ab. | কাল সংসদ আইনটার ওপর ভোট দেবে। | Tomorrow parliament will vote on the law.
+v beschließen | বেশ্লীসেন | সিদ্ধান্ত নেওয়া, পাস করা | to decide, to pass (a law) | beschließe, beschließt, beschließt, beschließen, beschließt, beschließen | beschlossen beschloss
+= Der Stadtrat hat beschlossen, mehr Wohnungen zu bauen. | নগর পরিষদ আরও বাসা বানানোর সিদ্ধান্ত নিয়েছে। | The city council has decided to build more flats.
+v gelten | গেল্টেন | কার্যকর হওয়া, প্রযোজ্য হওয়া | to apply, to be valid | gelte, giltst, gilt, gelten, geltet, gelten | gilt galt gegolten
+= Diese Regel gilt für alle Bürger. | এই নিয়ম সব নাগরিকের জন্য প্রযোজ্য। | This rule applies to all citizens.
+n die Politik | ডি পোলিটীক | রাজনীতি | politics | f | -
+= Meine Schwester spricht oft über Politik. | আমার বোন প্রায়ই রাজনীতি নিয়ে কথা বলে। | My sister often talks about politics.
+
+#L vocab
+T শব্দ: নাগরিকের অংশগ্রহণ আর স্বেচ্ছাসেবা | Words: citizens' participation and volunteering
+n die Bürgerinitiative | ডি ব্যুর্গারইনিৎসিয়াটীভে | নাগরিক উদ্যোগ (স্থানীয় নাগরিকদের দল) | citizens' action group | f | die Bürgerinitiativen
+= Eine Bürgerinitiative kämpft gegen die neue Straße. | একটা নাগরিক উদ্যোগ নতুন রাস্তার বিরুদ্ধে লড়ছে। | A citizens' action group is fighting against the new road.
+n der Jugendliche | ডের ইউগেন্টলিশে | কিশোর, তরুণ (১৪–১৮ বছর) | young person, teenager | m | die Jugendlichen
+= In unserem Verein treffen sich Jugendliche aus vielen Ländern. | আমাদের ক্লাবে নানা দেশের কিশোর-কিশোরীরা মিলিত হয়। | Young people from many countries meet in our club.
+n die Petition | ডি পেটিৎসিওন | আবেদনপত্র (অনেকের সইসহ) | petition | f | die Petitionen
+= Über 3000 Menschen haben die Petition unterschrieben. | ৩০০০-এর বেশি মানুষ আবেদনপত্রে সই করেছেন। | Over 3000 people have signed the petition.
+n die Demonstration | ডি ডেমোনস্ট্রাৎসিওন | বিক্ষোভ, মিছিল | demonstration | f | die Demonstrationen
+= Die Demonstration war groß, aber ruhig. | মিছিলটা বড় ছিল, কিন্তু শান্ত। | The demonstration was big but calm.
+n der Stadtrat | ডের শটাটরাট | নগর পরিষদ | city council | m | die Stadträte
+= Der Stadtrat trifft sich jeden Monat im Rathaus. | নগর পরিষদ প্রতি মাসে নগর ভবনে বসে। | The city council meets in the town hall every month.
+n die Beteiligung | ডি বেটাইলিগুং | অংশগ্রহণ | participation | f | die Beteiligungen
+= Die Beteiligung der Jugendlichen war sehr hoch. | তরুণদের অংশগ্রহণ খুব বেশি ছিল। | The participation of young people was very high.
+n der Zusammenhalt | ডের ৎসুজামেনহাল্ট | ঐক্য, একে অপরের পাশে থাকা | cohesion, solidarity | m | -
+= Nach der Überschwemmung war der Zusammenhalt im Dorf sehr groß. | বন্যার পরে গ্রামে মানুষের ঐক্য খুব বেশি ছিল। | After the flood the solidarity in the village was very strong.
+v sich beteiligen | জিশ বেটাইলিগেন | অংশ নেওয়া | to take part, to participate | beteilige, beteiligst, beteiligt, beteiligen, beteiligt, beteiligen | beteiligt beteiligte
+= Viele Nachbarn haben sich an der Petition beteiligt. | অনেক প্রতিবেশী আবেদনপত্রে অংশ নিয়েছেন। | Many neighbours took part in the petition.
+v fordern | ফোর্ডার্ন | দাবি করা | to demand | fordere, forderst, fordert, fordern, fordert, fordern | gefordert forderte
+= Die Bürger fordern mehr Busse am Abend. | নাগরিকরা সন্ধ্যায় আরও বাস দাবি করছেন। | The citizens are demanding more buses in the evening.
+v protestieren | প্রোটেস্টীরেন | প্রতিবাদ করা | to protest | protestiere, protestierst, protestiert, protestieren, protestiert, protestieren | protestiert protestierte
+= Die Studenten protestieren gegen die hohen Mieten. | ছাত্ররা উঁচু ভাড়ার বিরুদ্ধে প্রতিবাদ করছেন। | The students are protesting against the high rents.
+v sich einsetzen für | জিশ আইনজেৎসেন ফ্যুর | কোনো কিছুর পক্ষে কাজ করা, লড়া | to stand up for, to campaign for | setze ein, setzt ein, setzt ein, setzen ein, setzt ein, setzen ein | eingesetzt setzte
+= Sie setzt sich seit Jahren für saubere Parks ein. | তিনি বহু বছর ধরে পরিষ্কার পার্কের জন্য কাজ করছেন। | She has been campaigning for clean parks for years.
+a freiwillig | ফ্রাইভিলিশ | স্বেচ্ছায়, নিজের ইচ্ছায় | voluntary
+= Die Arbeit im Verein ist freiwillig. | ক্লাবের কাজটা স্বেচ্ছায় করা হয়। | The work in the club is voluntary.
+v kämpfen | কেম্পফেন | লড়াই করা, সংগ্রাম করা | to fight, to campaign | kämpfe, kämpfst, kämpft, kämpfen, kämpft, kämpfen | gekämpft kämpfte
+= Die Eltern kämpfen für einen sicheren Weg zur Schule. | অভিভাবকরা স্কুলে যাওয়ার নিরাপদ পথের জন্য লড়ছেন। | The parents are fighting for a safe way to school.
+
+#L vocab
+T শব্দ: সমান অধিকার আর ন্যায্যতা | Words: equal rights and fairness
+n die Diskriminierung | ডি ডিস্ক্রিমিনীরুং | বৈষম্য | discrimination | f | die Diskriminierungen
+= Diskriminierung bei der Suche nach einer Wohnung ist verboten. | বাসা খোঁজায় বৈষম্য নিষিদ্ধ। | Discrimination when looking for a flat is forbidden.
+n die Chancengleichheit | ডি শাঁসেনগ্লাইশহাইট | সুযোগের সমতা | equal opportunities | f | -
+= Gute Schulen für alle sind wichtig für die Chancengleichheit. | সবার জন্য ভালো স্কুল সুযোগের সমতার জন্য জরুরি। | Good schools for everyone are important for equal opportunities.
+n die Gerechtigkeit | ডি গেরেশটিগকাইট | ন্যায়, ন্যায্যতা | justice, fairness | f | -
+= Viele junge Menschen kämpfen für mehr Gerechtigkeit. | অনেক তরুণ আরও ন্যায়ের জন্য লড়ছেন। | Many young people are fighting for more justice.
+n die Menschenrechte | ডি মেনশেনরেশটে | মানবাধিকার | human rights | n | die Menschenrechte | plural_only
+= Die Menschenrechte gelten für alle Menschen auf der Welt. | মানবাধিকার পৃথিবীর সব মানুষের জন্য প্রযোজ্য। | Human rights apply to all people in the world.
+n der Lohnunterschied | ডের লোনউন্টারশীট | বেতনের পার্থক্য | pay gap | m | die Lohnunterschiede
+= Der Lohnunterschied zwischen Männern und Frauen ist immer noch groß. | নারী-পুরুষের বেতনের পার্থক্য এখনো অনেক। | The pay gap between men and women is still large.
+n die Vielfalt | ডি ফীলফাল্ট | বৈচিত্র্য | diversity, variety | f | -
+= Die Vielfalt der Kulturen macht unsere Stadt schöner. | সংস্কৃতির বৈচিত্র্য আমাদের শহরটাকে আরও সুন্দর করে। | The diversity of cultures makes our city more beautiful.
+v benachteiligen | বেনাখটাইলিগেন | বঞ্চিত করা, অন্যায়ভাবে পিছিয়ে রাখা | to disadvantage | benachteilige, benachteiligst, benachteiligt, benachteiligen, benachteiligt, benachteiligen | benachteiligt benachteiligte
+= Niemand darf wegen seiner Religion benachteiligt werden. | ধর্মের কারণে কাউকে বঞ্চিত করা যাবে না। | Nobody may be disadvantaged because of their religion.
+v fördern | ফ্যোর্ডার্ন | উৎসাহ ও সহায়তা দেওয়া, এগিয়ে নেওয়া | to support, to promote | fördere, förderst, fördert, fördern, fördert, fördern | gefördert förderte
+= Die Stadt fördert Projekte für Frauen im Beruf. | শহর পেশাজীবী নারীদের জন্য প্রকল্পে সহায়তা দেয়। | The city supports projects for women at work.
+v ausgrenzen | আউসগ্রেন্ৎসেন | বাদ দিয়ে রাখা, একঘরে করা | to exclude | grenze aus, grenzt aus, grenzt aus, grenzen aus, grenzt aus, grenzen aus | ausgegrenzt grenzte
+= In unserem Verein wird niemand ausgegrenzt. | আমাদের ক্লাবে কাউকে বাদ দিয়ে রাখা হয় না। | In our club nobody is excluded.
+a gerecht | গেরেশট | ন্যায্য | fair, just |
+= Ist es gerecht, dass alle gleich viel bezahlen? | সবাই সমান টাকা দেবে, এটা কি ন্যায্য? | Is it fair that everyone pays the same amount?
+a ungerecht | উনগেরেশট | অন্যায্য | unfair |
+= Viele finden die neue Regel ungerecht. | অনেকে নতুন নিয়মটাকে অন্যায্য মনে করেন। | Many people find the new rule unfair.
+a gleichberechtigt | গ্লাইশবেরেশটিগট | সমান অধিকারসম্পন্ন | equal, with equal rights |
+= In unserer Familie sind Mann und Frau gleichberechtigt. | আমাদের পরিবারে স্বামী-স্ত্রীর সমান অধিকার। | In our family husband and wife have equal rights.
+
+#L phrases
+T বাক্যাংশ: যুক্তি দিয়ে মত দেওয়া | Phrases: giving an opinion with arguments
+p Meiner Ansicht nach … | মাইনার আনজিশট নাখ … | আমার মতে … | In my view …
+= Meiner Ansicht nach sollten mehr junge Menschen wählen gehen. | আমার মতে আরও বেশি তরুণের ভোট দিতে যাওয়া উচিত। | In my view more young people should go and vote.
+p Ich bin der Überzeugung, dass … | ইশ বিন ডের ঊবারৎসয়গুং, ডাস … | আমি দৃঢ়ভাবে বিশ্বাস করি যে … | I am convinced that …
+= Ich bin der Überzeugung, dass jede Stimme zählt. | আমি দৃঢ়ভাবে বিশ্বাস করি যে প্রতিটি ভোটের মূল্য আছে। | I am convinced that every vote counts.
+p Ein wichtiges Argument dafür ist … | আইন ভিশটিগেস আর্গুমেন্ট ডাফ্যুর ইস্ট … | এর পক্ষে একটা গুরুত্বপূর্ণ যুক্তি হলো … | An important argument in favour of this is …
+= Ein wichtiges Argument dafür ist, dass Jugendliche früh Verantwortung lernen. | এর পক্ষে একটা গুরুত্বপূর্ণ যুক্তি হলো, তরুণরা আগেভাগে দায়িত্ব শেখে। | An important argument in favour of this is that young people learn responsibility early.
+p Dagegen spricht, dass … | ডাগেগেন শপ্রিশট, ডাস … | এর বিপক্ষে যুক্তি হলো … | An argument against this is that …
+= Dagegen spricht, dass viele Jugendliche wenig Interesse an Politik haben. | এর বিপক্ষে যুক্তি হলো, অনেক তরুণের রাজনীতিতে আগ্রহ কম। | An argument against this is that many young people have little interest in politics.
+p Da muss ich widersprechen. | ডা মুস ইশ ভীডারশপ্রেশেন | এখানে আমাকে দ্বিমত করতেই হবে। | I have to disagree there.
+= Da muss ich widersprechen: Die Wahl ist sehr wichtig. | এখানে আমাকে দ্বিমত করতেই হবে: নির্বাচন খুবই গুরুত্বপূর্ণ। | I have to disagree there: the election is very important.
+p Ich halte das für problematisch. | ইশ হাল্টে ডাস ফ্যুর প্রোব্লেমাটিশ | আমি এটাকে সমস্যাজনক মনে করি। | I consider that problematic.
+= Ich halte das für problematisch, weil ältere Menschen benachteiligt werden. | আমি এটাকে সমস্যাজনক মনে করি, কারণ বয়স্করা বঞ্চিত হন। | I consider that problematic because older people are disadvantaged.
+p Was mich betrifft, … | ভাস মিশ বেট্রিফট, … | আমার কথা যদি বলি, … | As far as I am concerned, …
+= Was mich betrifft, engagiere ich mich lieber in der Nachbarschaft. | আমার কথা যদি বলি, আমি বরং পাড়ায় কাজ করতে পছন্দ করি। | As far as I am concerned, I prefer to get involved in my neighbourhood.
+p Das ist eine Frage der Gerechtigkeit. | ডাস ইস্ট আইনে ফ্রাগে ডের গেরেশটিগকাইট | এটা ন্যায়ের প্রশ্ন। | That is a question of fairness.
+= Das gleiche Geld für die gleiche Arbeit ist eine Frage der Gerechtigkeit. | সমান কাজে সমান টাকা ন্যায়ের প্রশ্ন। | The same money for the same work is a question of fairness.
+
+#L sentences
+T বাক্য: সমাজ নিয়ে আলোচনা | Sentences: discussing society
+s Jede Stimme zählt, auch deine. | ইয়েডে শটিমে ৎসেল্ট, আউখ ডাইনে | প্রতিটি ভোটের মূল্য আছে, তোমারটারও। | Every vote counts, yours too.
+= Geh am Sonntag wählen, denn jede Stimme zählt, auch deine. | রবিবার ভোট দিতে যাও, কারণ প্রতিটি ভোটের মূল্য আছে, তোমারটারও। | Go and vote on Sunday, because every vote counts, yours too.
+s Demokratie lebt vom Mitmachen. | ডেমোক্রাটী লেব্ট ফম মিটমাখেন | অংশ নেওয়ার মধ্য দিয়েই গণতন্ত্র বেঁচে থাকে। | Democracy lives from people taking part.
+= Demokratie lebt vom Mitmachen, nicht nur von Wahlen. | গণতন্ত্র শুধু নির্বাচনে নয়, অংশ নেওয়ার মধ্য দিয়েই বেঁচে থাকে। | Democracy lives from people taking part, not only from elections.
+s Ich engagiere mich ehrenamtlich in einem Sportverein. | ইশ আংগাজীরে মিশ এরেনআমট্লিশ ইন আইনেম শপোর্টফেয়ারআইন | আমি একটা খেলার ক্লাবে স্বেচ্ছায় কাজ করি। | I volunteer in a sports club.
+= Seit zwei Jahren engagiere ich mich ehrenamtlich in einem Sportverein für Kinder. | দুই বছর ধরে আমি বাচ্চাদের একটা খেলার ক্লাবে স্বেচ্ছায় কাজ করি। | For two years I have been volunteering in a sports club for children.
+s Frauen und Männer sollten für die gleiche Arbeit das gleiche Geld bekommen. | ফ্রাউয়েন উন্ট মেনার জল্টেন ফ্যুর ডী গ্লাইশে আরবাইট ডাস গ্লাইশে গেল্ট বেকমেন | একই কাজের জন্য নারী-পুরুষের একই টাকা পাওয়া উচিত। | Women and men should get the same money for the same work.
+= Ich finde, Frauen und Männer sollten für die gleiche Arbeit das gleiche Geld bekommen. | আমার মনে হয়, একই কাজের জন্য নারী-পুরুষের একই টাকা পাওয়া উচিত। | I think women and men should get the same money for the same work.
+s Die Bürger wurden nach ihrer Meinung gefragt. | ডী ব্যুর্গার ভুর্ডেন নাখ ঈরার মাইনুং গেফ্রাগট | নাগরিকদের মতামত জানতে চাওয়া হয়েছিল। | The citizens were asked for their opinion.
+= Vor der Entscheidung wurden die Bürger nach ihrer Meinung gefragt. | সিদ্ধান্তের আগে নাগরিকদের মতামত জানতে চাওয়া হয়েছিল। | Before the decision the citizens were asked for their opinion.
+s Niemand darf wegen seiner Religion ausgegrenzt werden. | নীমান্ট ডার্ফ ভেগেন জাইনার রেলিগিওন আউসগেগ্রেন্ৎস্ট ভের্ডেন | ধর্মের কারণে কাউকে বাদ দিয়ে রাখা যাবে না। | Nobody may be excluded because of their religion.
+= In einer Demokratie darf niemand wegen seiner Religion ausgegrenzt werden. | গণতন্ত্রে ধর্মের কারণে কাউকে বাদ দিয়ে রাখা যাবে না। | In a democracy nobody may be excluded because of their religion.
+s Die Wahlbeteiligung ist im Vergleich zu früher gestiegen. | ডী ভালবেটাইলিগুং ইস্ট ইম ফেয়ারগ্লাইশ ৎসু ফ্র্যুয়ার গেশটীগেন | আগের তুলনায় ভোটের হার বেড়েছে। | Voter turnout has risen compared with before.
+= Bei jungen Menschen ist die Wahlbeteiligung im Vergleich zu früher gestiegen. | তরুণদের মধ্যে আগের তুলনায় ভোটের হার বেড়েছে। | Among young people, turnout has risen compared with before.
+
+#L grammar
+T ব্যাকরণ: Nominalisierung — বিশেষ্যরীতি (Nominalstil) | Grammar: Nominalisierung: noun style (Nominalstil)
+EB ১) খবর, অফিসের চিঠি আর আনুষ্ঠানিক লেখায় জার্মানরা ক্রিয়ার বদলে প্রায়ই বিশেষ্য ব্যবহার করেন — একে Nominalstil বলে। কথ্য ভাষায় ক্রিয়া (Verbalstil), লেখায় বিশেষ্য (Nominalstil)।
+EB ২) ক্রিয়া থেকে বিশেষ্য: -ung (entscheiden → die Entscheidung, fordern → die Forderung), ক্রিয়ামূল (wählen → die Wahl, besuchen → der Besuch), -e (helfen → die Hilfe), আর পুরো ইনফিনিটিভ বড় হাতের অক্ষরে, সবসময় das (wählen → das Wählen)।
+EB ৩) পার্শ্ববাক্য থেকে প্রিপোজিশন + বিশেষ্য: wenn/als → bei (Wenn man wählt … → Bei der Wahl …), nachdem → nach, bevor → vor, während → während, weil → wegen (+ Genitiv), damit/um … zu → zur / für।
+EB ৪) কর্তা বা কর্ম বিশেষ্যের পরে Genitiv বা von দিয়ে আসে: Die Bürger wählen. → die Wahl der Bürger। Man baut den Park. → der Bau des Parks।
+EB ৫) টিপ: Nominalstil পড়তে পারা জরুরি, কিন্তু নিজে লেখার সময় মাত্রা রাখুন — একটা বাক্যে দুই-তিনটা বিশেষ্যের বেশি হলে পড়া কঠিন হয়ে যায়।
+EE 1) In news, office letters and formal texts, Germans often use nouns instead of verbs — this is called Nominalstil. Spoken language prefers verbs (Verbalstil), written language nouns (Nominalstil).
+EE 2) Nouns from verbs: -ung (entscheiden → die Entscheidung, fordern → die Forderung), the verb stem (wählen → die Wahl, besuchen → der Besuch), -e (helfen → die Hilfe), and the whole infinitive with a capital letter, always das (wählen → das Wählen).
+EE 3) From a clause to preposition + noun: wenn/als → bei (Wenn man wählt … → Bei der Wahl …), nachdem → nach, bevor → vor, während → während, weil → wegen (+ genitive), damit/um … zu → zur / für.
+EE 4) The subject or object follows the noun in the genitive or with von: Die Bürger wählen. → die Wahl der Bürger. Man baut den Park. → der Bau des Parks.
+EE 5) Tip: you must be able to read noun style, but use it in moderation when you write — more than two or three such nouns in one sentence make it hard to read.
+TB Verbalstil (বলা) / verb style ; Nominalstil (লেখা) / noun style
+TB Wenn man wählt, … ; Bei der Wahl …
+TB Nachdem das Gesetz beschlossen wurde, … ; Nach dem Beschluss des Gesetzes …
+TB Weil die Mieten steigen, … ; Wegen der steigenden Mieten …
+p entscheiden ↔ die Entscheidung | এন্টশাইডেন ↔ ডি এন্টশাইডুং | ক্রিয়া + -ung = স্ত্রীলিঙ্গ বিশেষ্য | verb + -ung = feminine noun
+= Die Entscheidung des Stadtrats kam sehr schnell. | নগর পরিষদের সিদ্ধান্ত খুব দ্রুত এলো। | The city council's decision came very quickly.
+p wählen ↔ die Wahl | ভেলেন ↔ ডি ভাল | ক্রিয়ামূল থেকে বিশেষ্য | noun from the verb stem
+= Die Wahl der Bürger fiel auf einen jungen Kandidaten. | নাগরিকরা একজন তরুণ প্রার্থীকে বেছে নিলেন। | The citizens' choice fell on a young candidate.
+p wählen ↔ das Wählen | ভেলেন ↔ ডাস ভেলেন | ইনফিনিটিভ বড় হাতে লিখলে বিশেষ্য, সবসময় das | infinitive with a capital letter = noun, always das
+= Das Wählen ist ab 18 Jahren möglich. | ১৮ বছর থেকে ভোট দেওয়া যায়। | Voting is possible from the age of 18.
+p wenn … ↔ bei + Dativ | ভেন … ↔ বাই + ডাটিফ | wenn-বাক্যের বদলে bei + বিশেষ্য | bei + noun instead of a wenn clause
+= Bei Fragen rufen Sie uns bitte an. | প্রশ্ন থাকলে দয়া করে আমাদের ফোন করুন। | If you have questions, please call us.
+p nachdem … ↔ nach + Dativ | নাখডেম … ↔ নাখ + ডাটিফ | nachdem-বাক্যের বদলে nach + বিশেষ্য | nach + noun instead of a nachdem clause
+= Nach der Wahl gab es ein Fest im Rathaus. | নির্বাচনের পরে নগর ভবনে একটা উৎসব হলো। | After the election there was a party in the town hall.
+p weil … ↔ wegen + Genitiv | ভাইল … ↔ ভেগেন + গেনিটিফ | weil-বাক্যের বদলে wegen + বিশেষ্য | wegen + noun instead of a weil clause
+= Wegen des Regens kamen weniger Menschen zur Wahl. | বৃষ্টির কারণে কম মানুষ ভোট দিতে এলেন। | Because of the rain fewer people came to vote.
+X gap grammar | ক্রিয়াটাকে বিশেষ্য বানান: entscheiden → die ___ | Make the verb a noun: entscheiden → die ___ | -ung যোগ করলে স্ত্রীলিঙ্গ বিশেষ্য। | Adding -ung gives a feminine noun. | Die ___ fiel den Bürgern nicht leicht. | Entscheidung
+X mcq grammar | 'Wenn man wählt, muss man den Ausweis zeigen.' — Nominalstil কোনটা? | 'Wenn man wählt, muss man den Ausweis zeigen.' — which is the noun style? | wenn → bei + Dativ: bei der Wahl। | wenn → bei + dative: bei der Wahl. |  | Bei der Wahl muss man den Ausweis zeigen. ;; Wegen der Wahl muss man den Ausweis zeigen. ;; Vor dem Wählen muss man den Ausweis zeigen. | 0
+X mcq grammar | 'Nachdem das Gesetz beschlossen wurde, …' — Nominalstil কোনটা? | 'Nachdem das Gesetz beschlossen wurde, …' — which is the noun style? | nachdem → nach + Dativ, কর্ম Genitiv-এ: nach dem Beschluss des Gesetzes। | nachdem → nach + dative, object in the genitive: nach dem Beschluss des Gesetzes. |  | Bei dem Gesetz beschlossen … ;; Nach dem Beschluss des Gesetzes … ;; Vor dem Beschluss des Gesetzes … | 1
+X order grammar | শব্দ সাজিয়ে Nominalstil-এর বাক্য বানান। | Put the words in order to make a noun-style sentence. | Wegen + Genitiv দিয়ে শুরু, তারপর ক্রিয়া (fiel) দ্বিতীয় স্থানে। | Start with wegen + genitive, then the verb (fiel) in second position. | Wegen des Regens fiel die Demonstration aus.
+
+#L reading
+T পড়া: এক পাড়ার নাগরিক উদ্যোগ | Reading: a neighbourhood citizens' group
+RT Ein Spielplatz statt Parkplätzen – wie Bürger ihre Straße verändert haben
+RT In der Lindenstraße, einem ruhigen Wohngebiet am Rand einer mittelgroßen Stadt, gab es lange nur Autos und keinen Platz für Kinder. Vor zwei Jahren gründeten einige Eltern eine Bürgerinitiative. Ihre Forderung war einfach: Ein Teil der Parkplätze sollte einem kleinen Spielplatz weichen. Zuerst stießen sie auf Widerstand. Manche Anwohner befürchteten, keinen Parkplatz mehr zu finden. Die Initiative organisierte deshalb mehrere Treffen, bei denen alle ihre Meinung sagen konnten. Nach langen Diskussionen fand man einen Kompromiss: Die Hälfte der Parkplätze bleibt, die andere Hälfte wird zum Spielplatz. Über 600 Menschen unterschrieben eine Petition, und schließlich stimmte der Stadtrat dem Plan zu. Heute spielen dort jeden Nachmittag Kinder, und ältere Nachbarn sitzen auf den neuen Bänken. Nadia Rahman, eine der Gründerinnen, sagt: „Am Anfang dachten viele, dass man als normale Bürgerin nichts ändern kann. Wir haben gezeigt, dass Beteiligung sich lohnt – wenn man geduldig bleibt und auch die anderen anhört.“
+RB পার্কিংয়ের বদলে খেলার মাঠ – নাগরিকরা কীভাবে নিজেদের রাস্তা বদলে দিলেন
+RB মাঝারি আকারের এক শহরের প্রান্তে শান্ত আবাসিক এলাকা লিন্ডেনস্ট্রাসে-তে অনেক দিন শুধু গাড়ি ছিল, বাচ্চাদের জন্য কোনো জায়গা ছিল না। দুই বছর আগে কয়েকজন অভিভাবক একটা নাগরিক উদ্যোগ গড়ে তোলেন। তাঁদের দাবি ছিল সহজ: পার্কিংয়ের একটা অংশ সরিয়ে একটা ছোট খেলার মাঠ হোক। শুরুতে তাঁরা বাধার মুখে পড়েন। কিছু বাসিন্দা ভয় পাচ্ছিলেন যে আর গাড়ি রাখার জায়গা পাবেন না। তাই উদ্যোগটা কয়েকটা সভার আয়োজন করে, যেখানে সবাই নিজের মত বলতে পারতেন। লম্বা আলোচনার পরে একটা আপস হয়: অর্ধেক পার্কিং থাকবে, বাকি অর্ধেক খেলার মাঠ হবে। ৬০০-র বেশি মানুষ একটা আবেদনপত্রে সই করেন, আর শেষে নগর পরিষদ পরিকল্পনাটায় সম্মতি দেয়। আজ সেখানে প্রতি বিকেলে বাচ্চারা খেলে, আর বয়স্ক প্রতিবেশীরা নতুন বেঞ্চে বসেন। প্রতিষ্ঠাতাদের একজন নাদিয়া রহমান বলেন: „শুরুতে অনেকে ভাবতেন, সাধারণ নাগরিক হিসেবে কিছুই বদলানো যায় না। আমরা দেখিয়েছি অংশ নেওয়া সার্থক – যদি ধৈর্য রাখা যায় আর অন্যদের কথাও শোনা হয়।“
+RE A playground instead of parking spaces – how citizens changed their street
+RE In Lindenstraße, a quiet residential area on the edge of a medium-sized town, for a long time there were only cars and no space for children. Two years ago some parents founded a citizens' action group. Their demand was simple: part of the parking spaces should make way for a small playground. At first they met with resistance. Some residents feared they would no longer find a parking space. So the group organised several meetings at which everyone could give their opinion. After long discussions a compromise was found: half of the parking spaces stay, the other half becomes a playground. Over 600 people signed a petition, and finally the city council agreed to the plan. Today children play there every afternoon, and older neighbours sit on the new benches. Nadia Rahman, one of the founders, says: "At the beginning many people thought that as an ordinary citizen you can't change anything. We have shown that taking part is worth it – if you stay patient and also listen to the others."
+n der Widerstand | ডের ভীডারশটান্ট | বাধা, প্রতিরোধ | resistance | m | die Widerstände
+= Gegen den Plan gab es am Anfang viel Widerstand. | পরিকল্পনাটার বিরুদ্ধে শুরুতে অনেক বাধা ছিল। | At the beginning there was a lot of resistance to the plan.
+a geduldig | গেডুলডিশ | ধৈর্যশীল | patient
+= Man muss geduldig bleiben, wenn man etwas ändern will. | কিছু বদলাতে চাইলে ধৈর্য রাখতে হয়। | You have to stay patient if you want to change something.
+v befürchten | বেফ্যুর্শটেন | আশঙ্কা করা, ভয় পাওয়া | to fear | befürchte, befürchtest, befürchtet, befürchten, befürchtet, befürchten | befürchtet befürchtete
+= Viele Nachbarn befürchten, dass sie keinen Platz für ihr Auto finden. | অনেক প্রতিবেশী আশঙ্কা করছেন যে তাঁরা গাড়ি রাখার জায়গা পাবেন না। | Many neighbours fear that they won't find a space for their car.
+a mittelgroß | মিটেলগ্রোস | মাঝারি আকারের | medium-sized
+= Wir wohnen in einer mittelgroßen Stadt mit vielen Parks. | আমরা অনেক পার্কওয়ালা একটা মাঝারি আকারের শহরে থাকি। | We live in a medium-sized town with lots of parks.
+X tf reading | শুরু থেকেই সব বাসিন্দা খেলার মাঠের পক্ষে ছিলেন। | From the start all residents were in favour of the playground. | Zuerst stießen sie auf Widerstand — শুরুতে বাধা ছিল। | Zuerst stießen sie auf Widerstand — there was resistance at first. | false
+X mcq reading | শেষে কী সমাধান হলো? | What was the solution in the end? | Die Hälfte der Parkplätze bleibt — অর্ধেক থাকে, অর্ধেক খেলার মাঠ। | Half of the parking spaces stay, half become a playground. |  | Alle Parkplätze bleiben. ;; Die Hälfte wird zum Spielplatz. ;; Alle Parkplätze werden zum Spielplatz. | 1
+X mcq reading | নাদিয়া রহমানের মতে অংশ নেওয়া কখন সার্থক? | According to Nadia Rahman, when is taking part worth it? | wenn man geduldig bleibt und die anderen anhört। | if you stay patient and listen to the others. |  | wenn man laut protestiert ;; wenn man geduldig bleibt und zuhört ;; wenn man viel Geld hat | 1
+
+#L listening
+T শোনা: ১৬ বছরে ভোট? | Listening: voting at 16?
+SL A | Hast du gelesen? Bei der nächsten Kommunalwahl dürfen auch Jugendliche ab 16 wählen. | তুমি পড়েছ? পরের স্থানীয় নির্বাচনে ১৬ বছর বয়সী কিশোররাও ভোট দিতে পারবে। | Did you read it? In the next local election young people from 16 can vote too.
+SL B | Ja, und ehrlich gesagt bin ich skeptisch. Mit 16 interessieren sich doch die meisten noch gar nicht für Politik. | হ্যাঁ, আর সত্যি বলতে আমি সন্দিহান। ১৬ বছরে তো বেশির ভাগের রাজনীতিতে কোনো আগ্রহই থাকে না। | Yes, and to be honest I'm sceptical. At 16 most of them aren't interested in politics at all.
+SL A | Das sehe ich anders. Meine Nichte ist 16 und engagiert sich in einer Umweltgruppe. Sie weiß mehr als viele Erwachsene. | আমি তা মনে করি না। আমার ভাগ্নি ১৬ বছরের আর একটা পরিবেশ দলে কাজ করে। সে অনেক বড়দের চেয়ে বেশি জানে। | I see it differently. My niece is 16 and is involved in an environmental group. She knows more than many adults.
+SL B | Vielleicht ist sie eine Ausnahme. Aber gut, ein Argument dafür ist, dass die Entscheidungen von heute vor allem ihre Zukunft betreffen. | হয়তো সে ব্যতিক্রম। তবে ঠিক আছে, এর পক্ষে একটা যুক্তি হলো, আজকের সিদ্ধান্তগুলো সবচেয়ে বেশি তাদের ভবিষ্যৎকেই ছোঁয়। | Maybe she's an exception. But fine, one argument for it is that today's decisions affect their future most of all.
+SL A | Genau. Und wer früh wählt, bleibt oft sein Leben lang interessiert. Das zeigen viele Untersuchungen. | ঠিক। আর যে আগে ভোট দেয়, সে প্রায়ই সারা জীবন আগ্রহী থাকে। অনেক গবেষণা এটা দেখায়। | Exactly. And people who vote early often stay interested all their lives. Many studies show that.
+SL B | Na gut, dann sollten die Schulen aber auch mehr über Politik erklären. Sonst wählen die Jugendlichen nur das, was sie im Internet sehen. | আচ্ছা, তাহলে স্কুলগুলোরও রাজনীতি নিয়ে আরও বোঝানো উচিত। নইলে কিশোররা শুধু ইন্টারনেটে যা দেখে, তা-ই বেছে নেবে। | All right, but then schools should explain more about politics too. Otherwise young people will just vote for what they see on the internet.
+n die Kommunalwahl | ডি কমুনালভাল | স্থানীয় (পৌর) নির্বাচন | local election | f | die Kommunalwahlen
+= Bei der Kommunalwahl wählen die Bürger den Stadtrat. | স্থানীয় নির্বাচনে নাগরিকরা নগর পরিষদ বেছে নেন। | In the local election the citizens elect the city council.
+a skeptisch | স্কেপটিশ | সন্দিহান | sceptical |
+= Viele Bürger sind skeptisch, ob der Plan funktioniert. | অনেক নাগরিক সন্দিহান, পরিকল্পনাটা কাজ করবে কিনা। | Many citizens are sceptical whether the plan will work.
+n die Ausnahme | ডি আউসনামে | ব্যতিক্রম | exception | f | die Ausnahmen
+= Normalerweise ist das Büro am Samstag geschlossen, aber heute ist eine Ausnahme. | সাধারণত অফিস শনিবার বন্ধ থাকে, কিন্তু আজ ব্যতিক্রম। | Normally the office is closed on Saturday, but today is an exception.
+X listen_mcq listening | শুনুন: পরের স্থানীয় নির্বাচনে নতুন কী? | Listen: what is new in the next local election? | Jugendliche ab 16 dürfen wählen। | Young people from 16 may vote. | Bei der nächsten Kommunalwahl dürfen auch Jugendliche ab 16 wählen. | Jugendliche ab 16 dürfen wählen. ;; Man kann im Internet wählen. ;; Die Wahl ist am Samstag. | 0
+X listen_mcq listening | শুনুন: বক্তার ভাগ্নি কী করে? | Listen: what does the speaker's niece do? | sie engagiert sich in einer Umweltgruppe। | she is involved in an environmental group. | Meine Nichte ist 16 und engagiert sich in einer Umweltgruppe. | Sie arbeitet im Rathaus. ;; Sie engagiert sich in einer Umweltgruppe. ;; Sie ist Kandidatin. | 1
+X listen_mcq listening | শুনুন: শেষে দ্বিতীয় বক্তা স্কুলগুলোর কাছে কী চান? | Listen: what does the second speaker want from schools at the end? | mehr über Politik erklären। | to explain more about politics. | Na gut, dann sollten die Schulen aber auch mehr über Politik erklären. | weniger Internet ;; mehr über Politik erklären ;; früher anfangen | 1
+
+#L writing
+T লেখা: অনলাইন ফোরামে মতামত | Writing: an opinion in an online forum
+K একটা অনলাইন ফোরামের প্রশ্ন: „স্কুলের ছাত্রছাত্রীদের কি বছরে কিছু ঘণ্টা বাধ্যতামূলক স্বেচ্ছাসেবা করা উচিত?“ আপনার মত লিখুন (১২০–১৫০ শব্দ): আপনার অবস্থান, পক্ষে অন্তত একটা যুক্তি, বিপক্ষে একটা যুক্তি, একটা উদাহরণ (বাংলাদেশ বা জার্মানি থেকে), আর একটা উপসংহার। | A question in an online forum: "Should school pupils do some hours of compulsory volunteering every year?" Write your opinion (120–150 words): your position, at least one argument for, one argument against, an example (from Bangladesh or Germany), and a conclusion.
+M 120
+CK meiner ansicht nach; ich bin der überzeugung; meiner meinung nach; ich finde | নিজের অবস্থান বলেছেন | You stated your position
+CK dafür spricht; ein wichtiges argument; einerseits; vorteil | পক্ষে যুক্তি দিয়েছেন | You gave an argument for
+CK dagegen spricht; andererseits; allerdings; nachteil | বিপক্ষে যুক্তি দিয়েছেন | You gave an argument against
+CK zum beispiel; beispielsweise; in bangladesch; in deutschland | উদাহরণ দিয়েছেন | You gave an example
+CK insgesamt; zusammenfassend; deshalb; aus diesen gründen | উপসংহার টেনেছেন | You wrote a conclusion
+MO Meiner Ansicht nach ist ein Pflicht-Ehrenamt für Schüler eine gute Idee, wenn es nicht zu viele Stunden sind. Ein wichtiges Argument dafür ist, dass junge Menschen dabei Verantwortung lernen und Menschen kennenlernen, die sie sonst nie treffen würden. In Bangladesch habe ich als Schüler bei einer Hilfsaktion nach dem Hochwasser mitgemacht. Wir haben Reis und Wasser verteilt, und ich habe damals verstanden, wie wichtig der Zusammenhalt in einer Gesellschaft ist. Dagegen spricht natürlich, dass viele Schüler schon jetzt sehr viel lernen müssen und wenig Freizeit haben. Außerdem macht ein Ehrenamt mehr Sinn, wenn man es freiwillig macht. Deshalb schlage ich einen Kompromiss vor: etwa 20 Stunden pro Jahr, und die Schüler dürfen das Projekt selbst wählen. Insgesamt glaube ich, dass alle davon profitieren würden. | আমার মতে ছাত্রছাত্রীদের জন্য বাধ্যতামূলক স্বেচ্ছাসেবা ভালো ভাবনা, যদি ঘণ্টা খুব বেশি না হয়। এর পক্ষে একটা গুরুত্বপূর্ণ যুক্তি হলো, তরুণরা এতে দায়িত্ব শেখে আর এমন মানুষের সাথে পরিচিত হয়, যাদের সাথে অন্যভাবে কখনো দেখা হতো না। বাংলাদেশে স্কুলছাত্র থাকার সময় আমি বন্যার পরে একটা ত্রাণ কাজে অংশ নিয়েছিলাম। আমরা চাল আর পানি বিতরণ করেছিলাম, আর তখন বুঝেছিলাম সমাজে ঐক্য কত জরুরি। এর বিপক্ষে অবশ্যই যুক্তি হলো, অনেক ছাত্রছাত্রীকে এখনই অনেক পড়তে হয় আর তাদের অবসর কম। তা ছাড়া স্বেচ্ছাসেবা নিজের ইচ্ছায় করলে বেশি অর্থবহ হয়। তাই আমি একটা আপসের প্রস্তাব দিই: বছরে প্রায় ২০ ঘণ্টা, আর প্রকল্পটা ছাত্রছাত্রীরা নিজেরাই বেছে নেবে। সব মিলিয়ে আমার বিশ্বাস, এতে সবাই উপকৃত হবে। | In my view compulsory volunteering for pupils is a good idea if it is not too many hours. An important argument in favour is that young people learn responsibility and meet people they would otherwise never meet. In Bangladesh, as a pupil, I took part in a relief campaign after the flood. We handed out rice and water, and back then I understood how important solidarity is in a society. An argument against is of course that many pupils already have to study a lot and have little free time. Besides, volunteering makes more sense if you do it voluntarily. So I suggest a compromise: about 20 hours per year, and the pupils may choose the project themselves. Overall I believe that everyone would benefit from it.
+s Ein wichtiges Argument dafür ist, dass junge Menschen Verantwortung lernen. | আইন ভিশটিগেস আর্গুমেন্ট ডাফ্যুর ইস্ট, ডাস ইউঙে মেনশেন ফেয়ারআন্টভোর্টুং লের্নেন | এর পক্ষে একটা গুরুত্বপূর্ণ যুক্তি হলো, তরুণরা দায়িত্ব শেখে। | An important argument in favour is that young people learn responsibility.
+= Ein wichtiges Argument dafür ist, dass junge Menschen beim Ehrenamt Verantwortung lernen. | এর পক্ষে একটা গুরুত্বপূর্ণ যুক্তি হলো, স্বেচ্ছাসেবায় তরুণরা দায়িত্ব শেখে। | An important argument in favour is that young people learn responsibility through volunteering.
+s Deshalb schlage ich einen Kompromiss vor. | ডেসহাল্প শ্লাগে ইশ আইনেন কম্প্রোমিস ফোর | তাই আমি একটা আপসের প্রস্তাব দিই। | So I suggest a compromise.
+= Beide Seiten haben gute Argumente, deshalb schlage ich einen Kompromiss vor. | দুই পক্ষেরই ভালো যুক্তি আছে, তাই আমি একটা আপসের প্রস্তাব দিই। | Both sides have good arguments, so I suggest a compromise.
+
+#L speaking
+T বলা: একটা সামাজিক বিষয় উপস্থাপন | Speaking: presenting a social topic
+K মাইক চেপে প্রায় ২ মিনিট বলুন: „স্বেচ্ছাসেবা — সমাজের জন্য কতটা জরুরি?“ (১) বিষয়টার পরিচয়, (২) বাংলাদেশ বা জার্মানির একটা উদাহরণ, (৩) পক্ষে আর বিপক্ষে একটা করে যুক্তি, (৪) আপনার নিজের মত। | Hold the mic and speak for about 2 minutes: "Volunteering — how important is it for society?" (1) introduce the topic, (2) an example from Bangladesh or Germany, (3) one argument for and one against, (4) your own opinion.
+CK ich möchte über; mein thema; heute spreche ich | বিষয়ের পরিচয় দিয়েছেন | You introduced the topic
+CK in bangladesch; in deutschland; zum beispiel | উদাহরণ দিয়েছেন | You gave an example
+CK dafür; dagegen; einerseits; andererseits | পক্ষে-বিপক্ষে যুক্তি দিয়েছেন | You gave arguments for and against
+CK meiner ansicht nach; ich bin der überzeugung; meiner meinung nach | নিজের মত বলেছেন | You gave your opinion
+MO Heute spreche ich über das Ehrenamt. In Deutschland engagiert sich fast jeder dritte Mensch ehrenamtlich, zum Beispiel im Sportverein, bei der Feuerwehr oder bei der Tafel. Auch in Bangladesch gibt es viel Hilfe von Freiwilligen, vor allem nach einem Zyklon, wenn junge Leute Essen und Medikamente verteilen. Dafür spricht, dass der Staat nicht alles allein schaffen kann und dass das Ehrenamt den Zusammenhalt stärkt. Dagegen spricht, dass manche Aufgaben eigentlich bezahlte Arbeit sein sollten. Meiner Ansicht nach ist das Ehrenamt sehr wichtig, aber es darf die Verantwortung des Staates nicht ersetzen. | আজ আমি স্বেচ্ছাসেবা নিয়ে বলব। জার্মানিতে প্রায় প্রতি তিনজনে একজন স্বেচ্ছায় কাজ করেন, যেমন খেলার ক্লাবে, দমকল বাহিনীতে বা খাদ্য-বিতরণ কেন্দ্রে। বাংলাদেশেও স্বেচ্ছাসেবীদের অনেক সাহায্য আছে, বিশেষ করে ঘূর্ণিঝড়ের পরে, যখন তরুণরা খাবার আর ওষুধ বিতরণ করেন। এর পক্ষে যুক্তি হলো, রাষ্ট্র একা সব করতে পারে না, আর স্বেচ্ছাসেবা ঐক্য বাড়ায়। এর বিপক্ষে যুক্তি হলো, কিছু কাজ আসলে বেতনের কাজ হওয়া উচিত। আমার মতে স্বেচ্ছাসেবা খুব জরুরি, কিন্তু এটা রাষ্ট্রের দায়িত্বের জায়গা নিতে পারে না। | Today I'm talking about volunteering. In Germany almost every third person volunteers, for example in a sports club, in the fire brigade or at the food bank. In Bangladesh too there is a lot of help from volunteers, above all after a cyclone, when young people hand out food and medicine. An argument for it is that the state cannot manage everything alone and that volunteering strengthens solidarity. An argument against it is that some tasks should really be paid work. In my view volunteering is very important, but it must not replace the responsibility of the state.
+s Der Staat kann nicht alles allein schaffen. | ডের শটাট কান নিশট আলেস আলাইন শাফেন | রাষ্ট্র একা সব করতে পারে না। | The state cannot manage everything alone.
+= Der Staat kann nicht alles allein schaffen, deshalb braucht er Freiwillige. | রাষ্ট্র একা সব করতে পারে না, তাই তার স্বেচ্ছাসেবী দরকার। | The state cannot manage everything alone, so it needs volunteers.
+s Das Ehrenamt darf bezahlte Arbeit nicht ersetzen. | ডাস এরেনআমট ডার্ফ বেৎসাল্টে আরবাইট নিশট এয়ারজেৎসেন | স্বেচ্ছাসেবা বেতনের কাজের জায়গা নিতে পারে না। | Volunteering must not replace paid work.
+= Ich finde, das Ehrenamt darf bezahlte Arbeit in der Pflege nicht ersetzen. | আমার মনে হয়, স্বেচ্ছাসেবা সেবাখাতে বেতনের কাজের জায়গা নিতে পারে না। | I think volunteering must not replace paid work in care.
+
+#TEST
+X mcq vocab | 'die Wahlbeteiligung' মানে কী? | What does 'die Wahlbeteiligung' mean? | Wahlbeteiligung = কত শতাংশ মানুষ ভোট দিলেন। | Wahlbeteiligung = how many per cent of people voted. |  | ভোটের হার / voter turnout ;; ভোটের ফল / election result ;; প্রার্থী / candidate | 0
+X mcq vocab | 'der Kompromiss' মানে কী? | What does 'der Kompromiss' mean? | Kompromiss = দুই পক্ষ মাঝামাঝি একমত। | Kompromiss = both sides agree in the middle. |  | দাবি / demand ;; আপস / compromise ;; বাধা / resistance | 1
+X mcq vocab | 'benachteiligen' মানে কী? | What does 'benachteiligen' mean? | benachteiligen = অন্যায়ভাবে পিছিয়ে রাখা। | benachteiligen = to put someone at an unfair disadvantage. |  | সহায়তা করা / to support ;; বঞ্চিত করা / to disadvantage ;; বেছে নেওয়া / to choose | 1
+X gap vocab | সঠিক শব্দ লিখুন: আইন পাস করা = ein Gesetz ___ | Write the right word: to pass a law = ein Gesetz ___ | beschließen = সিদ্ধান্ত নেওয়া, আইন পাস করা। | beschließen = to decide, to pass a law. | Das Parlament will das Gesetz im Mai ___. | beschließen
+X gap grammar | ক্রিয়া থেকে বিশেষ্য লিখুন: fordern → die ___ | Write the noun from the verb: fordern → die ___ | fordern + -ung → die Forderung। | fordern + -ung → die Forderung. | Die wichtigste ___ der Bürger sind mehr Busse. | Forderung
+X mcq grammar | 'Weil es stark regnete, fiel die Demonstration aus.' — Nominalstil কোনটা? | 'Weil es stark regnete, fiel die Demonstration aus.' — which is the noun style? | weil → wegen + Genitiv। | weil → wegen + genitive. |  | Wegen des starken Regens fiel die Demonstration aus. ;; Bei dem starken Regen fällt die Demonstration. ;; Nach starkem Regnen fiel die Demonstration. | 0
+X mcq grammar | 'Bevor man wählt, sollte man sich informieren.' — Nominalstil কোনটা? | 'Bevor man wählt, sollte man sich informieren.' — which is the noun style? | bevor → vor + Dativ। | bevor → vor + dative. |  | Nach der Wahl sollte man sich informieren. ;; Vor der Wahl sollte man sich informieren. ;; Bei der Wahl sollte man sich informieren. | 1
+X mcq grammar | 'das Wählen' — কোন আর্টিকেল ঠিক? | 'Wählen' as a noun — which article is right? | ইনফিনিটিভ থেকে বিশেষ্য সবসময় das। | A noun from an infinitive is always das. |  | der ;; die ;; das | 2
+X tf reading | পড়ুন: 'Nach der Zählung aller Stimmen stand fest: 52 Prozent waren für den neuen Radweg.' — বেশির ভাগ মানুষ সাইকেল-পথের বিপক্ষে ছিলেন। | Read: 'Nach der Zählung aller Stimmen stand fest: 52 Prozent waren für den neuen Radweg.' — Most people were against the cycle path. | 52 Prozent waren für — পক্ষে। | 52 per cent were for it. | false
+X mcq reading | পড়ুন: 'Die Sitzung des Stadtrats ist öffentlich; Gäste melden sich bitte vorher im Bürgerbüro an.' — অতিথিদের কী করতে হবে? | Read: 'Die Sitzung des Stadtrats ist öffentlich; Gäste melden sich bitte vorher im Bürgerbüro an.' — What must guests do? | vorher anmelden = আগে নাম লেখাতে হবে। | vorher anmelden = register beforehand. |  | nichts ;; sich vorher anmelden ;; Eintritt bezahlen | 1
+X listen_mcq listening | শুনুন: মহিলা কোথায় স্বেচ্ছায় কাজ করেন? | Listen: where does the woman volunteer? | bei der Tafel = খাদ্য-বিতরণ কেন্দ্রে। | at the food bank. | Ich arbeite jeden Samstag ehrenamtlich bei der Tafel und verteile Lebensmittel. | im Krankenhaus ;; bei der Tafel ;; im Sportverein | 1
+X listen_mcq listening | শুনুন: আবেদনপত্রে কতজন সই করেছেন? | Listen: how many people signed the petition? | über 2000। | over 2000. | Bis gestern haben schon über 2000 Menschen unsere Petition unterschrieben. | über 200 ;; über 2000 ;; über 20 000 | 1
+X type writing | জার্মানে লিখুন: 'আমার মতে …' (বাক্যের শুরু) | Write in German: 'In my view …' (start of a sentence) | Meiner Ansicht nach + ক্রিয়া পরের স্থানে। | Meiner Ansicht nach + the verb next. | Meiner Ansicht nach ;; Meiner Meinung nach
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | Ich bin der Überzeugung, dann dass-বাক্য, ক্রিয়া (zählt) শেষে। | Ich bin der Überzeugung, then the dass clause with the verb (zählt) at the end. | Ich bin der Überzeugung, dass jede Stimme zählt.

@@ -1,0 +1,2011 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B2",
+ "unit": 4,
+ "id": "de-b2-u04",
+ "version": 1,
+ "title": {
+  "bn": "সমাজ আর রাজনীতি: গণতন্ত্রে অংশ নেওয়া",
+  "en": "Society and politics: taking part in a democracy"
+ },
+ "can_do": {
+  "bn": "গণতন্ত্র, নির্বাচন, নাগরিকদের অংশগ্রহণ, স্বেচ্ছাসেবা আর সমান অধিকার নিয়ে খবর ও আলোচনা বুঝতে পারবেন; যুক্তি দিয়ে নিজের মত বলতে ও লিখতে পারবেন; Nominalisierung (wählen → die Wahl, bei der Wahl) দিয়ে আনুষ্ঠানিক লেখা বুঝতে ও লিখতে পারবেন।",
+  "en": "Understand news and discussions about democracy, elections, citizens' participation, volunteering and equal rights; give and write your opinion with arguments; understand and write formal texts with nominalisation (wählen → die Wahl, bei der Wahl)."
+ },
+ "lessons": [
+  {
+   "id": "de-b2-u04-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: গণতন্ত্র আর নির্বাচন",
+    "en": "Words: democracy and elections"
+   },
+   "intro": {
+    "bn": "B2-তে আপনি খবর, পত্রিকা আর আলোচনায় সমাজ ও রাজনীতির কথা বুঝবেন — কোনো দল বা নেতার পক্ষে নয়, সাধারণভাবে: গণতন্ত্র কীভাবে কাজ করে, নাগরিক কীভাবে অংশ নেন।",
+    "en": "At B2 you understand society and politics in the news, in newspapers and in discussions — not for or against any party or leader, but in general: how a democracy works and how citizens take part."
+   },
+   "items": [
+    {
+     "id": "de-b2-u04-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Demokratie",
+     "pron_bn": "ডি ডেমোক্রাটী",
+     "bn": "গণতন্ত্র",
+     "en": "democracy",
+     "gender": "f",
+     "plural": "die Demokratien",
+     "example": {
+      "target": "In einer Demokratie entscheiden die Bürger, wer das Land regiert.",
+      "bn": "গণতন্ত্রে নাগরিকরা ঠিক করেন কে দেশ চালাবে।",
+      "en": "In a democracy the citizens decide who governs the country."
+     }
+    },
+    {
+     "id": "de-b2-u04-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Wahl",
+     "pron_bn": "ডি ভাল",
+     "bn": "নির্বাচন; বেছে নেওয়া",
+     "en": "election; choice",
+     "gender": "f",
+     "plural": "die Wahlen",
+     "example": {
+      "target": "Die nächste Wahl findet im Herbst statt.",
+      "bn": "পরের নির্বাচন শরৎকালে হবে।",
+      "en": "The next election takes place in autumn."
+     }
+    },
+    {
+     "id": "de-b2-u04-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Bürger",
+     "pron_bn": "ডের ব্যুর্গার",
+     "bn": "নাগরিক",
+     "en": "citizen",
+     "gender": "m",
+     "plural": "die Bürger",
+     "example": {
+      "target": "Alle Bürger über 18 Jahre dürfen wählen.",
+      "bn": "১৮ বছরের বেশি বয়সী সব নাগরিক ভোট দিতে পারেন।",
+      "en": "All citizens over 18 may vote."
+     }
+    },
+    {
+     "id": "de-b2-u04-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Partei",
+     "pron_bn": "ডি পার্টাই",
+     "bn": "রাজনৈতিক দল",
+     "en": "political party",
+     "gender": "f",
+     "plural": "die Parteien",
+     "example": {
+      "target": "Vor der Wahl stellen die Parteien ihre Ziele vor.",
+      "bn": "নির্বাচনের আগে দলগুলো তাদের লক্ষ্য তুলে ধরে।",
+      "en": "Before the election the parties present their goals."
+     }
+    },
+    {
+     "id": "de-b2-u04-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Regierung",
+     "pron_bn": "ডি রেগীরুং",
+     "bn": "সরকার",
+     "en": "government",
+     "gender": "f",
+     "plural": "die Regierungen",
+     "example": {
+      "target": "Die Regierung hat ein neues Gesetz vorgeschlagen.",
+      "bn": "সরকার একটা নতুন আইনের প্রস্তাব দিয়েছে।",
+      "en": "The government has proposed a new law."
+     }
+    },
+    {
+     "id": "de-b2-u04-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Parlament",
+     "pron_bn": "ডাস পার্লামেন্ট",
+     "bn": "সংসদ",
+     "en": "parliament",
+     "gender": "n",
+     "plural": "die Parlamente",
+     "example": {
+      "target": "Das Parlament diskutiert heute über die Steuern.",
+      "bn": "সংসদ আজ কর নিয়ে আলোচনা করছে।",
+      "en": "Parliament is discussing taxes today."
+     }
+    },
+    {
+     "id": "de-b2-u04-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Gesetz",
+     "pron_bn": "ডাস গেজেৎস",
+     "bn": "আইন",
+     "en": "law",
+     "gender": "n",
+     "plural": "die Gesetze",
+     "example": {
+      "target": "Das neue Gesetz gilt ab dem 1. Januar.",
+      "bn": "নতুন আইনটা ১ জানুয়ারি থেকে কার্যকর।",
+      "en": "The new law applies from 1 January."
+     }
+    },
+    {
+     "id": "de-b2-u04-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Verfassung",
+     "pron_bn": "ডি ফেয়ারফাসুং",
+     "bn": "সংবিধান",
+     "en": "constitution",
+     "gender": "f",
+     "plural": "die Verfassungen",
+     "example": {
+      "target": "Die Verfassung schützt die Rechte aller Menschen.",
+      "bn": "সংবিধান সব মানুষের অধিকার রক্ষা করে।",
+      "en": "The constitution protects the rights of all people."
+     }
+    },
+    {
+     "id": "de-b2-u04-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Mehrheit",
+     "pron_bn": "ডি মেয়ারহাইট",
+     "bn": "সংখ্যাগরিষ্ঠতা, বেশির ভাগ",
+     "en": "majority",
+     "gender": "f",
+     "plural": "die Mehrheiten",
+     "example": {
+      "target": "Die Mehrheit der Bürger war für den neuen Park.",
+      "bn": "বেশির ভাগ নাগরিক নতুন পার্কের পক্ষে ছিলেন।",
+      "en": "The majority of citizens were in favour of the new park."
+     }
+    },
+    {
+     "id": "de-b2-u04-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Minderheit",
+     "pron_bn": "ডি মিন্ডারহাইট",
+     "bn": "সংখ্যালঘু",
+     "en": "minority",
+     "gender": "f",
+     "plural": "die Minderheiten",
+     "example": {
+      "target": "Auch die Rechte von Minderheiten müssen geschützt werden.",
+      "bn": "সংখ্যালঘুদের অধিকারও রক্ষা করতে হবে।",
+      "en": "The rights of minorities must be protected too."
+     }
+    },
+    {
+     "id": "de-b2-u04-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kandidat",
+     "pron_bn": "ডের কান্ডিডাট",
+     "bn": "প্রার্থী",
+     "en": "candidate",
+     "gender": "m",
+     "plural": "die Kandidaten",
+     "example": {
+      "target": "In unserer Stadt gibt es fünf Kandidaten.",
+      "bn": "আমাদের শহরে পাঁচজন প্রার্থী আছেন।",
+      "en": "There are five candidates in our town."
+     }
+    },
+    {
+     "id": "de-b2-u04-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Wahlbeteiligung",
+     "pron_bn": "ডি ভালবেটাইলিগুং",
+     "bn": "ভোটার উপস্থিতি, ভোটের হার",
+     "en": "voter turnout",
+     "gender": "f",
+     "plural": "die Wahlbeteiligungen",
+     "example": {
+      "target": "Die Wahlbeteiligung war 76 Prozent.",
+      "bn": "ভোটের হার ছিল ৭৬ শতাংশ।",
+      "en": "Voter turnout was 76 per cent."
+     }
+    },
+    {
+     "id": "de-b2-u04-v13",
+     "type": "word",
+     "pos": "verb",
+     "target": "regieren",
+     "pron_bn": "রেগীরেন",
+     "bn": "শাসন করা, (দেশ) চালানো",
+     "en": "to govern, to rule",
+     "conj": {
+      "ich": "regiere",
+      "du": "regierst",
+      "er": "regiert",
+      "wir": "regieren",
+      "ihr": "regiert",
+      "sie_pl": "regieren"
+     },
+     "forms": [
+      "regiert",
+      "regierte"
+     ],
+     "example": {
+      "target": "Wer nach der Wahl regiert, ist noch nicht sicher.",
+      "bn": "নির্বাচনের পরে কে দেশ চালাবে, এখনো নিশ্চিত নয়।",
+      "en": "Who will govern after the election is not certain yet."
+     }
+    },
+    {
+     "id": "de-b2-u04-v14",
+     "type": "word",
+     "pos": "verb",
+     "target": "abstimmen",
+     "pron_bn": "আপশটিমেন",
+     "bn": "ভোট দিয়ে সিদ্ধান্ত নেওয়া",
+     "en": "to vote (on something)",
+     "conj": {
+      "ich": "stimme ab",
+      "du": "stimmst ab",
+      "er": "stimmt ab",
+      "wir": "stimmen ab",
+      "ihr": "stimmt ab",
+      "sie_pl": "stimmen ab"
+     },
+     "forms": [
+      "abgestimmt",
+      "stimmte"
+     ],
+     "example": {
+      "target": "Morgen stimmt das Parlament über das Gesetz ab.",
+      "bn": "কাল সংসদ আইনটার ওপর ভোট দেবে।",
+      "en": "Tomorrow parliament will vote on the law."
+     }
+    },
+    {
+     "id": "de-b2-u04-v15",
+     "type": "word",
+     "pos": "verb",
+     "target": "beschließen",
+     "pron_bn": "বেশ্লীসেন",
+     "bn": "সিদ্ধান্ত নেওয়া, পাস করা",
+     "en": "to decide, to pass (a law)",
+     "conj": {
+      "ich": "beschließe",
+      "du": "beschließt",
+      "er": "beschließt",
+      "wir": "beschließen",
+      "ihr": "beschließt",
+      "sie_pl": "beschließen"
+     },
+     "forms": [
+      "beschlossen",
+      "beschloss"
+     ],
+     "example": {
+      "target": "Der Stadtrat hat beschlossen, mehr Wohnungen zu bauen.",
+      "bn": "নগর পরিষদ আরও বাসা বানানোর সিদ্ধান্ত নিয়েছে।",
+      "en": "The city council has decided to build more flats."
+     }
+    },
+    {
+     "id": "de-b2-u04-v16",
+     "type": "word",
+     "pos": "verb",
+     "target": "gelten",
+     "pron_bn": "গেল্টেন",
+     "bn": "কার্যকর হওয়া, প্রযোজ্য হওয়া",
+     "en": "to apply, to be valid",
+     "conj": {
+      "ich": "gelte",
+      "du": "giltst",
+      "er": "gilt",
+      "wir": "gelten",
+      "ihr": "geltet",
+      "sie_pl": "gelten"
+     },
+     "forms": [
+      "gilt",
+      "galt",
+      "gegolten"
+     ],
+     "example": {
+      "target": "Diese Regel gilt für alle Bürger.",
+      "bn": "এই নিয়ম সব নাগরিকের জন্য প্রযোজ্য।",
+      "en": "This rule applies to all citizens."
+     }
+    },
+    {
+     "id": "de-b2-u04-v17",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Politik",
+     "pron_bn": "ডি পোলিটীক",
+     "bn": "রাজনীতি",
+     "en": "politics",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Meine Schwester spricht oft über Politik.",
+      "bn": "আমার বোন প্রায়ই রাজনীতি নিয়ে কথা বলে।",
+      "en": "My sister often talks about politics."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u04-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: নাগরিকের অংশগ্রহণ আর স্বেচ্ছাসেবা",
+    "en": "Words: citizens' participation and volunteering"
+   },
+   "items": [
+    {
+     "id": "de-b2-u04-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Bürgerinitiative",
+     "pron_bn": "ডি ব্যুর্গারইনিৎসিয়াটীভে",
+     "bn": "নাগরিক উদ্যোগ (স্থানীয় নাগরিকদের দল)",
+     "en": "citizens' action group",
+     "gender": "f",
+     "plural": "die Bürgerinitiativen",
+     "example": {
+      "target": "Eine Bürgerinitiative kämpft gegen die neue Straße.",
+      "bn": "একটা নাগরিক উদ্যোগ নতুন রাস্তার বিরুদ্ধে লড়ছে।",
+      "en": "A citizens' action group is fighting against the new road."
+     }
+    },
+    {
+     "id": "de-b2-u04-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Jugendliche",
+     "pron_bn": "ডের ইউগেন্টলিশে",
+     "bn": "কিশোর, তরুণ (১৪–১৮ বছর)",
+     "en": "young person, teenager",
+     "gender": "m",
+     "plural": "die Jugendlichen",
+     "example": {
+      "target": "In unserem Verein treffen sich Jugendliche aus vielen Ländern.",
+      "bn": "আমাদের ক্লাবে নানা দেশের কিশোর-কিশোরীরা মিলিত হয়।",
+      "en": "Young people from many countries meet in our club."
+     }
+    },
+    {
+     "id": "de-b2-u04-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Petition",
+     "pron_bn": "ডি পেটিৎসিওন",
+     "bn": "আবেদনপত্র (অনেকের সইসহ)",
+     "en": "petition",
+     "gender": "f",
+     "plural": "die Petitionen",
+     "example": {
+      "target": "Über 3000 Menschen haben die Petition unterschrieben.",
+      "bn": "৩০০০-এর বেশি মানুষ আবেদনপত্রে সই করেছেন।",
+      "en": "Over 3000 people have signed the petition."
+     }
+    },
+    {
+     "id": "de-b2-u04-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Demonstration",
+     "pron_bn": "ডি ডেমোনস্ট্রাৎসিওন",
+     "bn": "বিক্ষোভ, মিছিল",
+     "en": "demonstration",
+     "gender": "f",
+     "plural": "die Demonstrationen",
+     "example": {
+      "target": "Die Demonstration war groß, aber ruhig.",
+      "bn": "মিছিলটা বড় ছিল, কিন্তু শান্ত।",
+      "en": "The demonstration was big but calm."
+     }
+    },
+    {
+     "id": "de-b2-u04-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Stadtrat",
+     "pron_bn": "ডের শটাটরাট",
+     "bn": "নগর পরিষদ",
+     "en": "city council",
+     "gender": "m",
+     "plural": "die Stadträte",
+     "example": {
+      "target": "Der Stadtrat trifft sich jeden Monat im Rathaus.",
+      "bn": "নগর পরিষদ প্রতি মাসে নগর ভবনে বসে।",
+      "en": "The city council meets in the town hall every month."
+     }
+    },
+    {
+     "id": "de-b2-u04-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Beteiligung",
+     "pron_bn": "ডি বেটাইলিগুং",
+     "bn": "অংশগ্রহণ",
+     "en": "participation",
+     "gender": "f",
+     "plural": "die Beteiligungen",
+     "example": {
+      "target": "Die Beteiligung der Jugendlichen war sehr hoch.",
+      "bn": "তরুণদের অংশগ্রহণ খুব বেশি ছিল।",
+      "en": "The participation of young people was very high."
+     }
+    },
+    {
+     "id": "de-b2-u04-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Zusammenhalt",
+     "pron_bn": "ডের ৎসুজামেনহাল্ট",
+     "bn": "ঐক্য, একে অপরের পাশে থাকা",
+     "en": "cohesion, solidarity",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Nach der Überschwemmung war der Zusammenhalt im Dorf sehr groß.",
+      "bn": "বন্যার পরে গ্রামে মানুষের ঐক্য খুব বেশি ছিল।",
+      "en": "After the flood the solidarity in the village was very strong."
+     }
+    },
+    {
+     "id": "de-b2-u04-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich beteiligen",
+     "pron_bn": "জিশ বেটাইলিগেন",
+     "bn": "অংশ নেওয়া",
+     "en": "to take part, to participate",
+     "conj": {
+      "ich": "beteilige",
+      "du": "beteiligst",
+      "er": "beteiligt",
+      "wir": "beteiligen",
+      "ihr": "beteiligt",
+      "sie_pl": "beteiligen"
+     },
+     "forms": [
+      "beteiligt",
+      "beteiligte"
+     ],
+     "example": {
+      "target": "Viele Nachbarn haben sich an der Petition beteiligt.",
+      "bn": "অনেক প্রতিবেশী আবেদনপত্রে অংশ নিয়েছেন।",
+      "en": "Many neighbours took part in the petition."
+     }
+    },
+    {
+     "id": "de-b2-u04-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "fordern",
+     "pron_bn": "ফোর্ডার্ন",
+     "bn": "দাবি করা",
+     "en": "to demand",
+     "conj": {
+      "ich": "fordere",
+      "du": "forderst",
+      "er": "fordert",
+      "wir": "fordern",
+      "ihr": "fordert",
+      "sie_pl": "fordern"
+     },
+     "forms": [
+      "gefordert",
+      "forderte"
+     ],
+     "example": {
+      "target": "Die Bürger fordern mehr Busse am Abend.",
+      "bn": "নাগরিকরা সন্ধ্যায় আরও বাস দাবি করছেন।",
+      "en": "The citizens are demanding more buses in the evening."
+     }
+    },
+    {
+     "id": "de-b2-u04-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "protestieren",
+     "pron_bn": "প্রোটেস্টীরেন",
+     "bn": "প্রতিবাদ করা",
+     "en": "to protest",
+     "conj": {
+      "ich": "protestiere",
+      "du": "protestierst",
+      "er": "protestiert",
+      "wir": "protestieren",
+      "ihr": "protestiert",
+      "sie_pl": "protestieren"
+     },
+     "forms": [
+      "protestiert",
+      "protestierte"
+     ],
+     "example": {
+      "target": "Die Studenten protestieren gegen die hohen Mieten.",
+      "bn": "ছাত্ররা উঁচু ভাড়ার বিরুদ্ধে প্রতিবাদ করছেন।",
+      "en": "The students are protesting against the high rents."
+     }
+    },
+    {
+     "id": "de-b2-u04-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich einsetzen für",
+     "pron_bn": "জিশ আইনজেৎসেন ফ্যুর",
+     "bn": "কোনো কিছুর পক্ষে কাজ করা, লড়া",
+     "en": "to stand up for, to campaign for",
+     "conj": {
+      "ich": "setze ein",
+      "du": "setzt ein",
+      "er": "setzt ein",
+      "wir": "setzen ein",
+      "ihr": "setzt ein",
+      "sie_pl": "setzen ein"
+     },
+     "forms": [
+      "eingesetzt",
+      "setzte"
+     ],
+     "example": {
+      "target": "Sie setzt sich seit Jahren für saubere Parks ein.",
+      "bn": "তিনি বহু বছর ধরে পরিষ্কার পার্কের জন্য কাজ করছেন।",
+      "en": "She has been campaigning for clean parks for years."
+     }
+    },
+    {
+     "id": "de-b2-u04-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "freiwillig",
+     "pron_bn": "ফ্রাইভিলিশ",
+     "bn": "স্বেচ্ছায়, নিজের ইচ্ছায়",
+     "en": "voluntary",
+     "example": {
+      "target": "Die Arbeit im Verein ist freiwillig.",
+      "bn": "ক্লাবের কাজটা স্বেচ্ছায় করা হয়।",
+      "en": "The work in the club is voluntary."
+     }
+    },
+    {
+     "id": "de-b2-u04-n13",
+     "type": "word",
+     "pos": "verb",
+     "target": "kämpfen",
+     "pron_bn": "কেম্পফেন",
+     "bn": "লড়াই করা, সংগ্রাম করা",
+     "en": "to fight, to campaign",
+     "conj": {
+      "ich": "kämpfe",
+      "du": "kämpfst",
+      "er": "kämpft",
+      "wir": "kämpfen",
+      "ihr": "kämpft",
+      "sie_pl": "kämpfen"
+     },
+     "forms": [
+      "gekämpft",
+      "kämpfte"
+     ],
+     "example": {
+      "target": "Die Eltern kämpfen für einen sicheren Weg zur Schule.",
+      "bn": "অভিভাবকরা স্কুলে যাওয়ার নিরাপদ পথের জন্য লড়ছেন।",
+      "en": "The parents are fighting for a safe way to school."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u04-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সমান অধিকার আর ন্যায্যতা",
+    "en": "Words: equal rights and fairness"
+   },
+   "items": [
+    {
+     "id": "de-b2-u04-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Diskriminierung",
+     "pron_bn": "ডি ডিস্ক্রিমিনীরুং",
+     "bn": "বৈষম্য",
+     "en": "discrimination",
+     "gender": "f",
+     "plural": "die Diskriminierungen",
+     "example": {
+      "target": "Diskriminierung bei der Suche nach einer Wohnung ist verboten.",
+      "bn": "বাসা খোঁজায় বৈষম্য নিষিদ্ধ।",
+      "en": "Discrimination when looking for a flat is forbidden."
+     }
+    },
+    {
+     "id": "de-b2-u04-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Chancengleichheit",
+     "pron_bn": "ডি শাঁসেনগ্লাইশহাইট",
+     "bn": "সুযোগের সমতা",
+     "en": "equal opportunities",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Gute Schulen für alle sind wichtig für die Chancengleichheit.",
+      "bn": "সবার জন্য ভালো স্কুল সুযোগের সমতার জন্য জরুরি।",
+      "en": "Good schools for everyone are important for equal opportunities."
+     }
+    },
+    {
+     "id": "de-b2-u04-e03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Gerechtigkeit",
+     "pron_bn": "ডি গেরেশটিগকাইট",
+     "bn": "ন্যায়, ন্যায্যতা",
+     "en": "justice, fairness",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Viele junge Menschen kämpfen für mehr Gerechtigkeit.",
+      "bn": "অনেক তরুণ আরও ন্যায়ের জন্য লড়ছেন।",
+      "en": "Many young people are fighting for more justice."
+     }
+    },
+    {
+     "id": "de-b2-u04-e04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Menschenrechte",
+     "pron_bn": "ডি মেনশেনরেশটে",
+     "bn": "মানবাধিকার",
+     "en": "human rights",
+     "gender": "n",
+     "plural": "die Menschenrechte",
+     "plural_only": true,
+     "example": {
+      "target": "Die Menschenrechte gelten für alle Menschen auf der Welt.",
+      "bn": "মানবাধিকার পৃথিবীর সব মানুষের জন্য প্রযোজ্য।",
+      "en": "Human rights apply to all people in the world."
+     }
+    },
+    {
+     "id": "de-b2-u04-e05",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Lohnunterschied",
+     "pron_bn": "ডের লোনউন্টারশীট",
+     "bn": "বেতনের পার্থক্য",
+     "en": "pay gap",
+     "gender": "m",
+     "plural": "die Lohnunterschiede",
+     "example": {
+      "target": "Der Lohnunterschied zwischen Männern und Frauen ist immer noch groß.",
+      "bn": "নারী-পুরুষের বেতনের পার্থক্য এখনো অনেক।",
+      "en": "The pay gap between men and women is still large."
+     }
+    },
+    {
+     "id": "de-b2-u04-e06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Vielfalt",
+     "pron_bn": "ডি ফীলফাল্ট",
+     "bn": "বৈচিত্র্য",
+     "en": "diversity, variety",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Vielfalt der Kulturen macht unsere Stadt schöner.",
+      "bn": "সংস্কৃতির বৈচিত্র্য আমাদের শহরটাকে আরও সুন্দর করে।",
+      "en": "The diversity of cultures makes our city more beautiful."
+     }
+    },
+    {
+     "id": "de-b2-u04-e07",
+     "type": "word",
+     "pos": "verb",
+     "target": "benachteiligen",
+     "pron_bn": "বেনাখটাইলিগেন",
+     "bn": "বঞ্চিত করা, অন্যায়ভাবে পিছিয়ে রাখা",
+     "en": "to disadvantage",
+     "conj": {
+      "ich": "benachteilige",
+      "du": "benachteiligst",
+      "er": "benachteiligt",
+      "wir": "benachteiligen",
+      "ihr": "benachteiligt",
+      "sie_pl": "benachteiligen"
+     },
+     "forms": [
+      "benachteiligt",
+      "benachteiligte"
+     ],
+     "example": {
+      "target": "Niemand darf wegen seiner Religion benachteiligt werden.",
+      "bn": "ধর্মের কারণে কাউকে বঞ্চিত করা যাবে না।",
+      "en": "Nobody may be disadvantaged because of their religion."
+     }
+    },
+    {
+     "id": "de-b2-u04-e08",
+     "type": "word",
+     "pos": "verb",
+     "target": "fördern",
+     "pron_bn": "ফ্যোর্ডার্ন",
+     "bn": "উৎসাহ ও সহায়তা দেওয়া, এগিয়ে নেওয়া",
+     "en": "to support, to promote",
+     "conj": {
+      "ich": "fördere",
+      "du": "förderst",
+      "er": "fördert",
+      "wir": "fördern",
+      "ihr": "fördert",
+      "sie_pl": "fördern"
+     },
+     "forms": [
+      "gefördert",
+      "förderte"
+     ],
+     "example": {
+      "target": "Die Stadt fördert Projekte für Frauen im Beruf.",
+      "bn": "শহর পেশাজীবী নারীদের জন্য প্রকল্পে সহায়তা দেয়।",
+      "en": "The city supports projects for women at work."
+     }
+    },
+    {
+     "id": "de-b2-u04-e09",
+     "type": "word",
+     "pos": "verb",
+     "target": "ausgrenzen",
+     "pron_bn": "আউসগ্রেন্ৎসেন",
+     "bn": "বাদ দিয়ে রাখা, একঘরে করা",
+     "en": "to exclude",
+     "conj": {
+      "ich": "grenze aus",
+      "du": "grenzt aus",
+      "er": "grenzt aus",
+      "wir": "grenzen aus",
+      "ihr": "grenzt aus",
+      "sie_pl": "grenzen aus"
+     },
+     "forms": [
+      "ausgegrenzt",
+      "grenzte"
+     ],
+     "example": {
+      "target": "In unserem Verein wird niemand ausgegrenzt.",
+      "bn": "আমাদের ক্লাবে কাউকে বাদ দিয়ে রাখা হয় না।",
+      "en": "In our club nobody is excluded."
+     }
+    },
+    {
+     "id": "de-b2-u04-e10",
+     "type": "word",
+     "pos": "adj",
+     "target": "gerecht",
+     "pron_bn": "গেরেশট",
+     "bn": "ন্যায্য",
+     "en": "fair, just |",
+     "example": {
+      "target": "Ist es gerecht, dass alle gleich viel bezahlen?",
+      "bn": "সবাই সমান টাকা দেবে, এটা কি ন্যায্য?",
+      "en": "Is it fair that everyone pays the same amount?"
+     }
+    },
+    {
+     "id": "de-b2-u04-e11",
+     "type": "word",
+     "pos": "adj",
+     "target": "ungerecht",
+     "pron_bn": "উনগেরেশট",
+     "bn": "অন্যায্য",
+     "en": "unfair |",
+     "example": {
+      "target": "Viele finden die neue Regel ungerecht.",
+      "bn": "অনেকে নতুন নিয়মটাকে অন্যায্য মনে করেন।",
+      "en": "Many people find the new rule unfair."
+     }
+    },
+    {
+     "id": "de-b2-u04-e12",
+     "type": "word",
+     "pos": "adj",
+     "target": "gleichberechtigt",
+     "pron_bn": "গ্লাইশবেরেশটিগট",
+     "bn": "সমান অধিকারসম্পন্ন",
+     "en": "equal, with equal rights |",
+     "example": {
+      "target": "In unserer Familie sind Mann und Frau gleichberechtigt.",
+      "bn": "আমাদের পরিবারে স্বামী-স্ত্রীর সমান অধিকার।",
+      "en": "In our family husband and wife have equal rights."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u04-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: যুক্তি দিয়ে মত দেওয়া",
+    "en": "Phrases: giving an opinion with arguments"
+   },
+   "items": [
+    {
+     "id": "de-b2-u04-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Meiner Ansicht nach …",
+     "pron_bn": "মাইনার আনজিশট নাখ …",
+     "bn": "আমার মতে …",
+     "en": "In my view …",
+     "example": {
+      "target": "Meiner Ansicht nach sollten mehr junge Menschen wählen gehen.",
+      "bn": "আমার মতে আরও বেশি তরুণের ভোট দিতে যাওয়া উচিত।",
+      "en": "In my view more young people should go and vote."
+     }
+    },
+    {
+     "id": "de-b2-u04-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin der Überzeugung, dass …",
+     "pron_bn": "ইশ বিন ডের ঊবারৎসয়গুং, ডাস …",
+     "bn": "আমি দৃঢ়ভাবে বিশ্বাস করি যে …",
+     "en": "I am convinced that …",
+     "example": {
+      "target": "Ich bin der Überzeugung, dass jede Stimme zählt.",
+      "bn": "আমি দৃঢ়ভাবে বিশ্বাস করি যে প্রতিটি ভোটের মূল্য আছে।",
+      "en": "I am convinced that every vote counts."
+     }
+    },
+    {
+     "id": "de-b2-u04-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ein wichtiges Argument dafür ist …",
+     "pron_bn": "আইন ভিশটিগেস আর্গুমেন্ট ডাফ্যুর ইস্ট …",
+     "bn": "এর পক্ষে একটা গুরুত্বপূর্ণ যুক্তি হলো …",
+     "en": "An important argument in favour of this is …",
+     "example": {
+      "target": "Ein wichtiges Argument dafür ist, dass Jugendliche früh Verantwortung lernen.",
+      "bn": "এর পক্ষে একটা গুরুত্বপূর্ণ যুক্তি হলো, তরুণরা আগেভাগে দায়িত্ব শেখে।",
+      "en": "An important argument in favour of this is that young people learn responsibility early."
+     }
+    },
+    {
+     "id": "de-b2-u04-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Dagegen spricht, dass …",
+     "pron_bn": "ডাগেগেন শপ্রিশট, ডাস …",
+     "bn": "এর বিপক্ষে যুক্তি হলো …",
+     "en": "An argument against this is that …",
+     "example": {
+      "target": "Dagegen spricht, dass viele Jugendliche wenig Interesse an Politik haben.",
+      "bn": "এর বিপক্ষে যুক্তি হলো, অনেক তরুণের রাজনীতিতে আগ্রহ কম।",
+      "en": "An argument against this is that many young people have little interest in politics."
+     }
+    },
+    {
+     "id": "de-b2-u04-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Da muss ich widersprechen.",
+     "pron_bn": "ডা মুস ইশ ভীডারশপ্রেশেন",
+     "bn": "এখানে আমাকে দ্বিমত করতেই হবে।",
+     "en": "I have to disagree there.",
+     "example": {
+      "target": "Da muss ich widersprechen: Die Wahl ist sehr wichtig.",
+      "bn": "এখানে আমাকে দ্বিমত করতেই হবে: নির্বাচন খুবই গুরুত্বপূর্ণ।",
+      "en": "I have to disagree there: the election is very important."
+     }
+    },
+    {
+     "id": "de-b2-u04-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich halte das für problematisch.",
+     "pron_bn": "ইশ হাল্টে ডাস ফ্যুর প্রোব্লেমাটিশ",
+     "bn": "আমি এটাকে সমস্যাজনক মনে করি।",
+     "en": "I consider that problematic.",
+     "example": {
+      "target": "Ich halte das für problematisch, weil ältere Menschen benachteiligt werden.",
+      "bn": "আমি এটাকে সমস্যাজনক মনে করি, কারণ বয়স্করা বঞ্চিত হন।",
+      "en": "I consider that problematic because older people are disadvantaged."
+     }
+    },
+    {
+     "id": "de-b2-u04-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was mich betrifft, …",
+     "pron_bn": "ভাস মিশ বেট্রিফট, …",
+     "bn": "আমার কথা যদি বলি, …",
+     "en": "As far as I am concerned, …",
+     "example": {
+      "target": "Was mich betrifft, engagiere ich mich lieber in der Nachbarschaft.",
+      "bn": "আমার কথা যদি বলি, আমি বরং পাড়ায় কাজ করতে পছন্দ করি।",
+      "en": "As far as I am concerned, I prefer to get involved in my neighbourhood."
+     }
+    },
+    {
+     "id": "de-b2-u04-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist eine Frage der Gerechtigkeit.",
+     "pron_bn": "ডাস ইস্ট আইনে ফ্রাগে ডের গেরেশটিগকাইট",
+     "bn": "এটা ন্যায়ের প্রশ্ন।",
+     "en": "That is a question of fairness.",
+     "example": {
+      "target": "Das gleiche Geld für die gleiche Arbeit ist eine Frage der Gerechtigkeit.",
+      "bn": "সমান কাজে সমান টাকা ন্যায়ের প্রশ্ন।",
+      "en": "The same money for the same work is a question of fairness."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u04-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: সমাজ নিয়ে আলোচনা",
+    "en": "Sentences: discussing society"
+   },
+   "items": [
+    {
+     "id": "de-b2-u04-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Jede Stimme zählt, auch deine.",
+     "pron_bn": "ইয়েডে শটিমে ৎসেল্ট, আউখ ডাইনে",
+     "bn": "প্রতিটি ভোটের মূল্য আছে, তোমারটারও।",
+     "en": "Every vote counts, yours too.",
+     "example": {
+      "target": "Geh am Sonntag wählen, denn jede Stimme zählt, auch deine.",
+      "bn": "রবিবার ভোট দিতে যাও, কারণ প্রতিটি ভোটের মূল্য আছে, তোমারটারও।",
+      "en": "Go and vote on Sunday, because every vote counts, yours too."
+     }
+    },
+    {
+     "id": "de-b2-u04-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Demokratie lebt vom Mitmachen.",
+     "pron_bn": "ডেমোক্রাটী লেব্ট ফম মিটমাখেন",
+     "bn": "অংশ নেওয়ার মধ্য দিয়েই গণতন্ত্র বেঁচে থাকে।",
+     "en": "Democracy lives from people taking part.",
+     "example": {
+      "target": "Demokratie lebt vom Mitmachen, nicht nur von Wahlen.",
+      "bn": "গণতন্ত্র শুধু নির্বাচনে নয়, অংশ নেওয়ার মধ্য দিয়েই বেঁচে থাকে।",
+      "en": "Democracy lives from people taking part, not only from elections."
+     }
+    },
+    {
+     "id": "de-b2-u04-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich engagiere mich ehrenamtlich in einem Sportverein.",
+     "pron_bn": "ইশ আংগাজীরে মিশ এরেনআমট্লিশ ইন আইনেম শপোর্টফেয়ারআইন",
+     "bn": "আমি একটা খেলার ক্লাবে স্বেচ্ছায় কাজ করি।",
+     "en": "I volunteer in a sports club.",
+     "example": {
+      "target": "Seit zwei Jahren engagiere ich mich ehrenamtlich in einem Sportverein für Kinder.",
+      "bn": "দুই বছর ধরে আমি বাচ্চাদের একটা খেলার ক্লাবে স্বেচ্ছায় কাজ করি।",
+      "en": "For two years I have been volunteering in a sports club for children."
+     }
+    },
+    {
+     "id": "de-b2-u04-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Frauen und Männer sollten für die gleiche Arbeit das gleiche Geld bekommen.",
+     "pron_bn": "ফ্রাউয়েন উন্ট মেনার জল্টেন ফ্যুর ডী গ্লাইশে আরবাইট ডাস গ্লাইশে গেল্ট বেকমেন",
+     "bn": "একই কাজের জন্য নারী-পুরুষের একই টাকা পাওয়া উচিত।",
+     "en": "Women and men should get the same money for the same work.",
+     "example": {
+      "target": "Ich finde, Frauen und Männer sollten für die gleiche Arbeit das gleiche Geld bekommen.",
+      "bn": "আমার মনে হয়, একই কাজের জন্য নারী-পুরুষের একই টাকা পাওয়া উচিত।",
+      "en": "I think women and men should get the same money for the same work."
+     }
+    },
+    {
+     "id": "de-b2-u04-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Bürger wurden nach ihrer Meinung gefragt.",
+     "pron_bn": "ডী ব্যুর্গার ভুর্ডেন নাখ ঈরার মাইনুং গেফ্রাগট",
+     "bn": "নাগরিকদের মতামত জানতে চাওয়া হয়েছিল।",
+     "en": "The citizens were asked for their opinion.",
+     "example": {
+      "target": "Vor der Entscheidung wurden die Bürger nach ihrer Meinung gefragt.",
+      "bn": "সিদ্ধান্তের আগে নাগরিকদের মতামত জানতে চাওয়া হয়েছিল।",
+      "en": "Before the decision the citizens were asked for their opinion."
+     }
+    },
+    {
+     "id": "de-b2-u04-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Niemand darf wegen seiner Religion ausgegrenzt werden.",
+     "pron_bn": "নীমান্ট ডার্ফ ভেগেন জাইনার রেলিগিওন আউসগেগ্রেন্ৎস্ট ভের্ডেন",
+     "bn": "ধর্মের কারণে কাউকে বাদ দিয়ে রাখা যাবে না।",
+     "en": "Nobody may be excluded because of their religion.",
+     "example": {
+      "target": "In einer Demokratie darf niemand wegen seiner Religion ausgegrenzt werden.",
+      "bn": "গণতন্ত্রে ধর্মের কারণে কাউকে বাদ দিয়ে রাখা যাবে না।",
+      "en": "In a democracy nobody may be excluded because of their religion."
+     }
+    },
+    {
+     "id": "de-b2-u04-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Wahlbeteiligung ist im Vergleich zu früher gestiegen.",
+     "pron_bn": "ডী ভালবেটাইলিগুং ইস্ট ইম ফেয়ারগ্লাইশ ৎসু ফ্র্যুয়ার গেশটীগেন",
+     "bn": "আগের তুলনায় ভোটের হার বেড়েছে।",
+     "en": "Voter turnout has risen compared with before.",
+     "example": {
+      "target": "Bei jungen Menschen ist die Wahlbeteiligung im Vergleich zu früher gestiegen.",
+      "bn": "তরুণদের মধ্যে আগের তুলনায় ভোটের হার বেড়েছে।",
+      "en": "Among young people, turnout has risen compared with before."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u04-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: Nominalisierung — বিশেষ্যরীতি (Nominalstil)",
+    "en": "Grammar: Nominalisierung: noun style (Nominalstil)"
+   },
+   "explain": {
+    "bn": "১) খবর, অফিসের চিঠি আর আনুষ্ঠানিক লেখায় জার্মানরা ক্রিয়ার বদলে প্রায়ই বিশেষ্য ব্যবহার করেন — একে Nominalstil বলে। কথ্য ভাষায় ক্রিয়া (Verbalstil), লেখায় বিশেষ্য (Nominalstil)।\n২) ক্রিয়া থেকে বিশেষ্য: -ung (entscheiden → die Entscheidung, fordern → die Forderung), ক্রিয়ামূল (wählen → die Wahl, besuchen → der Besuch), -e (helfen → die Hilfe), আর পুরো ইনফিনিটিভ বড় হাতের অক্ষরে, সবসময় das (wählen → das Wählen)।\n৩) পার্শ্ববাক্য থেকে প্রিপোজিশন + বিশেষ্য: wenn/als → bei (Wenn man wählt … → Bei der Wahl …), nachdem → nach, bevor → vor, während → während, weil → wegen (+ Genitiv), damit/um … zu → zur / für।\n৪) কর্তা বা কর্ম বিশেষ্যের পরে Genitiv বা von দিয়ে আসে: Die Bürger wählen. → die Wahl der Bürger। Man baut den Park. → der Bau des Parks।\n৫) টিপ: Nominalstil পড়তে পারা জরুরি, কিন্তু নিজে লেখার সময় মাত্রা রাখুন — একটা বাক্যে দুই-তিনটা বিশেষ্যের বেশি হলে পড়া কঠিন হয়ে যায়।",
+    "en": "1) In news, office letters and formal texts, Germans often use nouns instead of verbs — this is called Nominalstil. Spoken language prefers verbs (Verbalstil), written language nouns (Nominalstil).\n2) Nouns from verbs: -ung (entscheiden → die Entscheidung, fordern → die Forderung), the verb stem (wählen → die Wahl, besuchen → der Besuch), -e (helfen → die Hilfe), and the whole infinitive with a capital letter, always das (wählen → das Wählen).\n3) From a clause to preposition + noun: wenn/als → bei (Wenn man wählt … → Bei der Wahl …), nachdem → nach, bevor → vor, während → während, weil → wegen (+ genitive), damit/um … zu → zur / für.\n4) The subject or object follows the noun in the genitive or with von: Die Bürger wählen. → die Wahl der Bürger. Man baut den Park. → der Bau des Parks.\n5) Tip: you must be able to read noun style, but use it in moderation when you write — more than two or three such nouns in one sentence make it hard to read."
+   },
+   "table": [
+    [
+     "Verbalstil (বলা) / verb style",
+     "Nominalstil (লেখা) / noun style"
+    ],
+    [
+     "Wenn man wählt, …",
+     "Bei der Wahl …"
+    ],
+    [
+     "Nachdem das Gesetz beschlossen wurde, …",
+     "Nach dem Beschluss des Gesetzes …"
+    ],
+    [
+     "Weil die Mieten steigen, …",
+     "Wegen der steigenden Mieten …"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b2-u04-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "entscheiden ↔ die Entscheidung",
+     "pron_bn": "এন্টশাইডেন ↔ ডি এন্টশাইডুং",
+     "bn": "ক্রিয়া + -ung = স্ত্রীলিঙ্গ বিশেষ্য",
+     "en": "verb + -ung = feminine noun",
+     "example": {
+      "target": "Die Entscheidung des Stadtrats kam sehr schnell.",
+      "bn": "নগর পরিষদের সিদ্ধান্ত খুব দ্রুত এলো।",
+      "en": "The city council's decision came very quickly."
+     }
+    },
+    {
+     "id": "de-b2-u04-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wählen ↔ die Wahl",
+     "pron_bn": "ভেলেন ↔ ডি ভাল",
+     "bn": "ক্রিয়ামূল থেকে বিশেষ্য",
+     "en": "noun from the verb stem",
+     "example": {
+      "target": "Die Wahl der Bürger fiel auf einen jungen Kandidaten.",
+      "bn": "নাগরিকরা একজন তরুণ প্রার্থীকে বেছে নিলেন।",
+      "en": "The citizens' choice fell on a young candidate."
+     }
+    },
+    {
+     "id": "de-b2-u04-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wählen ↔ das Wählen",
+     "pron_bn": "ভেলেন ↔ ডাস ভেলেন",
+     "bn": "ইনফিনিটিভ বড় হাতে লিখলে বিশেষ্য, সবসময় das",
+     "en": "infinitive with a capital letter = noun, always das",
+     "example": {
+      "target": "Das Wählen ist ab 18 Jahren möglich.",
+      "bn": "১৮ বছর থেকে ভোট দেওয়া যায়।",
+      "en": "Voting is possible from the age of 18."
+     }
+    },
+    {
+     "id": "de-b2-u04-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wenn … ↔ bei + Dativ",
+     "pron_bn": "ভেন … ↔ বাই + ডাটিফ",
+     "bn": "wenn-বাক্যের বদলে bei + বিশেষ্য",
+     "en": "bei + noun instead of a wenn clause",
+     "example": {
+      "target": "Bei Fragen rufen Sie uns bitte an.",
+      "bn": "প্রশ্ন থাকলে দয়া করে আমাদের ফোন করুন।",
+      "en": "If you have questions, please call us."
+     }
+    },
+    {
+     "id": "de-b2-u04-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "nachdem … ↔ nach + Dativ",
+     "pron_bn": "নাখডেম … ↔ নাখ + ডাটিফ",
+     "bn": "nachdem-বাক্যের বদলে nach + বিশেষ্য",
+     "en": "nach + noun instead of a nachdem clause",
+     "example": {
+      "target": "Nach der Wahl gab es ein Fest im Rathaus.",
+      "bn": "নির্বাচনের পরে নগর ভবনে একটা উৎসব হলো।",
+      "en": "After the election there was a party in the town hall."
+     }
+    },
+    {
+     "id": "de-b2-u04-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "weil … ↔ wegen + Genitiv",
+     "pron_bn": "ভাইল … ↔ ভেগেন + গেনিটিফ",
+     "bn": "weil-বাক্যের বদলে wegen + বিশেষ্য",
+     "en": "wegen + noun instead of a weil clause",
+     "example": {
+      "target": "Wegen des Regens kamen weniger Menschen zur Wahl.",
+      "bn": "বৃষ্টির কারণে কম মানুষ ভোট দিতে এলেন।",
+      "en": "Because of the rain fewer people came to vote."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u04-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "ক্রিয়াটাকে বিশেষ্য বানান: entscheiden → die ___",
+      "en": "Make the verb a noun: entscheiden → die ___"
+     },
+     "explain": {
+      "bn": "-ung যোগ করলে স্ত্রীলিঙ্গ বিশেষ্য।",
+      "en": "Adding -ung gives a feminine noun."
+     },
+     "target": "Die ___ fiel den Bürgern nicht leicht.",
+     "answer": "Entscheidung"
+    },
+    {
+     "id": "de-b2-u04-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'Wenn man wählt, muss man den Ausweis zeigen.' — Nominalstil কোনটা?",
+      "en": "'Wenn man wählt, muss man den Ausweis zeigen.' — which is the noun style?"
+     },
+     "explain": {
+      "bn": "wenn → bei + Dativ: bei der Wahl।",
+      "en": "wenn → bei + dative: bei der Wahl."
+     },
+     "options": [
+      "Wegen der Wahl muss man den Ausweis zeigen.",
+      "Vor dem Wählen muss man den Ausweis zeigen.",
+      "Bei der Wahl muss man den Ausweis zeigen."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b2-u04-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'Nachdem das Gesetz beschlossen wurde, …' — Nominalstil কোনটা?",
+      "en": "'Nachdem das Gesetz beschlossen wurde, …' — which is the noun style?"
+     },
+     "explain": {
+      "bn": "nachdem → nach + Dativ, কর্ম Genitiv-এ: nach dem Beschluss des Gesetzes।",
+      "en": "nachdem → nach + dative, object in the genitive: nach dem Beschluss des Gesetzes."
+     },
+     "options": [
+      "Bei dem Gesetz beschlossen …",
+      "Nach dem Beschluss des Gesetzes …",
+      "Vor dem Beschluss des Gesetzes …"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b2-u04-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে Nominalstil-এর বাক্য বানান।",
+      "en": "Put the words in order to make a noun-style sentence."
+     },
+     "explain": {
+      "bn": "Wegen + Genitiv দিয়ে শুরু, তারপর ক্রিয়া (fiel) দ্বিতীয় স্থানে।",
+      "en": "Start with wegen + genitive, then the verb (fiel) in second position."
+     },
+     "answer": [
+      "Wegen",
+      "des",
+      "Regens",
+      "fiel",
+      "die",
+      "Demonstration",
+      "aus."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u04-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: এক পাড়ার নাগরিক উদ্যোগ",
+    "en": "Reading: a neighbourhood citizens' group"
+   },
+   "text": {
+    "target": "Ein Spielplatz statt Parkplätzen – wie Bürger ihre Straße verändert haben\nIn der Lindenstraße, einem ruhigen Wohngebiet am Rand einer mittelgroßen Stadt, gab es lange nur Autos und keinen Platz für Kinder. Vor zwei Jahren gründeten einige Eltern eine Bürgerinitiative. Ihre Forderung war einfach: Ein Teil der Parkplätze sollte einem kleinen Spielplatz weichen. Zuerst stießen sie auf Widerstand. Manche Anwohner befürchteten, keinen Parkplatz mehr zu finden. Die Initiative organisierte deshalb mehrere Treffen, bei denen alle ihre Meinung sagen konnten. Nach langen Diskussionen fand man einen Kompromiss: Die Hälfte der Parkplätze bleibt, die andere Hälfte wird zum Spielplatz. Über 600 Menschen unterschrieben eine Petition, und schließlich stimmte der Stadtrat dem Plan zu. Heute spielen dort jeden Nachmittag Kinder, und ältere Nachbarn sitzen auf den neuen Bänken. Nadia Rahman, eine der Gründerinnen, sagt: „Am Anfang dachten viele, dass man als normale Bürgerin nichts ändern kann. Wir haben gezeigt, dass Beteiligung sich lohnt – wenn man geduldig bleibt und auch die anderen anhört.“",
+    "bn": "পার্কিংয়ের বদলে খেলার মাঠ – নাগরিকরা কীভাবে নিজেদের রাস্তা বদলে দিলেন\nমাঝারি আকারের এক শহরের প্রান্তে শান্ত আবাসিক এলাকা লিন্ডেনস্ট্রাসে-তে অনেক দিন শুধু গাড়ি ছিল, বাচ্চাদের জন্য কোনো জায়গা ছিল না। দুই বছর আগে কয়েকজন অভিভাবক একটা নাগরিক উদ্যোগ গড়ে তোলেন। তাঁদের দাবি ছিল সহজ: পার্কিংয়ের একটা অংশ সরিয়ে একটা ছোট খেলার মাঠ হোক। শুরুতে তাঁরা বাধার মুখে পড়েন। কিছু বাসিন্দা ভয় পাচ্ছিলেন যে আর গাড়ি রাখার জায়গা পাবেন না। তাই উদ্যোগটা কয়েকটা সভার আয়োজন করে, যেখানে সবাই নিজের মত বলতে পারতেন। লম্বা আলোচনার পরে একটা আপস হয়: অর্ধেক পার্কিং থাকবে, বাকি অর্ধেক খেলার মাঠ হবে। ৬০০-র বেশি মানুষ একটা আবেদনপত্রে সই করেন, আর শেষে নগর পরিষদ পরিকল্পনাটায় সম্মতি দেয়। আজ সেখানে প্রতি বিকেলে বাচ্চারা খেলে, আর বয়স্ক প্রতিবেশীরা নতুন বেঞ্চে বসেন। প্রতিষ্ঠাতাদের একজন নাদিয়া রহমান বলেন: „শুরুতে অনেকে ভাবতেন, সাধারণ নাগরিক হিসেবে কিছুই বদলানো যায় না। আমরা দেখিয়েছি অংশ নেওয়া সার্থক – যদি ধৈর্য রাখা যায় আর অন্যদের কথাও শোনা হয়।“",
+    "en": "A playground instead of parking spaces – how citizens changed their street\nIn Lindenstraße, a quiet residential area on the edge of a medium-sized town, for a long time there were only cars and no space for children. Two years ago some parents founded a citizens' action group. Their demand was simple: part of the parking spaces should make way for a small playground. At first they met with resistance. Some residents feared they would no longer find a parking space. So the group organised several meetings at which everyone could give their opinion. After long discussions a compromise was found: half of the parking spaces stay, the other half becomes a playground. Over 600 people signed a petition, and finally the city council agreed to the plan. Today children play there every afternoon, and older neighbours sit on the new benches. Nadia Rahman, one of the founders, says: \"At the beginning many people thought that as an ordinary citizen you can't change anything. We have shown that taking part is worth it – if you stay patient and also listen to the others.\""
+   },
+   "items": [
+    {
+     "id": "de-b2-u04-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Widerstand",
+     "pron_bn": "ডের ভীডারশটান্ট",
+     "bn": "বাধা, প্রতিরোধ",
+     "en": "resistance",
+     "gender": "m",
+     "plural": "die Widerstände",
+     "example": {
+      "target": "Gegen den Plan gab es am Anfang viel Widerstand.",
+      "bn": "পরিকল্পনাটার বিরুদ্ধে শুরুতে অনেক বাধা ছিল।",
+      "en": "At the beginning there was a lot of resistance to the plan."
+     }
+    },
+    {
+     "id": "de-b2-u04-r02",
+     "type": "word",
+     "pos": "adj",
+     "target": "geduldig",
+     "pron_bn": "গেডুলডিশ",
+     "bn": "ধৈর্যশীল",
+     "en": "patient",
+     "example": {
+      "target": "Man muss geduldig bleiben, wenn man etwas ändern will.",
+      "bn": "কিছু বদলাতে চাইলে ধৈর্য রাখতে হয়।",
+      "en": "You have to stay patient if you want to change something."
+     }
+    },
+    {
+     "id": "de-b2-u04-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "befürchten",
+     "pron_bn": "বেফ্যুর্শটেন",
+     "bn": "আশঙ্কা করা, ভয় পাওয়া",
+     "en": "to fear",
+     "conj": {
+      "ich": "befürchte",
+      "du": "befürchtest",
+      "er": "befürchtet",
+      "wir": "befürchten",
+      "ihr": "befürchtet",
+      "sie_pl": "befürchten"
+     },
+     "forms": [
+      "befürchtet",
+      "befürchtete"
+     ],
+     "example": {
+      "target": "Viele Nachbarn befürchten, dass sie keinen Platz für ihr Auto finden.",
+      "bn": "অনেক প্রতিবেশী আশঙ্কা করছেন যে তাঁরা গাড়ি রাখার জায়গা পাবেন না।",
+      "en": "Many neighbours fear that they won't find a space for their car."
+     }
+    },
+    {
+     "id": "de-b2-u04-r04",
+     "type": "word",
+     "pos": "adj",
+     "target": "mittelgroß",
+     "pron_bn": "মিটেলগ্রোস",
+     "bn": "মাঝারি আকারের",
+     "en": "medium-sized",
+     "example": {
+      "target": "Wir wohnen in einer mittelgroßen Stadt mit vielen Parks.",
+      "bn": "আমরা অনেক পার্কওয়ালা একটা মাঝারি আকারের শহরে থাকি।",
+      "en": "We live in a medium-sized town with lots of parks."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u04-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "শুরু থেকেই সব বাসিন্দা খেলার মাঠের পক্ষে ছিলেন।",
+      "en": "From the start all residents were in favour of the playground."
+     },
+     "explain": {
+      "bn": "Zuerst stießen sie auf Widerstand — শুরুতে বাধা ছিল।",
+      "en": "Zuerst stießen sie auf Widerstand — there was resistance at first."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-b2-u04-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "শেষে কী সমাধান হলো?",
+      "en": "What was the solution in the end?"
+     },
+     "explain": {
+      "bn": "Die Hälfte der Parkplätze bleibt — অর্ধেক থাকে, অর্ধেক খেলার মাঠ।",
+      "en": "Half of the parking spaces stay, half become a playground."
+     },
+     "options": [
+      "Alle Parkplätze bleiben.",
+      "Die Hälfte wird zum Spielplatz.",
+      "Alle Parkplätze werden zum Spielplatz."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b2-u04-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নাদিয়া রহমানের মতে অংশ নেওয়া কখন সার্থক?",
+      "en": "According to Nadia Rahman, when is taking part worth it?"
+     },
+     "explain": {
+      "bn": "wenn man geduldig bleibt und die anderen anhört।",
+      "en": "if you stay patient and listen to the others."
+     },
+     "options": [
+      "wenn man viel Geld hat",
+      "wenn man laut protestiert",
+      "wenn man geduldig bleibt und zuhört"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u04-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ১৬ বছরে ভোট?",
+    "en": "Listening: voting at 16?"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Hast du gelesen? Bei der nächsten Kommunalwahl dürfen auch Jugendliche ab 16 wählen.",
+     "bn": "তুমি পড়েছ? পরের স্থানীয় নির্বাচনে ১৬ বছর বয়সী কিশোররাও ভোট দিতে পারবে।",
+     "en": "Did you read it? In the next local election young people from 16 can vote too."
+    },
+    {
+     "spk": "B",
+     "text": "Ja, und ehrlich gesagt bin ich skeptisch. Mit 16 interessieren sich doch die meisten noch gar nicht für Politik.",
+     "bn": "হ্যাঁ, আর সত্যি বলতে আমি সন্দিহান। ১৬ বছরে তো বেশির ভাগের রাজনীতিতে কোনো আগ্রহই থাকে না।",
+     "en": "Yes, and to be honest I'm sceptical. At 16 most of them aren't interested in politics at all."
+    },
+    {
+     "spk": "A",
+     "text": "Das sehe ich anders. Meine Nichte ist 16 und engagiert sich in einer Umweltgruppe. Sie weiß mehr als viele Erwachsene.",
+     "bn": "আমি তা মনে করি না। আমার ভাগ্নি ১৬ বছরের আর একটা পরিবেশ দলে কাজ করে। সে অনেক বড়দের চেয়ে বেশি জানে।",
+     "en": "I see it differently. My niece is 16 and is involved in an environmental group. She knows more than many adults."
+    },
+    {
+     "spk": "B",
+     "text": "Vielleicht ist sie eine Ausnahme. Aber gut, ein Argument dafür ist, dass die Entscheidungen von heute vor allem ihre Zukunft betreffen.",
+     "bn": "হয়তো সে ব্যতিক্রম। তবে ঠিক আছে, এর পক্ষে একটা যুক্তি হলো, আজকের সিদ্ধান্তগুলো সবচেয়ে বেশি তাদের ভবিষ্যৎকেই ছোঁয়।",
+     "en": "Maybe she's an exception. But fine, one argument for it is that today's decisions affect their future most of all."
+    },
+    {
+     "spk": "A",
+     "text": "Genau. Und wer früh wählt, bleibt oft sein Leben lang interessiert. Das zeigen viele Untersuchungen.",
+     "bn": "ঠিক। আর যে আগে ভোট দেয়, সে প্রায়ই সারা জীবন আগ্রহী থাকে। অনেক গবেষণা এটা দেখায়।",
+     "en": "Exactly. And people who vote early often stay interested all their lives. Many studies show that."
+    },
+    {
+     "spk": "B",
+     "text": "Na gut, dann sollten die Schulen aber auch mehr über Politik erklären. Sonst wählen die Jugendlichen nur das, was sie im Internet sehen.",
+     "bn": "আচ্ছা, তাহলে স্কুলগুলোরও রাজনীতি নিয়ে আরও বোঝানো উচিত। নইলে কিশোররা শুধু ইন্টারনেটে যা দেখে, তা-ই বেছে নেবে।",
+     "en": "All right, but then schools should explain more about politics too. Otherwise young people will just vote for what they see on the internet."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b2-u04-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kommunalwahl",
+     "pron_bn": "ডি কমুনালভাল",
+     "bn": "স্থানীয় (পৌর) নির্বাচন",
+     "en": "local election",
+     "gender": "f",
+     "plural": "die Kommunalwahlen",
+     "example": {
+      "target": "Bei der Kommunalwahl wählen die Bürger den Stadtrat.",
+      "bn": "স্থানীয় নির্বাচনে নাগরিকরা নগর পরিষদ বেছে নেন।",
+      "en": "In the local election the citizens elect the city council."
+     }
+    },
+    {
+     "id": "de-b2-u04-h02",
+     "type": "word",
+     "pos": "adj",
+     "target": "skeptisch",
+     "pron_bn": "স্কেপটিশ",
+     "bn": "সন্দিহান",
+     "en": "sceptical |",
+     "example": {
+      "target": "Viele Bürger sind skeptisch, ob der Plan funktioniert.",
+      "bn": "অনেক নাগরিক সন্দিহান, পরিকল্পনাটা কাজ করবে কিনা।",
+      "en": "Many citizens are sceptical whether the plan will work."
+     }
+    },
+    {
+     "id": "de-b2-u04-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ausnahme",
+     "pron_bn": "ডি আউসনামে",
+     "bn": "ব্যতিক্রম",
+     "en": "exception",
+     "gender": "f",
+     "plural": "die Ausnahmen",
+     "example": {
+      "target": "Normalerweise ist das Büro am Samstag geschlossen, aber heute ist eine Ausnahme.",
+      "bn": "সাধারণত অফিস শনিবার বন্ধ থাকে, কিন্তু আজ ব্যতিক্রম।",
+      "en": "Normally the office is closed on Saturday, but today is an exception."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u04-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: পরের স্থানীয় নির্বাচনে নতুন কী?",
+      "en": "Listen: what is new in the next local election?"
+     },
+     "explain": {
+      "bn": "Jugendliche ab 16 dürfen wählen।",
+      "en": "Young people from 16 may vote."
+     },
+     "tts": "Bei der nächsten Kommunalwahl dürfen auch Jugendliche ab 16 wählen.",
+     "options": [
+      "Man kann im Internet wählen.",
+      "Die Wahl ist am Samstag.",
+      "Jugendliche ab 16 dürfen wählen."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b2-u04-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: বক্তার ভাগ্নি কী করে?",
+      "en": "Listen: what does the speaker's niece do?"
+     },
+     "explain": {
+      "bn": "sie engagiert sich in einer Umweltgruppe।",
+      "en": "she is involved in an environmental group."
+     },
+     "tts": "Meine Nichte ist 16 und engagiert sich in einer Umweltgruppe.",
+     "options": [
+      "Sie engagiert sich in einer Umweltgruppe.",
+      "Sie ist Kandidatin.",
+      "Sie arbeitet im Rathaus."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b2-u04-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শেষে দ্বিতীয় বক্তা স্কুলগুলোর কাছে কী চান?",
+      "en": "Listen: what does the second speaker want from schools at the end?"
+     },
+     "explain": {
+      "bn": "mehr über Politik erklären।",
+      "en": "to explain more about politics."
+     },
+     "tts": "Na gut, dann sollten die Schulen aber auch mehr über Politik erklären.",
+     "options": [
+      "weniger Internet",
+      "mehr über Politik erklären",
+      "früher anfangen"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u04-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: অনলাইন ফোরামে মতামত",
+    "en": "Writing: an opinion in an online forum"
+   },
+   "task": {
+    "bn": "একটা অনলাইন ফোরামের প্রশ্ন: „স্কুলের ছাত্রছাত্রীদের কি বছরে কিছু ঘণ্টা বাধ্যতামূলক স্বেচ্ছাসেবা করা উচিত?“ আপনার মত লিখুন (১২০–১৫০ শব্দ): আপনার অবস্থান, পক্ষে অন্তত একটা যুক্তি, বিপক্ষে একটা যুক্তি, একটা উদাহরণ (বাংলাদেশ বা জার্মানি থেকে), আর একটা উপসংহার।",
+    "en": "A question in an online forum: \"Should school pupils do some hours of compulsory volunteering every year?\" Write your opinion (120–150 words): your position, at least one argument for, one argument against, an example (from Bangladesh or Germany), and a conclusion."
+   },
+   "min_words": 120,
+   "checks": [
+    {
+     "any": [
+      "meiner ansicht nach",
+      "ich bin der überzeugung",
+      "meiner meinung nach",
+      "ich finde"
+     ],
+     "bn": "নিজের অবস্থান বলেছেন",
+     "en": "You stated your position"
+    },
+    {
+     "any": [
+      "dafür spricht",
+      "ein wichtiges argument",
+      "einerseits",
+      "vorteil"
+     ],
+     "bn": "পক্ষে যুক্তি দিয়েছেন",
+     "en": "You gave an argument for"
+    },
+    {
+     "any": [
+      "dagegen spricht",
+      "andererseits",
+      "allerdings",
+      "nachteil"
+     ],
+     "bn": "বিপক্ষে যুক্তি দিয়েছেন",
+     "en": "You gave an argument against"
+    },
+    {
+     "any": [
+      "zum beispiel",
+      "beispielsweise",
+      "in bangladesch",
+      "in deutschland"
+     ],
+     "bn": "উদাহরণ দিয়েছেন",
+     "en": "You gave an example"
+    },
+    {
+     "any": [
+      "insgesamt",
+      "zusammenfassend",
+      "deshalb",
+      "aus diesen gründen"
+     ],
+     "bn": "উপসংহার টেনেছেন",
+     "en": "You wrote a conclusion"
+    }
+   ],
+   "model": {
+    "target": "Meiner Ansicht nach ist ein Pflicht-Ehrenamt für Schüler eine gute Idee, wenn es nicht zu viele Stunden sind. Ein wichtiges Argument dafür ist, dass junge Menschen dabei Verantwortung lernen und Menschen kennenlernen, die sie sonst nie treffen würden. In Bangladesch habe ich als Schüler bei einer Hilfsaktion nach dem Hochwasser mitgemacht. Wir haben Reis und Wasser verteilt, und ich habe damals verstanden, wie wichtig der Zusammenhalt in einer Gesellschaft ist. Dagegen spricht natürlich, dass viele Schüler schon jetzt sehr viel lernen müssen und wenig Freizeit haben. Außerdem macht ein Ehrenamt mehr Sinn, wenn man es freiwillig macht. Deshalb schlage ich einen Kompromiss vor: etwa 20 Stunden pro Jahr, und die Schüler dürfen das Projekt selbst wählen. Insgesamt glaube ich, dass alle davon profitieren würden.",
+    "bn": "আমার মতে ছাত্রছাত্রীদের জন্য বাধ্যতামূলক স্বেচ্ছাসেবা ভালো ভাবনা, যদি ঘণ্টা খুব বেশি না হয়। এর পক্ষে একটা গুরুত্বপূর্ণ যুক্তি হলো, তরুণরা এতে দায়িত্ব শেখে আর এমন মানুষের সাথে পরিচিত হয়, যাদের সাথে অন্যভাবে কখনো দেখা হতো না। বাংলাদেশে স্কুলছাত্র থাকার সময় আমি বন্যার পরে একটা ত্রাণ কাজে অংশ নিয়েছিলাম। আমরা চাল আর পানি বিতরণ করেছিলাম, আর তখন বুঝেছিলাম সমাজে ঐক্য কত জরুরি। এর বিপক্ষে অবশ্যই যুক্তি হলো, অনেক ছাত্রছাত্রীকে এখনই অনেক পড়তে হয় আর তাদের অবসর কম। তা ছাড়া স্বেচ্ছাসেবা নিজের ইচ্ছায় করলে বেশি অর্থবহ হয়। তাই আমি একটা আপসের প্রস্তাব দিই: বছরে প্রায় ২০ ঘণ্টা, আর প্রকল্পটা ছাত্রছাত্রীরা নিজেরাই বেছে নেবে। সব মিলিয়ে আমার বিশ্বাস, এতে সবাই উপকৃত হবে।",
+    "en": "In my view compulsory volunteering for pupils is a good idea if it is not too many hours. An important argument in favour is that young people learn responsibility and meet people they would otherwise never meet. In Bangladesh, as a pupil, I took part in a relief campaign after the flood. We handed out rice and water, and back then I understood how important solidarity is in a society. An argument against is of course that many pupils already have to study a lot and have little free time. Besides, volunteering makes more sense if you do it voluntarily. So I suggest a compromise: about 20 hours per year, and the pupils may choose the project themselves. Overall I believe that everyone would benefit from it."
+   },
+   "items": [
+    {
+     "id": "de-b2-u04-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ein wichtiges Argument dafür ist, dass junge Menschen Verantwortung lernen.",
+     "pron_bn": "আইন ভিশটিগেস আর্গুমেন্ট ডাফ্যুর ইস্ট, ডাস ইউঙে মেনশেন ফেয়ারআন্টভোর্টুং লের্নেন",
+     "bn": "এর পক্ষে একটা গুরুত্বপূর্ণ যুক্তি হলো, তরুণরা দায়িত্ব শেখে।",
+     "en": "An important argument in favour is that young people learn responsibility.",
+     "example": {
+      "target": "Ein wichtiges Argument dafür ist, dass junge Menschen beim Ehrenamt Verantwortung lernen.",
+      "bn": "এর পক্ষে একটা গুরুত্বপূর্ণ যুক্তি হলো, স্বেচ্ছাসেবায় তরুণরা দায়িত্ব শেখে।",
+      "en": "An important argument in favour is that young people learn responsibility through volunteering."
+     }
+    },
+    {
+     "id": "de-b2-u04-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Deshalb schlage ich einen Kompromiss vor.",
+     "pron_bn": "ডেসহাল্প শ্লাগে ইশ আইনেন কম্প্রোমিস ফোর",
+     "bn": "তাই আমি একটা আপসের প্রস্তাব দিই।",
+     "en": "So I suggest a compromise.",
+     "example": {
+      "target": "Beide Seiten haben gute Argumente, deshalb schlage ich einen Kompromiss vor.",
+      "bn": "দুই পক্ষেরই ভালো যুক্তি আছে, তাই আমি একটা আপসের প্রস্তাব দিই।",
+      "en": "Both sides have good arguments, so I suggest a compromise."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u04-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: একটা সামাজিক বিষয় উপস্থাপন",
+    "en": "Speaking: presenting a social topic"
+   },
+   "task": {
+    "bn": "মাইক চেপে প্রায় ২ মিনিট বলুন: „স্বেচ্ছাসেবা — সমাজের জন্য কতটা জরুরি?“ (১) বিষয়টার পরিচয়, (২) বাংলাদেশ বা জার্মানির একটা উদাহরণ, (৩) পক্ষে আর বিপক্ষে একটা করে যুক্তি, (৪) আপনার নিজের মত।",
+    "en": "Hold the mic and speak for about 2 minutes: \"Volunteering — how important is it for society?\" (1) introduce the topic, (2) an example from Bangladesh or Germany, (3) one argument for and one against, (4) your own opinion."
+   },
+   "checks": [
+    {
+     "any": [
+      "ich möchte über",
+      "mein thema",
+      "heute spreche ich"
+     ],
+     "bn": "বিষয়ের পরিচয় দিয়েছেন",
+     "en": "You introduced the topic"
+    },
+    {
+     "any": [
+      "in bangladesch",
+      "in deutschland",
+      "zum beispiel"
+     ],
+     "bn": "উদাহরণ দিয়েছেন",
+     "en": "You gave an example"
+    },
+    {
+     "any": [
+      "dafür",
+      "dagegen",
+      "einerseits",
+      "andererseits"
+     ],
+     "bn": "পক্ষে-বিপক্ষে যুক্তি দিয়েছেন",
+     "en": "You gave arguments for and against"
+    },
+    {
+     "any": [
+      "meiner ansicht nach",
+      "ich bin der überzeugung",
+      "meiner meinung nach"
+     ],
+     "bn": "নিজের মত বলেছেন",
+     "en": "You gave your opinion"
+    }
+   ],
+   "model": {
+    "target": "Heute spreche ich über das Ehrenamt. In Deutschland engagiert sich fast jeder dritte Mensch ehrenamtlich, zum Beispiel im Sportverein, bei der Feuerwehr oder bei der Tafel. Auch in Bangladesch gibt es viel Hilfe von Freiwilligen, vor allem nach einem Zyklon, wenn junge Leute Essen und Medikamente verteilen. Dafür spricht, dass der Staat nicht alles allein schaffen kann und dass das Ehrenamt den Zusammenhalt stärkt. Dagegen spricht, dass manche Aufgaben eigentlich bezahlte Arbeit sein sollten. Meiner Ansicht nach ist das Ehrenamt sehr wichtig, aber es darf die Verantwortung des Staates nicht ersetzen.",
+    "bn": "আজ আমি স্বেচ্ছাসেবা নিয়ে বলব। জার্মানিতে প্রায় প্রতি তিনজনে একজন স্বেচ্ছায় কাজ করেন, যেমন খেলার ক্লাবে, দমকল বাহিনীতে বা খাদ্য-বিতরণ কেন্দ্রে। বাংলাদেশেও স্বেচ্ছাসেবীদের অনেক সাহায্য আছে, বিশেষ করে ঘূর্ণিঝড়ের পরে, যখন তরুণরা খাবার আর ওষুধ বিতরণ করেন। এর পক্ষে যুক্তি হলো, রাষ্ট্র একা সব করতে পারে না, আর স্বেচ্ছাসেবা ঐক্য বাড়ায়। এর বিপক্ষে যুক্তি হলো, কিছু কাজ আসলে বেতনের কাজ হওয়া উচিত। আমার মতে স্বেচ্ছাসেবা খুব জরুরি, কিন্তু এটা রাষ্ট্রের দায়িত্বের জায়গা নিতে পারে না।",
+    "en": "Today I'm talking about volunteering. In Germany almost every third person volunteers, for example in a sports club, in the fire brigade or at the food bank. In Bangladesh too there is a lot of help from volunteers, above all after a cyclone, when young people hand out food and medicine. An argument for it is that the state cannot manage everything alone and that volunteering strengthens solidarity. An argument against it is that some tasks should really be paid work. In my view volunteering is very important, but it must not replace the responsibility of the state."
+   },
+   "items": [
+    {
+     "id": "de-b2-u04-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der Staat kann nicht alles allein schaffen.",
+     "pron_bn": "ডের শটাট কান নিশট আলেস আলাইন শাফেন",
+     "bn": "রাষ্ট্র একা সব করতে পারে না।",
+     "en": "The state cannot manage everything alone.",
+     "example": {
+      "target": "Der Staat kann nicht alles allein schaffen, deshalb braucht er Freiwillige.",
+      "bn": "রাষ্ট্র একা সব করতে পারে না, তাই তার স্বেচ্ছাসেবী দরকার।",
+      "en": "The state cannot manage everything alone, so it needs volunteers."
+     }
+    },
+    {
+     "id": "de-b2-u04-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das Ehrenamt darf bezahlte Arbeit nicht ersetzen.",
+     "pron_bn": "ডাস এরেনআমট ডার্ফ বেৎসাল্টে আরবাইট নিশট এয়ারজেৎসেন",
+     "bn": "স্বেচ্ছাসেবা বেতনের কাজের জায়গা নিতে পারে না।",
+     "en": "Volunteering must not replace paid work.",
+     "example": {
+      "target": "Ich finde, das Ehrenamt darf bezahlte Arbeit in der Pflege nicht ersetzen.",
+      "bn": "আমার মনে হয়, স্বেচ্ছাসেবা সেবাখাতে বেতনের কাজের জায়গা নিতে পারে না।",
+      "en": "I think volunteering must not replace paid work in care."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b2-u04-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Wahlbeteiligung' মানে কী?",
+     "en": "What does 'die Wahlbeteiligung' mean?"
+    },
+    "explain": {
+     "bn": "Wahlbeteiligung = কত শতাংশ মানুষ ভোট দিলেন।",
+     "en": "Wahlbeteiligung = how many per cent of people voted."
+    },
+    "options": [
+     "ভোটের হার / voter turnout",
+     "ভোটের ফল / election result",
+     "প্রার্থী / candidate"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u04-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'der Kompromiss' মানে কী?",
+     "en": "What does 'der Kompromiss' mean?"
+    },
+    "explain": {
+     "bn": "Kompromiss = দুই পক্ষ মাঝামাঝি একমত।",
+     "en": "Kompromiss = both sides agree in the middle."
+    },
+    "options": [
+     "দাবি / demand",
+     "আপস / compromise",
+     "বাধা / resistance"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u04-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'benachteiligen' মানে কী?",
+     "en": "What does 'benachteiligen' mean?"
+    },
+    "explain": {
+     "bn": "benachteiligen = অন্যায়ভাবে পিছিয়ে রাখা।",
+     "en": "benachteiligen = to put someone at an unfair disadvantage."
+    },
+    "options": [
+     "বঞ্চিত করা / to disadvantage",
+     "বেছে নেওয়া / to choose",
+     "সহায়তা করা / to support"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u04-q04",
+    "type": "gap",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "সঠিক শব্দ লিখুন: আইন পাস করা = ein Gesetz ___",
+     "en": "Write the right word: to pass a law = ein Gesetz ___"
+    },
+    "explain": {
+     "bn": "beschließen = সিদ্ধান্ত নেওয়া, আইন পাস করা।",
+     "en": "beschließen = to decide, to pass a law."
+    },
+    "target": "Das Parlament will das Gesetz im Mai ___.",
+    "answer": "beschließen"
+   },
+   {
+    "id": "de-b2-u04-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "ক্রিয়া থেকে বিশেষ্য লিখুন: fordern → die ___",
+     "en": "Write the noun from the verb: fordern → die ___"
+    },
+    "explain": {
+     "bn": "fordern + -ung → die Forderung।",
+     "en": "fordern + -ung → die Forderung."
+    },
+    "target": "Die wichtigste ___ der Bürger sind mehr Busse.",
+    "answer": "Forderung"
+   },
+   {
+    "id": "de-b2-u04-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'Weil es stark regnete, fiel die Demonstration aus.' — Nominalstil কোনটা?",
+     "en": "'Weil es stark regnete, fiel die Demonstration aus.' — which is the noun style?"
+    },
+    "explain": {
+     "bn": "weil → wegen + Genitiv।",
+     "en": "weil → wegen + genitive."
+    },
+    "options": [
+     "Wegen des starken Regens fiel die Demonstration aus.",
+     "Bei dem starken Regen fällt die Demonstration.",
+     "Nach starkem Regnen fiel die Demonstration."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u04-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'Bevor man wählt, sollte man sich informieren.' — Nominalstil কোনটা?",
+     "en": "'Bevor man wählt, sollte man sich informieren.' — which is the noun style?"
+    },
+    "explain": {
+     "bn": "bevor → vor + Dativ।",
+     "en": "bevor → vor + dative."
+    },
+    "options": [
+     "Vor der Wahl sollte man sich informieren.",
+     "Bei der Wahl sollte man sich informieren.",
+     "Nach der Wahl sollte man sich informieren."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u04-q08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'das Wählen' — কোন আর্টিকেল ঠিক?",
+     "en": "'Wählen' as a noun — which article is right?"
+    },
+    "explain": {
+     "bn": "ইনফিনিটিভ থেকে বিশেষ্য সবসময় das।",
+     "en": "A noun from an infinitive is always das."
+    },
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u04-q09",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Nach der Zählung aller Stimmen stand fest: 52 Prozent waren für den neuen Radweg.' — বেশির ভাগ মানুষ সাইকেল-পথের বিপক্ষে ছিলেন।",
+     "en": "Read: 'Nach der Zählung aller Stimmen stand fest: 52 Prozent waren für den neuen Radweg.' — Most people were against the cycle path."
+    },
+    "explain": {
+     "bn": "52 Prozent waren für — পক্ষে।",
+     "en": "52 per cent were for it."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-b2-u04-q10",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Die Sitzung des Stadtrats ist öffentlich; Gäste melden sich bitte vorher im Bürgerbüro an.' — অতিথিদের কী করতে হবে?",
+     "en": "Read: 'Die Sitzung des Stadtrats ist öffentlich; Gäste melden sich bitte vorher im Bürgerbüro an.' — What must guests do?"
+    },
+    "explain": {
+     "bn": "vorher anmelden = আগে নাম লেখাতে হবে।",
+     "en": "vorher anmelden = register beforehand."
+    },
+    "options": [
+     "nichts",
+     "sich vorher anmelden",
+     "Eintritt bezahlen"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u04-q11",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মহিলা কোথায় স্বেচ্ছায় কাজ করেন?",
+     "en": "Listen: where does the woman volunteer?"
+    },
+    "explain": {
+     "bn": "bei der Tafel = খাদ্য-বিতরণ কেন্দ্রে।",
+     "en": "at the food bank."
+    },
+    "tts": "Ich arbeite jeden Samstag ehrenamtlich bei der Tafel und verteile Lebensmittel.",
+    "options": [
+     "im Sportverein",
+     "im Krankenhaus",
+     "bei der Tafel"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u04-q12",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: আবেদনপত্রে কতজন সই করেছেন?",
+     "en": "Listen: how many people signed the petition?"
+    },
+    "explain": {
+     "bn": "über 2000।",
+     "en": "over 2000."
+    },
+    "tts": "Bis gestern haben schon über 2000 Menschen unsere Petition unterschrieben.",
+    "options": [
+     "über 20 000",
+     "über 200",
+     "über 2000"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u04-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমার মতে …' (বাক্যের শুরু)",
+     "en": "Write in German: 'In my view …' (start of a sentence)"
+    },
+    "explain": {
+     "bn": "Meiner Ansicht nach + ক্রিয়া পরের স্থানে।",
+     "en": "Meiner Ansicht nach + the verb next."
+    },
+    "answer": [
+     "Meiner Ansicht nach",
+     "Meiner Meinung nach"
+    ]
+   },
+   {
+    "id": "de-b2-u04-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "Ich bin der Überzeugung, dann dass-বাক্য, ক্রিয়া (zählt) শেষে।",
+     "en": "Ich bin der Überzeugung, then the dass clause with the verb (zählt) at the end."
+    },
+    "answer": [
+     "Ich",
+     "bin",
+     "der",
+     "Überzeugung,",
+     "dass",
+     "jede",
+     "Stimme",
+     "zählt."
+    ]
+   }
+  ]
+ }
+}

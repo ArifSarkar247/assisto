@@ -1,0 +1,2149 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B2",
+ "unit": 9,
+ "id": "de-b2-u09",
+ "version": 1,
+ "title": {
+  "bn": "অর্থনীতি, ভোগ আর টাকা",
+  "en": "Economy, consumption and money"
+ },
+ "can_do": {
+  "bn": "ক্রেতা হিসেবে নিজের অধিকার সাধারণভাবে বুঝতে আর লিখিত অভিযোগ (Reklamation) করতে পারবেন; অনলাইন কেনাকাটা, বিজ্ঞাপন, সঞ্চয় আর মোবাইলে টাকা পাঠানো নিয়ে যুক্তি দিয়ে আলোচনা করতে পারবেন; n-Deklination (der Kunde → den Kunden, des Namens, Herrn …) নির্ভুলভাবে ব্যবহার করতে পারবেন।",
+  "en": "Understand your rights as a consumer in general terms and write a complaint (Reklamation); discuss online shopping, advertising, saving and mobile payments with arguments; use the n-declension (der Kunde → den Kunden, des Namens, Herrn …) correctly."
+ },
+ "lessons": [
+  {
+   "id": "de-b2-u09-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ভোগ আর কেনাকাটা",
+    "en": "Words: consumption and shopping"
+   },
+   "intro": {
+    "bn": "কেনাকাটা এখন বেশির ভাগ অনলাইনে, টাকা দেওয়া মোবাইলে। B2-তে আপনাকে শুধু কিনতে নয়, সমস্যা হলে নিজের অধিকারের কথা ভদ্র কিন্তু দৃঢ়ভাবে বলতেও পারতে হবে।",
+    "en": "Shopping is now mostly online and paying is done on the phone. At B2 you need not only to buy things but also, when something goes wrong, to state your rights politely but firmly."
+   },
+   "items": [
+    {
+     "id": "de-b2-u09-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Verbraucher",
+     "pron_bn": "ডের ফেয়ারব্রাউখার",
+     "bn": "ভোক্তা, ক্রেতা",
+     "en": "consumer",
+     "gender": "m",
+     "plural": "die Verbraucher",
+     "example": {
+      "target": "Der Verbraucher hat ein Recht auf Information.",
+      "bn": "ভোক্তার তথ্য পাওয়ার অধিকার আছে।",
+      "en": "The consumer has a right to information."
+     }
+    },
+    {
+     "id": "de-b2-u09-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ware",
+     "pron_bn": "ডি ভারে",
+     "bn": "পণ্য, মাল",
+     "en": "goods, merchandise",
+     "gender": "f",
+     "plural": "die Waren",
+     "example": {
+      "target": "Die Ware kommt innerhalb von drei Tagen.",
+      "bn": "পণ্যটা তিন দিনের মধ্যে পৌঁছাবে।",
+      "en": "The goods will arrive within three days."
+     }
+    },
+    {
+     "id": "de-b2-u09-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Qualität",
+     "pron_bn": "ডি কোয়ালিটেট",
+     "bn": "মান, গুণগত মান",
+     "en": "quality",
+     "gender": "f",
+     "plural": "die Qualitäten",
+     "example": {
+      "target": "Billige Kleidung hat oft keine gute Qualität.",
+      "bn": "সস্তা কাপড়ের মান প্রায়ই ভালো হয় না।",
+      "en": "Cheap clothing often isn't of good quality."
+     }
+    },
+    {
+     "id": "de-b2-u09-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Marke",
+     "pron_bn": "ডি মার্কে",
+     "bn": "ব্র্যান্ড",
+     "en": "brand",
+     "gender": "f",
+     "plural": "die Marken",
+     "example": {
+      "target": "Mir ist die Marke nicht so wichtig.",
+      "bn": "আমার কাছে ব্র্যান্ড অত জরুরি নয়।",
+      "en": "The brand is not that important to me."
+     }
+    },
+    {
+     "id": "de-b2-u09-v05",
+     "type": "word",
+     "pos": "adj",
+     "target": "preiswert",
+     "pron_bn": "প্রাইসভের্ট",
+     "bn": "দামের তুলনায় ভালো, সাশ্রয়ী",
+     "en": "good value",
+     "example": {
+      "target": "Der Markt am Samstag ist preiswert und die Ware ist frisch.",
+      "bn": "শনিবারের বাজারটা সাশ্রয়ী আর পণ্য টাটকা।",
+      "en": "The market on Saturday is good value and the goods are fresh."
+     }
+    },
+    {
+     "id": "de-b2-u09-v06",
+     "type": "word",
+     "pos": "adj",
+     "target": "überteuert",
+     "pron_bn": "ঊবারটয়ার্ট",
+     "bn": "অযথা বেশি দামি",
+     "en": "overpriced",
+     "example": {
+      "target": "Am Flughafen ist alles überteuert.",
+      "bn": "বিমানবন্দরে সবকিছুর দাম অযথা বেশি।",
+      "en": "Everything is overpriced at the airport."
+     }
+    },
+    {
+     "id": "de-b2-u09-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Schnäppchen",
+     "pron_bn": "ডাস শ্নেপশেন",
+     "bn": "সস্তায় ভালো জিনিস, দারুণ দাম",
+     "en": "bargain",
+     "gender": "n",
+     "plural": "die Schnäppchen",
+     "example": {
+      "target": "Die Jacke ist ein Schnäppchen, sie kostet nur 20 Euro.",
+      "bn": "জ্যাকেটটা দারুণ সস্তা, মাত্র ২০ ইউরো।",
+      "en": "The jacket is a bargain; it only costs 20 euros."
+     }
+    },
+    {
+     "id": "de-b2-u09-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kauf",
+     "pron_bn": "ডের কাউফ",
+     "bn": "কেনা, ক্রয়",
+     "en": "purchase",
+     "gender": "m",
+     "plural": "die Käufe",
+     "example": {
+      "target": "Vor dem Kauf lese ich immer die Kundenbewertungen.",
+      "bn": "কেনার আগে আমি সবসময় ক্রেতাদের রিভিউ পড়ি।",
+      "en": "Before a purchase I always read the customer reviews."
+     }
+    },
+    {
+     "id": "de-b2-u09-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Preisvergleich",
+     "pron_bn": "ডের প্রাইসফেয়ারগ্লাইশ",
+     "bn": "দামের তুলনা",
+     "en": "price comparison",
+     "gender": "m",
+     "plural": "die Preisvergleiche",
+     "example": {
+      "target": "Vor dem Kauf mache ich immer einen Preisvergleich im Internet.",
+      "bn": "কেনার আগে আমি সবসময় ইন্টারনেটে দাম তুলনা করি।",
+      "en": "Before buying I always do a price comparison on the internet."
+     }
+    },
+    {
+     "id": "de-b2-u09-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kundenbewertung",
+     "pron_bn": "ডি কুন্ডেনবেভের্টুং",
+     "bn": "ক্রেতাদের মূল্যায়ন/রিভিউ",
+     "en": "customer review",
+     "gender": "f",
+     "plural": "die Kundenbewertungen",
+     "example": {
+      "target": "Die Kundenbewertungen für das Handy sind sehr gut.",
+      "bn": "ফোনটার ক্রেতা-রিভিউ খুব ভালো।",
+      "en": "The customer reviews for the phone are very good."
+     }
+    },
+    {
+     "id": "de-b2-u09-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kaufentscheidung",
+     "pron_bn": "ডি কাউফএন্টশাইডুং",
+     "bn": "কেনার সিদ্ধান্ত",
+     "en": "purchasing decision",
+     "gender": "f",
+     "plural": "die Kaufentscheidungen",
+     "example": {
+      "target": "Für meine Kaufentscheidung ist die Qualität wichtiger als der Preis.",
+      "bn": "আমার কেনার সিদ্ধান্তে দামের চেয়ে মান বেশি গুরুত্বপূর্ণ।",
+      "en": "For my purchasing decision quality is more important than price."
+     }
+    },
+    {
+     "id": "de-b2-u09-v12",
+     "type": "word",
+     "pos": "verb",
+     "target": "werben",
+     "pron_bn": "ভের্বেন",
+     "bn": "বিজ্ঞাপন দেওয়া, প্রচার করা",
+     "en": "to advertise",
+     "conj": {
+      "ich": "werbe",
+      "du": "wirbst",
+      "er": "wirbt",
+      "wir": "werben",
+      "ihr": "werbt",
+      "sie_pl": "werben"
+     },
+     "forms": [
+      "geworben"
+     ],
+     "example": {
+      "target": "Die Firma wirbt im Fernsehen für ein neues Handy.",
+      "bn": "কোম্পানিটা টেলিভিশনে একটা নতুন ফোনের বিজ্ঞাপন দিচ্ছে।",
+      "en": "The company is advertising a new phone on television."
+     }
+    },
+    {
+     "id": "de-b2-u09-v13",
+     "type": "word",
+     "pos": "verb",
+     "target": "verführen",
+     "pron_bn": "ফেয়ারফ্যুরেন",
+     "bn": "প্রলুব্ধ করা",
+     "en": "to tempt, to lure",
+     "conj": {
+      "ich": "verführe",
+      "du": "verführst",
+      "er": "verführt",
+      "wir": "verführen",
+      "ihr": "verführt",
+      "sie_pl": "verführen"
+     },
+     "forms": [
+      "verführt"
+     ],
+     "example": {
+      "target": "Werbung verführt uns oft, mehr zu kaufen, als wir brauchen.",
+      "bn": "বিজ্ঞাপন প্রায়ই আমাদের দরকারের চেয়ে বেশি কিনতে প্রলুব্ধ করে।",
+      "en": "Advertising often tempts us to buy more than we need."
+     }
+    },
+    {
+     "id": "de-b2-u09-v14",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Händler",
+     "pron_bn": "ডের হেন্ডলার",
+     "bn": "ব্যবসায়ী, বিক্রেতা",
+     "en": "dealer, retailer",
+     "gender": "m",
+     "plural": "die Händler",
+     "example": {
+      "target": "Der Händler muss die Ware ersetzen, wenn sie kaputt ist.",
+      "bn": "পণ্য নষ্ট হলে বিক্রেতাকে তা বদলে দিতে হবে।",
+      "en": "The retailer has to replace the goods if they are broken."
+     }
+    },
+    {
+     "id": "de-b2-u09-v15",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Onlinehandel",
+     "pron_bn": "ডের অনলাইনহান্ডেল",
+     "bn": "অনলাইন ব্যবসা",
+     "en": "online retail",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Der Onlinehandel wächst jedes Jahr.",
+      "bn": "অনলাইন ব্যবসা প্রতি বছর বাড়ছে।",
+      "en": "Online retail is growing every year."
+     }
+    },
+    {
+     "id": "de-b2-u09-v16",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Lieferzeit",
+     "pron_bn": "ডি লীফারৎসাইট",
+     "bn": "পৌঁছাতে কত সময় লাগে",
+     "en": "delivery time",
+     "gender": "f",
+     "plural": "die Lieferzeiten",
+     "example": {
+      "target": "Die Lieferzeit beträgt zwei bis drei Tage.",
+      "bn": "পৌঁছাতে দুই থেকে তিন দিন লাগে।",
+      "en": "The delivery time is two to three days."
+     }
+    },
+    {
+     "id": "de-b2-u09-v17",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Versand",
+     "pron_bn": "ডের ফেয়ারজান্ট",
+     "bn": "পাঠানো, ডেলিভারি",
+     "en": "shipping",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Ab 50 Euro ist der Versand kostenlos.",
+      "bn": "৫০ ইউরো থেকে পাঠানোর খরচ লাগে না।",
+      "en": "From 50 euros shipping is free."
+     }
+    },
+    {
+     "id": "de-b2-u09-v18",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Absender",
+     "pron_bn": "ডের আপজেন্ডার",
+     "bn": "প্রেরক",
+     "en": "sender",
+     "gender": "m",
+     "plural": "die Absender",
+     "example": {
+      "target": "Auf dem Paket steht kein Absender.",
+      "bn": "প্যাকেটে কোনো প্রেরকের নাম নেই।",
+      "en": "There is no sender on the parcel."
+     }
+    },
+    {
+     "id": "de-b2-u09-v19",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Empfänger",
+     "pron_bn": "ডের এম্প্ফেঙার",
+     "bn": "প্রাপক",
+     "en": "recipient",
+     "gender": "m",
+     "plural": "die Empfänger",
+     "example": {
+      "target": "Der Empfänger muss das Paket selbst unterschreiben.",
+      "bn": "প্রাপককে নিজে প্যাকেটে সই করতে হবে।",
+      "en": "The recipient has to sign for the parcel personally."
+     }
+    },
+    {
+     "id": "de-b2-u09-v20",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Abonnement",
+     "pron_bn": "ডাস আবোনেমাঁ",
+     "bn": "নিয়মিত চাঁদা/সাবস্ক্রিপশন",
+     "en": "subscription",
+     "gender": "n",
+     "plural": "die Abonnements",
+     "example": {
+      "target": "Ich habe das Abonnement für die Zeitung gekündigt.",
+      "bn": "আমি পত্রিকার সাবস্ক্রিপশন বাতিল করেছি।",
+      "en": "I have cancelled my newspaper subscription."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u09-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: অধিকার আর অভিযোগ",
+    "en": "Words: rights and complaints"
+   },
+   "items": [
+    {
+     "id": "de-b2-u09-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Reklamation",
+     "pron_bn": "ডি রেক্লামাৎসিওন",
+     "bn": "(পণ্য নিয়ে) অভিযোগ",
+     "en": "complaint (about goods)",
+     "gender": "f",
+     "plural": "die Reklamationen",
+     "example": {
+      "target": "Für eine Reklamation brauchen Sie den Kassenbon.",
+      "bn": "অভিযোগ করতে আপনার রসিদ লাগবে।",
+      "en": "For a complaint you need the receipt."
+     }
+    },
+    {
+     "id": "de-b2-u09-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Garantie",
+     "pron_bn": "ডি গারান্টী",
+     "bn": "গ্যারান্টি",
+     "en": "guarantee",
+     "gender": "f",
+     "plural": "die Garantien",
+     "example": {
+      "target": "Auf das Handy gibt es zwei Jahre Garantie.",
+      "bn": "ফোনটায় দুই বছরের গ্যারান্টি আছে।",
+      "en": "There is a two-year guarantee on the phone."
+     }
+    },
+    {
+     "id": "de-b2-u09-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Gewährleistung",
+     "pron_bn": "ডি গেভেরলাইস্টুং",
+     "bn": "আইনি ওয়ারেন্টি (বিক্রেতার দায়)",
+     "en": "statutory warranty",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Gewährleistung gilt auch, wenn der Händler keine Garantie gibt.",
+      "bn": "বিক্রেতা গ্যারান্টি না দিলেও আইনি ওয়ারেন্টি থাকে।",
+      "en": "The statutory warranty applies even if the retailer gives no guarantee."
+     }
+    },
+    {
+     "id": "de-b2-u09-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Mangel",
+     "pron_bn": "ডের মাঙেল",
+     "bn": "ত্রুটি",
+     "en": "defect, fault",
+     "gender": "m",
+     "plural": "die Mängel",
+     "example": {
+      "target": "Der Mangel war schon beim Kauf da.",
+      "bn": "ত্রুটিটা কেনার সময়েই ছিল।",
+      "en": "The defect was already there at the time of purchase."
+     }
+    },
+    {
+     "id": "de-b2-u09-n05",
+     "type": "word",
+     "pos": "adj",
+     "target": "defekt",
+     "pron_bn": "ডেফেক্ট",
+     "bn": "নষ্ট, ত্রুটিপূর্ণ",
+     "en": "defective",
+     "example": {
+      "target": "Das Gerät war schon nach einer Woche defekt.",
+      "bn": "যন্ত্রটা এক সপ্তাহের মধ্যেই নষ্ট হয়ে গিয়েছিল।",
+      "en": "The device was already defective after one week."
+     }
+    },
+    {
+     "id": "de-b2-u09-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Umtausch",
+     "pron_bn": "ডের উমটাউশ",
+     "bn": "বদলানো (পণ্য)",
+     "en": "exchange",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Ein Umtausch ist nur mit dem Kassenbon möglich.",
+      "bn": "রসিদ ছাড়া পণ্য বদলানো যায় না।",
+      "en": "An exchange is only possible with the receipt."
+     }
+    },
+    {
+     "id": "de-b2-u09-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Rücksendung",
+     "pron_bn": "ডি র্যুকজেন্ডুং",
+     "bn": "ফেরত পাঠানো",
+     "en": "return (of goods)",
+     "gender": "f",
+     "plural": "die Rücksendungen",
+     "example": {
+      "target": "Die Rücksendung ist für Sie kostenlos.",
+      "bn": "ফেরত পাঠাতে আপনার কোনো খরচ লাগবে না।",
+      "en": "The return is free of charge for you."
+     }
+    },
+    {
+     "id": "de-b2-u09-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Rückerstattung",
+     "pron_bn": "ডি র্যুকএয়ারশটাটুং",
+     "bn": "টাকা ফেরত",
+     "en": "refund",
+     "gender": "f",
+     "plural": "die Rückerstattungen",
+     "example": {
+      "target": "Die Rückerstattung dauert ungefähr eine Woche.",
+      "bn": "টাকা ফেরত পেতে প্রায় এক সপ্তাহ লাগে।",
+      "en": "The refund takes about a week."
+     }
+    },
+    {
+     "id": "de-b2-u09-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Beleg",
+     "pron_bn": "ডের বেলেক",
+     "bn": "প্রমাণপত্র, রসিদ",
+     "en": "receipt, proof",
+     "gender": "m",
+     "plural": "die Belege",
+     "example": {
+      "target": "Bitte heben Sie alle Belege gut auf.",
+      "bn": "দয়া করে সব রসিদ ভালো করে রেখে দিন।",
+      "en": "Please keep all receipts safely."
+     }
+    },
+    {
+     "id": "de-b2-u09-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kaufvertrag",
+     "pron_bn": "ডের কাউফফেয়ারট্রাগ",
+     "bn": "ক্রয় চুক্তি",
+     "en": "purchase contract",
+     "gender": "m",
+     "plural": "die Kaufverträge",
+     "example": {
+      "target": "Lesen Sie den Kaufvertrag genau, bevor Sie unterschreiben.",
+      "bn": "সই করার আগে ক্রয় চুক্তিটা ভালো করে পড়ুন।",
+      "en": "Read the purchase contract carefully before you sign."
+     }
+    },
+    {
+     "id": "de-b2-u09-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Widerrufsrecht",
+     "pron_bn": "ডাস ভীডাররুফসরেখট",
+     "bn": "(অনলাইন কেনাকাটায়) সিদ্ধান্ত ফিরিয়ে নেওয়ার অধিকার",
+     "en": "right of withdrawal",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Beim Onlinehandel haben Sie ein Widerrufsrecht von 14 Tagen.",
+      "bn": "অনলাইন কেনাকাটায় আপনার ১৪ দিনের মধ্যে সিদ্ধান্ত ফিরিয়ে নেওয়ার অধিকার আছে।",
+      "en": "With online shopping you have a 14-day right of withdrawal."
+     }
+    },
+    {
+     "id": "de-b2-u09-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Anspruch",
+     "pron_bn": "ডের আনশপ্রুখ",
+     "bn": "দাবি, অধিকার",
+     "en": "claim, entitlement",
+     "gender": "m",
+     "plural": "die Ansprüche",
+     "example": {
+      "target": "Sie haben Anspruch auf ein neues Gerät.",
+      "bn": "আপনার একটা নতুন যন্ত্র পাওয়ার অধিকার আছে।",
+      "en": "You are entitled to a new device."
+     }
+    },
+    {
+     "id": "de-b2-u09-n13",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Ersatz",
+     "pron_bn": "ডের এয়ারজাৎস",
+     "bn": "বদলি জিনিস",
+     "en": "replacement",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Bis zur Reparatur bekommen Sie ein Gerät als Ersatz.",
+      "bn": "মেরামত না হওয়া পর্যন্ত আপনি বদলি একটা যন্ত্র পাবেন।",
+      "en": "Until the repair you will get a device as a replacement."
+     }
+    },
+    {
+     "id": "de-b2-u09-n14",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Gutschein",
+     "pron_bn": "ডের গুটশাইন",
+     "bn": "ভাউচার, কুপন",
+     "en": "voucher",
+     "gender": "m",
+     "plural": "die Gutscheine",
+     "example": {
+      "target": "Statt Geld hat mir der Laden einen Gutschein gegeben.",
+      "bn": "টাকার বদলে দোকানটা আমাকে একটা ভাউচার দিয়েছে।",
+      "en": "Instead of money the shop gave me a voucher."
+     }
+    },
+    {
+     "id": "de-b2-u09-n15",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Verbraucherschutz",
+     "pron_bn": "ডের ফেয়ারব্রাউখারশুৎস",
+     "bn": "ভোক্তা অধিকার সুরক্ষা",
+     "en": "consumer protection",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Der Verbraucherschutz ist in Europa stark.",
+      "bn": "ইউরোপে ভোক্তা অধিকার সুরক্ষা শক্ত।",
+      "en": "Consumer protection is strong in Europe."
+     }
+    },
+    {
+     "id": "de-b2-u09-n16",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Kleingedruckte",
+     "pron_bn": "ডাস ক্লাইনগেড্রুকটে",
+     "bn": "চুক্তির ছোট অক্ষরের শর্ত",
+     "en": "the small print",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Im Kleingedruckten stehen oft wichtige Informationen.",
+      "bn": "ছোট অক্ষরের শর্তে প্রায়ই গুরুত্বপূর্ণ তথ্য থাকে।",
+      "en": "Important information is often in the small print."
+     }
+    },
+    {
+     "id": "de-b2-u09-n17",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Vertragslaufzeit",
+     "pron_bn": "ডি ফেয়ারট্রাগসলাউফৎসাইট",
+     "bn": "চুক্তির মেয়াদ",
+     "en": "contract term",
+     "gender": "f",
+     "plural": "die Vertragslaufzeiten",
+     "example": {
+      "target": "Die Vertragslaufzeit beträgt 24 Monate.",
+      "bn": "চুক্তির মেয়াদ ২৪ মাস।",
+      "en": "The contract term is 24 months."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u09-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: টাকা আর সঞ্চয়",
+    "en": "Words: money and saving"
+   },
+   "items": [
+    {
+     "id": "de-b2-u09-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Einkommen",
+     "pron_bn": "ডাস আইনকমেন",
+     "bn": "আয়",
+     "en": "income",
+     "gender": "n",
+     "plural": "die Einkommen",
+     "example": {
+      "target": "Mit einem kleinen Einkommen muss man gut planen.",
+      "bn": "কম আয়ে ভালো করে পরিকল্পনা করতে হয়।",
+      "en": "With a small income you have to plan well."
+     }
+    },
+    {
+     "id": "de-b2-u09-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ausgaben",
+     "pron_bn": "ডি আউসগাবেন",
+     "bn": "খরচ",
+     "en": "expenses",
+     "gender": "f",
+     "plural": "die Ausgaben",
+     "plural_only": true,
+     "example": {
+      "target": "Die meisten Ausgaben habe ich für Miete und Essen.",
+      "bn": "আমার বেশির ভাগ খরচ বাসা ভাড়া আর খাবারে।",
+      "en": "Most of my expenses are for rent and food."
+     }
+    },
+    {
+     "id": "de-b2-u09-e03",
+     "type": "word",
+     "pos": "verb",
+     "target": "ausgeben",
+     "pron_bn": "আউসগেবেন",
+     "bn": "খরচ করা",
+     "en": "to spend",
+     "conj": {
+      "ich": "gebe aus",
+      "du": "gibst aus",
+      "er": "gibt aus",
+      "wir": "geben aus",
+      "ihr": "gebt aus",
+      "sie_pl": "geben aus"
+     },
+     "forms": [
+      "ausgegeben",
+      "gab",
+      "aus"
+     ],
+     "example": {
+      "target": "Wie viel Geld gibst du im Monat für dein Handy aus?",
+      "bn": "তুমি মাসে ফোনের জন্য কত টাকা খরচ করো?",
+      "en": "How much money do you spend on your phone a month?"
+     }
+    },
+    {
+     "id": "de-b2-u09-e04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Budget",
+     "pron_bn": "ডাস ব্যুজে",
+     "bn": "বাজেট",
+     "en": "budget",
+     "gender": "n",
+     "plural": "die Budgets",
+     "example": {
+      "target": "Für den Urlaub haben wir ein Budget von 1.000 Euro.",
+      "bn": "ছুটির জন্য আমাদের বাজেট ১,০০০ ইউরো।",
+      "en": "We have a budget of 1,000 euros for the holiday."
+     }
+    },
+    {
+     "id": "de-b2-u09-e05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ersparnisse",
+     "pron_bn": "ডি এয়ারশপারনিসে",
+     "bn": "সঞ্চয়",
+     "en": "savings",
+     "gender": "f",
+     "plural": "die Ersparnisse",
+     "plural_only": true,
+     "example": {
+      "target": "Mit unseren Ersparnissen haben wir die Hochzeit bezahlt.",
+      "bn": "আমাদের সঞ্চয় দিয়ে আমরা বিয়ের খরচ দিয়েছি।",
+      "en": "We paid for the wedding with our savings."
+     }
+    },
+    {
+     "id": "de-b2-u09-e06",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Sparkonto",
+     "pron_bn": "ডাস শপারকন্টো",
+     "bn": "সঞ্চয়ী হিসাব",
+     "en": "savings account",
+     "gender": "n",
+     "plural": "die Sparkonten",
+     "example": {
+      "target": "Jeden Monat überweise ich 100 Euro auf mein Sparkonto.",
+      "bn": "প্রতি মাসে আমি আমার সঞ্চয়ী হিসাবে ১০০ ইউরো পাঠাই।",
+      "en": "Every month I transfer 100 euros to my savings account."
+     }
+    },
+    {
+     "id": "de-b2-u09-e07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Schulden",
+     "pron_bn": "ডি শুল্ডেন",
+     "bn": "ঋণ, দেনা",
+     "en": "debts",
+     "gender": "f",
+     "plural": "die Schulden",
+     "plural_only": true,
+     "example": {
+      "target": "Er hat Schulden bei der Bank und muss jeden Monat eine Rate zahlen.",
+      "bn": "ব্যাংকে তাঁর ঋণ আছে আর প্রতি মাসে একটা কিস্তি দিতে হয়।",
+      "en": "He has debts with the bank and has to pay an instalment every month."
+     }
+    },
+    {
+     "id": "de-b2-u09-e08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Inflation",
+     "pron_bn": "ডি ইনফ্লাৎসিওন",
+     "bn": "মুদ্রাস্ফীতি",
+     "en": "inflation",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Wegen der Inflation ist das Essen viel teurer geworden.",
+      "bn": "মুদ্রাস্ফীতির কারণে খাবারের দাম অনেক বেড়ে গেছে।",
+      "en": "Because of inflation food has become much more expensive."
+     }
+    },
+    {
+     "id": "de-b2-u09-e09",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Bargeld",
+     "pron_bn": "ডাস বারগেল্ট",
+     "bn": "নগদ টাকা",
+     "en": "cash",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "In Deutschland zahlen viele Menschen noch gern mit Bargeld.",
+      "bn": "জার্মানিতে অনেক মানুষ এখনো নগদ টাকায় দিতে পছন্দ করেন।",
+      "en": "In Germany many people still like paying in cash."
+     }
+    },
+    {
+     "id": "de-b2-u09-e10",
+     "type": "word",
+     "pos": "adj",
+     "target": "bargeldlos",
+     "pron_bn": "বারগেল্টলোস",
+     "bn": "নগদ ছাড়া",
+     "en": "cashless",
+     "example": {
+      "target": "In vielen Läden kann man inzwischen bargeldlos bezahlen.",
+      "bn": "অনেক দোকানে এখন নগদ ছাড়া টাকা দেওয়া যায়।",
+      "en": "In many shops you can now pay without cash."
+     }
+    },
+    {
+     "id": "de-b2-u09-e11",
+     "type": "word",
+     "pos": "noun",
+     "target": "das mobile Bezahlen",
+     "pron_bn": "ডাস মোবীলে বেৎসালেন",
+     "bn": "মোবাইলে টাকা দেওয়া",
+     "en": "mobile payment",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "In Bangladesch ist das mobile Bezahlen sehr verbreitet.",
+      "bn": "বাংলাদেশে মোবাইলে টাকা দেওয়া খুব প্রচলিত।",
+      "en": "In Bangladesh mobile payment is very widespread."
+     }
+    },
+    {
+     "id": "de-b2-u09-e12",
+     "type": "word",
+     "pos": "adj",
+     "target": "verbreitet",
+     "pron_bn": "ফেয়ারব্রাইটেট",
+     "bn": "প্রচলিত, ছড়ানো",
+     "en": "widespread",
+     "example": {
+      "target": "Diese Meinung ist auch in Deutschland weit verbreitet.",
+      "bn": "এই মত জার্মানিতেও খুব প্রচলিত।",
+      "en": "This opinion is also widespread in Germany."
+     }
+    },
+    {
+     "id": "de-b2-u09-e13",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich leisten",
+     "pron_bn": "জিশ লাইস্টেন",
+     "bn": "(কিছু কেনার) সামর্থ্য থাকা",
+     "en": "to afford",
+     "conj": {
+      "ich": "leiste mir",
+      "du": "leistest dir",
+      "er": "leistet sich",
+      "wir": "leisten uns",
+      "ihr": "leistet euch",
+      "sie_pl": "leisten sich"
+     },
+     "forms": [
+      "geleistet"
+     ],
+     "example": {
+      "target": "Ein neues Auto können wir uns im Moment nicht leisten.",
+      "bn": "এই মুহূর্তে নতুন গাড়ি কেনার সামর্থ্য আমাদের নেই।",
+      "en": "We can't afford a new car at the moment."
+     }
+    },
+    {
+     "id": "de-b2-u09-e14",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Haushalt",
+     "pron_bn": "ডের হাউসহাল্ট",
+     "bn": "পরিবার/সংসার (খরচের হিসাবে)",
+     "en": "household",
+     "gender": "m",
+     "plural": "die Haushalte",
+     "example": {
+      "target": "Ein Haushalt mit vier Personen braucht viel Geld für Essen.",
+      "bn": "চারজনের সংসারে খাবারের জন্য অনেক টাকা লাগে।",
+      "en": "A household of four people needs a lot of money for food."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u09-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: অভিযোগ আর দাবি",
+    "en": "Phrases: complaints and demands"
+   },
+   "items": [
+    {
+     "id": "de-b2-u09-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich möchte mich über … beschweren.",
+     "pron_bn": "ইশ ম্যোশটে মিশ ঊবার … বেশভেরেন",
+     "bn": "আমি … নিয়ে অভিযোগ করতে চাই।",
+     "en": "I would like to complain about …",
+     "example": {
+      "target": "Ich möchte mich über die lange Lieferzeit beschweren.",
+      "bn": "আমি দীর্ঘ ডেলিভারি সময় নিয়ে অভিযোগ করতে চাই।",
+      "en": "I would like to complain about the long delivery time."
+     }
+    },
+    {
+     "id": "de-b2-u09-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Leider musste ich feststellen, dass …",
+     "pron_bn": "লাইডার মুস্টে ইশ ফেস্টশটেলেন, ডাস …",
+     "bn": "দুঃখের সাথে লক্ষ করলাম যে …",
+     "en": "Unfortunately I had to discover that …",
+     "example": {
+      "target": "Leider musste ich feststellen, dass das Gerät defekt ist.",
+      "bn": "দুঃখের সাথে লক্ষ করলাম যে যন্ত্রটা নষ্ট।",
+      "en": "Unfortunately I had to discover that the device is defective."
+     }
+    },
+    {
+     "id": "de-b2-u09-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bitte Sie, …",
+     "pron_bn": "ইশ বিটে জী, …",
+     "bn": "আমি আপনাকে অনুরোধ করছি …",
+     "en": "I ask you to …",
+     "example": {
+      "target": "Ich bitte Sie, mir das Geld innerhalb von 14 Tagen zu überweisen.",
+      "bn": "আমি আপনাকে অনুরোধ করছি ১৪ দিনের মধ্যে আমাকে টাকাটা পাঠাতে।",
+      "en": "I ask you to transfer the money to me within 14 days."
+     }
+    },
+    {
+     "id": "de-b2-u09-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bestehe auf …",
+     "pron_bn": "ইশ বেশটেয়ে আউফ …",
+     "bn": "আমি … এর দাবিতে অটল",
+     "en": "I insist on …",
+     "example": {
+      "target": "Ich bestehe auf einer Rückerstattung des Preises.",
+      "bn": "আমি দামের টাকা ফেরতের দাবিতে অটল।",
+      "en": "I insist on a refund of the price."
+     }
+    },
+    {
+     "id": "de-b2-u09-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist mein gutes Recht.",
+     "pron_bn": "ডাস ইস্ট মাইন গুটেস রেখট",
+     "bn": "এটা আমার ন্যায্য অধিকার।",
+     "en": "That is my right.",
+     "example": {
+      "target": "Ich möchte das Geld zurück, das ist mein gutes Recht.",
+      "bn": "আমি টাকা ফেরত চাই, এটা আমার ন্যায্য অধিকার।",
+      "en": "I want my money back; that is my right."
+     }
+    },
+    {
+     "id": "de-b2-u09-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie lange gilt die Garantie?",
+     "pron_bn": "ভী লাঙে গিল্ট ডি গারান্টী?",
+     "bn": "গ্যারান্টি কত দিন থাকে?",
+     "en": "How long is the guarantee valid?",
+     "example": {
+      "target": "Entschuldigung, wie lange gilt die Garantie für den Fernseher?",
+      "bn": "মাফ করবেন, টেলিভিশনের গ্যারান্টি কত দিন থাকে?",
+      "en": "Excuse me, how long is the guarantee valid for the television?"
+     }
+    },
+    {
+     "id": "de-b2-u09-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das lasse ich mir nicht gefallen.",
+     "pron_bn": "ডাস লাসে ইশ মীর নিশট গেফালেন",
+     "bn": "এটা আমি মেনে নেব না।",
+     "en": "I won't put up with that.",
+     "example": {
+      "target": "Schon wieder eine falsche Rechnung? Das lasse ich mir nicht gefallen.",
+      "bn": "আবার ভুল বিল? এটা আমি মেনে নেব না।",
+      "en": "Another wrong bill? I won't put up with that."
+     }
+    },
+    {
+     "id": "de-b2-u09-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "am falschen Ende sparen",
+     "pron_bn": "আম ফালশেন এন্ডে শপারেন",
+     "bn": "ভুল জায়গায় টাকা বাঁচানো",
+     "en": "to make false economies",
+     "example": {
+      "target": "Wer immer die billigsten Schuhe kauft, spart am falschen Ende.",
+      "bn": "যে সবসময় সবচেয়ে সস্তা জুতো কেনে, সে ভুল জায়গায় টাকা বাঁচায়।",
+      "en": "Anyone who always buys the cheapest shoes is making a false economy."
+     }
+    },
+    {
+     "id": "de-b2-u09-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist sein Geld wert.",
+     "pron_bn": "ডাস ইস্ট জাইন গেল্ট ভের্ট",
+     "bn": "দামের সাথে মানানসই, টাকা উসুল",
+     "en": "It's worth the money.",
+     "example": {
+      "target": "Die Tasche war teuer, aber sie ist ihr Geld wert.",
+      "bn": "ব্যাগটা দামি ছিল, কিন্তু টাকা উসুল।",
+      "en": "The bag was expensive, but it's worth the money."
+     }
+    },
+    {
+     "id": "de-b2-u09-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Sonst sehe ich mich gezwungen, …",
+     "pron_bn": "জন্স্ট জেয়ে ইশ মিশ গেৎসভুঙেন, …",
+     "bn": "তা না হলে আমি … করতে বাধ্য হব",
+     "en": "Otherwise I shall be forced to …",
+     "example": {
+      "target": "Bitte antworten Sie bis Freitag, sonst sehe ich mich gezwungen, den Vertrag zu kündigen.",
+      "bn": "দয়া করে শুক্রবারের মধ্যে উত্তর দিন, তা না হলে আমি চুক্তি বাতিল করতে বাধ্য হব।",
+      "en": "Please reply by Friday; otherwise I shall be forced to cancel the contract."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u09-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: কেনাকাটা আর টাকা নিয়ে মত",
+    "en": "Sentences: opinions on shopping and money"
+   },
+   "items": [
+    {
+     "id": "de-b2-u09-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Werbung zeigt uns eine Welt, die es nicht gibt.",
+     "pron_bn": "ভের্বুং ৎসাইক্ট উন্স আইনে ভেল্ট, ডি এস নিশট গিপ্ট",
+     "bn": "বিজ্ঞাপন আমাদের এমন একটা দুনিয়া দেখায়, যা বাস্তবে নেই।",
+     "en": "Advertising shows us a world that doesn't exist.",
+     "example": {
+      "target": "Werbung zeigt uns eine Welt, die es nicht gibt, und trotzdem glauben wir ihr.",
+      "bn": "বিজ্ঞাপন আমাদের এমন একটা দুনিয়া দেখায়, যা বাস্তবে নেই, তবুও আমরা তা বিশ্বাস করি।",
+      "en": "Advertising shows us a world that doesn't exist, and we believe it anyway."
+     }
+    },
+    {
+     "id": "de-b2-u09-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Online einzukaufen spart Zeit, aber nicht immer Geld.",
+     "pron_bn": "অনলাইন আইনৎসুকাউফেন শপার্ট ৎসাইট, আবার নিশট ইমার গেল্ট",
+     "bn": "অনলাইনে কেনাকাটায় সময় বাঁচে, কিন্তু সবসময় টাকা নয়।",
+     "en": "Shopping online saves time, but not always money.",
+     "example": {
+      "target": "Online einzukaufen spart Zeit, aber nicht immer Geld, weil man mehr kauft.",
+      "bn": "অনলাইনে কেনাকাটায় সময় বাঁচে, কিন্তু সবসময় টাকা নয়, কারণ বেশি কেনা হয়।",
+      "en": "Shopping online saves time, but not always money, because you buy more."
+     }
+    },
+    {
+     "id": "de-b2-u09-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In Bangladesch schicken viele Menschen Geld per Handy.",
+     "pron_bn": "ইন বাংলাডেশ শিকেন ফীলে মেনশেন গেল্ট পের হেন্ডি",
+     "bn": "বাংলাদেশে অনেক মানুষ মোবাইলে টাকা পাঠান।",
+     "en": "In Bangladesh many people send money by mobile phone.",
+     "example": {
+      "target": "In Bangladesch schicken viele Menschen Geld per Handy, auch in kleinen Dörfern.",
+      "bn": "বাংলাদেশে অনেক মানুষ মোবাইলে টাকা পাঠান, ছোট গ্রামেও।",
+      "en": "In Bangladesh many people send money by mobile phone, in small villages too."
+     }
+    },
+    {
+     "id": "de-b2-u09-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Man sollte jeden Monat einen Teil des Einkommens sparen.",
+     "pron_bn": "মান জোল্টে ইয়েডেন মোনাট আইনেন টাইল ডেস আইনকমেন্স শপারেন",
+     "bn": "প্রতি মাসে আয়ের একটা অংশ সঞ্চয় করা উচিত।",
+     "en": "You should save part of your income every month.",
+     "example": {
+      "target": "Man sollte jeden Monat einen Teil des Einkommens sparen, auch wenn es nur wenig ist.",
+      "bn": "প্রতি মাসে আয়ের একটা অংশ সঞ্চয় করা উচিত, তা অল্প হলেও।",
+      "en": "You should save part of your income every month, even if it's only a little."
+     }
+    },
+    {
+     "id": "de-b2-u09-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das Gerät ging nach zwei Monaten kaputt.",
+     "pron_bn": "ডাস গেরেট গিং নাখ ৎসভাই মোনাটেন কাপুট",
+     "bn": "যন্ত্রটা দুই মাস পরে নষ্ট হয়ে গেল।",
+     "en": "The device broke after two months.",
+     "example": {
+      "target": "Das Gerät ging schon nach zwei Monaten kaputt, obwohl ich es kaum benutzt habe.",
+      "bn": "যন্ত্রটা মাত্র দুই মাস পরেই নষ্ট হয়ে গেল, যদিও আমি প্রায় ব্যবহারই করিনি।",
+      "en": "The device broke after only two months, although I hardly used it."
+     }
+    },
+    {
+     "id": "de-b2-u09-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Billig gekauft ist oft doppelt gekauft.",
+     "pron_bn": "বিলিশ গেকাউফট ইস্ট অফট ডপেল্ট গেকাউফট",
+     "bn": "সস্তায় কেনা মানে প্রায়ই দুবার কেনা।",
+     "en": "Buy cheap, buy twice.",
+     "example": {
+      "target": "Meine Mutter sagt immer: Billig gekauft ist oft doppelt gekauft.",
+      "bn": "আমার মা সবসময় বলেন: সস্তায় কেনা মানে প্রায়ই দুবার কেনা।",
+      "en": "My mother always says: buy cheap, buy twice."
+     }
+    },
+    {
+     "id": "de-b2-u09-t07",
+     "type": "word",
+     "pos": "adj",
+     "target": "doppelt",
+     "pron_bn": "ডপেল্ট",
+     "bn": "দ্বিগুণ, দুবার",
+     "en": "double, twice",
+     "example": {
+      "target": "Im Dezember war die Rechnung doppelt so hoch.",
+      "bn": "ডিসেম্বরে বিলটা দ্বিগুণ বেশি ছিল।",
+      "en": "In December the bill was twice as high."
+     }
+    },
+    {
+     "id": "de-b2-u09-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wer Schulden hat, sollte zuerst die teuren Kredite zurückzahlen.",
+     "pron_bn": "ভের শুল্ডেন হাট, জোল্টে ৎসুএয়ার্স্ট ডি টয়রেন ক্রেডীটে ৎসুর্যুকৎসালেন",
+     "bn": "যার ঋণ আছে, তার প্রথমে বেশি সুদের ঋণগুলো শোধ করা উচিত।",
+     "en": "Anyone who has debts should first pay back the expensive loans.",
+     "example": {
+      "target": "Wer Schulden hat, sollte zuerst die teuren Kredite zurückzahlen und erst dann sparen.",
+      "bn": "যার ঋণ আছে, তার প্রথমে বেশি সুদের ঋণগুলো শোধ করা উচিত, তারপর সঞ্চয়।",
+      "en": "Anyone who has debts should first pay back the expensive loans and only then save."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u09-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: n-Deklination আবার (der Kunde, den Kunden, des Namens, Herrn)",
+    "en": "Grammar: n-declension review (der Kunde, den Kunden, des Namens, Herrn)"
+   },
+   "explain": {
+    "bn": "১) কিছু পুংলিঙ্গ বিশেষ্য Nominativ ছাড়া সব কারকে (Akkusativ, Dativ, Genitiv) আর বহুবচনে -n বা -en নেয়: der Kunde → den Kunden, dem Kunden, des Kunden। এদের বলে n-Deklination।\n২) কোন শব্দগুলো? (ক) -e দিয়ে শেষ হওয়া পুংলিঙ্গ মানুষ/প্রাণী: der Kunde, der Kollege, der Junge, der Experte, der Neffe, der Löwe। (খ) বিদেশি শব্দ -ent, -ant, -ist, -oge দিয়ে: der Student, der Präsident, der Praktikant, der Journalist, der Psychologe। (গ) কিছু আলাদা শব্দ: der Mensch, der Herr, der Nachbar, der Bauer।\n৩) Herr একবচনে -n নেয়, বহুবচনে -en: Ich spreche mit Herrn Islam। Sehr geehrte Herren। চিঠির ঠিকানায়ও: An Herrn Karim Hossain।\n৪) কয়েকটা শব্দ Genitiv-এ -ns নেয়: der Name → des Namens, der Gedanke → des Gedankens, der Glaube → des Glaubens।\n৫) সাবধান: জার্মানরা কথায় মাঝে মাঝে -n বাদ দেন (mit dem Kollege), কিন্তু লেখায় আর পরীক্ষায় -n লাগবেই। অভিযোগের চিঠিতে বিশেষভাবে: Ich habe mit Ihrem Kollegen gesprochen।",
+    "en": "1) Some masculine nouns take -n or -en in every case except the nominative (accusative, dative, genitive) and in the plural: der Kunde → den Kunden, dem Kunden, des Kunden. This is called the n-declension.\n2) Which words? (a) masculine people/animals ending in -e: der Kunde, der Kollege, der Junge, der Experte, der Neffe, der Löwe. (b) foreign words ending in -ent, -ant, -ist, -oge: der Student, der Präsident, der Praktikant, der Journalist, der Psychologe. (c) a few others: der Mensch, der Herr, der Nachbar, der Bauer.\n3) Herr takes -n in the singular and -en in the plural: Ich spreche mit Herrn Islam. Sehr geehrte Herren. Also in addresses: An Herrn Karim Hossain.\n4) A few words take -ns in the genitive: der Name → des Namens, der Gedanke → des Gedankens, der Glaube → des Glaubens.\n5) Careful: Germans sometimes drop the -n in speech (mit dem Kollege), but in writing and in exams the -n is required. Especially in complaint letters: Ich habe mit Ihrem Kollegen gesprochen."
+   },
+   "table": [
+    [
+     "; Nominativ",
+     "Akkusativ",
+     "Dativ",
+     "Genitiv"
+    ],
+    [
+     "der Kunde",
+     "der Kunde",
+     "den Kunden",
+     "dem Kunden",
+     "des Kunden"
+    ],
+    [
+     "der Student",
+     "der Student",
+     "den Studenten",
+     "dem Studenten",
+     "des Studenten"
+    ],
+    [
+     "der Herr",
+     "der Herr",
+     "den Herrn",
+     "dem Herrn",
+     "des Herrn"
+    ],
+    [
+     "der Name",
+     "der Name",
+     "den Namen",
+     "dem Namen",
+     "des Namens"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b2-u09-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "den Kunden beraten",
+     "pron_bn": "ডেন কুন্ডেন বেরাটেন",
+     "bn": "ক্রেতাকে পরামর্শ দেওয়া",
+     "en": "to advise the customer",
+     "example": {
+      "target": "Die Verkäuferin hat den Kunden sehr gut beraten.",
+      "bn": "বিক্রেতা ক্রেতাকে খুব ভালো পরামর্শ দিয়েছেন।",
+      "en": "The saleswoman advised the customer very well."
+     }
+    },
+    {
+     "id": "de-b2-u09-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "mit meinem Kollegen",
+     "pron_bn": "মিট মাইনেম কলেগেন",
+     "bn": "আমার সহকর্মীর সাথে",
+     "en": "with my colleague",
+     "example": {
+      "target": "Ich habe gestern mit Ihrem Kollegen telefoniert.",
+      "bn": "আমি গতকাল আপনার সহকর্মীর সাথে ফোনে কথা বলেছি।",
+      "en": "I spoke to your colleague on the phone yesterday."
+     }
+    },
+    {
+     "id": "de-b2-u09-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "einen Experten fragen",
+     "pron_bn": "আইনেন এক্সপের্টেন ফ্রাগেন",
+     "bn": "একজন বিশেষজ্ঞকে জিজ্ঞেস করা",
+     "en": "to ask an expert",
+     "example": {
+      "target": "Bevor ich einen Kredit nehme, frage ich einen Experten.",
+      "bn": "ঋণ নেওয়ার আগে আমি একজন বিশেষজ্ঞকে জিজ্ঞেস করি।",
+      "en": "Before I take out a loan, I ask an expert."
+     }
+    },
+    {
+     "id": "de-b2-u09-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Herrn Islam",
+     "pron_bn": "হের্ন ইসলাম",
+     "bn": "জনাব ইসলামকে/এর",
+     "en": "Mr Islam (accusative/dative)",
+     "example": {
+      "target": "Können Sie bitte Herrn Islam sagen, dass ich hier war?",
+      "bn": "দয়া করে জনাব ইসলামকে বলবেন যে আমি এসেছিলাম?",
+      "en": "Could you please tell Mr Islam that I was here?"
+     }
+    },
+    {
+     "id": "de-b2-u09-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "des Namens",
+     "pron_bn": "ডেস নামেন্স",
+     "bn": "নামের",
+     "en": "of the name",
+     "example": {
+      "target": "Am Anfang des Namens fehlt ein Buchstabe.",
+      "bn": "নামের শুরুতে একটা অক্ষর নেই।",
+      "en": "A letter is missing at the beginning of the name."
+     }
+    },
+    {
+     "id": "de-b2-u09-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "dem Nachbarn helfen",
+     "pron_bn": "ডেম নাখবার্ন হেল্ফেন",
+     "bn": "প্রতিবেশীকে সাহায্য করা",
+     "en": "to help the neighbour",
+     "example": {
+      "target": "Ich habe dem Nachbarn das Paket gebracht.",
+      "bn": "আমি প্রতিবেশীকে প্যাকেটটা পৌঁছে দিয়েছি।",
+      "en": "I brought the parcel to the neighbour."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u09-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "n-Deklination: সঠিক রূপ লিখুন।",
+      "en": "n-declension: write the correct form."
+     },
+     "explain": {
+      "bn": "Akkusativ → den Kunden।",
+      "en": "Accusative → den Kunden."
+     },
+     "target": "Der Verkäufer hat den ___ freundlich begrüßt.",
+     "answer": "Kunden"
+    },
+    {
+     "id": "de-b2-u09-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Herr-এর সঠিক রূপ লিখুন।",
+      "en": "Write the correct form of Herr."
+     },
+     "explain": {
+      "bn": "mit + Dativ → Herrn।",
+      "en": "mit + dative → Herrn."
+     },
+     "target": "Ich habe mit ___ Rahman gesprochen.",
+     "answer": "Herrn"
+    },
+    {
+     "id": "de-b2-u09-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোন বাক্যটি ঠিক?",
+      "en": "Which sentence is correct?"
+     },
+     "explain": {
+      "bn": "Genitiv: des Namens।",
+      "en": "Genitive: des Namens."
+     },
+     "options": [
+      "Die Schreibweise des Name ist falsch.",
+      "Die Schreibweise des Namen ist falsch.",
+      "Die Schreibweise des Namens ist falsch."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b2-u09-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "einen Experten (Akkusativ)।",
+      "en": "einen Experten (accusative)."
+     },
+     "answer": [
+      "Ich",
+      "frage",
+      "lieber",
+      "einen",
+      "Experten."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u09-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: অনলাইনে কেনাকাটা — ক্রেতার জন্য পরামর্শ",
+    "en": "Reading: shopping online — advice for consumers"
+   },
+   "text": {
+    "target": "Online einkaufen – aber sicher! Fünf Tipps für Verbraucher\nImmer mehr Menschen kaufen im Internet ein: Kleidung, Elektrogeräte, sogar Lebensmittel. Das ist bequem, aber nicht ohne Risiko. Hier sind fünf Tipps, mit denen Sie Ärger vermeiden. Erstens: Prüfen Sie den Händler. Ein Shop ohne Adresse und Telefonnummer im Impressum ist ein Warnsignal. Zweitens: Lesen Sie die Kundenbewertungen, aber nicht nur die besten – gerade die schlechten zeigen, wie ein Händler mit Problemen umgeht. Drittens: Bezahlen Sie nie im Voraus an Unbekannte, sondern wählen Sie eine sichere Zahlungsart. Viertens: Kennen Sie Ihre Rechte. In der EU haben Kunden bei Onlinekäufen in der Regel ein Widerrufsrecht von 14 Tagen; außerdem haftet der Händler für Mängel, die schon beim Kauf vorhanden waren. Fünftens: Heben Sie alle Belege auf, auch E-Mails und Bildschirmfotos. Ein Experte für Verbraucherfragen meint: „Wer diese Regeln kennt, braucht vor dem Onlinehandel keine Angst zu haben. Wichtig ist nur, dass man sich als Kunde nicht unter Druck setzen lässt.“",
+    "bn": "অনলাইনে কেনাকাটা — তবে নিরাপদে! ক্রেতাদের জন্য পাঁচটা পরামর্শ\nদিন দিন বেশি মানুষ ইন্টারনেটে কেনাকাটা করছেন: কাপড়, বৈদ্যুতিক যন্ত্র, এমনকি খাবারও। এটা আরামদায়ক, তবে ঝুঁকিমুক্ত নয়। এখানে পাঁচটা পরামর্শ, যা দিয়ে আপনি ঝামেলা এড়াতে পারবেন। প্রথমত: বিক্রেতাকে যাচাই করুন। পরিচিতি-পাতায় ঠিকানা আর ফোন নম্বর নেই এমন দোকান একটা সতর্কসংকেত। দ্বিতীয়ত: ক্রেতাদের রিভিউ পড়ুন, তবে শুধু সবচেয়ে ভালোগুলো নয় — খারাপগুলোই দেখায় একজন বিক্রেতা সমস্যা কীভাবে সামলান। তৃতীয়ত: অচেনা কাউকে কখনো আগে টাকা দেবেন না, বরং একটা নিরাপদ পরিশোধের উপায় বেছে নিন। চতুর্থত: নিজের অধিকার জানুন। ইইউ-তে অনলাইন কেনাকাটায় ক্রেতাদের সাধারণত ১৪ দিনের মধ্যে সিদ্ধান্ত ফিরিয়ে নেওয়ার অধিকার আছে; এ ছাড়া কেনার সময়েই যে ত্রুটি ছিল, তার দায় বিক্রেতার। পঞ্চমত: সব প্রমাণ রেখে দিন, ইমেইল আর স্ক্রিনশটও। একজন ভোক্তা-বিষয়ক বিশেষজ্ঞ বলেন: „যে এই নিয়মগুলো জানে, তার অনলাইন কেনাকাটায় ভয় পাওয়ার কিছু নেই। শুধু জরুরি হলো, ক্রেতা হিসেবে কেউ যেন চাপের মুখে না পড়ে।“",
+    "en": "Shopping online – but safely! Five tips for consumers\nMore and more people shop on the internet: clothing, electrical appliances, even food. It's convenient, but not without risk. Here are five tips that help you avoid trouble. First: check the retailer. A shop without an address and phone number in its legal notice is a warning sign. Second: read the customer reviews, but not only the best ones — the bad ones in particular show how a retailer deals with problems. Third: never pay strangers in advance; choose a safe payment method instead. Fourth: know your rights. In the EU customers buying online generally have a 14-day right of withdrawal; in addition, the retailer is liable for defects that were already there at the time of purchase. Fifth: keep all proof, including emails and screenshots. An expert on consumer issues says: \"Anyone who knows these rules need not be afraid of online shopping. The only important thing is not to let yourself be put under pressure as a customer.\""
+   },
+   "items": [
+    {
+     "id": "de-b2-u09-r01",
+     "type": "word",
+     "pos": "verb",
+     "target": "umgehen mit",
+     "pron_bn": "উমগেয়েন মিট",
+     "bn": "(কিছু) সামলানো",
+     "en": "to deal with",
+     "conj": {
+      "ich": "gehe um",
+      "du": "gehst um",
+      "er": "geht um",
+      "wir": "gehen um",
+      "ihr": "geht um",
+      "sie_pl": "gehen um"
+     },
+     "forms": [
+      "umgegangen",
+      "ging",
+      "um"
+     ],
+     "example": {
+      "target": "Der Händler ist mit meinem Problem sehr gut umgegangen.",
+      "bn": "বিক্রেতা আমার সমস্যাটা খুব ভালোভাবে সামলেছেন।",
+      "en": "The retailer dealt with my problem very well."
+     }
+    },
+    {
+     "id": "de-b2-u09-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Warnsignal",
+     "pron_bn": "ডাস ভার্নজিগনাল",
+     "bn": "সতর্কসংকেত",
+     "en": "warning sign",
+     "gender": "n",
+     "plural": "die Warnsignale",
+     "example": {
+      "target": "Ein sehr niedriger Preis kann ein Warnsignal sein.",
+      "bn": "খুব কম দাম একটা সতর্কসংকেত হতে পারে।",
+      "en": "A very low price can be a warning sign."
+     }
+    },
+    {
+     "id": "de-b2-u09-r03",
+     "type": "word",
+     "pos": "adv",
+     "target": "im Voraus",
+     "pron_bn": "ইম ফোরআউস",
+     "bn": "আগে থেকে, অগ্রিম",
+     "en": "in advance",
+     "example": {
+      "target": "Die Miete muss man im Voraus bezahlen.",
+      "bn": "ভাড়া অগ্রিম দিতে হয়।",
+      "en": "The rent has to be paid in advance."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u09-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "লেখাটা অনুযায়ী শুধু ভালো রিভিউ পড়াই যথেষ্ট।",
+      "en": "According to the text, reading only the good reviews is enough."
+     },
+     "explain": {
+      "bn": "gerade die schlechten zeigen … — খারাপগুলোও পড়ুন।",
+      "en": "Read the bad ones too."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-b2-u09-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কোনটা সতর্কসংকেত?",
+      "en": "What is a warning sign?"
+     },
+     "explain": {
+      "bn": "ein Shop ohne Adresse und Telefonnummer।",
+      "en": "A shop without an address and phone number."
+     },
+     "options": [
+      "ein Shop mit kostenlosem Versand",
+      "ein Shop mit vielen Bewertungen",
+      "ein Shop ohne Adresse und Telefonnummer"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b2-u09-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "বিশেষজ্ঞের মতে সবচেয়ে জরুরি কী?",
+      "en": "According to the expert, what is most important?"
+     },
+     "explain": {
+      "bn": "sich nicht unter Druck setzen lassen।",
+      "en": "Not letting yourself be put under pressure."
+     },
+     "options": [
+      "sich nicht unter Druck setzen zu lassen",
+      "nur bei großen Firmen zu kaufen",
+      "immer bar zu bezahlen"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u09-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ফোনে অভিযোগ",
+    "en": "Listening: a complaint on the phone"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Kundenservice, mein Name ist Weber. Was kann ich für Sie tun?",
+     "bn": "কাস্টমার সার্ভিস, আমার নাম ভেবার। আপনার জন্য কী করতে পারি?",
+     "en": "Customer service, my name is Weber. What can I do for you?"
+    },
+    {
+     "spk": "B",
+     "text": "Guten Tag, hier ist Ayesha Rahman. Ich habe vor drei Wochen eine Waschmaschine bei Ihnen bestellt, und sie ist immer noch nicht da.",
+     "bn": "শুভদিন, আমি আয়শা রহমান। তিন সপ্তাহ আগে আমি আপনাদের কাছ থেকে একটা ওয়াশিং মেশিন অর্ডার করেছি, আর সেটা এখনো আসেনি।",
+     "en": "Good afternoon, this is Ayesha Rahman. I ordered a washing machine from you three weeks ago and it still hasn't arrived."
+    },
+    {
+     "spk": "A",
+     "text": "Das tut mir leid. Haben Sie eine Bestellnummer?",
+     "bn": "দুঃখিত। আপনার কাছে কি অর্ডার নম্বর আছে?",
+     "en": "I'm sorry. Do you have an order number?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, 4471. Ich habe letzte Woche schon mit Ihrem Kollegen gesprochen, und er hat mir versprochen, dass die Maschine am Montag kommt.",
+     "bn": "হ্যাঁ, ৪৪৭১। গত সপ্তাহে আমি আপনার সহকর্মীর সাথে কথা বলেছি, আর তিনি কথা দিয়েছিলেন যে সোমবার মেশিনটা আসবে।",
+     "en": "Yes, 4471. Last week I already spoke to your colleague, and he promised me that the machine would come on Monday."
+    },
+    {
+     "spk": "A",
+     "text": "Ich sehe hier, dass es beim Versand ein Problem gab. Ich kann Ihnen die Lieferung für Donnerstag garantieren und Ihnen einen Gutschein über 30 Euro geben.",
+     "bn": "আমি দেখছি, পাঠানোর সময় একটা সমস্যা হয়েছিল। আমি আপনাকে বৃহস্পতিবার ডেলিভারির নিশ্চয়তা দিতে পারি আর ৩০ ইউরোর একটা ভাউচার দিতে পারি।",
+     "en": "I can see here that there was a problem with the shipping. I can guarantee you delivery on Thursday and give you a voucher for 30 euros."
+    },
+    {
+     "spk": "B",
+     "text": "Gut, das akzeptiere ich. Aber wenn sie am Donnerstag nicht kommt, trete ich vom Kauf zurück.",
+     "bn": "ঠিক আছে, আমি মেনে নিলাম। কিন্তু বৃহস্পতিবার না এলে আমি কেনাটা বাতিল করব।",
+     "en": "Fine, I accept that. But if it doesn't come on Thursday, I will withdraw from the purchase."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b2-u09-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kundenservice",
+     "pron_bn": "ডের কুন্ডেনজ্যোর্ভিস",
+     "bn": "গ্রাহক সেবা",
+     "en": "customer service",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Der Kundenservice ist nur bis 18 Uhr da.",
+      "bn": "গ্রাহক সেবা শুধু ১৮টা পর্যন্ত খোলা।",
+      "en": "Customer service is only there until 18 hrs."
+     }
+    },
+    {
+     "id": "de-b2-u09-h02",
+     "type": "word",
+     "pos": "verb",
+     "target": "garantieren",
+     "pron_bn": "গারান্টীরেন",
+     "bn": "নিশ্চয়তা দেওয়া",
+     "en": "to guarantee",
+     "conj": {
+      "ich": "garantiere",
+      "du": "garantierst",
+      "er": "garantiert",
+      "wir": "garantieren",
+      "ihr": "garantiert",
+      "sie_pl": "garantieren"
+     },
+     "forms": [
+      "garantiert"
+     ],
+     "example": {
+      "target": "Wir garantieren Ihnen die Lieferung bis Freitag.",
+      "bn": "আমরা আপনাকে শুক্রবারের মধ্যে ডেলিভারির নিশ্চয়তা দিচ্ছি।",
+      "en": "We guarantee you delivery by Friday."
+     }
+    },
+    {
+     "id": "de-b2-u09-h03",
+     "type": "word",
+     "pos": "verb",
+     "target": "zurücktreten",
+     "pron_bn": "ৎসুর্যুকট্রেটেন",
+     "bn": "(চুক্তি থেকে) সরে আসা, বাতিল করা",
+     "en": "to withdraw (from a contract)",
+     "conj": {
+      "ich": "trete zurück",
+      "du": "trittst zurück",
+      "er": "tritt zurück",
+      "wir": "treten zurück",
+      "ihr": "tretet zurück",
+      "sie_pl": "treten zurück"
+     },
+     "forms": [
+      "zurückgetreten"
+     ],
+     "example": {
+      "target": "Wenn die Ware nicht kommt, können Sie vom Kauf zurücktreten.",
+      "bn": "পণ্য না এলে আপনি কেনা বাতিল করতে পারেন।",
+      "en": "If the goods don't arrive, you can withdraw from the purchase."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b2-u09-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: আয়শা রহমান কী অর্ডার করেছেন?",
+      "en": "Listen: what did Ayesha Rahman order?"
+     },
+     "explain": {
+      "bn": "eine Waschmaschine = একটা ওয়াশিং মেশিন।",
+      "en": "a washing machine."
+     },
+     "tts": "Ich habe vor drei Wochen eine Waschmaschine bei Ihnen bestellt, und sie ist immer noch nicht da.",
+     "options": [
+      "einen Fernseher",
+      "eine Waschmaschine",
+      "ein Handy"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b2-u09-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কোম্পানি কী দিচ্ছে?",
+      "en": "Listen: what is the company offering?"
+     },
+     "explain": {
+      "bn": "einen Gutschein über 30 Euro = ৩০ ইউরোর ভাউচার।",
+      "en": "a voucher for 30 euros."
+     },
+     "tts": "Ich kann Ihnen die Lieferung für Donnerstag garantieren und Ihnen einen Gutschein über 30 Euro geben.",
+     "options": [
+      "eine neue Maschine",
+      "das Geld zurück",
+      "einen Gutschein über 30 Euro"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b2-u09-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: বৃহস্পতিবার মেশিন না এলে তিনি কী করবেন?",
+      "en": "Listen: what will she do if the machine doesn't come on Thursday?"
+     },
+     "explain": {
+      "bn": "trete ich vom Kauf zurück = কেনা বাতিল করবেন।",
+      "en": "She will withdraw from the purchase."
+     },
+     "tts": "Aber wenn sie am Donnerstag nicht kommt, trete ich vom Kauf zurück.",
+     "options": [
+      "vom Kauf zurücktreten",
+      "eine Bewertung schreiben",
+      "noch einmal anrufen"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-b2-u09-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: লিখিত অভিযোগ (Reklamation)",
+    "en": "Writing: a formal complaint"
+   },
+   "task": {
+    "bn": "আপনি অনলাইনে একটা ল্যাপটপ কিনেছেন, যা দুই সপ্তাহ পরে নষ্ট হয়ে গেছে। বিক্রেতার কাছে একটা আনুষ্ঠানিক অভিযোগের ইমেইল লিখুন (১২০–১৫০ শব্দ): কী, কবে কিনেছেন, সমস্যাটা কী, আগে কী করেছেন (যেমন সহকর্মীর সাথে ফোন), আপনি কী চান (মেরামত, নতুন যন্ত্র বা টাকা ফেরত) আর কত দিনের মধ্যে। অন্তত দুটো n-Deklination রূপ ব্যবহার করুন (Herrn, Kollegen, Kunden …)।",
+    "en": "You bought a laptop online that broke after two weeks. Write a formal complaint email to the retailer (120–150 words): what you bought and when, what the problem is, what you have already done (e.g. a phone call with a colleague), what you want (repair, a new device or a refund) and by when. Use at least two n-declension forms (Herrn, Kollegen, Kunden …)."
+   },
+   "min_words": 120,
+   "checks": [
+    {
+     "any": [
+      "sehr geehrte"
+     ],
+     "bn": "আনুষ্ঠানিক সম্বোধন",
+     "en": "Formal greeting"
+    },
+    {
+     "any": [
+      "bestellt",
+      "gekauft",
+      "am"
+     ],
+     "bn": "কী আর কবে কিনেছেন লিখেছেন",
+     "en": "You said what you bought and when"
+    },
+    {
+     "any": [
+      "defekt",
+      "funktioniert nicht",
+      "mangel",
+      "kaputt"
+     ],
+     "bn": "সমস্যাটা লিখেছেন",
+     "en": "You described the problem"
+    },
+    {
+     "any": [
+      "rückerstattung",
+      "ersatz",
+      "reparatur",
+      "geld zurück",
+      "neues gerät"
+     ],
+     "bn": "কী চান লিখেছেন",
+     "en": "You said what you want"
+    },
+    {
+     "any": [
+      "herrn",
+      "kollegen",
+      "kunden",
+      "experten"
+     ],
+     "bn": "n-Deklination ব্যবহার করেছেন",
+     "en": "You used the n-declension"
+    },
+    {
+     "any": [
+      "mit freundlichen grüßen"
+     ],
+     "bn": "আনুষ্ঠানিক সমাপ্তি",
+     "en": "Formal closing"
+    }
+   ],
+   "model": {
+    "target": "Sehr geehrte Damen und Herren, am 3. März habe ich in Ihrem Onlineshop einen Laptop gekauft (Bestellnummer 20931). Leider musste ich schon nach zwei Wochen feststellen, dass das Gerät defekt ist: Der Bildschirm bleibt nach dem Einschalten schwarz. Am 18. März habe ich deshalb mit Ihrem Kollegen, Herrn Becker, telefoniert. Er hat mir versprochen, dass ich innerhalb von drei Tagen eine Antwort bekomme, doch bis heute habe ich nichts von Ihnen gehört. Da der Mangel offensichtlich schon beim Kauf vorhanden war, habe ich Anspruch auf ein neues Gerät oder eine Rückerstattung des Kaufpreises. Ich bitte Sie, mir bis zum 5. April ein neues Gerät zu schicken oder mir den vollen Betrag zu überweisen. Als langjährige Kundin hoffe ich auf eine schnelle Lösung. Mit freundlichen Grüßen, Nadia Islam",
+    "bn": "সম্মানিত মহোদয়/মহোদয়া, ৩ মার্চ আমি আপনাদের অনলাইন দোকান থেকে একটা ল্যাপটপ কিনেছি (অর্ডার নম্বর ২০৯৩১)। দুঃখের সাথে মাত্র দুই সপ্তাহ পরেই লক্ষ করলাম যে যন্ত্রটা নষ্ট: চালু করার পরে স্ক্রিন কালো থাকে। তাই ১৮ মার্চ আমি আপনাদের সহকর্মী জনাব বেকারের সাথে ফোনে কথা বলেছি। তিনি কথা দিয়েছিলেন যে তিন দিনের মধ্যে আমি উত্তর পাব, কিন্তু আজ পর্যন্ত আপনাদের কাছ থেকে কিছু শুনিনি। যেহেতু ত্রুটিটা স্পষ্টতই কেনার সময়েই ছিল, তাই আমার নতুন যন্ত্র বা কেনা দামের টাকা ফেরত পাওয়ার অধিকার আছে। আমি অনুরোধ করছি, ৫ এপ্রিলের মধ্যে আমাকে একটা নতুন যন্ত্র পাঠান বা পুরো টাকা ফেরত পাঠান। দীর্ঘদিনের ক্রেতা হিসেবে আমি দ্রুত সমাধান আশা করি। শুভেচ্ছাসহ, নাদিয়া ইসলাম",
+    "en": "Dear Sir or Madam, on 3 March I bought a laptop in your online shop (order number 20931). Unfortunately I had to discover after only two weeks that the device is defective: the screen stays black after switching on. On 18 March I therefore phoned your colleague, Mr Becker. He promised me that I would receive an answer within three days, but to this day I have heard nothing from you. As the defect was obviously already present at the time of purchase, I am entitled to a new device or a refund of the purchase price. I ask you to send me a new device or transfer the full amount to me by 5 April. As a long-standing customer I hope for a quick solution. Yours faithfully, Nadia Islam"
+   },
+   "items": [
+    {
+     "id": "de-b2-u09-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Leider musste ich feststellen, dass der Laptop defekt ist.",
+     "pron_bn": "লাইডার মুস্টে ইশ ফেস্টশটেলেন, ডাস ডের লেপটপ ডেফেক্ট ইস্ট",
+     "bn": "দুঃখের সাথে লক্ষ করলাম যে ল্যাপটপটা নষ্ট।",
+     "en": "Unfortunately I had to discover that the laptop is defective.",
+     "example": {
+      "target": "Leider musste ich schon nach zwei Wochen feststellen, dass der Laptop defekt ist.",
+      "bn": "দুঃখের সাথে মাত্র দুই সপ্তাহ পরেই লক্ষ করলাম যে ল্যাপটপটা নষ্ট।",
+      "en": "Unfortunately I had to discover after only two weeks that the laptop is defective."
+     }
+    },
+    {
+     "id": "de-b2-u09-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich habe Anspruch auf eine Rückerstattung.",
+     "pron_bn": "ইশ হাবে আনশপ্রুখ আউফ আইনে র্যুকএয়ারশটাটুং",
+     "bn": "টাকা ফেরত পাওয়ার অধিকার আমার আছে।",
+     "en": "I am entitled to a refund.",
+     "example": {
+      "target": "Da der Mangel schon beim Kauf da war, habe ich Anspruch auf eine Rückerstattung.",
+      "bn": "যেহেতু ত্রুটিটা কেনার সময়েই ছিল, টাকা ফেরত পাওয়ার অধিকার আমার আছে।",
+      "en": "As the defect was already there at the time of purchase, I am entitled to a refund."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b2-u09-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: নগদ টাকা না মোবাইলে টাকা?",
+    "en": "Speaking: cash or mobile payment?"
+   },
+   "task": {
+    "bn": "মাইক চেপে প্রায় ৩ মিনিট বলুন (একজন সঙ্গীর সাথে আলোচনার মতো): বিষয় „ভবিষ্যতে কি নগদ টাকা পুরোপুরি উঠে যাওয়া উচিত?“ (১) নিজের মত বলুন, (২) বাংলাদেশে মোবাইলে টাকা পাঠানোর অভিজ্ঞতা বলুন, (৩) একটা সুবিধা আর একটা ঝুঁকি বলুন (যেমন প্রতারণা, বয়স্ক মানুষ), (৪) অন্য মতের প্রতি সাড়া দিন, (৫) একটা আপসের প্রস্তাব দিন।",
+    "en": "Hold the mic and speak for about 3 minutes (as in a discussion with a partner): topic \"Should cash disappear completely in the future?\" (1) give your opinion, (2) talk about your experience of mobile payments in Bangladesh, (3) name one advantage and one risk (e.g. fraud, older people), (4) respond to the other opinion, (5) suggest a compromise."
+   },
+   "checks": [
+    {
+     "any": [
+      "meiner meinung",
+      "ich finde",
+      "ich bin der meinung"
+     ],
+     "bn": "নিজের মত বলেছেন",
+     "en": "You gave your opinion"
+    },
+    {
+     "any": [
+      "bangladesch",
+      "handy",
+      "mobile"
+     ],
+     "bn": "বাংলাদেশের অভিজ্ঞতা বলেছেন",
+     "en": "You talked about Bangladesh"
+    },
+    {
+     "any": [
+      "vorteil",
+      "risiko",
+      "betrug",
+      "gefahr"
+     ],
+     "bn": "সুবিধা আর ঝুঁকি বলেছেন",
+     "en": "You named an advantage and a risk"
+    },
+    {
+     "any": [
+      "da hast du recht",
+      "das stimmt",
+      "einerseits",
+      "andererseits"
+     ],
+     "bn": "অন্য মতের প্রতি সাড়া দিয়েছেন",
+     "en": "You responded to the other opinion"
+    },
+    {
+     "any": [
+      "kompromiss",
+      "vorschlag",
+      "ich schlage vor",
+      "beides"
+     ],
+     "bn": "আপসের প্রস্তাব দিয়েছেন",
+     "en": "You suggested a compromise"
+    }
+   ],
+   "model": {
+    "target": "Ich bin der Meinung, dass wir Bargeld noch lange brauchen. In Bangladesch habe ich gesehen, wie praktisch das mobile Bezahlen ist: Meine Eltern im Dorf bekommen das Geld von mir in einer Minute, ohne zur Bank zu fahren. Das ist ein großer Vorteil. Andererseits gibt es ein Risiko: Betrüger rufen an und fragen nach der Geheimzahl, und gerade ältere Menschen fallen darauf herein. Du sagst, dass Bargeld teuer und unpraktisch ist – da hast du recht, aber nicht alle Menschen haben ein Smartphone oder ein Konto. Deshalb schlage ich einen Kompromiss vor: Man sollte überall bargeldlos bezahlen können, aber niemand sollte gezwungen werden, auf Bargeld zu verzichten.",
+    "bn": "আমার মত হলো, নগদ টাকা আমাদের আরও অনেক দিন লাগবে। বাংলাদেশে দেখেছি মোবাইলে টাকা দেওয়া কত সুবিধাজনক: গ্রামে আমার মা-বাবা এক মিনিটে আমার কাছ থেকে টাকা পান, ব্যাংকে যেতে হয় না। এটা একটা বড় সুবিধা। অন্যদিকে একটা ঝুঁকি আছে: প্রতারকরা ফোন করে গোপন নম্বর জানতে চায়, আর বিশেষ করে বয়স্ক মানুষ এতে ঠকে যান। তুমি বলছ নগদ টাকা ব্যয়বহুল আর অসুবিধাজনক — এ কথা ঠিক, কিন্তু সব মানুষের স্মার্টফোন বা ব্যাংক হিসাব নেই। তাই আমি একটা আপসের প্রস্তাব দিচ্ছি: সবখানে নগদ ছাড়া টাকা দেওয়ার সুযোগ থাকা উচিত, কিন্তু কাউকে নগদ টাকা ছাড়তে বাধ্য করা উচিত নয়।",
+    "en": "I am of the opinion that we will need cash for a long time yet. In Bangladesh I have seen how practical mobile payment is: my parents in the village receive money from me in one minute without going to the bank. That is a big advantage. On the other hand there is a risk: fraudsters call and ask for the PIN, and older people in particular fall for it. You say that cash is expensive and impractical — you're right there, but not everyone has a smartphone or an account. That's why I suggest a compromise: it should be possible to pay without cash everywhere, but nobody should be forced to give up cash."
+   },
+   "items": [
+    {
+     "id": "de-b2-u09-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Meine Eltern bekommen das Geld in einer Minute.",
+     "pron_bn": "মাইনে এলটার্ন বেকমেন ডাস গেল্ট ইন আইনার মিনুটে",
+     "bn": "আমার মা-বাবা এক মিনিটে টাকা পেয়ে যান।",
+     "en": "My parents receive the money in one minute.",
+     "example": {
+      "target": "Meine Eltern im Dorf bekommen das Geld in einer Minute, ohne zur Bank zu fahren.",
+      "bn": "গ্রামে আমার মা-বাবা এক মিনিটে টাকা পেয়ে যান, ব্যাংকে যেতে হয় না।",
+      "en": "My parents in the village receive the money in one minute without going to the bank."
+     }
+    },
+    {
+     "id": "de-b2-u09-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Niemand sollte gezwungen werden, auf Bargeld zu verzichten.",
+     "pron_bn": "নীমান্ট জোল্টে গেৎসভুঙেন ভের্ডেন, আউফ বারগেল্ট ৎসু ফেয়ারৎসিখটেন",
+     "bn": "কাউকে নগদ টাকা ছাড়তে বাধ্য করা উচিত নয়।",
+     "en": "Nobody should be forced to give up cash.",
+     "example": {
+      "target": "Man sollte bargeldlos bezahlen können, aber niemand sollte gezwungen werden, auf Bargeld zu verzichten.",
+      "bn": "নগদ ছাড়া টাকা দেওয়ার সুযোগ থাকা উচিত, কিন্তু কাউকে নগদ টাকা ছাড়তে বাধ্য করা উচিত নয়।",
+      "en": "It should be possible to pay without cash, but nobody should be forced to give up cash."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b2-u09-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'das Schnäppchen' মানে কী?",
+     "en": "What does 'das Schnäppchen' mean?"
+    },
+    "explain": {
+     "bn": "Schnäppchen = সস্তায় ভালো জিনিস।",
+     "en": "Schnäppchen = bargain."
+    },
+    "options": [
+     "সস্তায় ভালো জিনিস / bargain",
+     "নষ্ট জিনিস / broken item",
+     "উপহার / present"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u09-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Rückerstattung' মানে কী?",
+     "en": "What does 'die Rückerstattung' mean?"
+    },
+    "explain": {
+     "bn": "Rückerstattung = টাকা ফেরত।",
+     "en": "Rückerstattung = refund."
+    },
+    "options": [
+     "ডেলিভারি / delivery",
+     "টাকা ফেরত / refund",
+     "বিল / bill"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u09-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'überteuert' মানে কী?",
+     "en": "What does 'überteuert' mean?"
+    },
+    "explain": {
+     "bn": "überteuert = অযথা বেশি দামি।",
+     "en": "überteuert = overpriced."
+    },
+    "options": [
+     "সাশ্রয়ী / good value",
+     "বিনা খরচে / free",
+     "অযথা বেশি দামি / overpriced"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u09-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "n-Deklination: সঠিক রূপ লিখুন।",
+     "en": "n-declension: write the correct form."
+    },
+    "explain": {
+     "bn": "mit + Dativ → dem Kollegen।",
+     "en": "mit + dative → dem Kollegen."
+    },
+    "target": "Ich habe mit dem ___ gesprochen. (Kollege)",
+    "answer": "Kollegen"
+   },
+   {
+    "id": "de-b2-u09-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Genitiv লিখুন (der Name)।",
+     "en": "Write the genitive (der Name)."
+    },
+    "explain": {
+     "bn": "der Name → des Namens।",
+     "en": "der Name → des Namens."
+    },
+    "target": "Die Schreibweise des ___ ist falsch.",
+    "answer": "Namens"
+   },
+   {
+    "id": "de-b2-u09-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটি ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "Akkusativ → den Studenten।",
+     "en": "Accusative → den Studenten."
+    },
+    "options": [
+     "Ich kenne der Studenten.",
+     "Ich kenne den Student.",
+     "Ich kenne den Studenten."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u09-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "চিঠির ঠিকানায় কোনটা ঠিক?",
+     "en": "Which is correct in a letter address?"
+    },
+    "explain": {
+     "bn": "An + Herr → An Herrn।",
+     "en": "An + Herr → An Herrn."
+    },
+    "options": [
+     "An Herren Hossain",
+     "An Herr Hossain",
+     "An Herrn Hossain"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b2-u09-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: পাঠানোর খরচ কখন লাগে না?",
+     "en": "Listen: when is shipping free?"
+    },
+    "explain": {
+     "bn": "ab 50 Euro = ৫০ ইউরো থেকে।",
+     "en": "from 50 euros."
+    },
+    "tts": "Ab 50 Euro ist der Versand kostenlos.",
+    "options": [
+     "ab 500 Euro",
+     "ab 5 Euro",
+     "ab 15 Euro",
+     "ab 50 Euro"
+    ],
+    "answer": 3
+   },
+   {
+    "id": "de-b2-u09-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: গ্যারান্টি কত দিনের?",
+     "en": "Listen: how long is the guarantee?"
+    },
+    "explain": {
+     "bn": "zwei Jahre = দুই বছর।",
+     "en": "two years."
+    },
+    "tts": "Auf das Handy gibt es zwei Jahre Garantie.",
+    "options": [
+     "zwei Wochen",
+     "zwei Jahre",
+     "zwei Monate"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b2-u09-q10",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Ein Umtausch ist nur mit dem Kassenbon möglich.' — রসিদ ছাড়াও পণ্য বদলানো যায়।",
+     "en": "Read: 'Ein Umtausch ist nur mit dem Kassenbon möglich.' — You can exchange goods without the receipt."
+    },
+    "explain": {
+     "bn": "nur mit dem Kassenbon = শুধু রসিদ থাকলে।",
+     "en": "only with the receipt."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-b2-u09-q11",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Wegen der Inflation geben wir mehr für Lebensmittel aus und sparen weniger.' — কী কমেছে?",
+     "en": "Read: 'Wegen der Inflation geben wir mehr für Lebensmittel aus und sparen weniger.' — What has decreased?"
+    },
+    "explain": {
+     "bn": "sparen weniger = কম সঞ্চয়।",
+     "en": "They save less."
+    },
+    "options": [
+     "das Sparen",
+     "die Preise",
+     "das Einkommen",
+     "die Ausgaben für Lebensmittel"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b2-u09-q12",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'এটা আমার ন্যায্য অধিকার।'",
+     "en": "Write in German: 'That is my right.'"
+    },
+    "explain": {
+     "bn": "mein gutes Recht।",
+     "en": "mein gutes Recht."
+    },
+    "answer": [
+     "Das ist mein gutes Recht.",
+     "Das ist mein gutes Recht",
+     "Das ist mein Recht."
+    ]
+   },
+   {
+    "id": "de-b2-u09-q13",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "Herrn (Dativ) + Partizip শেষে।",
+     "en": "Herrn (dative) + participle at the end."
+    },
+    "answer": [
+     "Ich",
+     "habe",
+     "mit",
+     "Herrn",
+     "Weber",
+     "telefoniert."
+    ]
+   },
+   {
+    "id": "de-b2-u09-q14",
+    "type": "mcq",
+    "skill": "speaking",
+    "prompt": {
+     "bn": "ফোনে অভিযোগ কীভাবে শুরু করবেন?",
+     "en": "How do you start a complaint on the phone?"
+    },
+    "explain": {
+     "bn": "Ich möchte mich über … beschweren।",
+     "en": "Ich möchte mich über … beschweren."
+    },
+    "options": [
+     "Komm doch mit!",
+     "Ich möchte mich über die Lieferung beschweren.",
+     "Das ist ja toll!"
+    ],
+    "answer": 1
+   }
+  ]
+ }
+}
