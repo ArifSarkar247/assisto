@@ -18,7 +18,7 @@ import '../../../state.dart';
 import '../../../theme.dart';
 import '../../../widgets/local_digits.dart';
 import '../../../widgets/voice_input.dart';
-import '../lp_score.dart' show LpAiScoreScreen;
+import '../../../plans_v2/buy_inside.dart';
 import '../lp_ui.dart' show LpHoldToSpeak, LpPronChip, LpAdExit;
 import 'quran/qs_bits.dart';
 import 'quran/qs_tiles.dart';
@@ -1237,8 +1237,28 @@ class _TaskStepState extends State<_TaskStep> {
   late final VoiceDictation _voice = teachVoice(widget.locale);
   Map<String, dynamic>? _res;
   bool _busy = false;
+  Map<String, dynamic>? _ai; // the AI feedback answer (IELTS-style tasks)
+  bool _aiBusy = false;
+  bool _bangla = false; // "বাংলায় বুঝুন": the Bangla help under the English question
 
   bool get _speaking => widget.lesson['kind'] == 'speaking';
+
+  /// IELTS-style preparation: the question in English first (the real test is in English).
+  bool get _ielts => ltLangOf('${widget.lesson['id']}') == 'iel';
+
+  Future<void> _askAi() async {
+    setState(() => _aiBusy = true);
+    try {
+      _ai = await TeachApi(context.read<AppState>().api).taskAi('${widget.lesson['id']}', _text.text);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(SnackBar(content: Text(teachError(AppLocalizations.of(context), e))));
+      }
+    }
+    if (mounted) setState(() => _aiBusy = false);
+  }
 
   @override
   void dispose() {
@@ -1276,10 +1296,33 @@ class _TaskStepState extends State<_TaskStep> {
       children: [
         Text(_speaking ? tr.ltSpeakTask : tr.ltWriteTask, style: AType.labelLarge.copyWith(color: t.muted)),
         const SizedBox(height: Gap.sm),
-        Text(
-          tl(context, l['task']),
-          style: AType.titleMedium.copyWith(fontWeight: FontWeight.w700, color: t.text),
-        ),
+        if (_ielts) ...[
+          Text(
+            '${tMap(l['task'])['en'] ?? tl(context, l['task'])}',
+            key: const Key('lt-task-en'),
+            style: AType.titleMedium.copyWith(fontWeight: FontWeight.w700, color: t.text),
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const Key('lt-task-bangla'),
+              style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+              onPressed: () => setState(() => _bangla = !_bangla),
+              icon: Icon(_bangla ? Icons.expand_less_rounded : Icons.translate_rounded),
+              label: Text(tr.ltExplainInBangla),
+            ),
+          ),
+          if (_bangla)
+            Text(
+              '${tMap(l['task'])['bn'] ?? ''}',
+              key: const Key('lt-task-bn'),
+              style: AType.bodyMedium.copyWith(color: t.muted, height: 1.4),
+            ),
+        ] else
+          Text(
+            tl(context, l['task']),
+            style: AType.titleMedium.copyWith(fontWeight: FontWeight.w700, color: t.text),
+          ),
         const SizedBox(height: Gap.sm),
         for (final c in checks)
           Row(
@@ -1317,6 +1360,18 @@ class _TaskStepState extends State<_TaskStep> {
           ),
           onChanged: (_) => setState(() {}),
         ),
+        // live word counter (IELTS-style tasks): Bangla digits in Bangla
+        if (_ielts && tInt(l['min_words']) > 0)
+          Padding(
+            padding: const EdgeInsets.only(top: Gap.xs),
+            child: Text(
+              ld(context, tr.ieltsWordCount(ltWordCount(_text.text), tInt(l['min_words']))),
+              key: const Key('lt-task-words'),
+              style: AType.bodySmall.copyWith(
+                color: ltWordCount(_text.text) >= tInt(l['min_words']) ? Brand.success : t.muted,
+              ),
+            ),
+          ),
         const SizedBox(height: Gap.sm),
         DsButton(
           key: const Key('lt-task-check'),
@@ -1325,24 +1380,31 @@ class _TaskStepState extends State<_TaskStep> {
           expand: true,
           onPressed: _text.text.trim().isEmpty ? null : _check,
         ),
-        // exam-preparation course (IELTS-style, course "iel"): a link to the existing paid
-        // AI writing/speaking feedback instead of scoring here — mockup 85, hidden until the owner's yes
+        // IELTS-style task (mockup 85, YES inbox 035): AI feedback with the exact live price on the
+        // button (the same price the server charges for the IELTS writing/speaking feedback);
+        // disabled while the answer box is empty; never shown in a free sample lesson
         if (widget.showAiFeedback && tMap(l['ai_feedback']).isNotEmpty) ...[
           const SizedBox(height: Gap.sm),
           DsButton(
             key: const Key('lt-task-ai'),
-            label: tr.ltAiFeedback,
+            label: ld(context, tr.ltAiFeedbackPrice(tInt(tMap(l['ai_feedback'])['credits']))),
             icon: Icons.auto_awesome_rounded,
             kind: DsButtonKind.secondary,
+            busy: _aiBusy,
             expand: true,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) =>
-                    LpAiScoreScreen(kind: '${tMap(l['ai_feedback'])['kind']}' == 'speaking' ? 'speaking' : 'writing'),
-              ),
+            onPressed: _text.text.trim().isEmpty ? null : _askAi,
+          ),
+          if (_ai != null) _AiFeedbackBlock(result: _ai!),
+        ],
+        if (_ielts && l['affiliation_note'] != null)
+          Padding(
+            padding: const EdgeInsets.only(top: Gap.sm),
+            child: Text(
+              tl(context, l['affiliation_note']),
+              key: const Key('lt-task-affiliation'),
+              style: AType.bodySmall.copyWith(color: t.muted),
             ),
           ),
-        ],
         if (r != null) ...[
           const SizedBox(height: Gap.md),
           DsCard(
@@ -1383,6 +1445,104 @@ class _TaskStepState extends State<_TaskStep> {
         ],
         const SizedBox(height: Gap.xl),
       ],
+    );
+  }
+}
+
+// ------------------------------------------------------------------ AI feedback (IELTS-style)
+String _ltBand(Object? b) {
+  if (b is! num) return '';
+  return b == b.roundToDouble() ? '${b.toInt()}' : b.toStringAsFixed(1);
+}
+
+String _ltCrit(AppLocalizations tr, String id) => switch (id) {
+  'task' => tr.ieltsCritTask,
+  'coherence' => tr.ieltsCritCoherence,
+  'lexical' => tr.ieltsCritLexical,
+  'grammar' => tr.ieltsCritGrammar,
+  'fluency' => tr.ieltsCritFluency,
+  _ => tr.ieltsCritPronunciation,
+};
+
+class _AiFeedbackBlock extends StatelessWidget {
+  final Map<String, dynamic> result;
+  const _AiFeedbackBlock({required this.result});
+
+  @override
+  Widget build(BuildContext context) {
+    final tr = AppLocalizations.of(context);
+    final t = Theme.of(context).colorScheme.ds;
+    final state = '${result['ai_state'] ?? ''}';
+    final ai = tMap(result['ai']);
+    final charged = tInt(result['credits_charged']);
+    final msg = switch (state) {
+      'no_key' => tr.ieltsAiNotConnected,
+      'credits' || 'user_limit' => tr.ieltsAiNoCredits,
+      'unreadable' => tr.ieltsAiUnreadable,
+      'busy' || 'budget' => tr.ieltsAiBusy,
+      _ => null,
+    };
+    return Padding(
+      key: const Key('lt-task-ai-result'),
+      padding: const EdgeInsets.only(top: Gap.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (msg != null) DsCard(child: Text(msg, style: AType.bodyMedium.copyWith(color: t.text))),
+          if (state == 'credits')
+            TextButton.icon(
+              style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+              onPressed: () => BuyInside.open(context, 'ielts', draftKept: true),
+              icon: const Icon(Icons.bolt_rounded),
+              label: Text(tr.biGetCredits),
+            ),
+          if (ai.isNotEmpty) ...[
+            Text(tr.ieltsAiTitle, style: AType.titleMedium.copyWith(fontWeight: FontWeight.w700, color: t.text)),
+            if (ai['overall'] is num)
+              Text(
+                ld(context, '${tr.ieltsOverall}: ${tr.ieltsBandEstimate(_ltBand(ai['overall']))}'),
+                style: AType.titleMedium.copyWith(color: t.text),
+              ),
+            for (final c in tList(ai['criteria']))
+              Padding(
+                padding: const EdgeInsets.only(top: Gap.sm),
+                child: DsCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        ld(
+                          context,
+                          '${_ltCrit(tr, '${c['id']}')} — '
+                          '${c['band'] is num ? tr.ieltsBandEstimate(_ltBand(c['band'])) : tr.ieltsNoBandText}',
+                        ),
+                        style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w700, color: t.text),
+                      ),
+                      const SizedBox(height: Gap.xs),
+                      Text(tl(context, c), style: AType.bodyMedium.copyWith(color: t.text, height: 1.4)),
+                    ],
+                  ),
+                ),
+              ),
+            if (tList(ai['fixes']).isNotEmpty) ...[
+              const SizedBox(height: Gap.sm),
+              Text(tr.ieltsFixes, style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w700, color: t.text)),
+              for (final f in tList(ai['fixes']))
+                Text('• ${tl(context, f)}', style: AType.bodyMedium.copyWith(color: t.text, height: 1.4)),
+            ],
+          ],
+          if (charged > 0)
+            Padding(
+              padding: const EdgeInsets.only(top: Gap.xs),
+              child: Text(ld(context, tr.ieltsAiCharged(charged)), style: AType.bodySmall.copyWith(color: t.muted)),
+            ),
+          if (result['estimate_label'] != null)
+            Padding(
+              padding: const EdgeInsets.only(top: Gap.xs),
+              child: Text(tl(context, result['estimate_label']), style: AType.bodySmall.copyWith(color: t.muted)),
+            ),
+        ],
+      ),
     );
   }
 }

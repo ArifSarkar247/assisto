@@ -180,7 +180,7 @@ void main() {
     // the multi-line TextField is a Scrollable too: scroll the page itself
     await t.scrollUntilVisible(find.text('3 AI credits used'), 200,
         scrollable: find.byType(Scrollable).first);
-    expect(find.textContaining('about band 6'), findsWidgets);
+    expect(find.textContaining('estimated band about 6'), findsWidgets);
     expect(find.text('Practice estimate — not an official IELTS band.'), findsOneWidget);
   });
 

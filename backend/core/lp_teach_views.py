@@ -61,6 +61,13 @@ class LtTaskView(_LpView):
         return self.handle(_run, T.task, request.user, str(d.get("lesson_id") or "")[:48], d.get("text"))
 
 
+class LtTaskAiView(_LpView):
+    def post(self, request):
+        d = _data(request)
+        return self.handle(_run, T.task_ai, request.user, str(d.get("lesson_id") or "")[:48], d.get("text"),
+                           d.get("seconds"))
+
+
 class LtReviewView(_LpView):
     def get(self, request, lang):
         try:

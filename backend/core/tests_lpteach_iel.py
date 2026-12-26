@@ -141,6 +141,63 @@ class IeltsPrepApiTests(TestCase):
             r = self.c.get(V + "/lesson/iel-p1-u01-l01")
             self.assertEqual(r.status_code, 402, r.content[:300])
 
+    def test_free_sample_lessons_open_for_free_learners_without_ai(self, _f):
+        """Owner inbox 035: the first lesson of each skill is a free sample (no AI cost:
+        the AI button is not sent there); every other lesson stays Premium."""
+        course = CK.load_json(os.path.join(REAL_IEL, "course.json"))
+        samples = course["free_sample_lessons"]
+        b = C.bundle("iel")
+        units = {u["id"]: u for u in b["levels"]["P1"]["units"]}
+        got = {}
+        for sid in samples:
+            uid = "-".join(sid.split("-")[:3])
+            les = next(l for l in units[uid]["lessons"] if l["id"] == sid)
+            got[les["kind"]] = sid
+        self.assertEqual(sorted(got), ["listening", "reading", "speaking", "writing"])
+        with mock.patch("core.lp_service.is_premium", return_value=False):
+            p = self.c.get(V + "/path/iel/P1").json()
+            states = {l["id"]: (l["state"], l.get("free_sample", False)) for u in p["units"] for l in u["lessons"]}
+            for sid in samples:
+                self.assertEqual(states[sid], ("open", True), sid)
+            for sid in samples:
+                r = self.c.get(V + "/lesson/" + sid)
+                self.assertEqual(r.status_code, 200, (sid, r.content[:200]))
+                self.assertTrue(r.json()["free_sample"])
+                self.assertNotIn("ai_feedback", r.json())
+            # a lesson that is not a sample stays Premium
+            other = next(l["id"] for u in p["units"] for l in u["lessons"] if l["id"] not in samples and l["id"] != p["units"][0]["lessons"][0]["id"])
+            self.assertEqual(self.c.get(V + "/lesson/" + other).status_code, 402)
+            # and the AI call itself is Premium too
+            self.assertEqual(self.c.post(V + "/task/ai", {"lesson_id": got["writing"], "text": "My answer."},
+                                         format="json").status_code, 402)
+        self.assertFalse(T.free_sample(course, "iel-p1-u03-l01"))
+
+    def test_ai_button_carries_the_live_price_and_the_ai_call_uses_the_ielts_feature(self, _f):
+        with mock.patch("core.lp_service.is_premium", return_value=True), \
+                mock.patch("core.lp_teach.ai_feedback_credits", return_value=7):
+            b = C.bundle("iel")
+            sid = next(l["id"] for u in b["levels"]["P1"]["units"] for l in u["lessons"]
+                       if l["id"] == "iel-p1-u06-l08")
+            r = self.c.get(V + "/lesson/" + sid).json()
+            self.assertEqual(r["ai_feedback"], {"kind": "writing", "task": "t1", "credits": 7})
+            self.assertIn("not affiliated", r["affiliation_note"]["en"])
+            with mock.patch("core.ielts_views._run_ai", return_value=("used", {"overall": 6.0, "criteria": []}, 7)) as run:
+                a = self.c.post(V + "/task/ai", {"lesson_id": sid, "text": "The table shows sales."}, format="json")
+            self.assertEqual(a.status_code, 200, a.content[:300])
+            self.assertEqual(a.json()["credits_charged"], 7)
+            self.assertEqual(run.call_args.args[4], "ielts.writing")
+            # empty answer: nothing is called, nothing charged
+            with mock.patch("core.ielts_views._run_ai") as run2:
+                e = self.c.post(V + "/task/ai", {"lesson_id": sid, "text": "  "}, format="json")
+            self.assertEqual(e.status_code, 400)
+            run2.assert_not_called()
+
+    def test_live_price_reads_the_billing_action_of_the_router(self, _f):
+        from core import billing
+        from core.logic import pricing
+        self.assertEqual(T.ai_feedback_credits(self.u),
+                         pricing.credit_cost(pricing.TIER_ACTION[billing.effective_tier(self.u, "medium")], billing.cfg()))
+
     def test_premium_learner_gets_the_ai_feedback_link_in_a_writing_lesson(self, _f):
         with mock.patch("core.lp_service.is_premium", return_value=True):
             p = self.c.get(V + "/path/iel/P1").json()

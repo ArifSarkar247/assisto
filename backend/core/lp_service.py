@@ -763,10 +763,10 @@ def rule_comment(bands, overall):
         return "", ""
     lo = min(named, key=named.get)
     hi = max(named, key=named.get)
-    en = ("Overall practice band %s. Your strongest section is %s (%s); %s (%s) gives the "
+    en = ("Overall estimated practice band %s. Your strongest section is %s (%s); %s (%s) gives the "
           "quickest gain — practise it next." % (overall, hi, named[hi], lo, named[lo]))
     bn_names = {"listening": "লিসেনিং", "reading": "রিডিং", "writing": "রাইটিং", "speaking": "স্পিকিং"}
-    bn = ("মোট অনুশীলন ব্যান্ড %s। সবচেয়ে ভালো %s (%s); %s (%s) অনুশীলন করলে সবচেয়ে দ্রুত বাড়বে।" % (
+    bn = ("মোট আনুমানিক অনুশীলন ব্যান্ড %s। সবচেয়ে ভালো %s (%s); %s (%s) অনুশীলন করলে সবচেয়ে দ্রুত বাড়বে।" % (
         overall, bn_names.get(hi, hi), named[hi], bn_names.get(lo, lo), named[lo]))
     return en, bn
 
@@ -1013,7 +1013,7 @@ def certificate_pdf(att, name):
                        (26, (name or "Assisto learner")[:60]),
                        (16, "IELTS-style practice mock (%s)" % (
                            "General Training" if d.get("variant") == "general" else "Academic")),
-                       (20, "Overall practice band: %s" % (att.band if att.band is not None else "-"))):
+                       (20, "Overall estimated practice band: %s" % (att.band if att.band is not None else "-"))):
         pdf_bn.draw(c, w / 2, y, text, size, bold=size >= 20, align="center")
         y -= size + 22
     bands = d.get("bands") or {}

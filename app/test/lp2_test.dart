@@ -182,7 +182,7 @@ void main() {
       expect(find.text('A1'), findsWidgets);
       final sc = find.byType(Scrollable).first;
       await t.scrollUntilVisible(find.byKey(const Key('lp2-ielts')), 200, scrollable: sc);
-      expect(find.text('Last mock: band 6.5'), findsOneWidget);
+      expect(find.text('Last mock: estimated band 6.5'), findsOneWidget);
       expect(find.byKey(const Key('lp2-ielts')), findsOneWidget);
       await t.scrollUntilVisible(find.byKey(const Key('lp2-life')), 200, scrollable: sc);
       expect(find.byKey(const Key('lp2-life')), findsOneWidget);
@@ -193,7 +193,7 @@ void main() {
       expect(find.text('French · A1'), findsOneWidget); // lpfinish: one course = one chip
     });
 
-    testWidgets('IELTS-style prep course entry is hidden until mockup 85 is approved', (t) async {
+    testWidgets('IELTS-style prep course entry: on by default (mockup 85 YES), a build can switch it off', (t) async {
       for (final on in [false, true]) {
         await t.pumpWidget(_app(LanguagePartnerScreen(showIeltsPrep: on), _api()));
         await t.pumpAndSettle();
@@ -202,7 +202,7 @@ void main() {
         expect(find.descendant(of: find.byKey(const Key('lp2-ielts')), matching: find.text('IELTS-style prep course')),
             on ? findsOneWidget : findsNothing);
       }
-      expect(kLpIeltsPrep, isFalse);
+      expect(kLpIeltsPrep, isTrue);
     });
 
     testWidgets('English course badge follows the live levels: A1, then A1–A2', (t) async {

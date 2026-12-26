@@ -2188,6 +2188,7 @@ urlpatterns += [
     path("lp/teach/exercise", ltv.LtExerciseView.as_view()),
     path("lp/teach/exercise/retry", ltv.LtRetryView.as_view()),
     path("lp/teach/task", ltv.LtTaskView.as_view()),
+    path("lp/teach/task/ai", ltv.LtTaskAiView.as_view()),
     path("lp/teach/review/<str:lang>", ltv.LtReviewView.as_view()),
     path("lp/teach/mistakes/<str:lang>", ltv.LtMistakesView.as_view()),
     path("lp/teach/summary/<str:lang>", ltv.LtSummaryView.as_view()),

@@ -277,6 +277,16 @@ class _TeachPathScreenState extends State<TeachPathScreen> {
             style: AType.bodySmall.copyWith(color: Theme.of(context).colorScheme.ds.muted),
           ),
         ),
+        // IELTS-style preparation (owner inbox 035): Assisto's own practice, not affiliated with the test owners
+        if (p['affiliation_note'] != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: Gap.sm),
+            child: Text(
+              tl(context, p['affiliation_note']),
+              key: const Key('lt-affiliation'),
+              style: AType.bodySmall.copyWith(color: Theme.of(context).colorScheme.ds.muted),
+            ),
+          ),
         Text(
           tl(context, {'bn': tMap(p['audio'])['licence_bn'], 'en': tMap(p['audio'])['licence_en']}),
           style: AType.bodySmall.copyWith(color: Theme.of(context).colorScheme.ds.muted),

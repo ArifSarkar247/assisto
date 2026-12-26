@@ -255,7 +255,7 @@ Map<String, dynamic> fakeLpTeachLesson(String id) {
       'title': {'bn': 'লেখা: একটা টাস্ক ২ রচনা (প্রায় ২৫০ শব্দ)', 'en': 'Writing: a Task 2 essay (about 250 words)'},
       'task': {
         'bn': 'প্রশ্ন (Assisto-র লেখা): তরুণদের কি সামাজিক মাধ্যমে কম আর খেলাধুলা ও পরিবারের সাথে বেশি সময় কাটানো উচিত? প্রায় ২৫০ শব্দের রচনা লিখুন: ভূমিকা, দুটো মূল অনুচ্ছেদ, উপসংহার।',
-        'en': 'Question (written by Assisto): should young people spend less time on social media and more on sport and family? Write about 250 words: introduction, two body paragraphs, conclusion.',
+        'en': "Question (written by Assisto): 'Some people think that young people should spend less time on social media and more time on sport and family. To what extent do you agree?' Write about 250 words.",
       },
       'min_words': 250,
       'checks': const [
@@ -270,7 +270,11 @@ Map<String, dynamic> fakeLpTeachLesson(String id) {
         'bn': 'আজকাল অনেক কিশোর-কিশোরী দিনে কয়েক ঘণ্টা ফোনে কাটায়। আমি দৃঢ়ভাবে একমত যে তাদের সামাজিক মাধ্যম কম ব্যবহার করা উচিত।',
         'en': 'A model opening that agrees with the statement.',
       },
-      'ai_feedback': const {'kind': 'writing', 'task': 't2'},
+      'ai_feedback': const {'kind': 'writing', 'task': 't2', 'credits': 3},
+      'affiliation_note': const {
+        'bn': 'Assisto-র নিজের তৈরি অনুশীলন; IELTS-এর মালিক প্রতিষ্ঠানের সাথে সম্পর্কিত নয়।',
+        'en': "Assisto's own practice; not affiliated with the IELTS test owners.",
+      },
       'items': const [],
       'exercises': const [],
     };

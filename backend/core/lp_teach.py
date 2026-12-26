@@ -58,6 +58,23 @@ def premium(user):
     return LS.is_premium(user)
 
 
+def free_sample(course, lesson_id):
+    """A Premium course's free sample lesson (course.json ``free_sample_lessons``;
+    IELTS-style preparation, owner inbox 035: the first lesson of each skill)."""
+    return lesson_id in (course.get("free_sample_lessons") or [])
+
+
+def ai_feedback_credits(user):
+    """The credits one IELTS-style AI writing/speaking feedback costs this user NOW:
+    the same live action the router charges for the ielts.writing / ielts.speaking
+    call (tier medium, ai.generate -> billing.effective_tier -> TIER_ACTION),
+    read from the live billing config — never a fixed number."""
+    from . import billing
+    from .logic import pricing
+    tier = billing.effective_tier(user, "medium")
+    return pricing.credit_cost(pricing.TIER_ACTION.get(tier, "ai_msg_cheap"), billing.cfg())
+
+
 def level_needs_premium(course, level):
     """Vision doc (I): Free = the daily lesson of the first level; Premium =
     all levels. The first level of every course stays free (daily limit).
@@ -180,8 +197,19 @@ def free_lessons_left(user, now=None, lang=None):
     from .models import LtLesson
     d = (now or timezone.now()).astimezone(DHAKA).date()
     used = LtLesson.objects.filter(user=user, started_at__gte=_day_start(d),
-                                   started_at__lt=_day_start(d + timedelta(days=1))).exclude(lang__in=free).count()
+                                   started_at__lt=_day_start(d + timedelta(days=1))).exclude(lang__in=free) \
+        .exclude(lesson_id__in=all_free_samples()).count()
     return max(0, FREE_LESSONS_PER_DAY - used)
+
+
+def all_free_samples():
+    """Every free sample lesson id (they never use up the daily free lessons)."""
+    out = set()
+    for lang in C.courses():
+        b = C.bundle(lang)
+        if b:
+            out |= set(b["course"].get("free_sample_lessons") or [])
+    return out
 
 
 def path(user, lang, level):
@@ -203,8 +231,10 @@ def path(user, lang, level):
             prev_ok = state == "done"
             unit_done = unit_done and state == "done"
             items = les.get("items") or []
+            sample = free_sample(b["course"], les["id"])
             lessons.append({"id": les["id"], "kind": les.get("kind"), "title": les.get("title"),
-                            "items": len(items), "state": state,
+                            "items": len(items), "state": "open" if sample and state == "locked" else state,
+                            **({"free_sample": True} if sample else {}),
                             "checked": len(((row or {}).get("data") or {}).get("cards") or {})})
         t = tests.get(u["id"]) or {"best_pct": 0, "passed": False, "attempts": 0, "first_pct": None}
         test_state = "passed" if t["passed"] else ("open" if unit_done else "locked")
@@ -231,6 +261,7 @@ def path(user, lang, level):
             "levels": level_ladder(user, b),
             "audio": b["course"].get("audio"), "write": b["course"].get("write"),
             "stt_locale": b["course"].get("stt_locale"), "tts_locale": b["course"].get("tts_locale"),
+            **({"affiliation_note": b["course"]["affiliation_note"]} if b["course"].get("affiliation_note") else {}),
             "practice_label": C.PRACTICE_LABEL}
 
 
@@ -251,12 +282,13 @@ def lesson(user, lesson_id):
     level, unit, les = _lesson(b, lesson_id)
     _live(lang, level)
     row = LtLesson.objects.filter(user=user, lesson_id=lesson_id).first()
+    sample = free_sample(b["course"], lesson_id)
     if row is None:
-        if level_needs_premium(b["course"], level) and not premium(user):
+        if level_needs_premium(b["course"], level) and not premium(user) and not sample:
             raise TeachError("premium", 402)
-        if not _lesson_open(user, b, level, lesson_id):
+        if not sample and not _lesson_open(user, b, level, lesson_id):
             raise TeachError("locked", 403)
-        left = free_lessons_left(user, lang=lang)
+        left = None if sample else free_lessons_left(user, lang=lang)
         if left is not None and left <= 0:
             raise TeachError("daily_limit", 402, next_free_at=_day_start(today() + timedelta(days=1)).isoformat())
         try:
@@ -269,7 +301,15 @@ def lesson(user, lesson_id):
     # existing paid AI feedback it links to (IELTS-style writing/speaking scoring);
     # the course itself never scores with AI
     out = {k: les.get(k) for k in ("id", "kind", "title", "intro", "explain", "table", "task", "min_words",
-                                   "model", "ai_feedback") if les.get(k) is not None}
+                                   "model") if les.get(k) is not None}
+    if les.get("ai_feedback"):
+        # free samples never cost credits: no AI button there for free learners
+        if not (sample and not premium(user)):
+            out["ai_feedback"] = dict(les["ai_feedback"], credits=ai_feedback_credits(user))
+    if sample:
+        out["free_sample"] = True
+    if b["course"].get("affiliation_note"):
+        out["affiliation_note"] = b["course"]["affiliation_note"]
     if les.get("text"):
         out["text"] = les["text"]
     if les.get("script"):
@@ -535,6 +575,48 @@ def task(user, lesson_id, text):
         row.save(update_fields=["data"])
     checks = [{"bn": c.get("bn"), "en": c.get("en"), "ok": h} for c, h in zip(les.get("checks") or [], r["hits"])]
     return dict(r, checks=checks, model=les.get("model"), lesson=_maybe_finish(les, row))
+
+
+def task_ai(user, lesson_id, text, seconds=0):
+    """AI feedback on an IELTS-style writing/speaking task (a lesson with
+    ``ai_feedback``): the same paid call and price as the app's IELTS writing /
+    speaking check (core.ielts_views, feature ielts.writing / ielts.speaking);
+    an estimate, never an official band. Refunded when unusable."""
+    from . import ielts_views as IV
+    from .logic import ielts as IE
+    from .models import LtLesson
+    lang = (lesson_id or "").split("-")[0]
+    b = _bundle(lang)
+    level, _u, les = _lesson(b, lesson_id)
+    _live(lang, level)
+    fb = les.get("ai_feedback") or {}
+    if les.get("kind") not in ("writing", "speaking") or fb.get("kind") not in ("writing", "speaking"):
+        raise TeachError("bad_lesson")
+    if not premium(user):
+        raise TeachError("premium", 402)
+    if not LtLesson.objects.filter(user=user, lesson_id=lesson_id).exists():
+        raise TeachError("lesson_not_started", 409)
+    text = str(text or "")[:IV.MAX_TEXT]
+    if not IE.words(text):
+        raise TeachError("empty")
+    task = (les.get("task") or {}).get("en") or ""
+    if fb["kind"] == "writing":
+        state, block, charged = IV._run_ai(
+            user, IV._WRITING_SYS,
+            f"Task type: {IV._WRITING_TASK.get(fb.get('task') or 't2', IV._WRITING_TASK['t2'])}.\nQuestion: {task}\n"
+            "Fill both the en and the bn fields.", text, "ielts.writing", IE.WRITING_CRITERIA)
+    else:
+        try:
+            secs = max(0, min(int(seconds or 0), 900))
+        except (TypeError, ValueError):
+            secs = 0
+        part = str(fb.get("part") or "p2")[1:2] or "2"
+        state, block, charged = IV._run_ai(
+            user, IV._SPEAKING_SYS,
+            f"IELTS-style Speaking Part {part}. Question(s): {task}"
+            + (f"\nThe learner spoke for about {secs} seconds." if secs else ""),
+            text, "ielts.speaking", IE.SPEAKING_CRITERIA)
+    return {"ai_state": state, "ai": block, "credits_charged": charged, "estimate_label": IE.ESTIMATE_LABEL}
 
 
 # ------------------------------------------------------------------ review / mistakes

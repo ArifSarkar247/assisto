@@ -38,7 +38,7 @@ class Cmp {
 const cmps = <Cmp>[
   Cmp(
     '85_ielts_prep_entry',
-    'lp2_start',
+    'lp2_start_noielts',
     'lp2_start_ieltsprep',
     'ভাষা সঙ্গী — IELTS কার্ডে প্রস্তুতি কোর্সের বোতাম',
     'Language Partner — the prep course button on the IELTS card',
@@ -148,8 +148,8 @@ void main() {
                           children: [
                             Text(
                               bn
-                                  ? '${m.id.substring(0, 2)} · ${m.bn} — আপনার হ্যাঁ-র অপেক্ষায়'
-                                  : '${m.id.substring(0, 2)} · ${m.en} — waiting for your yes',
+                                  ? '${m.id.substring(0, 2)} · ${m.bn} — হ্যাঁ (inbox ০৩৫), শর্তসহ'
+                                  : '${m.id.substring(0, 2)} · ${m.en} — YES (inbox 035), with the conditions',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(c).textTheme.titleSmall

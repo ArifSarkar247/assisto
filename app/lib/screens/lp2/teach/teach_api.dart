@@ -19,10 +19,13 @@ String ltLangOf(String idOrLocale) {
 }
 
 /// IELTS-style preparation course (course "iel", owner order 029): its entry on
-/// the Language Partner IELTS card and the "AI feedback" link in its writing and
-/// speaking tasks wait for the owner's yes on mockup 85. OFF until then; a test
-/// build can switch it on with --dart-define=LP_IELTS_PREP=true.
-const bool kLpIeltsPrep = bool.fromEnvironment('LP_IELTS_PREP', defaultValue: false);
+/// the Language Partner IELTS card and the priced "AI feedback" button in its
+/// writing and speaking tasks — mockup 85, YES with conditions (inbox 035): ON.
+/// A build can still switch it off with --dart-define=LP_IELTS_PREP=false.
+const bool kLpIeltsPrep = bool.fromEnvironment('LP_IELTS_PREP', defaultValue: true);
+
+/// Words in an answer (the live counter of an IELTS-style task).
+int ltWordCount(String text) => text.trim().isEmpty ? 0 : text.trim().split(RegExp(r'\s+')).length;
 
 /// The course language's name for the lesson texts ("German", "English",
 /// "this language").
@@ -69,6 +72,9 @@ class TeachApi {
       api.postJson('/lp/teach/exercise/retry', {'lesson_id': lessonId});
   Future<Map<String, dynamic>> task(String lessonId, String text) =>
       api.postJson('/lp/teach/task', {'lesson_id': lessonId, 'text': text});
+  /// IELTS-style task: the paid AI feedback (same price as the IELTS writing/speaking check).
+  Future<Map<String, dynamic>> taskAi(String lessonId, String text) =>
+      api.postJson('/lp/teach/task/ai', {'lesson_id': lessonId, 'text': text});
   Future<Map<String, dynamic>> review(String lang) => api.getJson('/lp/teach/review/$lang');
   Future<Map<String, dynamic>> mistakes(String lang) => api.getJson('/lp/teach/mistakes/$lang');
   Future<Map<String, dynamic>> summary(String lang) => api.getJson('/lp/teach/summary/$lang');

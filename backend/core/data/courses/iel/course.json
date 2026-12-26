@@ -161,5 +161,19 @@
   }
  },
  "premium": true,
- "builds_on": "en"
+ "builds_on": "en",
+ "free_sample_lessons": [
+  "iel-p1-u02-l07",
+  "iel-p1-u04-l06",
+  "iel-p1-u06-l08",
+  "iel-p1-u01-l09"
+ ],
+ "free_sample_note": {
+  "en": "The first lesson of each skill (listening, reading, writing, speaking) is a free sample; the AI feedback button is not shown in free samples, so they never cost credits.",
+  "bn": "প্রতিটি দক্ষতার (লিসেনিং, রিডিং, রাইটিং, স্পিকিং) প্রথম পাঠ ফ্রি নমুনা; ফ্রি নমুনায় AI মতামতের বোতাম দেখানো হয় না, তাই কোনো ক্রেডিট লাগে না।"
+ },
+ "affiliation_note": {
+  "en": "Assisto's own practice; not affiliated with the IELTS test owners.",
+  "bn": "Assisto-র নিজের তৈরি অনুশীলন; IELTS-এর মালিক প্রতিষ্ঠানের সাথে সম্পর্কিত নয়।"
+ }
 }

@@ -217,6 +217,7 @@ class TeachExamModuleScreen extends StatefulWidget {
 
 class _TeachExamModuleScreenState extends State<TeachExamModuleScreen> {
   final Map<String, Object?> _answers = {};
+  final Map<String, bool> _bangla = {}; // IELTS-style: Bangla help open per task
   final Map<String, TextEditingController> _texts = {};
   late final DateTime _end = DateTime.now().add(Duration(minutes: tInt(widget.run['minutes'], 20)));
   Timer? _tick;
@@ -355,10 +356,30 @@ class _TeachExamModuleScreenState extends State<TeachExamModuleScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    tl(context, p['task']),
-                    style: AType.bodyLarge.copyWith(fontWeight: FontWeight.w700, color: t.text),
-                  ),
+                  // IELTS-style practice test (owner inbox 035): the question in English first,
+                  // the Bangla help under it behind "বাংলায় বুঝুন"
+                  if (widget.lang == 'iel') ...[
+                    Text(
+                      '${tMap(p['task'])['en'] ?? tl(context, p['task'])}',
+                      style: AType.bodyLarge.copyWith(fontWeight: FontWeight.w700, color: t.text),
+                    ),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton.icon(
+                        key: ValueKey('lt-exam-bangla-${p['id']}'),
+                        style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                        onPressed: () => setState(() => _bangla['${p['id']}'] = !(_bangla['${p['id']}'] ?? false)),
+                        icon: const Icon(Icons.translate_rounded),
+                        label: Text(tr.ltExplainInBangla),
+                      ),
+                    ),
+                    if (_bangla['${p['id']}'] ?? false)
+                      Text('${tMap(p['task'])['bn'] ?? ''}', style: AType.bodyMedium.copyWith(color: t.muted, height: 1.4)),
+                  ] else
+                    Text(
+                      tl(context, p['task']),
+                      style: AType.bodyLarge.copyWith(fontWeight: FontWeight.w700, color: t.text),
+                    ),
                   for (final c in tList(p['checks']))
                     Text('• ${tl(context, c)}', style: AType.bodyMedium.copyWith(color: t.muted)),
                   const SizedBox(height: Gap.sm),
