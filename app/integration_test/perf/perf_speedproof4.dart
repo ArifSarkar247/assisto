@@ -212,22 +212,63 @@ bool _metroFare() =>
         .evaluate()
         .isNotEmpty;
 
-/// Blood hub: the donor list + header numbers are on screen, nothing loading.
-bool _bloodList() {
+/// What the blood hub shows at the end of a step (written to the flow notes:
+/// perf2gb has no screenshot of a step that did not fail).
+String _bloodWhy() {
   final es = find.byType(BloodHubScreen).evaluate();
-  if (es.isEmpty || _loadingUnder(es.first)) return false;
-  return find.byKey(const ValueKey('bp-counts')).evaluate().isNotEmpty &&
-      find
-          .byWidgetPredicate((w) => w.key is ValueKey && RegExp(r'^bp-donor-\d+$').hasMatch('${(w.key as ValueKey).value}'))
-          .evaluate()
-          .isNotEmpty;
+  String? spinner;
+  if (es.isNotEmpty) {
+    void visit(Element c) {
+      if (spinner != null) return;
+      final w = c.widget;
+      if (w is SkeletonList || w is Skeleton || w is DsSkeleton ||
+          (w is CircularProgressIndicator && w.value == null) ||
+          (w is LinearProgressIndicator && w.value == null)) {
+        spinner = '${w.runtimeType}${w.key == null ? '' : ' ${w.key}'}';
+        return;
+      }
+      c.visitChildElements(visit);
+    }
+
+    es.first.visitChildElements(visit);
+  }
+  final donors = find
+      .byWidgetPredicate((w) => w.key is ValueKey && RegExp(r'^bp-donor-\d+$').hasMatch('${(w.key as ValueKey).value}'))
+      .evaluate()
+      .length;
+  final donorsAll = find
+      .byWidgetPredicate((w) => w.key is ValueKey && RegExp(r'^bp-donor-\d+$').hasMatch('${(w.key as ValueKey).value}'),
+          skipOffstage: false)
+      .evaluate()
+      .length;
+  final top = PerfFlowCtx.topRoute();
+  return 'hub=${es.length} loading=${spinner ?? '-'} counts=${find.byKey(const ValueKey('bp-counts')).evaluate().length} '
+      'donors=$donors (incl. offstage $donorsAll) top=${top.runtimeType}';
 }
+
+/// Blood hub ready = the donor search for THIS step came back (HTTP 200),
+/// nothing under the hub is loading any more, and the top of the hub (the
+/// urgent-request hero) is drawn. The donor cards themselves sit below the
+/// hero + filters, i.e. below the fold of a small 2 GB phone, and a lazy
+/// list does not build them until the user scrolls: with "a donor card
+/// exists" (the old `_bloodList`) as the bar every hub step "timed out" with
+/// the data already loaded (runs 51885765939, 51894216471). Each step's note
+/// records what was built (`_bloodWhy`).
+bool Function() _bloodLoaded(RFlow f, int from) => () {
+      final es = find.byType(BloodHubScreen).evaluate();
+      if (es.isEmpty || _loadingUnder(es.first)) return false;
+      final got = f.h.recorder.hits
+          .skip(from)
+          .any((x) => x.path.startsWith('/blood-panel/donors') && x.status == 200);
+      return got && find.byKey(const ValueKey('bp-hero-request')).evaluate().isNotEmpty;
+    };
+
 
 /// The app's one-time start-up prompt — the "Add an email to protect your
 /// account" sheet (EmailNudge: once per app run, after GET /account/security
 /// a few seconds after the app opens) — must never land inside a timed step.
-/// sz46 (run 51885765939): it slid over the blood hub ~20 s into the flow, so
-/// every hub step "timed out" behind it. Wait (max 30 s, once per run: the
+/// Run 51885765939: it slid over the blood hub ~20 s into sz46 and was still
+/// up when sz53 started ("timed out waiting for home screen"). Wait (max 30 s, once per run: the
 /// HTTP recorder spans the whole run) until the app has asked, let the sheet
 /// show, then tap "Later" like a user. No sheet = nothing to do.
 Future<void> _startupPromptDone(RFlow f) async {
@@ -408,7 +449,9 @@ void registerSpeedproofSzFlows() {
       await f.backToHome();
       for (final k in const ['cold', 'warm']) {
         await _guard(p, 'blood_hub_$k', () async {
-          await _push(p, 'blood_hub_$k', const BloodHubScreen(), _bloodList);
+          final from = f.h.recorder.hits.length;
+          final r = await _push(p, 'blood_hub_$k', const BloodHubScreen(), _bloodLoaded(f, from));
+          p.notes.add('blood_hub_$k ${r['timed_out'] == true ? 'NOT ready' : 'ready'}: ${_bloodWhy()}');
         });
         if (k == 'cold') {
           await _pop(f);
@@ -426,9 +469,7 @@ void registerSpeedproofSzFlows() {
           () {
             cell.onTap?.call(); // same rule: never await the screen's own callback
           },
-          () =>
-              f.h.recorder.hits.skip(from).any((x) => x.path.startsWith('/blood-panel/donors')) &&
-              _bloodList(),
+          _bloodLoaded(f, from),
           sameRoute: true,
         );
       });
