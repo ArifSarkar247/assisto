@@ -272,6 +272,12 @@ REGISTRY = (
     # rough area only; 3 reports hold it). OFF until the owner's yes on
     # mockup 80; app screens come after that yes.
     ('shop_offers_public', 'upcoming', 'Shop offers on the Offers page (verified shops)', 'অফার পাতায় দোকানের অফার (যাচাই-করা দোকান)', False, ()),
+
+    # sales-setup (REMAINING_WORK new-2, 26 Dec): the 5-minute AI sales shop
+    # setup interview (delivery, address, hours, payment, returns; rule-based,
+    # no AI cost; nothing saved before the owner's Save). OFF until the
+    # owner's yes on mockup 81; app screen comes after that yes.
+    ('sales_setup_interview', 'upcoming', 'AI sales: 5-minute shop setup interview', 'AI সেলস: ৫ মিনিটে দোকান সেটআপ', False, ()),
     ('assisto_market', 'upcoming', 'Assisto Market (post a need, verified sellers offer)', 'Assisto Market (চাহিদা দিন, যাচাই করা বিক্রেতারা অফার দেন)', False, ('market',)),
     # The REAL Unseen World (owner 27 Oct): travel discovery — Bangladesh
     # divisions/districts/spots first, then countries. Not built yet; plan:

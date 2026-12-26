@@ -2065,6 +2065,8 @@ urlpatterns += [
 from . import views_bizai as bzai  # noqa: E402
 from . import views_offer_codes as ocv  # noqa: E402  mock08-20
 from . import views_shop_offers as sov  # noqa: E402  shop-offers
+
+from . import views_bizai_setup as bsv  # noqa: E402  sales-setup
 urlpatterns += [
     path("bizai/shop-link", bzai.ShopLinkView.as_view()),
     path("bizai/outcomes", bzai.OutcomesView.as_view()),
@@ -2080,6 +2082,10 @@ urlpatterns += [
     path("bizai/prochar/tracked/<str:item_id>", bzai.ProcharTrackedView.as_view()),
     path("bizai/prochar/remind", bzai.ProcharRemindView.as_view()),  # gap-bizai
     # mock08-20: Prochar offer codes + honest order attribution
+    # sales-setup (REMAINING_WORK new-2, mockup 81; switch sales_setup_interview)
+    path("bizai/setup", bsv.SetupStateView.as_view()),
+    path("bizai/setup/preview", bsv.SetupPreviewView.as_view()),
+    path("bizai/setup/save", bsv.SetupSaveView.as_view()),
     path("bizai/offers", ocv.OffersView.as_view()),
     path("bizai/offers/check", ocv.OfferCheckView.as_view()),
     path("bizai/offers/apply-order", ocv.OfferApplyOrderView.as_view()),

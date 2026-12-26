@@ -138,7 +138,28 @@ def policies_for(business, agent):
     ht = BZ.hours_text(agent.hours)
     if ht:
         out["hours"] = ht
+    extra = _setup_extras(business, pol, has_hours=bool(ht))
+    out.update(extra)
     return out
+
+
+def _setup_extras(business, pol, has_hours):
+    """sales-setup (new-2): the shop's own address field and the owner's own
+    opening-hours line (when the agent has no structured hours) reach the AI
+    facts ONLY while the sales_setup_interview switch is on for this shop's
+    owner. Switch off (today) -> {} and no switch lookup at all unless one of
+    those fields is actually filled, so the facts stay byte-identical."""
+    if pol is None:
+        return {}
+    cand = {}
+    if not has_hours and (pol.hours or "").strip():
+        cand["hours"] = pol.hours.strip()
+    if (getattr(pol, "shop_address", "") or "").strip():
+        cand["address"] = pol.shop_address.strip()
+    if not cand:
+        return {}
+    from . import bizai_setup as ST
+    return cand if ST.switch_on_for(business.user_id) else {}
 
 
 # salesbar: the AI prompt has a HARD size budget, so the cost of one reply
@@ -1209,6 +1230,16 @@ def _compose(business, agent, thread, text, lang, *, allow_order, post_id, G1S):
         return {"text": BZ.holding_message(lang, BZ.RISK_LOW_CONF, hours), "kind": "holding",
                 "risk": "daily_ai_cap", "proposal": "", "confidence": 0.0, "source": "rule"}
 
+    # ---- sales-setup (owner inbox 031): an address / return rule the owner
+    # has not saved is never quoted — the honest line + the seller is asked.
+    # Switch sales_setup_interview off = no check at all (today's path). ----
+    from . import bizai_setup as _ST
+    unsaved = _ST.unsaved_question(business, text, lang)
+    if unsaved:
+        return {"text": unsaved[1], "kind": "holding", "risk": BZ.RISK_LOW_CONF, "proposal": "",
+                "confidence": 0.0, "source": "rule",
+                "problems": [{"type": "unsaved_policy", "value": unsaved[0]}]}
+
     # ---- free reply: LLM (key) or deterministic mock, then POST-CHECK ----
     ctx = context_for(business, agent, lang, only=matched or None)
     d = _llm_draft(ctx, lang, agent.tone, text, _history(thread))
@@ -1245,6 +1276,7 @@ def _compose(business, agent, thread, text, lang, *, allow_order, post_id, G1S):
     problems += BZ.check_claims(reply, ctx)
     problems += [{"type": "refund_promise", "value": w} for w in ai_guard.refund_promises(reply)]
     problems += [{"type": "human_claim", "value": w} for w in ai_guard.human_claims(reply)]
+    problems += _ST.unsaved_claims(business, reply)      # sales-setup: switch-gated
     echo = BZ.offer_echo(reply, text, matched)
     if echo:
         # the AI repeated a below-minimum number the customer wrote ("ok, 800

@@ -2415,7 +2415,7 @@ class PoliciesView(APIView):
         if not pol:
             return Response({"delivery_inside": "0", "delivery_outside": "0",
                              "free_delivery_over": None, "returns": "",
-                             "hours": "", "payment_note": ""})
+                             "hours": "", "payment_note": "", "shop_address": ""})
         return Response(self._shape(pol))
 
     def post(self, request):
@@ -2442,6 +2442,8 @@ class PoliciesView(APIView):
             pol.hours = d.get("hours") or ""
         if "payment_note" in d:
             pol.payment_note = d.get("payment_note") or ""
+        if "shop_address" in d:   # sales-setup (new-2)
+            pol.shop_address = " ".join(str(d.get("shop_address") or "").split())[:200]
         pol.save()
         return Response(self._shape(pol), status=201)
 
@@ -2452,7 +2454,8 @@ class PoliciesView(APIView):
                 "free_delivery_over": (str(pol.free_delivery_over)
                                        if pol.free_delivery_over is not None else None),
                 "returns": pol.returns, "hours": pol.hours,
-                "payment_note": pol.payment_note}
+                "payment_note": pol.payment_note,
+                "shop_address": getattr(pol, "shop_address", "")}
 
 
 class MorningSummaryView(APIView):

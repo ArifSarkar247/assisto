@@ -12,6 +12,8 @@ import 'seller_agent_screen.dart'
     show asciiDigits, baChannelIcon, baChannelLabel, baErrorText, bd;
 import 'package:assisto/widgets/app_sheet.dart';
 import 'agent_g1_screens.dart' show AgentBehaviourScreen;
+import '../../../feature_flags.dart' show FeatureFlags; // sales-setup
+import '../../../bizai/sales_setup_screen.dart'; // sales-setup (mockup 81)
 
 /// P1 — seller onboarding for the AI agent.
 ///
@@ -186,6 +188,27 @@ class _SellerSetupScreenState extends State<SellerSetupScreen> {
       );
     }
     return ListView(padding: const EdgeInsets.all(Gap.lg), children: [
+      // sales-setup (mockup 81): the 5-minute guided setup, only with its switch
+      if (FeatureFlags.instance.isOn('sales_setup_interview')) ...[
+        DsCard(
+          key: const ValueKey('ba-quick-setup'),
+          onTap: () async {
+            await Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (_) => SalesSetupScreen(
+                        source: ApiSalesSetupSource(context.read<AppState>().api))));
+            if (mounted) _load();
+          },
+          child: Row(children: [
+            const Icon(Icons.bolt_rounded),
+            const SizedBox(width: Gap.md),
+            Expanded(child: Text(ssStr(context, 'ssTitle'), style: AType.titleSmall)),
+            const Icon(Icons.chevron_right_rounded),
+          ]),
+        ),
+        const SizedBox(height: Gap.md),
+      ],
       _channelsCard(t),
       const SizedBox(height: Gap.md),
       _catalogCard(t),

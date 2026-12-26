@@ -145,6 +145,10 @@ WHERE = {
     "shop_offers_public": (
         "Offers page → shop icon (Shop offers); Business → Offer codes → shop icon (post a shop offer)",
         "অফার পাতা → দোকানের আইকন (দোকানের অফার); বিজনেস → অফার কোড → দোকানের আইকন (দোকানের অফার দিন)"),
+
+    "sales_setup_interview": (
+        "Business → AI sales agent → Setup → \"5-minute shop setup\" card",
+        "বিজনেস → AI সেলস এজেন্ট → সেটআপ → \"৫ মিনিটে দোকান সেটআপ\" কার্ড"),
     "assisto_market": (
         "Menu ☰ → Shopping → Assisto Market",
         "মেনু ☰ → কেনাকাটা → Assisto মার্কেট"),
