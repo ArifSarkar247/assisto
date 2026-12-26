@@ -434,7 +434,9 @@ void registerSpeedproofSzFlows() {
         await _timed(
           p,
           'blood_group_switch',
-          () => cell.onTap?.call(),
+          () {
+            cell.onTap?.call(); // same rule: never await the screen's own callback
+          },
           () =>
               f.h.recorder.hits.skip(from).any((x) => x.path.startsWith('/blood-panel/donors')) &&
               _bloodList(),
@@ -451,7 +453,15 @@ void registerSpeedproofSzFlows() {
         await _timed(
           p,
           'blood_request_form',
-          () => btn.onPressed?.call(),
+          // fire and forget: onPressed is the hub's async _newRequest, whose
+          // Future ends only when the form is CLOSED. `() => onPressed()`
+          // handed that Future to _timed, which awaited it -> the flow waited
+          // for the form to close while waiting for the form to show (the
+          // 6-min sz46 hang, found with frame-state diagnostics, run
+          // 51879701083). A block body returns nothing to await.
+          () {
+            btn.onPressed?.call();
+          },
           () =>
               find.byType(BloodRequestFormScreen).evaluate().isNotEmpty &&
               find.byKey(const ValueKey('bp-req-hospital')).evaluate().isNotEmpty,
