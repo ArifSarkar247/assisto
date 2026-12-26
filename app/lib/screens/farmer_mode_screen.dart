@@ -10,6 +10,8 @@ import '../ds/ds.dart';
 import '../widgets/farmer_engine.dart';
 import '../world/world_api.dart';
 import 'farmer/farmer_help.dart'; // p3farm: Help tab + crop calendar
+import 'farmer/farmer_market_screen.dart'; // farm-listing (mockup 83)
+import '../feature_flags.dart' show FeatureFlags; // farm-listing
 import '../widgets/skeleton.dart';
 import 'package:assisto/widgets/app_sheet.dart';
 import '../services/error_kind.dart' show honestFailText; // qa2
@@ -186,6 +188,19 @@ class _FarmerModeScreenState extends State<FarmerModeScreen> {
                 maxLines: 1,
                 style: _title.copyWith(fontWeight: FontWeight.bold)),
           ),
+          // farm-listing (mockup 83): prices, farmers' list, feed guide — only with the switch
+          actions: [
+            if (FeatureFlags.instance.isOn('farmer_listing'))
+              IconButton(
+                key: const ValueKey('farm-market'),
+                tooltip: fmStr(context, 'fmTitle'),
+                icon: const Icon(Icons.storefront_rounded),
+                onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => FarmerMarketScreen(source: ApiFarmSource(context.read<AppState>().api)))),
+              ),
+          ],
           bottom: TabBar(
             isScrollable: true,
             tabAlignment: TabAlignment.start,

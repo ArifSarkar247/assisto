@@ -8,6 +8,8 @@ Switch: farmer_listing (off until the owner's yes on mockup 83).
   POST farm/listings/<id>/contact         {note} ask the farmer for contact
   POST farm/listings/<id>/report          report a wrong / fake listing
   GET  farm/requests                      incoming + outgoing requests
+  GET  farm/meta                          divisions, districts, feed-guide state
+  POST farm/feed                          {animal, weight_kg, milk_l} (only with a DLS table)
   POST farm/requests/<id>/<accept|decline|withdraw>
 """
 from rest_framework import status
@@ -91,6 +93,30 @@ class FarmListingActView(APIView):
                 return _refuse(request, "not_found")
             return Response({"ok": True, "counted": counted})
         return _refuse(request, "not_found")
+
+
+class FarmMetaView(APIView):
+    def get(self, request):
+        off = _gate(request)
+        if off:
+            return off
+        return Response(FL.meta(req_lang(request)))
+
+
+class FarmFeedView(APIView):
+    """The livestock feed calculator — refuses until a complete, dated DLS
+    table is in (owner inbox 031: never an estimate or a placeholder)."""
+    def post(self, request):
+        off = _gate(request)
+        if off:
+            return off
+        from . import farm_feed
+        d = request.data or {}
+        res, err = farm_feed.compute(str(d.get("animal") or ""), d.get("weight_kg"), d.get("milk_l") or 0,
+                                     req_lang(request))
+        if err:
+            return Response({"ok": False, "reason": err}, status=404 if err == "not_available" else 400)
+        return Response({"ok": True, **res})
 
 
 class FarmRequestsView(APIView):

@@ -52,7 +52,7 @@ class FarmListingTests(TestCase):
 
     def _list(self, **kw):
         body = {"kind": "animal", "title": "দেশি গরু, ২ বছর", "qty_text": "১টি", "price_taka": "৮৫০০০",
-                "division": "rajshahi", "district": "Bogura"}
+                "division": "rajshahi", "district": "bogura"}
         body.update(kw)
         return self.f.post(L, body, format="json")
 
@@ -158,3 +158,63 @@ class FarmListingTests(TestCase):
         self.assertEqual(titles[0], "দেশি গরু, ২ বছর")
         kinds = [x["kind"] for x in self.b.get(L, {"kind": "produce"}).json()["listings"]]
         self.assertEqual(kinds, ["produce"])
+
+
+class FarmAreaAndFeedTests(TestCase):
+    """Owner conditions (inbox 031, mockup 83): the farmer list shows an area
+    only (a district from the official list, never free text); the feed
+    calculator is released only with a complete, dated DLS table."""
+
+    def setUp(self):
+        _flag("farmer_listing")
+        self.u = _user("Area")
+        self.c = _api(self.u)
+
+    def tearDown(self):
+        FF.invalidate()
+
+    def test_district_must_come_from_the_list(self):
+        r = self.c.post(L, {"kind": "crop", "title": "Potato 5 mon", "division": "rajshahi",
+                            "district": "House 4, Road 2, Bogura"}, format="json")
+        self.assertEqual(r.data["reason"], "bad_district")
+        r = self.c.post(L, {"kind": "crop", "title": "Potato 5 mon", "division": "rajshahi",
+                            "district": "bogura"}, format="json", HTTP_ACCEPT_LANGUAGE="bn")
+        self.assertEqual(r.status_code, 201, r.data)
+        self.assertEqual(r.data["listing"]["district_name"], "বগুড়া")
+
+    def test_meta_lists_districts_and_feed_guide_off_without_table(self):
+        j = self.c.get("/api/v1/farm/meta").json()
+        self.assertGreaterEqual(len(j["districts"]), 64)
+        self.assertEqual(j["feed_guide"], {"available": False})
+        r = self.c.post("/api/v1/farm/feed", {"animal": "cow_milking", "weight_kg": 300}, format="json")
+        self.assertEqual((r.status_code, r.data["reason"]), (404, "not_available"))
+
+    def test_incomplete_table_stays_hidden(self):
+        import json, tempfile, os
+        from core import farm_feed
+        d = tempfile.mkdtemp()
+        p = os.path.join(d, "t.json")
+        with open(p, "w") as f:   # no source / date -> never released
+            json.dump({"animals": [{"key": "cow", "items": [{"key": "straw", "kg_per_100kg_bw": 1}]}]}, f)
+        self.assertEqual(farm_feed.guide("en", path=p), {"available": False})
+        self.assertEqual(farm_feed.compute("cow", 300, path=p), (None, "not_available"))
+
+    def test_complete_dated_table_computes_with_source_and_date(self):
+        import json, tempfile, os
+        from core import farm_feed
+        d = tempfile.mkdtemp()
+        p = os.path.join(d, "t.json")
+        table = {"source": "TEST FIXTURE — not real figures", "date": "2026-01-01",
+                 "animals": [{"key": "cow", "label_en": "Cow", "label_bn": "গরু",
+                              "items": [{"key": "straw", "label_en": "Straw", "kg_per_100kg_bw": 1.0},
+                                        {"key": "mix", "label_en": "Mix", "kg_per_litre_milk": 0.5}]}]}
+        with open(p, "w") as f:
+            json.dump(table, f)
+        g = farm_feed.guide("en", path=p)
+        self.assertTrue(g["available"])
+        self.assertEqual((g["source"], g["date"]), ("TEST FIXTURE — not real figures", "2026-01-01"))
+        res, err = farm_feed.compute("cow", "৩০০", 8, "en", path=p)
+        self.assertIsNone(err)
+        self.assertEqual([(i["key"], i["kg"]) for i in res["items"]], [("straw", 3.0), ("mix", 4.0)])
+        self.assertEqual(farm_feed.compute("cow", 5000, path=p), (None, "bad_number"))
+        self.assertEqual(farm_feed.compute("horse", 300, path=p), (None, "bad_animal"))

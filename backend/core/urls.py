@@ -2322,6 +2322,8 @@ urlpatterns += [
     path("farm/listings/mine", farml.FarmMyListingsView.as_view()),
     path("farm/listings/<int:pk>/<str:action>", farml.FarmListingActView.as_view()),
     path("farm/requests", farml.FarmRequestsView.as_view()),
+    path("farm/meta", farml.FarmMetaView.as_view()),
+    path("farm/feed", farml.FarmFeedView.as_view()),
     path("farm/requests/<int:pk>/<str:action>", farml.FarmRequestActView.as_view()),
 ]
 # ---- /farm-listing ----

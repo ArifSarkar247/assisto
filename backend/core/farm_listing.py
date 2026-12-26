@@ -30,6 +30,31 @@ MAX_REQ_PER_DAY = 20
 HOLD_AFTER_REPORTS = 3
 MAX_PRICE = 10_000_000
 FEED_LIMIT = 50
+
+
+def _districts():
+    from .logic.missing_rules import DISTRICTS
+    return DISTRICTS
+
+
+DISTRICT_CODES = frozenset(d[0] for d in _districts())
+
+
+def district_name(code, lang):
+    for d in _districts():
+        if d[0] == code:
+            return d[2] if lang != "en" else d[1]
+    return ""
+
+
+def meta(lang):
+    """What the farmer pages need: divisions, districts (area only) and the
+    feed-guide state (core.farm_feed)."""
+    from .logic import sponsor as SP
+    from . import farm_feed as FF_
+    return {"divisions": list(SP.DIVISIONS),
+            "districts": [{"code": d[0], "name": d[2] if lang != "en" else d[1]} for d in _districts()],
+            "feed_guide": FF_.guide(lang)}
 _URL = re.compile(r"(https?://|www\.|\b[\w-]+\.(com|net|org|bd|xyz|shop|info)\b)", re.IGNORECASE)
 
 MSG = {
@@ -41,6 +66,7 @@ MSG = {
     "asks_advance": ("অগ্রিম টাকা চাওয়া যাবে না।", "You may not ask for an advance payment."),
     "bad_price": ("দাম টাকায় লিখুন (০ = আলোচনা সাপেক্ষে)।", "Write the price in taka (0 = ask)."),
     "bad_division": ("বিভাগ বেছে নিন।", "Pick a division."),
+    "bad_district": ("তালিকা থেকে জেলা বেছে নিন।", "Pick a district from the list."),
     "too_many": ("একসাথে সর্বোচ্চ ১০টি বিজ্ঞাপন রাখা যায় — পুরোনো একটি বন্ধ করুন।",
                  "You can keep at most 10 listings at once — close an old one."),
     "not_found": ("এটি পাওয়া যায়নি।", "Not found."),
@@ -88,8 +114,12 @@ def create(owner, data, now=None):
     if not (4 <= len(title) <= 80):
         return None, "bad_title"
     qty = _clean(data.get("qty_text"), 40)
-    district = _clean(data.get("district"), 40)
-    for t in (title, qty, district):
+    # owner inbox 031: area only — a district from the official list, never
+    # free text (so nobody can type a house / road address here)
+    district = str(data.get("district") or "").strip().lower()
+    if district and district not in DISTRICT_CODES:
+        return None, "bad_district"
+    for t in (title, qty):
         err = _guard(t)
         if err:
             return None, err
@@ -130,7 +160,8 @@ def listing_json(fl, lang, me=None):
                   "Price: ৳{:,}".format(fl.price_taka)))
     out = {"id": fl.id, "kind": fl.kind, "title": fl.title, "qty_text": fl.qty_text,
            "price_taka": fl.price_taka, "price_text": price, "division": fl.division,
-           "district": fl.district, "expires_at": fl.expires_at.isoformat(),
+           "district": fl.district, "district_name": district_name(fl.district, lang),
+           "expires_at": fl.expires_at.isoformat(),
            "mine": bool(me and fl.owner_id == me.id)}
     if out["mine"]:
         out["state"] = fl.state
