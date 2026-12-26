@@ -1,0 +1,1613 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A2",
+ "unit": 9,
+ "id": "en-a2-u09",
+ "version": 1,
+ "title": {
+  "bn": "বাসা ভাড়া ও মেরামত: just, already, yet",
+  "en": "Renting a flat and repairs: just, already, yet"
+ },
+ "can_do": {
+  "bn": "টু-লেট বিজ্ঞাপন পড়ে বাসার ভাড়া, অগ্রিম ও বিল বুঝতে পারবেন; বাড়িওয়ালাকে সমস্যা (পানির কল, বিদ্যুৎ, এসি) জানাতে পারবেন; কোন কাজ এইমাত্র হলো, আগেই হয়ে গেছে বা এখনো হয়নি তা বলতে পারবেন (just, already, yet)।",
+  "en": "Read a to-let advert and understand the rent, the advance and the bills; tell a landlord about a problem (a tap, the electricity, the AC); say what has just happened, what is already done and what is not done yet (just, already, yet)."
+ },
+ "lessons": [
+  {
+   "id": "en-a2-u09-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: বাসা ভাড়া",
+    "en": "Words: renting a flat"
+   },
+   "intro": {
+    "bn": "ঢাকায় বেশিরভাগ মানুষ ভাড়া বাসায় থাকেন। দেয়ালে 'TO-LET' লেখা দেখলে বুঝবেন বাসা খালি। এই শব্দগুলো বাড়িওয়ালার সাথে কথা বলতে লাগে।",
+    "en": "In Dhaka most people rent their homes. A 'TO-LET' sign on a wall means a flat is free. You need these words to talk to a landlord."
+   },
+   "items": [
+    {
+     "id": "en-a2-u09-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "landlord",
+     "pron_bn": "ল্যান্ডলর্ড",
+     "bn": "বাড়িওয়ালা",
+     "en": "the person who owns a flat and gets the rent",
+     "plural": "landlords",
+     "example": {
+      "target": "Our landlord lives on the fifth floor.",
+      "bn": "আমাদের বাড়িওয়ালা পাঁচতলায় থাকেন।",
+      "en": "The owner of our building has a flat on the fifth floor."
+     }
+    },
+    {
+     "id": "en-a2-u09-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "tenant",
+     "pron_bn": "টেন্যান্ট",
+     "bn": "ভাড়াটে",
+     "en": "a person who pays rent to live in a flat",
+     "plural": "tenants",
+     "example": {
+      "target": "The new tenants moved in on Friday.",
+      "bn": "নতুন ভাড়াটেরা শুক্রবার উঠেছেন।",
+      "en": "The new family who pay rent came on Friday."
+     }
+    },
+    {
+     "id": "en-a2-u09-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "advance",
+     "pron_bn": "অ্যাডভান্স",
+     "bn": "অগ্রিম ভাড়া",
+     "en": "money you pay before you move in, often two months' rent",
+     "plural": "-",
+     "example": {
+      "target": "The landlord asks for two months' advance.",
+      "bn": "বাড়িওয়ালা দুই মাসের অগ্রিম চান।",
+      "en": "The owner asks for the rent of two months first."
+     }
+    },
+    {
+     "id": "en-a2-u09-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "bill",
+     "pron_bn": "বিল",
+     "bn": "বিল (বিদ্যুৎ, পানি, গ্যাস)",
+     "en": "a paper that says how much you must pay for a service",
+     "plural": "bills",
+     "example": {
+      "target": "The electricity bill is high this month.",
+      "bn": "এ মাসে বিদ্যুৎ বিল বেশি।",
+      "en": "We must pay a lot for power this month."
+     }
+    },
+    {
+     "id": "en-a2-u09-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "electricity",
+     "pron_bn": "ইলেকট্রিসিটি",
+     "bn": "বিদ্যুৎ",
+     "en": "the power that makes lights and fans work",
+     "plural": "-",
+     "example": {
+      "target": "Is electricity included in the rent?",
+      "bn": "ভাড়ার মধ্যে কি বিদ্যুৎ বিল ধরা আছে?",
+      "en": "Do we pay for power inside the rent?"
+     }
+    },
+    {
+     "id": "en-a2-u09-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "neighbour",
+     "pron_bn": "নেইবার",
+     "bn": "প্রতিবেশী",
+     "en": "a person who lives near you",
+     "plural": "neighbours",
+     "example": {
+      "target": "Our neighbours are very kind.",
+      "bn": "আমাদের প্রতিবেশীরা খুব ভালো।",
+      "en": "The people who live next to us are very nice."
+     }
+    },
+    {
+     "id": "en-a2-u09-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "furniture",
+     "pron_bn": "ফার্নিচার",
+     "bn": "আসবাবপত্র",
+     "en": "tables, chairs, beds and other big things in a home",
+     "plural": "-",
+     "example": {
+      "target": "The flat comes with some furniture.",
+      "bn": "ফ্ল্যাটে কিছু আসবাবপত্র আছে।",
+      "en": "There are some tables, chairs and beds in the flat."
+     }
+    },
+    {
+     "id": "en-a2-u09-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "sofa",
+     "pron_bn": "সোফা",
+     "bn": "সোফা",
+     "en": "a long soft seat for two or three people",
+     "plural": "sofas",
+     "example": {
+      "target": "We bought a new sofa for the living room.",
+      "bn": "আমরা বসার ঘরের জন্য একটা নতুন সোফা কিনেছি।",
+      "en": "We got a new long seat for the living room."
+     }
+    },
+    {
+     "id": "en-a2-u09-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "stairs",
+     "pron_bn": "স্টেয়ার্স",
+     "bn": "সিঁড়ি",
+     "en": "steps that go up and down inside a building",
+     "plural": "-",
+     "example": {
+      "target": "The lift is broken, so we use the stairs.",
+      "bn": "লিফট নষ্ট, তাই আমরা সিঁড়ি ব্যবহার করি।",
+      "en": "The lift is broken, so we walk up the steps."
+     }
+    },
+    {
+     "id": "en-a2-u09-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "parking",
+     "pron_bn": "পার্কিং",
+     "bn": "গাড়ি রাখার জায়গা",
+     "en": "a place to leave a car or a motorbike",
+     "plural": "-",
+     "forms": [
+      "cars",
+      "car"
+     ],
+     "example": {
+      "target": "The building has parking for two cars.",
+      "bn": "ভবনে দুটো গাড়ি রাখার জায়গা আছে।",
+      "en": "There is space to leave two cars in the building."
+     }
+    },
+    {
+     "id": "en-a2-u09-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "security guard",
+     "pron_bn": "সিকিউরিটি গার্ড",
+     "bn": "নিরাপত্তারক্ষী, দারোয়ান",
+     "en": "a person whose job is to keep a building safe",
+     "plural": "security guards",
+     "example": {
+      "target": "The security guard is at the gate at night.",
+      "bn": "রাতে নিরাপত্তারক্ষী গেটে থাকেন।",
+      "en": "At night the man who keeps the building safe sits at the gate."
+     }
+    },
+    {
+     "id": "en-a2-u09-v12",
+     "type": "word",
+     "pos": "verb",
+     "target": "move in",
+     "pron_bn": "মুভ ইন",
+     "bn": "নতুন বাসায় ওঠা",
+     "en": "to start living in a new home",
+     "conj": {
+      "base": "move in",
+      "s3": "moves in",
+      "ing": "moving in",
+      "past": "moved in"
+     },
+     "example": {
+      "target": "We moved in last week.",
+      "bn": "আমরা গত সপ্তাহে নতুন বাসায় উঠেছি।",
+      "en": "We started living in our new home last week."
+     }
+    },
+    {
+     "id": "en-a2-u09-v13",
+     "type": "word",
+     "pos": "adj",
+     "target": "included",
+     "pron_bn": "ইনক্লুডেড",
+     "bn": "অন্তর্ভুক্ত, ধরা আছে",
+     "en": "part of the price",
+     "example": {
+      "target": "Water is included in the rent.",
+      "bn": "ভাড়ার মধ্যে পানির বিল ধরা আছে।",
+      "en": "The rent pays for the water too."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u09-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: বাসার সমস্যা ও মেরামত",
+    "en": "Words: problems and repairs at home"
+   },
+   "intro": {
+    "bn": "বাসায় কিছু নষ্ট হলে: The tap is leaking (কল দিয়ে পানি পড়ছে), The AC is broken (এসি নষ্ট)। মেরামতের লোক: plumber, electrician।",
+    "en": "When something goes wrong at home: The tap is leaking, The AC is broken. The people who repair: plumber, electrician."
+   },
+   "items": [
+    {
+     "id": "en-a2-u09-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "tap",
+     "pron_bn": "ট্যাপ",
+     "bn": "পানির কল",
+     "en": "the thing you turn to get water",
+     "plural": "taps",
+     "example": {
+      "target": "The tap in the kitchen is old.",
+      "bn": "রান্নাঘরের কলটা পুরোনো।",
+      "en": "The kitchen tap has been there for many years."
+     }
+    },
+    {
+     "id": "en-a2-u09-n02",
+     "type": "word",
+     "pos": "verb",
+     "target": "leak",
+     "pron_bn": "লিক",
+     "bn": "চুইয়ে পড়া, ফুটো দিয়ে পড়া",
+     "en": "to let water or gas come out through a small hole",
+     "conj": {
+      "base": "leak",
+      "s3": "leaks",
+      "ing": "leaking",
+      "past": "leaked"
+     },
+     "example": {
+      "target": "The roof leaks when it rains.",
+      "bn": "বৃষ্টি হলে ছাদ দিয়ে পানি পড়ে।",
+      "en": "Water comes in through the roof in the rain."
+     }
+    },
+    {
+     "id": "en-a2-u09-n03",
+     "type": "word",
+     "pos": "adj",
+     "target": "broken",
+     "pron_bn": "ব্রোকেন",
+     "bn": "ভাঙা, নষ্ট",
+     "en": "out of order because something is wrong with it",
+     "example": {
+      "target": "The fan is broken again.",
+      "bn": "পাখাটা আবার নষ্ট হয়েছে।",
+      "en": "Something is wrong with the fan again."
+     }
+    },
+    {
+     "id": "en-a2-u09-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "repair",
+     "pron_bn": "রিপেয়ার",
+     "bn": "মেরামত করা",
+     "en": "to make a broken thing work again",
+     "conj": {
+      "base": "repair",
+      "s3": "repairs",
+      "ing": "repairing",
+      "past": "repaired"
+     },
+     "example": {
+      "target": "The electrician repaired the light.",
+      "bn": "ইলেকট্রিশিয়ান বাতিটা মেরামত করেছেন।",
+      "en": "The electrician made the light work again."
+     }
+    },
+    {
+     "id": "en-a2-u09-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "fix",
+     "pron_bn": "ফিক্স",
+     "bn": "ঠিক করা",
+     "en": "to repair",
+     "conj": {
+      "base": "fix",
+      "s3": "fixes",
+      "ing": "fixing",
+      "past": "fixed"
+     },
+     "example": {
+      "target": "Can you fix my phone?",
+      "bn": "আমার ফোনটা ঠিক করে দিতে পারবেন?",
+      "en": "Is it possible for you to repair my phone?"
+     }
+    },
+    {
+     "id": "en-a2-u09-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "plumber",
+     "pron_bn": "প্লাম্বার",
+     "bn": "প্লাম্বার, কলমিস্ত্রি",
+     "en": "a person who repairs water pipes and taps",
+     "plural": "plumbers",
+     "example": {
+      "target": "I have called the plumber.",
+      "bn": "আমি কলমিস্ত্রিকে ফোন করেছি।",
+      "en": "I have phoned the man who repairs taps."
+     }
+    },
+    {
+     "id": "en-a2-u09-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "AC",
+     "pron_bn": "এসি",
+     "bn": "এসি, শীতাতপ যন্ত্র",
+     "en": "a machine that makes a room cool",
+     "plural": "ACs",
+     "example": {
+      "target": "The AC makes a lot of noise.",
+      "bn": "এসিটা অনেক শব্দ করে।",
+      "en": "The cooling machine is very loud."
+     }
+    },
+    {
+     "id": "en-a2-u09-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "noise",
+     "pron_bn": "নয়েজ",
+     "bn": "শব্দ, আওয়াজ (বিরক্তিকর)",
+     "en": "a loud or bad sound",
+     "plural": "noises",
+     "example": {
+      "target": "There is a lot of noise from the road.",
+      "bn": "রাস্তা থেকে অনেক আওয়াজ আসে।",
+      "en": "The road is very loud."
+     }
+    },
+    {
+     "id": "en-a2-u09-n09",
+     "type": "word",
+     "pos": "adj",
+     "target": "noisy",
+     "pron_bn": "নয়েজি",
+     "bn": "শব্দময়, কোলাহলপূর্ণ",
+     "en": "making a lot of noise",
+     "example": {
+      "target": "Our street is very noisy at night.",
+      "bn": "রাতে আমাদের রাস্তায় খুব আওয়াজ হয়।",
+      "en": "Our road is loud at night."
+     }
+    },
+    {
+     "id": "en-a2-u09-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "wall",
+     "pron_bn": "ওয়াল",
+     "bn": "দেয়াল",
+     "en": "one of the sides of a room or a building",
+     "plural": "walls",
+     "forms": [
+      "crack"
+     ],
+     "example": {
+      "target": "There is a crack in the wall.",
+      "bn": "দেয়ালে একটা ফাটল আছে।",
+      "en": "One side of the room has a crack."
+     }
+    },
+    {
+     "id": "en-a2-u09-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "paint",
+     "pron_bn": "পেইন্ট",
+     "bn": "রং করা",
+     "en": "to put colour on a wall or a picture",
+     "conj": {
+      "base": "paint",
+      "s3": "paints",
+      "ing": "painting",
+      "past": "painted"
+     },
+     "example": {
+      "target": "The landlord has painted the flat.",
+      "bn": "বাড়িওয়ালা ফ্ল্যাটটা রং করেছেন।",
+      "en": "The owner has put new colour on the walls."
+     }
+    },
+    {
+     "id": "en-a2-u09-n12",
+     "type": "word",
+     "pos": "verb",
+     "target": "clean up",
+     "pron_bn": "ক্লিন আপ",
+     "bn": "গুছিয়ে পরিষ্কার করা",
+     "en": "to make a place clean and tidy",
+     "conj": {
+      "base": "clean up",
+      "s3": "cleans up",
+      "ing": "cleaning up",
+      "past": "cleaned up"
+     },
+     "example": {
+      "target": "We cleaned up the flat before Eid.",
+      "bn": "ঈদের আগে আমরা ফ্ল্যাট গুছিয়ে পরিষ্কার করেছিলাম।",
+      "en": "We made our home clean and tidy before Eid."
+     }
+    },
+    {
+     "id": "en-a2-u09-n13",
+     "type": "word",
+     "pos": "noun",
+     "target": "news",
+     "pron_bn": "নিউজ",
+     "bn": "খবর",
+     "en": "new information about something that has happened",
+     "plural": "-",
+     "example": {
+      "target": "I have good news: I've got a job!",
+      "bn": "আমার একটা ভালো খবর আছে: আমি চাকরি পেয়েছি!",
+      "en": "Something nice has happened: I've found work!"
+     }
+    },
+    {
+     "id": "en-a2-u09-n14",
+     "type": "word",
+     "pos": "noun",
+     "target": "problem",
+     "pron_bn": "প্রবলেম",
+     "bn": "সমস্যা",
+     "en": "something that is wrong and needs help",
+     "plural": "problems",
+     "example": {
+      "target": "We have a problem with the water.",
+      "bn": "পানি নিয়ে আমাদের একটা সমস্যা আছে।",
+      "en": "Something is wrong with the water."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u09-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: বাড়িওয়ালার সাথে কথা",
+    "en": "Phrases: talking to the landlord"
+   },
+   "items": [
+    {
+     "id": "en-a2-u09-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How much is the rent?",
+     "pron_bn": "হাউ মাচ ইজ দ্য রেন্ট",
+     "bn": "ভাড়া কত?",
+     "en": "What do I pay every month for the flat?",
+     "example": {
+      "target": "It's a nice flat. How much is the rent?",
+      "bn": "ফ্ল্যাটটা সুন্দর। ভাড়া কত?",
+      "en": "The flat is nice. What do I pay every month for it?"
+     }
+    },
+    {
+     "id": "en-a2-u09-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Are the bills included?",
+     "pron_bn": "আর দ্য বিলস ইনক্লুডেড",
+     "bn": "বিলগুলো কি ভাড়ার মধ্যে ধরা?",
+     "en": "Does the rent pay for water, gas and power too?",
+     "example": {
+      "target": "Fifteen thousand taka. Are the bills included?",
+      "bn": "পনেরো হাজার টাকা। বিলগুলো কি ভাড়ার মধ্যে ধরা?",
+      "en": "Fifteen thousand taka. Does the rent pay for water, gas and power too?"
+     }
+    },
+    {
+     "id": "en-a2-u09-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "When can I move in?",
+     "pron_bn": "হোয়েন ক্যান আই মুভ ইন",
+     "bn": "আমি কবে উঠতে পারব?",
+     "en": "From which day can I live there?",
+     "example": {
+      "target": "I'll take the flat. When can I move in?",
+      "bn": "ফ্ল্যাটটা নেব। কবে উঠতে পারব?",
+      "en": "I decide to rent the flat. From which day can I live there?"
+     }
+    },
+    {
+     "id": "en-a2-u09-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "There's a problem with …",
+     "pron_bn": "দেয়ারস আ প্রবলেম উইথ",
+     "bn": "… নিয়ে একটা সমস্যা হয়েছে",
+     "en": "something is wrong with …",
+     "example": {
+      "target": "There's a problem with the AC.",
+      "bn": "এসি নিয়ে একটা সমস্যা হয়েছে।",
+      "en": "Something is wrong with the AC."
+     }
+    },
+    {
+     "id": "en-a2-u09-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "It isn't working.",
+     "pron_bn": "ইট ইজন্ট ওয়ার্কিং",
+     "bn": "এটা কাজ করছে না।",
+     "en": "It is broken; it does not run.",
+     "example": {
+      "target": "The lift isn't working again.",
+      "bn": "লিফট আবার কাজ করছে না।",
+      "en": "The lift does not run again."
+     }
+    },
+    {
+     "id": "en-a2-u09-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Could you send someone?",
+     "pron_bn": "কুড ইউ সেন্ড সামওয়ান",
+     "bn": "কাউকে পাঠাতে পারবেন?",
+     "en": "Can you ask a repair person to come?",
+     "example": {
+      "target": "The tap is leaking. Could you send someone?",
+      "bn": "কল দিয়ে পানি পড়ছে। কাউকে পাঠাতে পারবেন?",
+      "en": "Water is coming out of the tap. Can you ask a repair person to come?"
+     }
+    },
+    {
+     "id": "en-a2-u09-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "as soon as possible",
+     "pron_bn": "অ্যাজ সুন অ্যাজ পসিবল",
+     "bn": "যত তাড়াতাড়ি সম্ভব",
+     "en": "very quickly, at the first chance",
+     "example": {
+      "target": "Please fix it as soon as possible.",
+      "bn": "দয়া করে যত তাড়াতাড়ি সম্ভব ঠিক করে দিন।",
+      "en": "Please repair it very quickly."
+     }
+    },
+    {
+     "id": "en-a2-u09-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Don't worry.",
+     "pron_bn": "ডোন্ট ওয়ারি",
+     "bn": "চিন্তা করবেন না।",
+     "en": "Everything will be fine; do not be afraid.",
+     "example": {
+      "target": "Don't worry. The plumber is coming today.",
+      "bn": "চিন্তা করবেন না। কলমিস্ত্রি আজ আসছে।",
+      "en": "Everything will be fine; do not be afraid. The plumber is coming today."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u09-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: কী হয়েছে, কী হয়নি",
+    "en": "Sentences: what has happened and what hasn't"
+   },
+   "items": [
+    {
+     "id": "en-a2-u09-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I've just paid the rent.",
+     "pron_bn": "আইভ জাস্ট পেইড দ্য রেন্ট",
+     "bn": "আমি এইমাত্র ভাড়া দিলাম।",
+     "en": "A moment ago I gave the money for the flat.",
+     "example": {
+      "target": "I've just paid the rent by bKash.",
+      "bn": "আমি এইমাত্র বিকাশে ভাড়া দিলাম।",
+      "en": "A moment ago I gave the money for the flat by bKash."
+     }
+    },
+    {
+     "id": "en-a2-u09-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The plumber has already fixed the tap.",
+     "pron_bn": "দ্য প্লাম্বার হ্যাজ অলরেডি ফিক্সড দ্য ট্যাপ",
+     "bn": "কলমিস্ত্রি আগেই কলটা ঠিক করে দিয়েছে।",
+     "en": "The tap is working now; the repair happened before.",
+     "example": {
+      "target": "Good news: the plumber has already fixed the tap.",
+      "bn": "ভালো খবর: কলমিস্ত্রি আগেই কলটা ঠিক করে দিয়েছে।",
+      "en": "Good news: the tap is working now; the repair happened before."
+     }
+    },
+    {
+     "id": "en-a2-u09-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The electrician hasn't come yet.",
+     "pron_bn": "দ্য ইলেকট্রিশিয়ান হ্যাজন্ট কাম ইয়েট",
+     "bn": "ইলেকট্রিশিয়ান এখনো আসেননি।",
+     "en": "The electrician is not here; we are still waiting.",
+     "example": {
+      "target": "It's six o'clock and the electrician hasn't come yet.",
+      "bn": "ছয়টা বাজে, ইলেকট্রিশিয়ান এখনো আসেননি।",
+      "en": "It is six and we are still waiting for the electrician; he is not here."
+     }
+    },
+    {
+     "id": "en-a2-u09-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Have you found a flat yet?",
+     "pron_bn": "হ্যাভ ইউ ফাউন্ড আ ফ্ল্যাট ইয়েট",
+     "bn": "তুমি কি এখনো পর্যন্ত বাসা পেয়েছ?",
+     "en": "Do you have a new home now?",
+     "example": {
+      "target": "You're moving next month. Have you found a flat yet?",
+      "bn": "তুমি আগামী মাসে বাসা বদলাচ্ছ। এখনো পর্যন্ত বাসা পেয়েছ?",
+      "en": "You are moving next month. Do you have a new home now?"
+     }
+    },
+    {
+     "id": "en-a2-u09-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We've lived here since 2021.",
+     "pron_bn": "উইভ লিভড হিয়ার সিন্স টোয়েন্টি টোয়েন্টি-ওয়ান",
+     "bn": "আমরা ২০২১ থেকে এখানে থাকি।",
+     "en": "Our home has been here from 2021 until now.",
+     "example": {
+      "target": "We've lived here since 2021, and we like the area.",
+      "bn": "আমরা ২০২১ থেকে এখানে থাকি, এলাকাটা আমাদের ভালো লাগে।",
+      "en": "Our home has been here from 2021 until now, and we like the area."
+     }
+    },
+    {
+     "id": "en-a2-u09-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The landlord has painted the walls.",
+     "pron_bn": "দ্য ল্যান্ডলর্ড হ্যাজ পেইন্টেড দ্য ওয়ালস",
+     "bn": "বাড়িওয়ালা দেয়ালগুলো রং করেছেন।",
+     "en": "The owner put new colour on the walls, and now they look new.",
+     "example": {
+      "target": "Before we moved in, the landlord painted the walls.",
+      "bn": "আমরা ওঠার আগে বাড়িওয়ালা দেয়ালগুলো রং করেছিলেন।",
+      "en": "Before we came to live there, the owner put new colour on the walls."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u09-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: present perfect — just, already, yet",
+    "en": "Grammar: present perfect — just, already, yet"
+   },
+   "explain": {
+    "bn": "১) just = এইমাত্র: have/has + just + তৃতীয় রূপ। I've just paid the rent। just বসে have আর তৃতীয় রূপের মাঝে।\n২) already = আগেই (ভাবার আগেই হয়ে গেছে): The plumber has already fixed the tap। already-ও have আর তৃতীয় রূপের মাঝে।\n৩) yet = এখনো (না-বাচক) / এর মধ্যে (প্রশ্ন), বসে বাক্যের শেষে: He hasn't come yet. Have you paid yet?\n৪) ফলটা এখন গুরুত্বপূর্ণ: I've lost my key (এখন চাবি নেই)। সময় বললে আবার past simple: I lost my key yesterday।\n৫) ছোট রূপ: I've, you've, we've, they've, he's/she's (= has), hasn't, haven't।\n৬) সাধারণ ভুল: 'I have paid yet' (ঠিক: I have already paid / I haven't paid yet), 'He hasn't came' (ঠিক: come), 'Did you pay the bill already?' — ব্রিটিশ ইংরেজিতে ভালো: Have you paid the bill yet?",
+    "en": "1) just = a very short time ago: have/has + just + third form. I've just paid the rent. just goes between have and the third form.\n2) already = before now (sooner than you thought): The plumber has already fixed the tap. already also goes between have and the third form.\n3) yet = up to now, in negatives and questions, at the end: He hasn't come yet. Have you paid yet?\n4) The result matters now: I've lost my key (I have no key now). With a time we use the past simple again: I lost my key yesterday.\n5) Short forms: I've, you've, we've, they've, he's/she's (= has), hasn't, haven't.\n6) Common mistakes: 'I have paid yet' (right: I have already paid / I haven't paid yet), 'He hasn't came' (right: come), 'Did you pay the bill already?' — in British English say: Have you paid the bill yet?"
+   },
+   "table": [
+    [
+     "just",
+     "have/has + just + third form",
+     "I've just paid the rent."
+    ],
+    [
+     "already",
+     "have/has + already + third form",
+     "He has already fixed the tap."
+    ],
+    [
+     "yet",
+     "haven't … yet · Have you … yet?",
+     "She hasn't come yet. Have you paid yet?"
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a2-u09-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I've just …",
+     "pron_bn": "আইভ জাস্ট",
+     "bn": "আমি এইমাত্র … করলাম",
+     "en": "a moment ago I …",
+     "example": {
+      "target": "I've just come home.",
+      "bn": "আমি এইমাত্র বাসায় এলাম।",
+      "en": "A moment ago I got home."
+     }
+    },
+    {
+     "id": "en-a2-u09-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "already",
+     "pron_bn": "অলরেডি",
+     "bn": "আগেই, ইতোমধ্যে",
+     "en": "before now, sooner than expected",
+     "example": {
+      "target": "We've already eaten dinner.",
+      "bn": "আমরা আগেই রাতের খাবার খেয়ে ফেলেছি।",
+      "en": "Our evening meal is finished before now."
+     }
+    },
+    {
+     "id": "en-a2-u09-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "not … yet",
+     "pron_bn": "নট … ইয়েট",
+     "bn": "এখনো … হয়নি (yet শেষে)",
+     "en": "up to now it has not happened",
+     "example": {
+      "target": "I haven't paid the gas bill yet.",
+      "bn": "আমি এখনো গ্যাস বিল দিইনি।",
+      "en": "Up to now the gas bill is not paid."
+     }
+    },
+    {
+     "id": "en-a2-u09-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Have you … yet?",
+     "pron_bn": "হ্যাভ ইউ … ইয়েট",
+     "bn": "তুমি কি এর মধ্যে … করেছ?",
+     "en": "a question: is it done now?",
+     "example": {
+      "target": "Have you called the landlord yet?",
+      "bn": "তুমি কি এর মধ্যে বাড়িওয়ালাকে ফোন করেছ?",
+      "en": "Is the call to the landlord done now?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u09-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "just, already বা yet লিখুন।",
+      "en": "Write just, already or yet."
+     },
+     "explain": {
+      "bn": "না-বাচক বাক্যের শেষে yet।",
+      "en": "yet at the end of a negative."
+     },
+     "target": "The plumber hasn't come ___.",
+     "answer": [
+      "yet"
+     ]
+    },
+    {
+     "id": "en-a2-u09-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "already বসে have আর তৃতীয় রূপের মাঝে।",
+      "en": "already goes between have and the third form."
+     },
+     "options": [
+      "I have already paid the rent.",
+      "I have paid yet the rent.",
+      "I have paid already yet."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u09-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "has + just + তৃতীয় রূপ।",
+      "en": "has + just + third form."
+     },
+     "options": [
+      "She has arrived just.",
+      "She has just arrived.",
+      "She just has arrive."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u09-g-x4",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "বন্ধনীর ক্রিয়ার তৃতীয় রূপ লিখুন: (find)",
+      "en": "Write the third form: (find)"
+     },
+     "explain": {
+      "bn": "find → found → found।",
+      "en": "find → found → found."
+     },
+     "target": "Have you ___ a new flat yet?",
+     "answer": [
+      "found"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u09-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: টু-লেট বিজ্ঞাপন ও বাড়িওয়ালার মেসেজ",
+    "en": "Reading: a to-let advert and a message from the landlord"
+   },
+   "text": {
+    "target": "TO-LET from 1 April\nFlat 3B, House 14, Road 7, Mohammadpur. 2 bedrooms, 2 bathrooms, a living room, a kitchen and a balcony. Third floor, with a lift. Gas, water and a security guard 24 hours. Rent: 22,000 taka a month. Bills are not included. Advance: two months. Families only. Call the landlord: 01711-000000.\nMessage from the landlord, 28 March:\nDear Ms Sultana, welcome! I have already painted the flat, and the electrician has just checked the lights and the fans. The plumber hasn't fixed the kitchen tap yet, but he is coming tomorrow morning. I have left the keys with the security guard. Please pay the rent by the 5th of every month.",
+    "bn": "টু-লেট — ১ এপ্রিল থেকে\nফ্ল্যাট ৩বি, বাড়ি ১৪, রোড ৭, মোহাম্মদপুর। ২টি শোবার ঘর, ২টি বাথরুম, একটি বসার ঘর, রান্নাঘর ও বারান্দা। তিনতলা, লিফট আছে। গ্যাস, পানি আর ২৪ ঘণ্টা নিরাপত্তারক্ষী। ভাড়া: মাসে ২২,০০০ টাকা। বিল ভাড়ার মধ্যে নয়। অগ্রিম: দুই মাস। শুধু পরিবার। বাড়িওয়ালাকে ফোন করুন: 01711-000000।\nবাড়িওয়ালার মেসেজ, ২৮ মার্চ:\nপ্রিয় মিস সুলতানা, স্বাগতম! আমি আগেই ফ্ল্যাট রং করে দিয়েছি, আর ইলেকট্রিশিয়ান এইমাত্র বাতি ও পাখাগুলো দেখে গেছেন। কলমিস্ত্রি এখনো রান্নাঘরের কল ঠিক করেননি, তবে তিনি আগামীকাল সকালে আসছেন। চাবি নিরাপত্তারক্ষীর কাছে রেখেছি। দয়া করে প্রতি মাসের ৫ তারিখের মধ্যে ভাড়া দেবেন।",
+    "en": "A two-bedroom flat in Mohammadpur for 22,000 taka a month plus bills, two months' advance, families only. The landlord has painted it, the electrician has just checked the lights, the plumber will fix the kitchen tap tomorrow, and the keys are with the guard. Rent is due by the 5th."
+   },
+   "items": [
+    {
+     "id": "en-a2-u09-r01",
+     "type": "word",
+     "pos": "adj",
+     "target": "only",
+     "pron_bn": "ওনলি",
+     "bn": "শুধু, কেবল",
+     "en": "just; for this group",
+     "example": {
+      "target": "This flat is for families only.",
+      "bn": "এই ফ্ল্যাটটা শুধু পরিবারের জন্য।",
+      "en": "Just families can rent this flat."
+     }
+    },
+    {
+     "id": "en-a2-u09-r02",
+     "type": "word",
+     "pos": "verb",
+     "target": "lock",
+     "pron_bn": "লক",
+     "bn": "তালা দেওয়া",
+     "en": "to close a door with a key",
+     "conj": {
+      "base": "lock",
+      "s3": "locks",
+      "ing": "locking",
+      "past": "locked"
+     },
+     "example": {
+      "target": "Please lock the door at night.",
+      "bn": "দয়া করে রাতে দরজায় তালা দিন।",
+      "en": "Please close the door with a key at night."
+     }
+    },
+    {
+     "id": "en-a2-u09-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "guard",
+     "pron_bn": "গার্ড",
+     "bn": "পাহারাদার, দারোয়ান",
+     "en": "a person who watches a place and keeps it safe",
+     "plural": "guards",
+     "example": {
+      "target": "The guard knows all the tenants.",
+      "bn": "দারোয়ান সব ভাড়াটেকে চেনেন।",
+      "en": "The man at the gate knows everyone who rents a flat."
+     }
+    },
+    {
+     "id": "en-a2-u09-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "switch",
+     "pron_bn": "সুইচ",
+     "bn": "সুইচ",
+     "en": "a small thing on the wall that you press to start a light or a fan",
+     "plural": "switches",
+     "example": {
+      "target": "The switch for the fan is next to the door.",
+      "bn": "পাখার সুইচ দরজার পাশে।",
+      "en": "You start the fan by the door."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u09-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ভাড়ার মধ্যে বিল ধরা আছে।",
+      "en": "The bills are included in the rent."
+     },
+     "explain": {
+      "bn": "Bills are not included — বিল আলাদা।",
+      "en": "Bills are not included."
+     },
+     "answer": false
+    },
+    {
+     "id": "en-a2-u09-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কোন কাজটা এখনো হয়নি?",
+      "en": "Which job hasn't happened yet?"
+     },
+     "explain": {
+      "bn": "The plumber hasn't fixed the kitchen tap yet।",
+      "en": "The plumber hasn't fixed the kitchen tap yet."
+     },
+     "options": [
+      "painting the flat",
+      "checking the lights",
+      "fixing the kitchen tap"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a2-u09-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "চাবি কোথায়?",
+      "en": "Where are the keys?"
+     },
+     "explain": {
+      "bn": "I have left the keys with the security guard।",
+      "en": "I have left the keys with the security guard."
+     },
+     "options": [
+      "with the security guard",
+      "with the plumber",
+      "in the kitchen"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u09-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: বাড়িওয়ালাকে ফোন",
+    "en": "Listening: a phone call to the landlord"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Hello, Mr Chowdhury? This is Sumi from flat 4A.",
+     "bn": "হ্যালো, জনাব চৌধুরী? আমি ৪এ ফ্ল্যাটের সুমি।",
+     "en": "Hello, Mr Chowdhury? Sumi from flat 4A is speaking."
+    },
+    {
+     "spk": "B",
+     "text": "Hello, Sumi. How can I help?",
+     "bn": "হ্যালো, সুমি। কীভাবে সাহায্য করতে পারি?",
+     "en": "Hello, Sumi. What do you need?"
+    },
+    {
+     "spk": "A",
+     "text": "There's a problem with the bathroom. The tap is leaking, and water is on the floor.",
+     "bn": "বাথরুমে একটা সমস্যা হয়েছে। কল দিয়ে পানি পড়ছে, মেঝেতে পানি।",
+     "en": "Something is wrong in the bathroom. Water comes out of the tap and the floor is wet."
+    },
+    {
+     "spk": "B",
+     "text": "Oh no! Have you closed the main water tap yet?",
+     "bn": "হায়! তুমি কি মূল পানির কলটা এর মধ্যে বন্ধ করেছ?",
+     "en": "Oh dear! Is the main water tap shut now?"
+    },
+    {
+     "spk": "A",
+     "text": "Yes, I've just closed it.",
+     "bn": "জি, এইমাত্র বন্ধ করলাম।",
+     "en": "Yes, a moment ago I shut it."
+    },
+    {
+     "spk": "B",
+     "text": "Good. I've already called the plumber. He'll come at four o'clock today.",
+     "bn": "ভালো। আমি আগেই কলমিস্ত্রিকে ফোন করেছি। তিনি আজ চারটায় আসবেন।",
+     "en": "Good. My call to the plumber is done. He is coming at 4 pm today."
+    },
+    {
+     "spk": "A",
+     "text": "Thank you. And the AC in the bedroom isn't working too.",
+     "bn": "ধন্যবাদ। আর শোবার ঘরের এসিটাও কাজ করছে না।",
+     "en": "Thanks. Also the AC in the bedroom is broken."
+    },
+    {
+     "spk": "B",
+     "text": "OK, I'll send an electrician tomorrow morning.",
+     "bn": "ঠিক আছে, আগামীকাল সকালে একজন ইলেকট্রিশিয়ান পাঠাব।",
+     "en": "Fine, an electrician will come the next morning."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a2-u09-h01",
+     "type": "word",
+     "pos": "adj",
+     "target": "main",
+     "pron_bn": "মেইন",
+     "bn": "প্রধান, মূল",
+     "en": "the biggest or most important",
+     "example": {
+      "target": "The main road is very busy.",
+      "bn": "প্রধান সড়কে খুব ভিড়।",
+      "en": "The biggest road has a lot of traffic."
+     }
+    },
+    {
+     "id": "en-a2-u09-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How can I help?",
+     "pron_bn": "হাউ ক্যান আই হেল্প",
+     "bn": "কীভাবে সাহায্য করতে পারি?",
+     "en": "What do you need from me?",
+     "example": {
+      "target": "Hello, this is the landlord. How can I help?",
+      "bn": "হ্যালো, আমি বাড়িওয়ালা বলছি। কীভাবে সাহায্য করতে পারি?",
+      "en": "Hello, the owner of the building is speaking. What do you need from me?"
+     }
+    },
+    {
+     "id": "en-a2-u09-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Oh no!",
+     "pron_bn": "ও নো",
+     "bn": "ওহ না! (খারাপ খবর শুনে)",
+     "en": "what you say when you hear bad news; no good!",
+     "example": {
+      "target": "Oh no! I've lost my key!",
+      "bn": "ওহ না! আমি চাবি হারিয়ে ফেলেছি!",
+      "en": "No good! My key is missing!"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u09-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: বাথরুমে কী সমস্যা?",
+      "en": "Listen: what is the problem in the bathroom?"
+     },
+     "explain": {
+      "bn": "The tap is leaking — কল দিয়ে পানি পড়ছে।",
+      "en": "The tap is leaking."
+     },
+     "tts": "There's a problem with the bathroom. The tap is leaking, and water is on the floor.",
+     "options": [
+      "The light is broken.",
+      "The tap is leaking.",
+      "The door is broken."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u09-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কলমিস্ত্রি কখন আসবে?",
+      "en": "Listen: when will the plumber come?"
+     },
+     "explain": {
+      "bn": "at four o'clock today — আজ চারটায়।",
+      "en": "at four o'clock today."
+     },
+     "tts": "Good. I've already called the plumber. He'll come at four o'clock today.",
+     "options": [
+      "at 4 tomorrow",
+      "at 10 today",
+      "at 4 today"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a2-u09-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শোবার ঘরে কী কাজ করছে না?",
+      "en": "Listen: what isn't working in the bedroom?"
+     },
+     "explain": {
+      "bn": "the AC in the bedroom isn't working — এসি।",
+      "en": "the AC in the bedroom isn't working."
+     },
+     "tts": "Thank you. And the AC in the bedroom isn't working too.",
+     "options": [
+      "the AC",
+      "the fan",
+      "the light"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u09-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: বাড়িওয়ালাকে সমস্যা জানানো",
+    "en": "Writing: a message to the landlord about a problem"
+   },
+   "task": {
+    "bn": "বাড়িওয়ালাকে একটা মেসেজ লিখুন (প্রায় ৫০ শব্দ): আপনি কে (ফ্ল্যাট নম্বর), কোন জিনিস নষ্ট (There's a problem with …), আপনি এইমাত্র বা আগেই কী করেছেন (just / already), কী এখনো হয়নি (yet), আর ভদ্রভাবে কাউকে পাঠাতে বলুন।",
+    "en": "Write a message to your landlord (about 50 words): who you are (flat number), what is broken (There's a problem with …), what you have just or already done (just / already), what has not happened yet (yet), and politely ask him to send someone."
+   },
+   "min_words": 50,
+   "checks": [
+    {
+     "any": [
+      "flat"
+     ],
+     "bn": "ফ্ল্যাট নম্বর",
+     "en": "Flat number"
+    },
+    {
+     "any": [
+      "problem",
+      "broken",
+      "isn't working",
+      "leaking"
+     ],
+     "bn": "সমস্যা লিখেছেন",
+     "en": "You described the problem"
+    },
+    {
+     "any": [
+      "just",
+      "already"
+     ],
+     "bn": "just / already",
+     "en": "just / already"
+    },
+    {
+     "any": [
+      "yet"
+     ],
+     "bn": "yet দিয়ে বাক্য",
+     "en": "A sentence with yet"
+    },
+    {
+     "any": [
+      "could you",
+      "can you",
+      "please send"
+     ],
+     "bn": "ভদ্র অনুরোধ",
+     "en": "A polite request"
+    }
+   ],
+   "model": {
+    "target": "Dear Mr Rahman,\nThis is Rakib from flat 2C. There's a problem with the fan in the living room. It has stopped working, and it is very hot. I have already checked the switch, and I have just changed the fuse, but the fan hasn't started yet. Could you send an electrician as soon as possible, please?\nThank you,\nRakib",
+    "bn": "প্রিয় জনাব রহমান,\nআমি ২সি ফ্ল্যাটের রাকিব। বসার ঘরের পাখায় একটা সমস্যা হয়েছে। এটা বন্ধ হয়ে গেছে, আর খুব গরম লাগছে। আমি আগেই সুইচ দেখেছি, আর এইমাত্র ফিউজ বদলেছি, কিন্তু পাখা এখনো চালু হয়নি। দয়া করে যত তাড়াতাড়ি সম্ভব একজন ইলেকট্রিশিয়ান পাঠাতে পারবেন?\nধন্যবাদ,\nরাকিব",
+    "en": "Rakib in flat 2C tells the landlord the living-room fan has stopped; he has checked the switch and changed the fuse, but it still does not work, so he asks for an electrician soon."
+   },
+   "items": [
+    {
+     "id": "en-a2-u09-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "This is Rakib from flat 2C.",
+     "pron_bn": "দিস ইজ রাকিব ফ্রম ফ্ল্যাট টু সি",
+     "bn": "আমি ২সি ফ্ল্যাটের রাকিব।",
+     "en": "My name is Rakib and I live in flat 2C.",
+     "example": {
+      "target": "Hello, Mr Rahman. This is Rakib from flat 2C.",
+      "bn": "হ্যালো, জনাব রহমান। আমি ২সি ফ্ল্যাটের রাকিব।",
+      "en": "Hello, Mr Rahman. My name is Rakib and I live in flat 2C."
+     }
+    },
+    {
+     "id": "en-a2-u09-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The fan hasn't started yet.",
+     "pron_bn": "দ্য ফ্যান হ্যাজন্ট স্টার্টেড ইয়েট",
+     "bn": "পাখাটা এখনো চালু হয়নি।",
+     "en": "The fan is still not on.",
+     "forms": [
+      "fuse",
+      "changed"
+     ],
+     "example": {
+      "target": "I've changed the fuse, but the fan hasn't started yet.",
+      "bn": "আমি ফিউজ বদলেছি, কিন্তু পাখাটা এখনো চালু হয়নি।",
+      "en": "I've put in a new fuse, but up to now the fan is not on."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u09-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: আমার বাসা ও নতুন খবর",
+    "en": "Speaking: my home and what has happened"
+   },
+   "task": {
+    "bn": "জোরে বলুন: আপনার বাসার বর্ণনা দিন (কোথায়, কয়টা ঘর, ভাড়া বা নিজের), কত দিন ধরে আছেন (for / since), আর বাসায় সম্প্রতি কী কী হয়েছে — একটা just, একটা already আর একটা yet দিয়ে।",
+    "en": "Say aloud: describe your home (where, how many rooms, rented or your own), how long you have lived there (for / since), and what has happened at home recently — one sentence with just, one with already and one with yet."
+   },
+   "checks": [
+    {
+     "any": [
+      "i live",
+      "my flat",
+      "my house",
+      "our flat",
+      "our house"
+     ],
+     "bn": "বাসার কথা বলেছেন",
+     "en": "You talked about your home"
+    },
+    {
+     "any": [
+      "bedroom",
+      "room",
+      "kitchen",
+      "balcony"
+     ],
+     "bn": "ঘরের বর্ণনা",
+     "en": "You described the rooms"
+    },
+    {
+     "any": [
+      "for ",
+      "since"
+     ],
+     "bn": "for / since",
+     "en": "for / since"
+    },
+    {
+     "any": [
+      "just",
+      "already"
+     ],
+     "bn": "just / already",
+     "en": "just / already"
+    },
+    {
+     "any": [
+      "yet"
+     ],
+     "bn": "yet দিয়ে বাক্য",
+     "en": "A sentence with yet"
+    }
+   ],
+   "model": {
+    "target": "I live in a rented flat in Uttara. It has two bedrooms, a small kitchen and a balcony. We have lived there since 2022. The landlord has just painted the kitchen. I've already bought new curtains. But we haven't fixed the noisy AC yet.",
+    "bn": "আমি উত্তরার একটা ভাড়া ফ্ল্যাটে থাকি। দুটো শোবার ঘর, একটা ছোট রান্নাঘর আর একটা বারান্দা আছে। আমরা ২০২২ থেকে সেখানে থাকি। বাড়িওয়ালা এইমাত্র রান্নাঘর রং করেছেন। আমি আগেই নতুন পর্দা কিনেছি। কিন্তু শব্দ করা এসিটা এখনো ঠিক করাইনি।",
+    "en": "The speaker rents a two-bedroom flat in Uttara (since 2022); the landlord has just painted the kitchen, new curtains are already bought, but the noisy AC is not fixed yet."
+   },
+   "items": [
+    {
+     "id": "en-a2-u09-k01",
+     "type": "word",
+     "pos": "noun",
+     "target": "curtain",
+     "pron_bn": "কার্টেন",
+     "bn": "পর্দা",
+     "en": "a long piece of cloth that covers a window",
+     "plural": "curtains",
+     "example": {
+      "target": "I've already bought new curtains.",
+      "bn": "আমি আগেই নতুন পর্দা কিনেছি।",
+      "en": "New window cloths are already in my home."
+     }
+    },
+    {
+     "id": "en-a2-u09-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We haven't fixed the noisy AC yet.",
+     "pron_bn": "উই হ্যাভন্ট ফিক্সড দ্য নয়েজি এসি ইয়েট",
+     "bn": "আমরা শব্দ করা এসিটা এখনো ঠিক করাইনি।",
+     "en": "The loud AC is not repaired up to now.",
+     "example": {
+      "target": "It's very hot, and we haven't fixed the noisy AC yet.",
+      "bn": "খুব গরম, আর আমরা শব্দ করা এসিটা এখনো ঠিক করাইনি।",
+      "en": "It is very hot, and up to now the loud AC is not repaired."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a2-u09-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'landlord' মানে কী?",
+     "en": "What does 'landlord' mean?"
+    },
+    "explain": {
+     "bn": "landlord = বাড়িওয়ালা।",
+     "en": "landlord = the owner of a flat."
+    },
+    "options": [
+     "ভাড়াটে / a person who rents",
+     "বাড়িওয়ালা / the owner of a flat",
+     "প্রতিবেশী / a neighbour"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u09-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "কল দিয়ে পানি পড়লে কাকে ডাকবেন?",
+     "en": "Who do you call when a tap is leaking?"
+    },
+    "explain": {
+     "bn": "plumber = কলমিস্ত্রি।",
+     "en": "plumber."
+    },
+    "options": [
+     "an electrician",
+     "a driver",
+     "a plumber"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u09-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'advance' মানে কী?",
+     "en": "What does 'advance' mean here?"
+    },
+    "explain": {
+     "bn": "advance = অগ্রিম।",
+     "en": "advance = rent you pay first."
+    },
+    "options": [
+     "অগ্রিম ভাড়া / rent you pay first",
+     "বিদ্যুৎ বিল / the power bill",
+     "আসবাব / furniture"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u09-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "just, already বা yet লিখুন।",
+     "en": "Write just, already or yet."
+    },
+    "explain": {
+     "bn": "প্রশ্নের শেষে yet।",
+     "en": "yet at the end of a question."
+    },
+    "target": "Have you paid the electricity bill ___?",
+    "answer": [
+     "yet"
+    ]
+   },
+   {
+    "id": "en-a2-u09-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "just, already বা yet লিখুন।",
+     "en": "Write just, already or yet."
+    },
+    "explain": {
+     "bn": "আগেই করা হয়ে গেছে: already।",
+     "en": "Done before: already."
+    },
+    "target": "Don't call him. I've ___ called him.",
+    "answer": [
+     "already"
+    ]
+   },
+   {
+    "id": "en-a2-u09-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "hasn't + তৃতীয় রূপ come।",
+     "en": "hasn't + third form come."
+    },
+    "options": [
+     "The plumber hasn't came yet.",
+     "The plumber hasn't come yet.",
+     "The plumber didn't come yet already."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u09-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "have + just + তৃতীয় রূপ।",
+     "en": "have + just + third form."
+    },
+    "options": [
+     "I've finished just.",
+     "I just have finish.",
+     "I've just finished."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u09-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ভাড়া কত?",
+     "en": "Listen: how much is the rent?"
+    },
+    "explain": {
+     "bn": "eighteen thousand = ১৮,০০০।",
+     "en": "eighteen thousand = 18,000."
+    },
+    "tts": "The rent is eighteen thousand taka, and the bills are included.",
+    "options": [
+     "18,000 taka",
+     "8,000 taka",
+     "80,000 taka"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u09-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মেয়েটা এইমাত্র কী করেছে?",
+     "en": "Listen: what has the woman just done?"
+    },
+    "explain": {
+     "bn": "I've just paid the gas bill।",
+     "en": "I've just paid the gas bill."
+    },
+    "tts": "I've just paid the gas bill by bKash.",
+    "options": [
+     "paid the rent",
+     "paid the gas bill",
+     "called the landlord"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u09-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লিফট কেমন?",
+     "en": "Listen: what about the lift?"
+    },
+    "explain": {
+     "bn": "the lift isn't working — লিফট চলছে না।",
+     "en": "the lift isn't working."
+    },
+    "tts": "Sorry, the lift isn't working. Please use the stairs.",
+    "options": [
+     "It's new.",
+     "It's on the third floor.",
+     "It isn't working."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u09-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'TO-LET: 1 bedroom, 12,000 taka, water and gas included.' — এখানে পানির বিল আলাদা দিতে হবে।",
+     "en": "Read: 'TO-LET: 1 bedroom, 12,000 taka, water and gas included.' — You pay for water on top of the rent."
+    },
+    "explain": {
+     "bn": "water and gas included — ভাড়ার মধ্যে ধরা।",
+     "en": "water and gas included — in the rent."
+    },
+    "answer": false
+   },
+   {
+    "id": "en-a2-u09-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'I've already cleaned the kitchen, but I haven't cleaned the bathroom yet.' — কোনটা এখনো পরিষ্কার হয়নি?",
+     "en": "Read: 'I've already cleaned the kitchen, but I haven't cleaned the bathroom yet.' — What isn't clean yet?"
+    },
+    "explain": {
+     "bn": "I haven't cleaned the bathroom yet।",
+     "en": "I haven't cleaned the bathroom yet."
+    },
+    "options": [
+     "the bathroom",
+     "the kitchen",
+     "the balcony"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u09-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আমি এইমাত্র ভাড়া দিলাম।'",
+     "en": "Write in English: 'A moment ago I gave the money for the flat.' (start with I've just)"
+    },
+    "explain": {
+     "bn": "I've just + paid + the rent।",
+     "en": "I've just + paid + the rent."
+    },
+    "answer": [
+     "I've just paid the rent.",
+     "I have just paid the rent.",
+     "I've just paid the rent"
+    ]
+   },
+   {
+    "id": "en-a2-u09-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "কর্তা + hasn't + তৃতীয় রূপ + yet।",
+     "en": "Subject + hasn't + third form + yet."
+    },
+    "answer": [
+     "The",
+     "electrician",
+     "hasn't",
+     "come",
+     "yet."
+    ]
+   }
+  ]
+ }
+}

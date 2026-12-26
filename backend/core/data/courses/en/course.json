@@ -9,7 +9,7 @@
  "tts_locale": "en-GB",
  "levels": ["A1", "A2", "B1", "B2", "C1", "C2"],
  "authoring": {"source": "original", "author": "assisto-langteacher", "created": "2026-12-25",
-               "note": "All lessons, sentences, word lists and practice exams are Assisto's own writing for Bangla speakers. Unit goals follow only the public CEFR A1 can-do descriptors (Council of Europe); no exam paper, sample paper or textbook text is used. Speech is checked with the phone's South Asian English recogniser (en-IN) so a Bangladeshi accent is understood; the voice that reads aloud is British English (en-GB), the school standard in Bangladesh."},
+               "note": "All lessons, sentences, word lists and practice exams are Assisto's own writing for Bangla speakers. Unit goals follow only the public CEFR A1 and A2 can-do descriptors (Council of Europe); no exam paper, sample paper or textbook text is used. Speech is checked with the phone's South Asian English recogniser (en-IN) so a Bangladeshi accent is understood; the voice that reads aloud is British English (en-GB), the school standard in Bangladesh."},
  "practice_label": {"en": "Practice course and practice exam by Assisto — not an official certificate or result.",
                     "bn": "Assisto-র নিজের অনুশীলন কোর্স ও প্র্যাকটিস পরীক্ষা — অফিসিয়াল সার্টিফিকেট বা ফল নয়।"},
  "audio": {"engine": "platform_tts", "normal_rate": 0.9, "slow_rate": 0.5,
@@ -39,6 +39,9 @@
  "plan": {
   "A1": {"units": 12, "letters": true, "test_questions": 12, "pass_pct": 60,
          "exam_modules": {"listening": {"parts": 3, "questions": 15}, "reading": {"parts": 3, "questions": 15},
-                          "writing": {"parts": 2, "questions": 5}, "speaking": {"parts": 3, "questions": 0}}}
+                          "writing": {"parts": 2, "questions": 5}, "speaking": {"parts": 3, "questions": 0}}},
+  "A2": {"units": 12, "letters": false, "test_questions": 12, "pass_pct": 60,
+         "exam_modules": {"listening": {"parts": 4, "questions": 20}, "reading": {"parts": 4, "questions": 20},
+                          "writing": {"parts": 2, "questions": 0}, "speaking": {"parts": 3, "questions": 0}}}
  }
 }

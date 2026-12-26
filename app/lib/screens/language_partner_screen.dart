@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../ads/ad_banner_slot.dart';
+import '../api.dart' show ApiClient;
 import '../l10n/app_localizations.dart';
 import '../services/error_kind.dart' show honestFailText;
 import '../state.dart';
@@ -17,6 +18,7 @@ import 'lp2/lp_data.dart';
 import 'lp2/lp_engine.dart' show bandText;
 import 'lp2/lp_life.dart';
 import 'lp2/lp_mock.dart';
+import 'lp2/teach/teach_api.dart' show TeachApi;
 import 'lp2/teach/teach_path_screen.dart' show TeachEntryScreen;
 import 'lp2/lp_track.dart';
 import 'lp2/lp_vocab.dart';
@@ -33,10 +35,22 @@ import 'lp2/lp_vocab.dart';
 /// still switch it off with --dart-define=LP_EN_COURSE=false.
 const bool kLpEnglishCourseEntry = bool.fromEnvironment('LP_EN_COURSE', defaultValue: true);
 
+/// The English course card's level badge from the levels the server offers
+/// (live levels, in order): "A1", "A1–A2", … — "A1" when nothing is known yet.
+String lpCourseLevelBadge(List<String> levels) {
+  final l = levels.where((x) => x.trim().isNotEmpty).toList();
+  if (l.isEmpty) return 'A1';
+  return l.length == 1 ? l.first : '${l.first}–${l.last}';
+}
+
 class LanguagePartnerScreen extends StatefulWidget {
   /// null = [kLpEnglishCourseEntry]; tests and the gallery can force it.
   final bool? showEnglishCourse;
-  const LanguagePartnerScreen({super.key, this.showEnglishCourse});
+
+  /// The English course's live levels; null = from the server (/lp/teach/catalog). Tests and the gallery can force it.
+  @visibleForTesting
+  final List<String>? enCourseLevels;
+  const LanguagePartnerScreen({super.key, this.showEnglishCourse, this.enCourseLevels});
   @override
   State<LanguagePartnerScreen> createState() => _LanguagePartnerScreenState();
 }
@@ -45,6 +59,7 @@ class _LanguagePartnerScreenState extends State<LanguagePartnerScreen> {
   LpProgress _p = LpProgress.empty;
   bool _loading = true;
   Object? _fail;
+  List<String>? _enLevels; // live English course levels from the teaching engine
 
   @override
   void initState() {
@@ -58,12 +73,28 @@ class _LanguagePartnerScreenState extends State<LanguagePartnerScreen> {
       _loading = true;
       _fail = null;
     });
+    final api = context.read<AppState>().api;
     try {
-      _p = await LpProgress.load(context.read<AppState>().api);
+      _p = await LpProgress.load(api);
     } catch (e) {
       _fail = e;
     }
+    if (widget.enCourseLevels == null) unawaited(_loadEnLevels(api));
     if (mounted) setState(() => _loading = false);
+  }
+
+  /// The English course badge ("A1", "A1–A2") from the live levels; never blocks
+  /// the screen and keeps "A1" on any error.
+  Future<void> _loadEnLevels(ApiClient api) async {
+    try {
+      final c = await TeachApi(api).catalog();
+      for (final x in (c['courses'] as List? ?? const [])) {
+        if (x is Map && x['lang'] == 'en') {
+          final levels = [for (final l in (x['levels'] as List? ?? const [])) if (l is Map) '${l['id']}'];
+          if (mounted) setState(() => _enLevels = levels);
+        }
+      }
+    } catch (_) {}
   }
 
   Future<void> _open(Widget w) async {
@@ -104,7 +135,7 @@ class _LanguagePartnerScreenState extends State<LanguagePartnerScreen> {
                 icon: Icons.school_rounded,
                 colour: Brand.purple,
                 title: tr.lp2EnglishCourse,
-                badge: 'A1',
+                badge: lpCourseLevelBadge(widget.enCourseLevels ?? _enLevels ?? const []),
                 body: tr.lp2EnglishCourseBody,
                 actions: [
                   (

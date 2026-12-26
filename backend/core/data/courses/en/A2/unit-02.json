@@ -1,0 +1,1582 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A2",
+ "unit": 2,
+ "id": "en-a2-u02",
+ "version": 1,
+ "title": {
+  "bn": "স্কুলের দিন ও বড় হওয়া: জীবনের গল্প",
+  "en": "School days and growing up: my life story"
+ },
+ "can_do": {
+  "bn": "নিজের ছোটবেলা, স্কুলজীবন ও জীবনের বড় ঘটনা (জন্ম, স্কুল, চাকরি, বিয়ে) সহজ বাক্যে বলতে পারবেন; অতীত নিয়ে প্রশ্ন করতে (Did you …? Where did you …?) ও না-বাচক উত্তর (didn't) দিতে পারবেন; জন্মের তারিখ ও জায়গা বলতে পারবেন (I was born in …)।",
+  "en": "Talk simply about your childhood, school life and big life events (birth, school, job, marriage); ask questions about the past (Did you …? Where did you …?) and answer in the negative (didn't); say when and where you were born (I was born in …)."
+ },
+ "lessons": [
+  {
+   "id": "en-a2-u02-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: স্কুলের দিন",
+    "en": "Words: school days"
+   },
+   "intro": {
+    "bn": "ছোটবেলার স্কুলের কথা বলতে এই শব্দগুলো লাগে। বাংলাদেশে primary school (প্রাথমিক), high school (মাধ্যমিক), তারপর college — আর SSC, HSC পরীক্ষা।",
+    "en": "You need these words to talk about your school days. In Bangladesh: primary school, high school, then college — and the SSC and HSC exams."
+   },
+   "items": [
+    {
+     "id": "en-a2-u02-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "primary school",
+     "pron_bn": "প্রাইমারি স্কুল",
+     "bn": "প্রাথমিক বিদ্যালয়",
+     "en": "the first school for children from about six to ten",
+     "plural": "primary schools",
+     "example": {
+      "target": "I went to a primary school in my village.",
+      "bn": "আমি গ্রামের একটা প্রাথমিক বিদ্যালয়ে পড়তাম।",
+      "en": "As a small child I studied at the first school in my village."
+     }
+    },
+    {
+     "id": "en-a2-u02-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "high school",
+     "pron_bn": "হাই স্কুল",
+     "bn": "উচ্চ বিদ্যালয় (মাধ্যমিক)",
+     "en": "the school for older children, until the SSC exam",
+     "plural": "high schools",
+     "example": {
+      "target": "My high school was near the river.",
+      "bn": "আমার উচ্চ বিদ্যালয় নদীর কাছে ছিল।",
+      "en": "The school where I studied until the SSC was close to the river."
+     }
+    },
+    {
+     "id": "en-a2-u02-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "classmate",
+     "pron_bn": "ক্লাসমেট",
+     "bn": "সহপাঠী",
+     "en": "a person who studies in the same class as you",
+     "plural": "classmates",
+     "example": {
+      "target": "Rafi was my classmate in high school.",
+      "bn": "রাফি উচ্চ বিদ্যালয়ে আমার সহপাঠী ছিল।",
+      "en": "Rafi and I studied in the same class in high school."
+     }
+    },
+    {
+     "id": "en-a2-u02-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "uniform",
+     "pron_bn": "ইউনিফর্ম",
+     "bn": "ইউনিফর্ম (স্কুলের পোশাক)",
+     "en": "the same clothes that all students wear",
+     "plural": "uniforms",
+     "example": {
+      "target": "At my school every student had a uniform.",
+      "bn": "আমার স্কুলে প্রত্যেক ছাত্রছাত্রীর ইউনিফর্ম ছিল।",
+      "en": "In my school each student had the same school clothes."
+     }
+    },
+    {
+     "id": "en-a2-u02-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "head teacher",
+     "pron_bn": "হেড টিচার",
+     "bn": "প্রধান শিক্ষক",
+     "en": "the teacher who is the boss of a school",
+     "plural": "head teachers",
+     "example": {
+      "target": "Our head teacher was very strict.",
+      "bn": "আমাদের প্রধান শিক্ষক খুব কড়া ছিলেন।",
+      "en": "The boss of our school had a lot of rules."
+     }
+    },
+    {
+     "id": "en-a2-u02-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "prize",
+     "pron_bn": "প্রাইজ",
+     "bn": "পুরস্কার",
+     "en": "something you get because you won or did very well",
+     "plural": "prizes",
+     "example": {
+      "target": "I won a prize for my drawing.",
+      "bn": "আমি আঁকার জন্য একটা পুরস্কার জিতেছিলাম।",
+      "en": "My picture was the best, so I got an award."
+     }
+    },
+    {
+     "id": "en-a2-u02-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "result",
+     "pron_bn": "রেজাল্ট",
+     "bn": "ফল (পরীক্ষার)",
+     "en": "the mark or grade you get in an exam",
+     "plural": "results",
+     "example": {
+      "target": "My SSC result was very good.",
+      "bn": "আমার এসএসসি পরীক্ষার ফল খুব ভালো ছিল।",
+      "en": "I got high marks in the SSC exam."
+     }
+    },
+    {
+     "id": "en-a2-u02-v08",
+     "type": "word",
+     "pos": "verb",
+     "target": "pass",
+     "pron_bn": "পাস",
+     "bn": "পাস করা (পরীক্ষায়)",
+     "en": "to do well enough in an exam",
+     "conj": {
+      "base": "pass",
+      "s3": "passes",
+      "ing": "passing",
+      "past": "passed"
+     },
+     "example": {
+      "target": "She passed the HSC exam in 2022.",
+      "bn": "সে ২০২২ সালে এইচএসসি পাস করেছিল।",
+      "en": "She was successful in the HSC in 2022."
+     }
+    },
+    {
+     "id": "en-a2-u02-v09",
+     "type": "word",
+     "pos": "verb",
+     "target": "fail",
+     "pron_bn": "ফেইল",
+     "bn": "ফেল করা, অকৃতকার্য হওয়া",
+     "en": "to get too few marks in an exam",
+     "conj": {
+      "base": "fail",
+      "s3": "fails",
+      "ing": "failing",
+      "past": "failed"
+     },
+     "example": {
+      "target": "He failed his maths exam, but he passed the next year.",
+      "bn": "সে অঙ্ক পরীক্ষায় ফেল করেছিল, কিন্তু পরের বছর পাস করেছিল।",
+      "en": "His maths marks were too low, but a year later he was successful."
+     }
+    },
+    {
+     "id": "en-a2-u02-v10",
+     "type": "word",
+     "pos": "verb",
+     "target": "win",
+     "pron_bn": "উইন",
+     "bn": "জেতা",
+     "en": "to be the best in a game or a competition",
+     "conj": {
+      "base": "win",
+      "s3": "wins",
+      "ing": "winning",
+      "past": "won"
+     },
+     "forms": [
+      "won"
+     ],
+     "example": {
+      "target": "Our class won the football match.",
+      "bn": "আমাদের ক্লাস ফুটবল ম্যাচটা জিতেছিল।",
+      "en": "Our class was the best in the football game."
+     }
+    },
+    {
+     "id": "en-a2-u02-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "remember",
+     "pron_bn": "রিমেম্বার",
+     "bn": "মনে রাখা, মনে পড়া",
+     "en": "to keep something in your mind from the past",
+     "conj": {
+      "base": "remember",
+      "s3": "remembers",
+      "ing": "remembering",
+      "past": "remembered"
+     },
+     "example": {
+      "target": "I remember my first day at school.",
+      "bn": "স্কুলের প্রথম দিনটা আমার মনে আছে।",
+      "en": "My first day at school is still in my mind."
+     }
+    },
+    {
+     "id": "en-a2-u02-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "strict",
+     "pron_bn": "স্ট্রিক্ট",
+     "bn": "কড়া, কঠোর",
+     "en": "making people follow the rules",
+     "example": {
+      "target": "My father was strict about homework.",
+      "bn": "বাবা হোমওয়ার্কের ব্যাপারে কড়া ছিলেন।",
+      "en": "My father made me do my homework every day."
+     }
+    },
+    {
+     "id": "en-a2-u02-v13",
+     "type": "word",
+     "pos": "adj",
+     "target": "naughty",
+     "pron_bn": "নটি",
+     "bn": "দুষ্টু",
+     "en": "behaving badly, said about children",
+     "example": {
+      "target": "I was a naughty child.",
+      "bn": "আমি দুষ্টু শিশু ছিলাম।",
+      "en": "As a small boy I often behaved badly."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u02-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: জীবনের বড় ঘটনা",
+    "en": "Words: life events"
+   },
+   "intro": {
+    "bn": "জীবনের গল্প বলতে: was born (জন্মেছিলাম), grew up (বড় হয়েছি), moved (চলে এসেছি), got a job (চাকরি পেয়েছি), got married (বিয়ে হয়েছে)।",
+    "en": "To tell your life story: was born, grew up, moved, got a job, got married."
+   },
+   "items": [
+    {
+     "id": "en-a2-u02-n01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "be born",
+     "pron_bn": "বি বর্ন",
+     "bn": "জন্ম নেওয়া (অতীতে: was born / were born)",
+     "en": "to come into the world as a baby",
+     "example": {
+      "target": "I was born in Rangpur in 1998.",
+      "bn": "আমি ১৯৯৮ সালে রংপুরে জন্মেছিলাম।",
+      "en": "My life started in Rangpur in 1998."
+     }
+    },
+    {
+     "id": "en-a2-u02-n02",
+     "type": "word",
+     "pos": "verb",
+     "target": "grow up",
+     "pron_bn": "গ্রো আপ",
+     "bn": "বড় হওয়া",
+     "en": "to change from a child into an adult",
+     "conj": {
+      "base": "grow up",
+      "s3": "grows up",
+      "ing": "growing up",
+      "past": "grew up"
+     },
+     "forms": [
+      "grew"
+     ],
+     "example": {
+      "target": "I grew up in a small village.",
+      "bn": "আমি একটা ছোট গ্রামে বড় হয়েছি।",
+      "en": "My childhood was in a little country place."
+     }
+    },
+    {
+     "id": "en-a2-u02-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "move",
+     "pron_bn": "মুভ",
+     "bn": "(বাসা বা শহর) বদলে চলে যাওয়া",
+     "en": "to go to live in a new place",
+     "conj": {
+      "base": "move",
+      "s3": "moves",
+      "ing": "moving",
+      "past": "moved"
+     },
+     "example": {
+      "target": "We moved to Dhaka when I was ten.",
+      "bn": "আমার দশ বছর বয়সে আমরা ঢাকায় চলে এসেছিলাম।",
+      "en": "Our family came to live in Dhaka at my age of ten."
+     }
+    },
+    {
+     "id": "en-a2-u02-n04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "get a job",
+     "pron_bn": "গেট আ জব",
+     "bn": "চাকরি পাওয়া",
+     "en": "to start working for a company or a person",
+     "example": {
+      "target": "My brother got a job in a bank.",
+      "bn": "আমার ভাই একটা ব্যাংকে চাকরি পেয়েছিল।",
+      "en": "My brother started working at a bank."
+     }
+    },
+    {
+     "id": "en-a2-u02-n05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "get married",
+     "pron_bn": "গেট ম্যারিড",
+     "bn": "বিয়ে করা, বিয়ে হওয়া",
+     "en": "to become husband and wife",
+     "example": {
+      "target": "My parents got married in 1995.",
+      "bn": "আমার মা-বাবার বিয়ে হয়েছিল ১৯৯৫ সালে।",
+      "en": "My mother and father became husband and wife in 1995."
+     }
+    },
+    {
+     "id": "en-a2-u02-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "childhood",
+     "pron_bn": "চাইল্ডহুড",
+     "bn": "ছোটবেলা, শৈশব",
+     "en": "the time when you are a child",
+     "plural": "-",
+     "example": {
+      "target": "I had a happy childhood.",
+      "bn": "আমার ছোটবেলা আনন্দের ছিল।",
+      "en": "My years as a child were happy."
+     }
+    },
+    {
+     "id": "en-a2-u02-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "wedding",
+     "pron_bn": "ওয়েডিং",
+     "bn": "বিয়ের অনুষ্ঠান",
+     "en": "the party and ceremony when two people get married",
+     "plural": "weddings",
+     "example": {
+      "target": "My cousin's wedding was in December.",
+      "bn": "আমার কাজিনের বিয়ে ছিল ডিসেম্বরে।",
+      "en": "My cousin got married at a big party in December."
+     }
+    },
+    {
+     "id": "en-a2-u02-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "graduate",
+     "pron_bn": "গ্র্যাজুয়েট",
+     "bn": "স্নাতক পাস করা (বিশ্ববিদ্যালয় শেষ করা)",
+     "en": "to finish a university degree",
+     "conj": {
+      "base": "graduate",
+      "s3": "graduates",
+      "ing": "graduating",
+      "past": "graduated"
+     },
+     "example": {
+      "target": "She graduated from Dhaka University.",
+      "bn": "সে ঢাকা বিশ্ববিদ্যালয় থেকে স্নাতক পাস করেছিল।",
+      "en": "She finished her degree at Dhaka University."
+     }
+    },
+    {
+     "id": "en-a2-u02-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "become",
+     "pron_bn": "বিকাম",
+     "bn": "হয়ে ওঠা, হওয়া",
+     "en": "to start to be something",
+     "conj": {
+      "base": "become",
+      "s3": "becomes",
+      "ing": "becoming",
+      "past": "became"
+     },
+     "forms": [
+      "became"
+     ],
+     "example": {
+      "target": "My sister became a doctor.",
+      "bn": "আমার বোন ডাক্তার হয়েছে।",
+      "en": "My sister is now a doctor after her studies."
+     }
+    },
+    {
+     "id": "en-a2-u02-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "die",
+     "pron_bn": "ডাই",
+     "bn": "মারা যাওয়া",
+     "en": "to stop living",
+     "conj": {
+      "base": "die",
+      "s3": "dies",
+      "ing": "dying",
+      "past": "died"
+     },
+     "example": {
+      "target": "My grandfather died in 2015.",
+      "bn": "আমার দাদা ২০১৫ সালে মারা গেছেন।",
+      "en": "My grandfather's life ended in 2015."
+     }
+    },
+    {
+     "id": "en-a2-u02-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "degree",
+     "pron_bn": "ডিগ্রি",
+     "bn": "(বিশ্ববিদ্যালয়ের) ডিগ্রি",
+     "en": "what you get when you finish a university course",
+     "plural": "degrees",
+     "example": {
+      "target": "He has a degree in English.",
+      "bn": "তার ইংরেজিতে ডিগ্রি আছে।",
+      "en": "He finished a university course in English."
+     }
+    },
+    {
+     "id": "en-a2-u02-n12",
+     "type": "word",
+     "pos": "adv",
+     "target": "when",
+     "pron_bn": "হোয়েন",
+     "bn": "যখন",
+     "en": "at the time that",
+     "example": {
+      "target": "When I was a child, I lived in Khulna.",
+      "bn": "যখন আমি ছোট ছিলাম, তখন খুলনায় থাকতাম।",
+      "en": "In my early years my home was in Khulna."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u02-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: অতীত নিয়ে প্রশ্ন ও উত্তর",
+    "en": "Phrases: questions and answers about the past"
+   },
+   "items": [
+    {
+     "id": "en-a2-u02-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Where were you born?",
+     "pron_bn": "হোয়্যার ওয়্যার ইউ বর্ন",
+     "bn": "আপনি কোথায় জন্মেছেন?",
+     "en": "In which place did your life start?",
+     "example": {
+      "target": "Mina, where were you born?",
+      "bn": "মিনা, তুমি কোথায় জন্মেছ?",
+      "en": "Mina, in which place did your life start?"
+     }
+    },
+    {
+     "id": "en-a2-u02-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Where did you grow up?",
+     "pron_bn": "হোয়্যার ডিড ইউ গ্রো আপ",
+     "bn": "আপনি কোথায় বড় হয়েছেন?",
+     "en": "In which place did you spend your childhood?",
+     "example": {
+      "target": "Where did you grow up, in a city or a village?",
+      "bn": "আপনি কোথায় বড় হয়েছেন, শহরে না গ্রামে?",
+      "en": "Was your childhood in a town or in the country?"
+     }
+    },
+    {
+     "id": "en-a2-u02-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Did you like school?",
+     "pron_bn": "ডিড ইউ লাইক স্কুল",
+     "bn": "আপনার স্কুল ভালো লাগত?",
+     "en": "Was school a happy place for you?",
+     "example": {
+      "target": "Did you like school when you were a child?",
+      "bn": "ছোটবেলায় আপনার স্কুল ভালো লাগত?",
+      "en": "As a child, was school a happy place for you?"
+     }
+    },
+    {
+     "id": "en-a2-u02-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Yes, I did. · No, I didn't.",
+     "pron_bn": "ইয়েস, আই ডিড · নো, আই ডিডন্ট",
+     "bn": "হ্যাঁ, লাগত/করেছিলাম। · না, লাগত না/করিনি।",
+     "en": "short answers to a Did you …? question: yes or no",
+     "example": {
+      "target": "Did you pass? No, I didn't.",
+      "bn": "তুমি কি পাস করেছিলে? না, করিনি।",
+      "en": "Were you successful? No, I wasn't."
+     }
+    },
+    {
+     "id": "en-a2-u02-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "When I was a child …",
+     "pron_bn": "হোয়েন আই ওয়াজ আ চাইল্ড",
+     "bn": "যখন আমি ছোট ছিলাম …",
+     "en": "in my early years …",
+     "example": {
+      "target": "When I was a child, I played cricket every day.",
+      "bn": "যখন আমি ছোট ছিলাম, প্রতিদিন ক্রিকেট খেলতাম।",
+      "en": "In my early years I played cricket daily."
+     }
+    },
+    {
+     "id": "en-a2-u02-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What was your favourite subject?",
+     "pron_bn": "হোয়াট ওয়াজ ইওর ফেভারিট সাবজেক্ট",
+     "bn": "আপনার প্রিয় বিষয় কী ছিল?",
+     "en": "Which subject did you like most at school?",
+     "example": {
+      "target": "At school, what was your favourite subject?",
+      "bn": "স্কুলে আপনার প্রিয় বিষয় কী ছিল?",
+      "en": "Which subject did you like most at school?"
+     }
+    },
+    {
+     "id": "en-a2-u02-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'm not sure.",
+     "pron_bn": "আইম নট শিওর",
+     "bn": "আমি ঠিক নিশ্চিত নই।",
+     "en": "I do not know for certain.",
+     "example": {
+      "target": "It was in 2010, but I'm not sure.",
+      "bn": "সেটা ২০১০ সালে, কিন্তু আমি ঠিক নিশ্চিত নই।",
+      "en": "It was in 2010, but I do not know for certain."
+     }
+    },
+    {
+     "id": "en-a2-u02-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "a long time ago",
+     "pron_bn": "আ লং টাইম অ্যাগো",
+     "bn": "অনেক দিন আগে",
+     "en": "many years before now",
+     "example": {
+      "target": "My grandmother told me about her village a long time ago.",
+      "bn": "দাদি অনেক দিন আগে আমাকে তাঁর গ্রামের কথা বলেছিলেন।",
+      "en": "My grandmother talked to me about her village many years before now."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u02-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: আমার জীবনের গল্প",
+    "en": "Sentences: my life story"
+   },
+   "items": [
+    {
+     "id": "en-a2-u02-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I was born in Rangpur.",
+     "pron_bn": "আই ওয়াজ বর্ন ইন রংপুর",
+     "bn": "আমি রংপুরে জন্মেছিলাম।",
+     "en": "Rangpur is my place of birth.",
+     "example": {
+      "target": "I was born in Rangpur, but I live in Dhaka now.",
+      "bn": "আমি রংপুরে জন্মেছিলাম, কিন্তু এখন ঢাকায় থাকি।",
+      "en": "Rangpur is my place of birth, but my home is in Dhaka today."
+     }
+    },
+    {
+     "id": "en-a2-u02-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I didn't like maths at school.",
+     "pron_bn": "আই ডিডন্ট লাইক ম্যাথস অ্যাট স্কুল",
+     "bn": "স্কুলে আমার অঙ্ক ভালো লাগত না।",
+     "en": "Maths was not a happy subject for me as a student.",
+     "example": {
+      "target": "I didn't like maths, but I loved science.",
+      "bn": "আমার অঙ্ক ভালো লাগত না, কিন্তু বিজ্ঞান খুব ভালো লাগত।",
+      "en": "Maths was not my subject, but science was my love."
+     }
+    },
+    {
+     "id": "en-a2-u02-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We didn't have a TV at home.",
+     "pron_bn": "উই ডিডন্ট হ্যাভ আ টিভি অ্যাট হোম",
+     "bn": "আমাদের বাসায় টিভি ছিল না।",
+     "en": "There was no television in our house.",
+     "example": {
+      "target": "When I was a child, we didn't have a TV.",
+      "bn": "আমি যখন ছোট ছিলাম, আমাদের টিভি ছিল না।",
+      "en": "In my early years there was no television in our house."
+     }
+    },
+    {
+     "id": "en-a2-u02-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Did you walk to school?",
+     "pron_bn": "ডিড ইউ ওয়াক টু স্কুল",
+     "bn": "আপনি কি হেঁটে স্কুলে যেতেন?",
+     "en": "Was your way to school on foot?",
+     "example": {
+      "target": "Did you walk to school or go by bus?",
+      "bn": "আপনি কি হেঁটে স্কুলে যেতেন, নাকি বাসে?",
+      "en": "Was your way to school on foot or on a bus?"
+     }
+    },
+    {
+     "id": "en-a2-u02-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My parents got married in 1995.",
+     "pron_bn": "মাই পেরেন্টস গট ম্যারিড ইন নাইনটিন নাইনটি-ফাইভ",
+     "bn": "আমার মা-বাবার বিয়ে হয়েছিল ১৯৯৫ সালে।",
+     "en": "My mother and father had their wedding in 1995.",
+     "example": {
+      "target": "My parents got married in 1995 in Cumilla.",
+      "bn": "আমার মা-বাবার বিয়ে হয়েছিল ১৯৯৫ সালে, কুমিল্লায়।",
+      "en": "My mother and father had their wedding in 1995, in Cumilla."
+     }
+    },
+    {
+     "id": "en-a2-u02-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "She got a job after university.",
+     "pron_bn": "শি গট আ জব আফটার ইউনিভার্সিটি",
+     "bn": "বিশ্ববিদ্যালয়ের পরে সে চাকরি পেয়েছিল।",
+     "en": "When her studies ended, she started work.",
+     "example": {
+      "target": "She got a job in a bank after university.",
+      "bn": "বিশ্ববিদ্যালয়ের পরে সে একটা ব্যাংকে চাকরি পেয়েছিল।",
+      "en": "When her studies ended, she started work at a bank."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u02-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: past simple — না-বাচক ও প্রশ্ন (did, didn't)",
+    "en": "Grammar: past simple — negatives and questions (did, didn't)"
+   },
+   "explain": {
+    "bn": "১) অতীতের না-বাচক বাক্যে didn't (= did not) + ক্রিয়ার মূল রূপ: I didn't go, she didn't like। didn't-এর পরে আর অতীত রূপ নয় — 'I didn't went' ভুল।\n২) প্রশ্নে Did + কর্তা + মূল রূপ: Did you go? Did she pass? ছোট উত্তর: Yes, I did. / No, I didn't।\n৩) প্রশ্নবোধক শব্দ আগে: Where did you grow up? What did you study? When did they move?\n৪) be-এর সাথে did লাগে না: I wasn't at home. Were you happy? Where were you born?\n৫) জন্ম: 'I was born in 1998' — বাংলার মতো 'I born' বা 'I am born' বলবেন না।\n৬) সাধারণ ভুল: 'Did you went?' (ঠিক: Did you go?), 'I not liked' (ঠিক: I didn't like), 'Where you grew up?' (ঠিক: Where did you grow up?)।",
+    "en": "1) Past negatives use didn't (= did not) + the base form: I didn't go, she didn't like. Never a past form after didn't — 'I didn't went' is wrong.\n2) Questions: Did + subject + base form: Did you go? Did she pass? Short answers: Yes, I did. / No, I didn't.\n3) Question words come first: Where did you grow up? What did you study? When did they move?\n4) be does not use did: I wasn't at home. Were you happy? Where were you born?\n5) Birth: 'I was born in 1998' — not 'I born' or 'I am born'.\n6) Common mistakes: 'Did you went?' (right: Did you go?), 'I not liked' (right: I didn't like), 'Where you grew up?' (right: Where did you grow up?)."
+   },
+   "table": [
+    [
+     "negative",
+     "didn't + base form",
+     "I didn't go. She didn't like maths."
+    ],
+    [
+     "question",
+     "Did + subject + base form",
+     "Did you pass? Where did you grow up?"
+    ],
+    [
+     "be",
+     "wasn't / weren't · Was …? Were …?",
+     "I wasn't there. Where were you born?"
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a2-u02-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I didn't go · she didn't like",
+     "pron_bn": "আই ডিডন্ট গো · শি ডিডন্ট লাইক",
+     "bn": "অতীতে না: didn't + মূল রূপ (যাইনি, পছন্দ করত না)",
+     "en": "past negative: didn't + the base form of the verb",
+     "example": {
+      "target": "I didn't go to school yesterday.",
+      "bn": "গতকাল আমি স্কুলে যাইনি।",
+      "en": "I was not at school the day before today."
+     }
+    },
+    {
+     "id": "en-a2-u02-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Did you …? · Did she …?",
+     "pron_bn": "ডিড ইউ · ডিড শি",
+     "bn": "অতীতের প্রশ্ন: Did + কর্তা + মূল রূপ (তুমি কি … করেছিলে?)",
+     "en": "a question about the past, like Did you go?",
+     "example": {
+      "target": "Did you see the match?",
+      "bn": "তুমি কি ম্যাচটা দেখেছিলে?",
+      "en": "Was the match something you watched?"
+     }
+    },
+    {
+     "id": "en-a2-u02-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Where did you …? · What did you …?",
+     "pron_bn": "হোয়্যার ডিড ইউ · হোয়াট ডিড ইউ",
+     "bn": "প্রশ্নবোধক শব্দ + did + কর্তা + মূল রূপ (কোথায় গিয়েছিলে? কী করেছিলে?)",
+     "en": "a question word, then did, the person and the base form, like Where did you go?",
+     "example": {
+      "target": "What did you study at university?",
+      "bn": "আপনি বিশ্ববিদ্যালয়ে কী পড়েছিলেন?",
+      "en": "Which subject was your university course?"
+     }
+    },
+    {
+     "id": "en-a2-u02-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I was born in …",
+     "pron_bn": "আই ওয়াজ বর্ন ইন",
+     "bn": "আমি … জন্মেছিলাম (born-এর আগে was লাগবে)",
+     "en": "my birth was in this place or year",
+     "example": {
+      "target": "I was born in 2001.",
+      "bn": "আমি ২০০১ সালে জন্মেছিলাম।",
+      "en": "My birth year is 2001."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u02-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+      "en": "Fill in the gap."
+     },
+     "explain": {
+      "bn": "didn't-এর পরে মূল রূপ: go।",
+      "en": "After didn't use the base form: go."
+     },
+     "target": "I didn't ___ to the party. (go)",
+     "answer": [
+      "go"
+     ]
+    },
+    {
+     "id": "en-a2-u02-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "Did + you + মূল রূপ go।",
+      "en": "Did + you + base form go."
+     },
+     "options": [
+      "Did you went to college?",
+      "You did go college?",
+      "Did you go to college?"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a2-u02-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "জন্ম: I was born।",
+      "en": "Birth: I was born."
+     },
+     "options": [
+      "I was born in Sylhet.",
+      "I born in Sylhet.",
+      "I am born in Sylhet."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u02-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+      "en": "Put the words in order to make a question."
+     },
+     "explain": {
+      "bn": "প্রশ্নবোধক শব্দ + did + কর্তা + মূল রূপ।",
+      "en": "Question word + did + subject + base form."
+     },
+     "answer": [
+      "Where",
+      "did",
+      "you",
+      "grow",
+      "up?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u02-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: নানির জীবনের গল্প",
+    "en": "Reading: my grandmother's life"
+   },
+   "text": {
+    "target": "My grandmother, Rahima Begum, was born in a village near Barishal in 1955. Her family didn't have much money, and there was no school for girls in the village. She didn't go to high school, but her father taught her to read. She got married when she was eighteen and moved to Khulna. She had five children. In 1985 she started a small tailoring business at home, and she made clothes for the women of the area. She worked very hard. Now she is seventy years old and she lives with us in Dhaka. She often says: \"I didn't go to school, but all my children went to university.\"",
+    "bn": "আমার নানি রহিমা বেগম ১৯৫৫ সালে বরিশালের কাছে একটা গ্রামে জন্মেছিলেন। তাঁর পরিবারের বেশি টাকা ছিল না, আর গ্রামে মেয়েদের কোনো স্কুল ছিল না। তিনি উচ্চ বিদ্যালয়ে যাননি, কিন্তু তাঁর বাবা তাঁকে পড়তে শিখিয়েছিলেন। আঠারো বছর বয়সে তাঁর বিয়ে হয় আর তিনি খুলনায় চলে যান। তাঁর পাঁচ সন্তান। ১৯৮৫ সালে তিনি বাসায় একটা ছোট দর্জির ব্যবসা শুরু করেন, এলাকার মেয়েদের জামা বানাতেন। তিনি খুব পরিশ্রম করতেন। এখন তাঁর বয়স সত্তর, তিনি আমাদের সাথে ঢাকায় থাকেন। তিনি প্রায়ই বলেন: \"আমি স্কুলে যাইনি, কিন্তু আমার সব সন্তান বিশ্ববিদ্যালয়ে গেছে।\"",
+    "en": "The writer's grandmother was born near Barishal in 1955. She never went to high school, but her father taught her to read. She married at eighteen, moved to Khulna, had five children and started a tailoring business at home in 1985. All her children went to university."
+   },
+   "items": [
+    {
+     "id": "en-a2-u02-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "business",
+     "pron_bn": "বিজনেস",
+     "bn": "ব্যবসা",
+     "en": "work where you make or sell things for money",
+     "plural": "businesses",
+     "example": {
+      "target": "My uncle has a small business in Bogura.",
+      "bn": "বগুড়ায় আমার চাচার একটা ছোট ব্যবসা আছে।",
+      "en": "My uncle sells things for money in Bogura."
+     }
+    },
+    {
+     "id": "en-a2-u02-r02",
+     "type": "word",
+     "pos": "adj",
+     "target": "hard",
+     "pron_bn": "হার্ড",
+     "bn": "কঠিন; (work hard) খুব পরিশ্রম করা",
+     "en": "difficult; with a lot of effort",
+     "example": {
+      "target": "My mother worked very hard.",
+      "bn": "আমার মা খুব পরিশ্রম করতেন।",
+      "en": "My mother did a lot of work every day."
+     }
+    },
+    {
+     "id": "en-a2-u02-r03",
+     "type": "word",
+     "pos": "adv",
+     "target": "often",
+     "pron_bn": "অফেন",
+     "bn": "প্রায়ই, ঘন ঘন",
+     "en": "many times",
+     "example": {
+      "target": "My grandmother often visits us.",
+      "bn": "আমার নানি প্রায়ই আমাদের বাসায় আসেন।",
+      "en": "Many times my grandmother comes to see us."
+     }
+    },
+    {
+     "id": "en-a2-u02-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "area",
+     "pron_bn": "এরিয়া",
+     "bn": "এলাকা",
+     "en": "a part of a city or a country",
+     "plural": "areas",
+     "example": {
+      "target": "There are many shops in our area.",
+      "bn": "আমাদের এলাকায় অনেক দোকান আছে।",
+      "en": "Our part of the city has a lot of shops."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u02-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নানি উচ্চ বিদ্যালয়ে পড়েছিলেন।",
+      "en": "The grandmother went to high school."
+     },
+     "explain": {
+      "bn": "She didn't go to high school — তিনি যাননি; বাবা পড়তে শিখিয়েছিলেন।",
+      "en": "She didn't go to high school — her father taught her."
+     },
+     "answer": false
+    },
+    {
+     "id": "en-a2-u02-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "বিয়ের পরে তিনি কোথায় চলে যান?",
+      "en": "Where did she move after her wedding?"
+     },
+     "explain": {
+      "bn": "She got married … and moved to Khulna।",
+      "en": "She got married … and moved to Khulna."
+     },
+     "options": [
+      "to Dhaka",
+      "to Khulna",
+      "to Barishal"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u02-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "১৯৮৫ সালে তিনি কী শুরু করেন?",
+      "en": "What did she start in 1985?"
+     },
+     "explain": {
+      "bn": "In 1985 she started a small tailoring business at home।",
+      "en": "In 1985 she started a small tailoring business at home."
+     },
+     "options": [
+      "a school for girls",
+      "a job in a bank",
+      "a tailoring business at home"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u02-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: পুরোনো সহপাঠীর সাথে দেখা",
+    "en": "Listening: meeting an old classmate"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Excuse me, are you Sumi? Did you go to Cumilla High School?",
+     "bn": "শুনছেন, আপনি কি সুমি? আপনি কি কুমিল্লা হাই স্কুলে পড়তেন?",
+     "en": "Sorry, is your name Sumi? Were you a student at Cumilla High School?"
+    },
+    {
+     "spk": "B",
+     "text": "Yes, I did! Oh, Polash! I remember you!",
+     "bn": "হ্যাঁ! ওহ, পলাশ! তোমাকে মনে আছে!",
+     "en": "Yes, that was my school! Oh, Polash! You are in my memory!"
+    },
+    {
+     "spk": "A",
+     "text": "We were classmates in 2010. You won the drawing prize!",
+     "bn": "২০১০ সালে আমরা সহপাঠী ছিলাম। তুমি আঁকার পুরস্কার জিতেছিলে!",
+     "en": "We studied in one class in 2010. Your picture got the award!"
+    },
+    {
+     "spk": "B",
+     "text": "That's right. And you were very naughty!",
+     "bn": "ঠিক। আর তুমি খুব দুষ্টু ছিলে!",
+     "en": "Yes. And you often behaved badly!"
+    },
+    {
+     "spk": "A",
+     "text": "Ha! Did you go to university after school?",
+     "bn": "হা! স্কুলের পরে কি বিশ্ববিদ্যালয়ে গিয়েছিলে?",
+     "en": "Ha! Did you study at a university after school?"
+    },
+    {
+     "spk": "B",
+     "text": "No, I didn't. I became a nurse. And you?",
+     "bn": "না, যাইনি। আমি নার্স হয়েছি। আর তুমি?",
+     "en": "No. My job now is nursing. What about you?"
+    },
+    {
+     "spk": "A",
+     "text": "I studied engineering in Rajshahi. Now I work in Dhaka.",
+     "bn": "আমি রাজশাহীতে ইঞ্জিনিয়ারিং পড়েছি। এখন ঢাকায় কাজ করি।",
+     "en": "My course was engineering in Rajshahi. Today my job is in Dhaka."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a2-u02-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "engineering",
+     "pron_bn": "ইঞ্জিনিয়ারিং",
+     "bn": "প্রকৌশল (ইঞ্জিনিয়ারিং পড়া)",
+     "en": "the study of how to design machines, roads and buildings",
+     "plural": "-",
+     "example": {
+      "target": "My brother studied engineering at BUET.",
+      "bn": "আমার ভাই বুয়েটে প্রকৌশল পড়েছে।",
+      "en": "My brother learnt to design machines and buildings at BUET."
+     }
+    },
+    {
+     "id": "en-a2-u02-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "That's right.",
+     "pron_bn": "দ্যাটস রাইট",
+     "bn": "ঠিক বলেছেন।",
+     "en": "Yes, what you say is true.",
+     "example": {
+      "target": "You were in class seven then. That's right.",
+      "bn": "তখন তুমি সপ্তম শ্রেণিতে ছিলে। ঠিক বলেছ।",
+      "en": "You studied in year seven at that time. Yes, it is true."
+     }
+    },
+    {
+     "id": "en-a2-u02-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What about you?",
+     "pron_bn": "হোয়াট অ্যাবাউট ইউ",
+     "bn": "আর আপনার কী খবর? (একই প্রশ্ন ফিরিয়ে)",
+     "en": "And you? (the same question back)",
+     "example": {
+      "target": "I'm a nurse. What about you?",
+      "bn": "আমি নার্স। আর আপনি?",
+      "en": "My job is nursing. And you?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u02-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তারা কোন সালে সহপাঠী ছিল?",
+      "en": "Listen: in which year were they classmates?"
+     },
+     "explain": {
+      "bn": "We were classmates in 2010।",
+      "en": "We were classmates in 2010."
+     },
+     "tts": "We were classmates in 2010. You won the drawing prize!",
+     "options": [
+      "2010",
+      "2012",
+      "2001"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u02-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সুমি কী হয়েছে?",
+      "en": "Listen: what did Sumi become?"
+     },
+     "explain": {
+      "bn": "I became a nurse — নার্স হয়েছে।",
+      "en": "I became a nurse."
+     },
+     "tts": "No, I didn't. I became a nurse. And you?",
+     "options": [
+      "a teacher",
+      "a nurse",
+      "an engineer"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u02-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: পলাশ কোথায় ইঞ্জিনিয়ারিং পড়েছে?",
+      "en": "Listen: where did Polash study engineering?"
+     },
+     "explain": {
+      "bn": "I studied engineering in Rajshahi; Dhaka হলো এখনকার কাজের জায়গা।",
+      "en": "I studied engineering in Rajshahi; Dhaka is where he works now."
+     },
+     "tts": "I studied engineering in Rajshahi. Now I work in Dhaka.",
+     "options": [
+      "in Dhaka",
+      "in Cumilla",
+      "in Rajshahi"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u02-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: আমার জীবনের গল্প",
+    "en": "Writing: my life story"
+   },
+   "task": {
+    "bn": "নিজের জীবনের গল্প ৬-৮টি বাক্যে লিখুন (প্রায় ৫০ শব্দ): কোথায় ও কবে জন্মেছিলেন, কোথায় বড় হয়েছেন, স্কুলজীবন (একটা কাজ যা করতেন না — didn't), আর পরে কী হলো (চাকরি, পড়াশোনা, বিয়ে বা শহর বদল)।",
+    "en": "Write your life story in 6-8 sentences (about 50 words): where and when you were born, where you grew up, your school days (one thing you didn't do) and what happened later (a job, studies, marriage or a move)."
+   },
+   "min_words": 50,
+   "checks": [
+    {
+     "any": [
+      "i was born"
+     ],
+     "bn": "জন্ম লিখেছেন (I was born)",
+     "en": "You wrote your birth (I was born)"
+    },
+    {
+     "any": [
+      "grew up",
+      "lived in",
+      "when i was a child"
+     ],
+     "bn": "কোথায় বড় হয়েছেন লিখেছেন",
+     "en": "You said where you grew up"
+    },
+    {
+     "any": [
+      "school",
+      "college",
+      "university"
+     ],
+     "bn": "পড়াশোনার কথা লিখেছেন",
+     "en": "You wrote about school"
+    },
+    {
+     "any": [
+      "didn't",
+      "did not",
+      "wasn't",
+      "weren't"
+     ],
+     "bn": "একটা না-বাচক অতীত বাক্য",
+     "en": "You wrote a past negative"
+    },
+    {
+     "any": [
+      "got a job",
+      "moved",
+      "got married",
+      "became",
+      "graduated",
+      "started"
+     ],
+     "bn": "পরের ঘটনা লিখেছেন",
+     "en": "You wrote what happened later"
+    }
+   ],
+   "model": {
+    "target": "I was born in Jashore in 1999. I grew up in a small town with my parents and two sisters. I went to a girls' high school near our house. I didn't like maths, but I loved English and drawing. After the HSC I moved to Dhaka and studied business. In 2023 I graduated, and now I work in an office in Motijheel.",
+    "bn": "আমি ১৯৯৯ সালে যশোরে জন্মেছিলাম। মা-বাবা আর দুই বোনের সাথে একটা ছোট শহরে বড় হয়েছি। বাসার কাছে একটা বালিকা উচ্চ বিদ্যালয়ে পড়তাম। অঙ্ক ভালো লাগত না, কিন্তু ইংরেজি আর আঁকা খুব ভালো লাগত। এইচএসসির পরে ঢাকায় এসে ব্যবসায় শিক্ষা পড়েছি। ২০২৩ সালে স্নাতক পাস করেছি, এখন মতিঝিলের একটা অফিসে কাজ করি।",
+    "en": "Born in Jashore in 1999, the writer grew up in a small town, disliked maths but loved English and drawing, moved to Dhaka after the HSC, graduated in business in 2023 and now works in Motijheel."
+   },
+   "items": [
+    {
+     "id": "en-a2-u02-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I grew up in a small town.",
+     "pron_bn": "আই গ্রু আপ ইন আ স্মল টাউন",
+     "bn": "আমি একটা ছোট শহরে বড় হয়েছি।",
+     "en": "My childhood was in a little town.",
+     "example": {
+      "target": "I grew up in a small town near Jashore.",
+      "bn": "আমি যশোরের কাছে একটা ছোট শহরে বড় হয়েছি।",
+      "en": "My childhood was in a little town close to Jashore."
+     }
+    },
+    {
+     "id": "en-a2-u02-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "After the HSC I moved to Dhaka.",
+     "pron_bn": "আফটার দ্য এইচএসসি আই মুভড টু ঢাকা",
+     "bn": "এইচএসসির পরে আমি ঢাকায় চলে এসেছিলাম।",
+     "en": "When my HSC exams ended, I went to live in Dhaka.",
+     "example": {
+      "target": "After the HSC I moved to Dhaka to study.",
+      "bn": "এইচএসসির পরে পড়াশোনার জন্য আমি ঢাকায় চলে এসেছিলাম।",
+      "en": "When my HSC exams ended, I went to live in Dhaka for my studies."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u02-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: ছোটবেলা নিয়ে প্রশ্নোত্তর",
+    "en": "Speaking: questions about childhood"
+   },
+   "task": {
+    "bn": "জোরে বলুন: সঙ্গীকে তিনটা অতীতের প্রশ্ন করুন (Where were you born? Where did you grow up? Did you like school?), তারপর একই প্রশ্নগুলোর নিজের উত্তর দিন — অন্তত একটা উত্তর না-বাচক (No, I didn't. / I didn't …)।",
+    "en": "Say aloud: ask your partner three past questions (Where were you born? Where did you grow up? Did you like school?), then answer the same questions yourself — at least one answer in the negative (No, I didn't. / I didn't …)."
+   },
+   "checks": [
+    {
+     "any": [
+      "where were you born"
+     ],
+     "bn": "জন্মস্থান জিজ্ঞেস করেছেন",
+     "en": "You asked where they were born"
+    },
+    {
+     "any": [
+      "did you"
+     ],
+     "bn": "Did you …? প্রশ্ন করেছেন",
+     "en": "You asked a Did you …? question"
+    },
+    {
+     "any": [
+      "i was born"
+     ],
+     "bn": "নিজের জন্মস্থান বলেছেন",
+     "en": "You said where you were born"
+    },
+    {
+     "any": [
+      "i grew up",
+      "grew up"
+     ],
+     "bn": "কোথায় বড় হয়েছেন বলেছেন",
+     "en": "You said where you grew up"
+    },
+    {
+     "any": [
+      "didn't",
+      "did not"
+     ],
+     "bn": "না-বাচক উত্তর দিয়েছেন",
+     "en": "You gave a negative answer"
+    }
+   ],
+   "model": {
+    "target": "Where were you born? Where did you grow up? Did you like school? I was born in Sylhet. I grew up in a village near the tea gardens. Did I like school? No, I didn't. I didn't like the exams, but I liked my classmates.",
+    "bn": "তুমি কোথায় জন্মেছ? কোথায় বড় হয়েছ? তোমার স্কুল ভালো লাগত? আমি সিলেটে জন্মেছি। চা-বাগানের কাছে একটা গ্রামে বড় হয়েছি। আমার কি স্কুল ভালো লাগত? না, লাগত না। পরীক্ষা ভালো লাগত না, তবে সহপাঠীদের ভালো লাগত।",
+    "en": "The speaker asks three questions, then says they were born in Sylhet, grew up in a village near the tea gardens and disliked the exams at school but liked their classmates."
+   },
+   "items": [
+    {
+     "id": "en-a2-u02-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I didn't like the exams.",
+     "pron_bn": "আই ডিডন্ট লাইক দ্য এক্সামস",
+     "bn": "আমার পরীক্ষা ভালো লাগত না।",
+     "en": "Tests were not a happy time for me.",
+     "example": {
+      "target": "I didn't like the exams, but I liked my classmates.",
+      "bn": "আমার পরীক্ষা ভালো লাগত না, কিন্তু সহপাঠীদের ভালো লাগত।",
+      "en": "Tests were not a happy time for me, but my classmates were."
+     }
+    },
+    {
+     "id": "en-a2-u02-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Where were you born?",
+     "pron_bn": "হোয়্যার ওয়্যার ইউ বর্ন",
+     "bn": "আপনি কোথায় জন্মেছেন?",
+     "en": "What is your place of birth?",
+     "example": {
+      "target": "Excuse me, where were you born?",
+      "bn": "মাফ করবেন, আপনি কোথায় জন্মেছেন?",
+      "en": "Sorry, what is your place of birth?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a2-u02-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'classmate' মানে কী?",
+     "en": "What does 'classmate' mean?"
+    },
+    "explain": {
+     "bn": "classmate = সহপাঠী।",
+     "en": "classmate = a person in your class."
+    },
+    "options": [
+     "সহপাঠী / a person in your class",
+     "প্রধান শিক্ষক / the boss of a school",
+     "চাচাতো ভাই / a cousin"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u02-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'grow up'-এর অতীত রূপ কোনটা?",
+     "en": "What is the past of 'grow up'?"
+    },
+    "explain": {
+     "bn": "grow → grew।",
+     "en": "grow → grew."
+    },
+    "options": [
+     "growed up",
+     "grew up",
+     "grown up"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u02-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "পরীক্ষায় খুব কম নম্বর পেলে আপনি …",
+     "en": "If you get very low marks in an exam, you …"
+    },
+    "explain": {
+     "bn": "fail = ফেল করা।",
+     "en": "fail = get too few marks."
+    },
+    "options": [
+     "pass",
+     "win",
+     "fail"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u02-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+     "en": "Fill in the gap."
+    },
+    "explain": {
+     "bn": "didn't + মূল রূপ।",
+     "en": "didn't + base form."
+    },
+    "target": "She didn't ___ the exam. (pass)",
+    "answer": [
+     "pass"
+    ]
+   },
+   {
+    "id": "en-a2-u02-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+     "en": "Fill in the gap."
+    },
+    "explain": {
+     "bn": "অতীতের প্রশ্ন Did দিয়ে।",
+     "en": "A past question starts with Did."
+    },
+    "target": "___ you like school? Yes, I did.",
+    "answer": [
+     "Did"
+    ]
+   },
+   {
+    "id": "en-a2-u02-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "did + মূল রূপ grow।",
+     "en": "did + base form grow."
+    },
+    "options": [
+     "Where did you grow up?",
+     "Where did you grew up?",
+     "Where you grew up?"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u02-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "didn't + go।",
+     "en": "didn't + go."
+    },
+    "options": [
+     "I didn't went to school.",
+     "I didn't go to school.",
+     "I not went to school."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u02-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটা কোথায় জন্মেছিল?",
+     "en": "Listen: where was the man born?"
+    },
+    "explain": {
+     "bn": "I was born in Mymensingh; Gazipur-এ বড় হয়েছে।",
+     "en": "I was born in Mymensingh; he grew up in Gazipur."
+    },
+    "tts": "I was born in Mymensingh, but I grew up in Gazipur.",
+    "options": [
+     "in Gazipur",
+     "in Dhaka",
+     "in Mymensingh"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u02-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: সে কি বিশ্ববিদ্যালয়ে গিয়েছিল?",
+     "en": "Listen: did she go to university?"
+    },
+    "explain": {
+     "bn": "No, I didn't go to university।",
+     "en": "No, I didn't go to university."
+    },
+    "tts": "No, I didn't go to university. I got a job after college.",
+    "options": [
+     "No, she didn't.",
+     "Yes, she did.",
+     "She is there now."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u02-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: তাদের বিয়ে কবে হয়েছিল?",
+     "en": "Listen: when did they get married?"
+    },
+    "explain": {
+     "bn": "in 2019 = ২০১৯ সালে।",
+     "en": "in 2019."
+    },
+    "tts": "We got married in 2019, in December.",
+    "options": [
+     "in 2009",
+     "in 2019",
+     "in 2015"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u02-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Karim grew up in Khulna. He moved to Dhaka in 2015.' — করিম ঢাকায় বড় হয়েছে।",
+     "en": "Read: 'Karim grew up in Khulna. He moved to Dhaka in 2015.' — Karim grew up in Dhaka."
+    },
+    "explain": {
+     "bn": "He grew up in Khulna — খুলনায়, ঢাকায় পরে এসেছে।",
+     "en": "He grew up in Khulna; he came to Dhaka later."
+    },
+    "answer": false
+   },
+   {
+    "id": "en-a2-u02-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Lipi didn't like maths, but she won a prize in science.' — লিপি কিসে পুরস্কার পেয়েছিল?",
+     "en": "Read: 'Lipi didn't like maths, but she won a prize in science.' — What did Lipi win a prize in?"
+    },
+    "explain": {
+     "bn": "she won a prize in science।",
+     "en": "she won a prize in science."
+    },
+    "options": [
+     "maths",
+     "drawing",
+     "science"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u02-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আমি ২০০০ সালে জন্মেছিলাম।'",
+     "en": "Write in English: 'My birth year is 2000.' (start with I was)"
+    },
+    "explain": {
+     "bn": "I was born in + সাল।",
+     "en": "I was born in + year."
+    },
+    "answer": [
+     "I was born in 2000.",
+     "I was born in 2000"
+    ]
+   },
+   {
+    "id": "en-a2-u02-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "কর্তা + didn't + মূল রূপ + বাকিটা।",
+     "en": "Subject + didn't + base form + the rest."
+    },
+    "answer": [
+     "We",
+     "didn't",
+     "have",
+     "a",
+     "TV."
+    ]
+   }
+  ]
+ }
+}

@@ -163,7 +163,7 @@ class EnglishCourseTests(SimpleTestCase):
         self.assertEqual(a1["validated_pct"], 100.0)
         self.assertEqual(a1["human_pct"], 0.0)
         for r in rows:
-            if r["level"] != "A1":
+            if r["level"] not in ("A1", "A2"):   # A2: tests_lpteach_en_a2
                 self.assertFalse(r["live"], r)
 
 
@@ -184,7 +184,7 @@ class EnglishApiTests(TestCase):
     def test_free_learner_sees_english_a1_and_passes_a_card_only_on_the_servers_check(self, _f):
         cat = self.c.get(V + "/catalog").json()
         en = next(c for c in cat["courses"] if c["lang"] == "en")
-        self.assertEqual([l["id"] for l in en["levels"]], ["A1"])
+        self.assertEqual([l["id"] for l in en["levels"]], ["A1", "A2"])
         ladder = {l["id"]: l for l in en["all_levels"]}
         self.assertFalse(ladder["A1"]["locked"])
         self.assertTrue(ladder["A2"]["locked"])
@@ -217,7 +217,7 @@ class EnglishApiTests(TestCase):
         self.assertFalse(bad["ok"])
 
     def test_a_higher_english_level_is_not_served(self, _f):
-        self.assertEqual(self.c.get(V + "/path/en/A2").status_code, 404)
+        self.assertEqual(self.c.get(V + "/path/en/B1").status_code, 404)
 
 
 class EnglishBuildersTests(SimpleTestCase):

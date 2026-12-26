@@ -1,0 +1,1771 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A2",
+ "unit": 1,
+ "id": "en-a2-u01",
+ "version": 1,
+ "title": {
+  "bn": "গত সপ্তাহ ও ছুটির গল্প: অতীতের কাজ",
+  "en": "Last weekend and holidays: talking about the past"
+ },
+ "can_do": {
+  "bn": "গত সপ্তাহান্ত, ছুটি বা কোনো ভ্রমণে কী করেছেন তা কয়েকটি সহজ বাক্যে বলতে ও লিখতে পারবেন; নিয়মিত (-ed) ও অনিয়মিত (went, had, saw) অতীত ক্রিয়া ব্যবহার করতে পারবেন; ঘটনাগুলো first, then, after that দিয়ে ক্রমে সাজাতে পারবেন।",
+  "en": "Describe what you did last weekend, on a holiday or on a trip in a few simple sentences; use regular (-ed) and irregular (went, had, saw) past verbs; put events in order with first, then and after that."
+ },
+ "lessons": [
+  {
+   "id": "en-a2-u01-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: নিয়মিত ক্রিয়া (-ed দিয়ে অতীত)",
+    "en": "Words: regular verbs (past with -ed)"
+   },
+   "intro": {
+    "bn": "A2-তে আমরা অতীতের গল্প বলি। বেশিরভাগ ক্রিয়ার অতীত রূপ হয় -ed যোগ করে: visit → visited, stay → stayed। প্রতিটা কার্ডে ক্রিয়ার অতীত রূপটাও দেখুন।",
+    "en": "At A2 we tell stories about the past. Most verbs make the past with -ed: visit → visited, stay → stayed. Look at the past form on every card."
+   },
+   "items": [
+    {
+     "id": "en-a2-u01-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "train",
+     "pron_bn": "ট্রেন",
+     "bn": "ট্রেন, রেলগাড়ি",
+     "en": "a long line of carriages that runs on a railway",
+     "plural": "trains",
+     "example": {
+      "target": "The train to Sylhet was full.",
+      "bn": "সিলেটের ট্রেনটা ভরা ছিল।",
+      "en": "Every seat on the railway to Sylhet was taken."
+     }
+    },
+    {
+     "id": "en-a2-u01-v02",
+     "type": "word",
+     "pos": "verb",
+     "target": "travel",
+     "pron_bn": "ট্রাভেল",
+     "bn": "ভ্রমণ করা, এক জায়গা থেকে অন্য জায়গায় যাওয়া",
+     "en": "to go from one place to another, often far",
+     "conj": {
+      "base": "travel",
+      "s3": "travels",
+      "ing": "travelling",
+      "past": "travelled"
+     },
+     "example": {
+      "target": "We travelled to Sylhet by train.",
+      "bn": "আমরা ট্রেনে সিলেট গিয়েছিলাম।",
+      "en": "We went to Sylhet on the train."
+     }
+    },
+    {
+     "id": "en-a2-u01-v03",
+     "type": "word",
+     "pos": "verb",
+     "target": "arrive",
+     "pron_bn": "অ্যারাইভ",
+     "bn": "পৌঁছানো",
+     "en": "to reach a place at the end of a trip",
+     "conj": {
+      "base": "arrive",
+      "s3": "arrives",
+      "ing": "arriving",
+      "past": "arrived"
+     },
+     "example": {
+      "target": "The bus arrived at ten o'clock.",
+      "bn": "বাসটা দশটায় পৌঁছেছিল।",
+      "en": "The bus reached the place at ten."
+     }
+    },
+    {
+     "id": "en-a2-u01-v04",
+     "type": "word",
+     "pos": "verb",
+     "target": "return",
+     "pron_bn": "রিটার্ন",
+     "bn": "ফিরে আসা",
+     "en": "to come back to a place",
+     "conj": {
+      "base": "return",
+      "s3": "returns",
+      "ing": "returning",
+      "past": "returned"
+     },
+     "example": {
+      "target": "I returned home on Sunday.",
+      "bn": "আমি রবিবার বাড়ি ফিরেছিলাম।",
+      "en": "I came back home on Sunday."
+     }
+    },
+    {
+     "id": "en-a2-u01-v05",
+     "type": "word",
+     "pos": "verb",
+     "target": "decide",
+     "pron_bn": "ডিসাইড",
+     "bn": "ঠিক করা, সিদ্ধান্ত নেওয়া",
+     "en": "to choose what to do after thinking",
+     "conj": {
+      "base": "decide",
+      "s3": "decides",
+      "ing": "deciding",
+      "past": "decided"
+     },
+     "example": {
+      "target": "We decided to go to the beach.",
+      "bn": "আমরা সৈকতে যাওয়ার সিদ্ধান্ত নিয়েছিলাম।",
+      "en": "We chose to visit the beach."
+     }
+    },
+    {
+     "id": "en-a2-u01-v06",
+     "type": "word",
+     "pos": "verb",
+     "target": "plan",
+     "pron_bn": "প্ল্যান",
+     "bn": "পরিকল্পনা করা",
+     "en": "to think about and organise something before it happens",
+     "conj": {
+      "base": "plan",
+      "s3": "plans",
+      "ing": "planning",
+      "past": "planned"
+     },
+     "example": {
+      "target": "My family planned a trip to Cox's Bazar.",
+      "bn": "আমার পরিবার কক্সবাজারে একটা ভ্রমণের পরিকল্পনা করেছিল।",
+      "en": "My family organised a holiday at Cox's Bazar."
+     }
+    },
+    {
+     "id": "en-a2-u01-v07",
+     "type": "word",
+     "pos": "verb",
+     "target": "relax",
+     "pron_bn": "রিল্যাক্স",
+     "bn": "বিশ্রাম নেওয়া, আরাম করা",
+     "en": "to rest and feel calm",
+     "conj": {
+      "base": "relax",
+      "s3": "relaxes",
+      "ing": "relaxing",
+      "past": "relaxed"
+     },
+     "example": {
+      "target": "On Friday I relaxed at home.",
+      "bn": "শুক্রবার আমি বাসায় বিশ্রাম নিয়েছিলাম।",
+      "en": "On Friday I rested in my house."
+     }
+    },
+    {
+     "id": "en-a2-u01-v08",
+     "type": "word",
+     "pos": "verb",
+     "target": "shop",
+     "pron_bn": "শপ",
+     "bn": "কেনাকাটা করা",
+     "en": "to go to shops and buy things",
+     "conj": {
+      "base": "shop",
+      "s3": "shops",
+      "ing": "shopping",
+      "past": "shopped"
+     },
+     "example": {
+      "target": "We shopped at New Market for Eid.",
+      "bn": "ঈদের জন্য আমরা নিউ মার্কেটে কেনাকাটা করেছিলাম।",
+      "en": "We bought things at New Market for Eid."
+     }
+    },
+    {
+     "id": "en-a2-u01-v09",
+     "type": "word",
+     "pos": "verb",
+     "target": "pack",
+     "pron_bn": "প্যাক",
+     "bn": "(ব্যাগ) গোছানো",
+     "en": "to put clothes and things into a bag for a trip",
+     "conj": {
+      "base": "pack",
+      "s3": "packs",
+      "ing": "packing",
+      "past": "packed"
+     },
+     "example": {
+      "target": "I packed my bag the night before the trip.",
+      "bn": "ভ্রমণের আগের রাতে আমি ব্যাগ গুছিয়েছিলাম।",
+      "en": "I put my clothes into my bag on the evening before we went."
+     }
+    },
+    {
+     "id": "en-a2-u01-v10",
+     "type": "word",
+     "pos": "verb",
+     "target": "pick up",
+     "pron_bn": "পিক আপ",
+     "bn": "কাউকে গিয়ে নিয়ে আসা",
+     "en": "to go and collect a person or a thing",
+     "conj": {
+      "base": "pick up",
+      "s3": "picks up",
+      "ing": "picking up",
+      "past": "picked up"
+     },
+     "example": {
+      "target": "My father picked me up at the station.",
+      "bn": "বাবা আমাকে স্টেশন থেকে নিয়ে এসেছিলেন।",
+      "en": "My father came to the station to collect me."
+     }
+    },
+    {
+     "id": "en-a2-u01-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "climb",
+     "pron_bn": "ক্লাইম্ব",
+     "bn": "ওঠা, বেয়ে ওঠা",
+     "en": "to go up a hill, a tree or stairs",
+     "conj": {
+      "base": "climb",
+      "s3": "climbs",
+      "ing": "climbing",
+      "past": "climbed"
+     },
+     "example": {
+      "target": "We climbed a small hill near the lake.",
+      "bn": "আমরা লেকের কাছে একটা ছোট পাহাড়ে উঠেছিলাম।",
+      "en": "We went up a little hill close to the lake."
+     }
+    },
+    {
+     "id": "en-a2-u01-v12",
+     "type": "word",
+     "pos": "verb",
+     "target": "rest",
+     "pron_bn": "রেস্ট",
+     "bn": "জিরানো, বিশ্রাম করা",
+     "en": "to stop working or moving for a while",
+     "conj": {
+      "base": "rest",
+      "s3": "rests",
+      "ing": "resting",
+      "past": "rested"
+     },
+     "example": {
+      "target": "After lunch we rested in the hotel.",
+      "bn": "দুপুরের খাবারের পরে আমরা হোটেলে জিরিয়েছিলাম।",
+      "en": "After our midday meal we took a break in the hotel."
+     }
+    },
+    {
+     "id": "en-a2-u01-v13",
+     "type": "word",
+     "pos": "adv",
+     "target": "ago",
+     "pron_bn": "অ্যাগো",
+     "bn": "আগে (এখন থেকে পেছনে গুনে)",
+     "en": "before now; we use it after a length of time",
+     "example": {
+      "target": "I visited Rajshahi two years ago.",
+      "bn": "আমি দুই বছর আগে রাজশাহী গিয়েছিলাম।",
+      "en": "My visit to Rajshahi was two years before now."
+     }
+    },
+    {
+     "id": "en-a2-u01-v14",
+     "type": "word",
+     "pos": "noun",
+     "target": "trip",
+     "pron_bn": "ট্রিপ",
+     "bn": "ভ্রমণ, ছোট সফর",
+     "en": "a short journey to a place and back",
+     "plural": "trips",
+     "example": {
+      "target": "Our school trip was to Sylhet.",
+      "bn": "আমাদের স্কুলের ভ্রমণ ছিল সিলেটে।",
+      "en": "Our class went on a visit to Sylhet."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u01-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: অনিয়মিত ক্রিয়া (went, saw, had)",
+    "en": "Words: irregular verbs (went, saw, had)"
+   },
+   "intro": {
+    "bn": "কিছু খুব দরকারি ক্রিয়ার অতীত রূপে -ed হয় না; রূপটা মুখস্থ করতে হয়: go → went, see → saw, have → had। বাংলাভাষীদের সাধারণ ভুল 'goed' বা 'seed' — বলবেন না।",
+    "en": "Some very common verbs do not use -ed in the past; you learn the form by heart: go → went, see → saw, have → had. A common mistake is 'goed' or 'seed' — do not say them."
+   },
+   "items": [
+    {
+     "id": "en-a2-u01-n01",
+     "type": "word",
+     "pos": "verb",
+     "target": "go",
+     "pron_bn": "গো",
+     "bn": "যাওয়া",
+     "en": "to move to another place",
+     "conj": {
+      "base": "go",
+      "s3": "goes",
+      "ing": "going",
+      "past": "went"
+     },
+     "forms": [
+      "went",
+      "gone"
+     ],
+     "example": {
+      "target": "Last Friday we went to the river.",
+      "bn": "গত শুক্রবার আমরা নদীর ধারে গিয়েছিলাম।",
+      "en": "On Friday last week our trip was to the river."
+     }
+    },
+    {
+     "id": "en-a2-u01-n02",
+     "type": "word",
+     "pos": "verb",
+     "target": "see",
+     "pron_bn": "সি",
+     "bn": "দেখা",
+     "en": "to notice something with your eyes",
+     "conj": {
+      "base": "see",
+      "s3": "sees",
+      "ing": "seeing",
+      "past": "saw"
+     },
+     "forms": [
+      "saw",
+      "seen"
+     ],
+     "example": {
+      "target": "We saw a lot of boats on the river.",
+      "bn": "আমরা নদীতে অনেক নৌকা দেখেছিলাম।",
+      "en": "There were many boats on the river in front of us."
+     }
+    },
+    {
+     "id": "en-a2-u01-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "take",
+     "pron_bn": "টেক",
+     "bn": "নেওয়া; (ছবি) তোলা",
+     "en": "to get and carry something; also to make a photo",
+     "conj": {
+      "base": "take",
+      "s3": "takes",
+      "ing": "taking",
+      "past": "took"
+     },
+     "forms": [
+      "took",
+      "taken"
+     ],
+     "example": {
+      "target": "I took a lot of photos at the beach.",
+      "bn": "আমি সৈকতে অনেক ছবি তুলেছিলাম।",
+      "en": "I made many pictures by the sea."
+     }
+    },
+    {
+     "id": "en-a2-u01-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "get",
+     "pron_bn": "গেট",
+     "bn": "পাওয়া; পৌঁছানো",
+     "en": "to receive something; also to reach a place",
+     "conj": {
+      "base": "get",
+      "s3": "gets",
+      "ing": "getting",
+      "past": "got"
+     },
+     "forms": [
+      "got"
+     ],
+     "example": {
+      "target": "We got to the hotel at night.",
+      "bn": "আমরা রাতে হোটেলে পৌঁছেছিলাম।",
+      "en": "We reached the hotel late in the evening."
+     }
+    },
+    {
+     "id": "en-a2-u01-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "make",
+     "pron_bn": "মেক",
+     "bn": "বানানো, তৈরি করা",
+     "en": "to build, cook or produce something",
+     "conj": {
+      "base": "make",
+      "s3": "makes",
+      "ing": "making",
+      "past": "made"
+     },
+     "forms": [
+      "made"
+     ],
+     "example": {
+      "target": "My aunt made dinner for us.",
+      "bn": "খালা আমাদের জন্য রাতের খাবার বানিয়েছিলেন।",
+      "en": "My aunt cooked our evening meal."
+     }
+    },
+    {
+     "id": "en-a2-u01-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "meet",
+     "pron_bn": "মিট",
+     "bn": "দেখা করা, সাক্ষাৎ হওয়া",
+     "en": "to come together with a person",
+     "conj": {
+      "base": "meet",
+      "s3": "meets",
+      "ing": "meeting",
+      "past": "met"
+     },
+     "forms": [
+      "met"
+     ],
+     "example": {
+      "target": "I met my old friends in the village.",
+      "bn": "গ্রামে আমার পুরোনো বন্ধুদের সাথে দেখা হয়েছিল।",
+      "en": "I saw my school friends again in the village."
+     }
+    },
+    {
+     "id": "en-a2-u01-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "bring",
+     "pron_bn": "ব্রিং",
+     "bn": "নিয়ে আসা",
+     "en": "to carry something or come with someone to a place",
+     "conj": {
+      "base": "bring",
+      "s3": "brings",
+      "ing": "bringing",
+      "past": "brought"
+     },
+     "forms": [
+      "brought"
+     ],
+     "example": {
+      "target": "She brought gifts for the children.",
+      "bn": "সে বাচ্চাদের জন্য উপহার নিয়ে এসেছিল।",
+      "en": "She came with presents for the kids."
+     }
+    },
+    {
+     "id": "en-a2-u01-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "spend",
+     "pron_bn": "স্পেন্ড",
+     "bn": "(সময়/টাকা) কাটানো বা খরচ করা",
+     "en": "to use time or money",
+     "conj": {
+      "base": "spend",
+      "s3": "spends",
+      "ing": "spending",
+      "past": "spent"
+     },
+     "forms": [
+      "spent"
+     ],
+     "example": {
+      "target": "We spent three days in Sylhet.",
+      "bn": "আমরা সিলেটে তিন দিন কাটিয়েছিলাম।",
+      "en": "Our stay in Sylhet was three days long."
+     }
+    },
+    {
+     "id": "en-a2-u01-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "feel",
+     "pron_bn": "ফিল",
+     "bn": "অনুভব করা, (কেমন) লাগা",
+     "en": "to have an emotion or a feeling in the body",
+     "conj": {
+      "base": "feel",
+      "s3": "feels",
+      "ing": "feeling",
+      "past": "felt"
+     },
+     "forms": [
+      "felt"
+     ],
+     "example": {
+      "target": "I felt very happy at the sea.",
+      "bn": "সমুদ্রের ধারে আমার খুব আনন্দ লেগেছিল।",
+      "en": "I was full of joy by the sea."
+     }
+    },
+    {
+     "id": "en-a2-u01-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "lose",
+     "pron_bn": "লুজ",
+     "bn": "হারানো",
+     "en": "to be unable to find something you had",
+     "conj": {
+      "base": "lose",
+      "s3": "loses",
+      "ing": "losing",
+      "past": "lost"
+     },
+     "forms": [
+      "lost"
+     ],
+     "example": {
+      "target": "I lost my ticket on the train.",
+      "bn": "আমি ট্রেনে টিকিটটা হারিয়ে ফেলেছিলাম।",
+      "en": "My ticket went missing on the train."
+     }
+    },
+    {
+     "id": "en-a2-u01-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "come back",
+     "pron_bn": "কাম ব্যাক",
+     "bn": "ফিরে আসা",
+     "en": "to return to the place where you started",
+     "conj": {
+      "base": "come back",
+      "s3": "comes back",
+      "ing": "coming back",
+      "past": "came back"
+     },
+     "forms": [
+      "came"
+     ],
+     "example": {
+      "target": "We came back on Monday night.",
+      "bn": "আমরা সোমবার রাতে ফিরে এসেছিলাম।",
+      "en": "We got home again on Monday night."
+     }
+    },
+    {
+     "id": "en-a2-u01-n12",
+     "type": "word",
+     "pos": "verb",
+     "target": "forget",
+     "pron_bn": "ফরগেট",
+     "bn": "ভুলে যাওয়া",
+     "en": "to lose a memory of something",
+     "conj": {
+      "base": "forget",
+      "s3": "forgets",
+      "ing": "forgetting",
+      "past": "forgot"
+     },
+     "forms": [
+      "forgot",
+      "forgotten"
+     ],
+     "example": {
+      "target": "I forgot my phone at home.",
+      "bn": "আমি ফোনটা বাসায় ভুলে ফেলে এসেছিলাম।",
+      "en": "My phone stayed in the house by mistake."
+     }
+    },
+    {
+     "id": "en-a2-u01-n13",
+     "type": "word",
+     "pos": "noun",
+     "target": "village",
+     "pron_bn": "ভিলেজ",
+     "bn": "গ্রাম",
+     "en": "a small place in the country with houses and farms",
+     "plural": "villages",
+     "example": {
+      "target": "My grandparents live in a village near Bogura.",
+      "bn": "আমার দাদা-দাদি বগুড়ার কাছে একটা গ্রামে থাকেন।",
+      "en": "My grandparents' home is in a small country place close to Bogura."
+     }
+    },
+    {
+     "id": "en-a2-u01-n14",
+     "type": "word",
+     "pos": "noun",
+     "target": "boat",
+     "pron_bn": "বোট",
+     "bn": "নৌকা",
+     "en": "a small vehicle that moves on water",
+     "plural": "boats",
+     "example": {
+      "target": "We crossed the river by boat.",
+      "bn": "আমরা নৌকায় নদী পার হয়েছিলাম।",
+      "en": "We went over the river on the water."
+     }
+    },
+    {
+     "id": "en-a2-u01-n15",
+     "type": "word",
+     "pos": "noun",
+     "target": "hill",
+     "pron_bn": "হিল",
+     "bn": "পাহাড়, টিলা",
+     "en": "a high area of land, smaller than a mountain",
+     "plural": "hills",
+     "example": {
+      "target": "There are tea gardens on the hills in Sylhet.",
+      "bn": "সিলেটে টিলার ওপর চা-বাগান আছে।",
+      "en": "Tea grows on the high land in Sylhet."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u01-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: অতীতের সময় ও গল্প বলা",
+    "en": "Phrases: past time and telling a story"
+   },
+   "items": [
+    {
+     "id": "en-a2-u01-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "last weekend",
+     "pron_bn": "লাস্ট উইকেন্ড",
+     "bn": "গত সপ্তাহান্তে (গত শুক্র-শনিবার)",
+     "en": "on the Friday and Saturday before this week",
+     "example": {
+      "target": "What did you do last weekend?",
+      "bn": "গত সপ্তাহান্তে আপনি কী করেছিলেন?",
+      "en": "How did you spend your days off before this week?"
+     }
+    },
+    {
+     "id": "en-a2-u01-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "the day before yesterday",
+     "pron_bn": "দ্য ডে বিফোর ইয়েস্টারডে",
+     "bn": "গত পরশু",
+     "en": "two days before today",
+     "example": {
+      "target": "I met Rupa the day before yesterday.",
+      "bn": "গত পরশু রুপার সাথে দেখা হয়েছিল।",
+      "en": "I saw Rupa two days before today."
+     }
+    },
+    {
+     "id": "en-a2-u01-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "two days ago",
+     "pron_bn": "টু ডেজ অ্যাগো",
+     "bn": "দুই দিন আগে",
+     "en": "two days before now",
+     "example": {
+      "target": "My cousin arrived two days ago.",
+      "bn": "আমার কাজিন দুই দিন আগে এসেছে।",
+      "en": "My cousin got here two days before now."
+     }
+    },
+    {
+     "id": "en-a2-u01-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How was your holiday?",
+     "pron_bn": "হাউ ওয়াজ ইওর হলিডে",
+     "bn": "আপনার ছুটি কেমন কাটল?",
+     "en": "Did you have a good time on your days off?",
+     "example": {
+      "target": "Hi Nabil! How was your holiday?",
+      "bn": "হাই নাবিল! তোমার ছুটি কেমন কাটল?",
+      "en": "Hi Nabil! Did your days off go well?"
+     }
+    },
+    {
+     "id": "en-a2-u01-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "It was great!",
+     "pron_bn": "ইট ওয়াজ গ্রেট",
+     "bn": "দারুণ ছিল!",
+     "en": "I had a very good time.",
+     "example": {
+      "target": "How was the trip? It was great!",
+      "bn": "ভ্রমণ কেমন ছিল? দারুণ ছিল!",
+      "en": "Did you like the trip? I liked it a lot!"
+     }
+    },
+    {
+     "id": "en-a2-u01-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "first … then … after that",
+     "pron_bn": "ফার্স্ট … দেন … আফটার দ্যাট",
+     "bn": "প্রথমে … তারপর … এরপর",
+     "en": "words that put events in order",
+     "example": {
+      "target": "First we had breakfast, then we went to the beach.",
+      "bn": "প্রথমে আমরা নাশতা করলাম, তারপর সৈকতে গেলাম।",
+      "en": "We ate in the morning and next we walked to the sea."
+     }
+    },
+    {
+     "id": "en-a2-u01-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in the end",
+     "pron_bn": "ইন দ্য এন্ড",
+     "bn": "শেষ পর্যন্ত, অবশেষে",
+     "en": "finally, after everything else",
+     "example": {
+      "target": "In the end we came back by bus.",
+      "bn": "শেষ পর্যন্ত আমরা বাসে ফিরে এলাম।",
+      "en": "Finally we returned on a bus."
+     }
+    },
+    {
+     "id": "en-a2-u01-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I had a good time.",
+     "pron_bn": "আই হ্যাড আ গুড টাইম",
+     "bn": "আমার সময়টা ভালো কেটেছে।",
+     "en": "I enjoyed it.",
+     "example": {
+      "target": "Thank you for the dinner. I had a good time.",
+      "bn": "রাতের খাবারের জন্য ধন্যবাদ। আমার সময়টা ভালো কেটেছে।",
+      "en": "Thanks for the meal. I enjoyed the evening."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u01-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: আমার গত সপ্তাহান্ত",
+    "en": "Sentences: my last weekend"
+   },
+   "items": [
+    {
+     "id": "en-a2-u01-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Last Friday I visited my grandparents.",
+     "pron_bn": "লাস্ট ফ্রাইডে আই ভিজিটেড মাই গ্র্যান্ডপেরেন্টস",
+     "bn": "গত শুক্রবার আমি দাদা-দাদির বাসায় গিয়েছিলাম।",
+     "en": "On Friday last week I went to see my grandmother and grandfather.",
+     "example": {
+      "target": "Last Friday I visited my grandparents in Cumilla.",
+      "bn": "গত শুক্রবার আমি কুমিল্লায় দাদা-দাদির বাসায় গিয়েছিলাম।",
+      "en": "On Friday last week I saw my grandmother and grandfather in Cumilla."
+     }
+    },
+    {
+     "id": "en-a2-u01-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We went to the beach in the morning.",
+     "pron_bn": "উই ওয়েন্ট টু দ্য বিচ ইন দ্য মর্নিং",
+     "bn": "আমরা সকালে সৈকতে গিয়েছিলাম।",
+     "en": "Early in the day our group walked to the sea.",
+     "example": {
+      "target": "We went to the beach in the morning and swam.",
+      "bn": "আমরা সকালে সৈকতে গিয়ে সাঁতার কেটেছিলাম।",
+      "en": "Early in the day we walked to the sea and had a swim."
+     }
+    },
+    {
+     "id": "en-a2-u01-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I stayed at home and watched a film.",
+     "pron_bn": "আই স্টেইড অ্যাট হোম অ্যান্ড ওয়াচড আ ফিল্ম",
+     "bn": "আমি বাসায় থেকে একটা সিনেমা দেখেছিলাম।",
+     "en": "I spent the time in my house with a movie.",
+     "example": {
+      "target": "On Saturday I stayed at home and watched a film.",
+      "bn": "শনিবার আমি বাসায় থেকে একটা সিনেমা দেখেছিলাম।",
+      "en": "On Saturday I spent the time at home with a movie."
+     }
+    },
+    {
+     "id": "en-a2-u01-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The bus was late, so we arrived at night.",
+     "pron_bn": "দ্য বাস ওয়াজ লেট, সো উই অ্যারাইভড অ্যাট নাইট",
+     "bn": "বাস দেরি করেছিল, তাই আমরা রাতে পৌঁছেছিলাম।",
+     "en": "Because of the slow bus we got there in the dark.",
+     "example": {
+      "target": "The bus was late, so we arrived at night in Khulna.",
+      "bn": "বাস দেরি করেছিল, তাই আমরা রাতে খুলনায় পৌঁছেছিলাম।",
+      "en": "Because of the slow bus we got to Khulna in the dark."
+     }
+    },
+    {
+     "id": "en-a2-u01-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We had fish and rice for lunch.",
+     "pron_bn": "উই হ্যাড ফিশ অ্যান্ড রাইস ফর লাঞ্চ",
+     "bn": "দুপুরে আমরা মাছ-ভাত খেয়েছিলাম।",
+     "en": "Our midday meal was fish with rice.",
+     "example": {
+      "target": "At the river we had fish and rice for lunch.",
+      "bn": "নদীর ধারে দুপুরে আমরা মাছ-ভাত খেয়েছিলাম।",
+      "en": "By the river our midday meal was fish with rice."
+     }
+    },
+    {
+     "id": "en-a2-u01-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I felt tired but happy.",
+     "pron_bn": "আই ফেল্ট টায়ার্ড বাট হ্যাপি",
+     "bn": "আমি ক্লান্ত কিন্তু খুশি ছিলাম।",
+     "en": "My body wanted rest, but I was glad.",
+     "example": {
+      "target": "After the long trip I felt tired but happy.",
+      "bn": "লম্বা ভ্রমণের পরে আমি ক্লান্ত কিন্তু খুশি ছিলাম।",
+      "en": "After the long journey my body wanted rest, but I was glad."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u01-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: past simple — হ্যাঁ-বাচক বাক্য",
+    "en": "Grammar: past simple — positive sentences"
+   },
+   "explain": {
+    "bn": "১) অতীতে শেষ হয়ে যাওয়া কাজের জন্য past simple: I visited, she went। বাংলায় ক্রিয়ার শেষে '-লাম, -লেন, -ছিল' বদলায়; ইংরেজিতে সব কর্তার জন্য একই রূপ — I went, he went, they went। he/she-র পরে -s লাগে না।\n২) নিয়মিত ক্রিয়া: -ed যোগ করুন — work → worked, visit → visited। শেষে e থাকলে শুধু -d: arrive → arrived। ব্যঞ্জন + y হলে y → ied: study → studied। ছোট শব্দে শেষ ব্যঞ্জন দুবার: stop → stopped, plan → planned।\n৩) অনিয়মিত ক্রিয়া মুখস্থ: go → went, see → saw, have → had, take → took, get → got, make → made, buy → bought, eat → ate, come → came, leave → left।\n৪) be-এর অতীত: I/he/she/it was, we/you/they were।\n৫) সময়ের শব্দ: yesterday, last week, last Friday, two days ago, in 2020। ago বসে সময়ের পরে: three years ago।\n৬) সাধারণ ভুল: 'I go yesterday' (ঠিক: I went yesterday), 'He wented' (ঠিক: He went), 'before two days' (ঠিক: two days ago)।",
+    "en": "1) Use the past simple for finished actions in the past: I visited, she went. Bangla changes the verb ending ('-lam, -len, -chhilo'); English uses one form for every subject — I went, he went, they went. No -s after he/she.\n2) Regular verbs: add -ed — work → worked, visit → visited. After e add only -d: arrive → arrived. Consonant + y becomes -ied: study → studied. Short words double the last consonant: stop → stopped, plan → planned.\n3) Learn irregular verbs by heart: go → went, see → saw, have → had, take → took, get → got, make → made, buy → bought, eat → ate, come → came, leave → left.\n4) The past of be: I/he/she/it was, we/you/they were.\n5) Time words: yesterday, last week, last Friday, two days ago, in 2020. ago comes after the time: three years ago.\n6) Common mistakes: 'I go yesterday' (right: I went yesterday), 'He wented' (right: He went), 'before two days' (right: two days ago)."
+   },
+   "table": [
+    [
+     "regular",
+     "verb + -ed",
+     "visit → visited, arrive → arrived, study → studied, plan → planned"
+    ],
+    [
+     "irregular",
+     "learn the form",
+     "go → went, see → saw, have → had, buy → bought"
+    ],
+    [
+     "be",
+     "was / were",
+     "I was, she was · we were, they were"
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a2-u01-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "visited · arrived · studied · planned",
+     "pron_bn": "ভিজিটেড · অ্যারাইভড · স্টাডিড · প্ল্যানড",
+     "bn": "নিয়মিত অতীত: -ed, -d, -ied, দুই ব্যঞ্জন + ed",
+     "en": "regular past forms made with -ed",
+     "example": {
+      "target": "She studied English last year.",
+      "bn": "সে গত বছর ইংরেজি পড়েছিল।",
+      "en": "English was her subject twelve months ago."
+     }
+    },
+    {
+     "id": "en-a2-u01-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "went · saw · had · bought",
+     "pron_bn": "ওয়েন্ট · স' · হ্যাড · ব'ট",
+     "bn": "অনিয়মিত অতীত (মুখস্থ করুন)",
+     "en": "irregular past forms, each learnt by heart",
+     "example": {
+      "target": "We went to the market and bought mangoes.",
+      "bn": "আমরা বাজারে গিয়ে আম কিনেছিলাম।",
+      "en": "We walked to the market and paid for some mangoes."
+     }
+    },
+    {
+     "id": "en-a2-u01-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I was · they were",
+     "pron_bn": "আই ওয়াজ · দে ওয়্যার",
+     "bn": "অতীতে 'ছিল': আমি, সে বা এটা ছিল → was; আমরা, তোমরা, তারা ছিল → were",
+     "en": "the past of am, is and are",
+     "example": {
+      "target": "I was at home, but my parents were in Sylhet.",
+      "bn": "আমি বাসায় ছিলাম, কিন্তু মা-বাবা সিলেটে ছিলেন।",
+      "en": "I stayed in the house, but my mother and father were in Sylhet."
+     }
+    },
+    {
+     "id": "en-a2-u01-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "three years ago",
+     "pron_bn": "থ্রি ইয়ার্স অ্যাগো",
+     "bn": "তিন বছর আগে (ago বসে সময়ের পরে)",
+     "en": "a time that many years before now",
+     "example": {
+      "target": "We came to Dhaka three years ago.",
+      "bn": "আমরা তিন বছর আগে ঢাকায় এসেছিলাম।",
+      "en": "Our family started living in Dhaka in an earlier year."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u01-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "বন্ধনীর ক্রিয়ার অতীত রূপ লিখুন: (visit)",
+      "en": "Write the past form of the verb: (visit)"
+     },
+     "explain": {
+      "bn": "নিয়মিত ক্রিয়া: visit + ed = visited।",
+      "en": "Regular verb: visit + ed = visited."
+     },
+     "target": "Last week I ___ my uncle in Bogura.",
+     "answer": [
+      "visited"
+     ]
+    },
+    {
+     "id": "en-a2-u01-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "go-এর অতীত went (অনিয়মিত)।",
+      "en": "The past of go is went (irregular)."
+     },
+     "options": [
+      "We goed to the park.",
+      "We went to the park.",
+      "We go to the park yesterday."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u01-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "ago বসে সময়ের পরে: two days ago।",
+      "en": "ago comes after the time: two days ago."
+     },
+     "options": [
+      "I met him before two days.",
+      "I met him ago two days.",
+      "I met him two days ago."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a2-u01-g-x4",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "was বা were লিখুন।",
+      "en": "Write was or were."
+     },
+     "explain": {
+      "bn": "children = তারা (বহুবচন) → were।",
+      "en": "children = they (plural) → were."
+     },
+     "target": "The children ___ very happy at the fair.",
+     "answer": [
+      "were"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u01-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: কক্সবাজারে তিন দিন",
+    "en": "Reading: three days in Cox's Bazar"
+   },
+   "text": {
+    "target": "Last month my family went to Cox's Bazar for three days. We left Dhaka at night by bus and arrived early in the morning. First we found a small hotel near the beach. Then we walked on the sand and my little brother swam in the sea. In the afternoon it rained, so we stayed in the hotel and played cards. The next day we went to Inani Beach and took a lot of photos. We ate fresh fish every evening. On the last day my mother bought some gifts at the market. In the end we came back home tired but very happy.",
+    "bn": "গত মাসে আমার পরিবার তিন দিনের জন্য কক্সবাজার গিয়েছিল। আমরা রাতে বাসে ঢাকা ছেড়ে ভোরে পৌঁছেছিলাম। প্রথমে সৈকতের কাছে একটা ছোট হোটেল খুঁজে নিলাম। তারপর বালুর ওপর হাঁটলাম, আর আমার ছোট ভাই সমুদ্রে সাঁতার কাটল। বিকেলে বৃষ্টি হলো, তাই আমরা হোটেলে থেকে তাস খেললাম। পরের দিন ইনানী সৈকতে গিয়ে অনেক ছবি তুললাম। প্রতি সন্ধ্যায় আমরা তাজা মাছ খেতাম। শেষ দিনে মা বাজার থেকে কিছু উপহার কিনলেন। শেষ পর্যন্ত আমরা ক্লান্ত কিন্তু খুব খুশি হয়ে বাড়ি ফিরলাম।",
+    "en": "A family spent three days in Cox's Bazar: a night bus from Dhaka, a hotel near the beach, rain in the afternoon, photos at Inani Beach, fresh fish every evening, gifts on the last day, and a happy return home."
+   },
+   "items": [
+    {
+     "id": "en-a2-u01-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "gift",
+     "pron_bn": "গিফট",
+     "bn": "উপহার",
+     "en": "something you give to a person, for example on a birthday",
+     "plural": "gifts",
+     "example": {
+      "target": "I bought a gift for my sister.",
+      "bn": "আমি বোনের জন্য একটা উপহার কিনেছিলাম।",
+      "en": "I paid for a present for my sister."
+     }
+    },
+    {
+     "id": "en-a2-u01-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "hotel",
+     "pron_bn": "হোটেল",
+     "bn": "হোটেল (থাকার জায়গা)",
+     "en": "a building where you pay to sleep when you travel",
+     "plural": "hotels",
+     "example": {
+      "target": "Our hotel was near the sea.",
+      "bn": "আমাদের হোটেল সমুদ্রের কাছে ছিল।",
+      "en": "The place where we slept was close to the sea."
+     }
+    },
+    {
+     "id": "en-a2-u01-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "find",
+     "pron_bn": "ফাইন্ড",
+     "bn": "খুঁজে পাওয়া",
+     "en": "to see or get something after looking for it",
+     "conj": {
+      "base": "find",
+      "s3": "finds",
+      "ing": "finding",
+      "past": "found"
+     },
+     "forms": [
+      "found"
+     ],
+     "example": {
+      "target": "We found a cheap hotel near the beach.",
+      "bn": "আমরা সৈকতের কাছে একটা সস্তা হোটেল খুঁজে পেয়েছিলাম।",
+      "en": "We got a low-price place to stay close to the beach."
+     }
+    },
+    {
+     "id": "en-a2-u01-r04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "the next day",
+     "pron_bn": "দ্য নেক্সট ডে",
+     "bn": "পরের দিন",
+     "en": "the day after the one we are talking about",
+     "example": {
+      "target": "The next day we went to the hills.",
+      "bn": "পরের দিন আমরা পাহাড়ে গেলাম।",
+      "en": "On the following day our trip was to the hills."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u01-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "পরিবারটা দিনে বাসে ঢাকা ছেড়েছিল।",
+      "en": "The family left Dhaka by bus during the day."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: We left Dhaka at night — রাতে, দিনে নয়।",
+      "en": "The text says: We left Dhaka at night — not in the day."
+     },
+     "answer": false
+    },
+    {
+     "id": "en-a2-u01-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "বৃষ্টির সময় তারা কী করেছিল?",
+      "en": "What did they do when it rained?"
+     },
+     "explain": {
+      "bn": "it rained, so we stayed in the hotel and played cards।",
+      "en": "it rained, so we stayed in the hotel and played cards."
+     },
+     "options": [
+      "They stayed in the hotel and played cards.",
+      "They swam in the sea.",
+      "They went to the market."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u01-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "মা শেষ দিনে উপহার কিনেছিলেন।",
+      "en": "The mother bought gifts on the last day."
+     },
+     "explain": {
+      "bn": "On the last day my mother bought some gifts।",
+      "en": "On the last day my mother bought some gifts."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u01-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ছুটির পরে অফিসে",
+    "en": "Listening: back at the office after a holiday"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Hi Tania! How was your holiday?",
+     "bn": "হাই তানিয়া! তোমার ছুটি কেমন কাটল?",
+     "en": "Hi Tania! Did your days off go well?"
+    },
+    {
+     "spk": "B",
+     "text": "It was great, thanks! I went to Sylhet with my husband.",
+     "bn": "দারুণ, ধন্যবাদ! আমি স্বামীর সাথে সিলেট গিয়েছিলাম।",
+     "en": "Very good, thank you! My husband and I travelled to Sylhet."
+    },
+    {
+     "spk": "A",
+     "text": "How did you travel?",
+     "bn": "কীভাবে গেলে?",
+     "en": "Did you go by bus, train or plane?"
+    },
+    {
+     "spk": "B",
+     "text": "We took the train. It left at seven in the morning and arrived at three.",
+     "bn": "আমরা ট্রেনে গিয়েছিলাম। সকাল সাতটায় ছেড়ে তিনটায় পৌঁছেছিল।",
+     "en": "On the train: it went at 7 am and got there at 3 pm."
+    },
+    {
+     "spk": "A",
+     "text": "What did you see there?",
+     "bn": "সেখানে কী কী দেখলে?",
+     "en": "Which places did you visit?"
+    },
+    {
+     "spk": "B",
+     "text": "We visited a tea garden and saw a beautiful lake. I took a lot of photos.",
+     "bn": "আমরা একটা চা-বাগানে গিয়েছিলাম আর একটা সুন্দর লেক দেখেছিলাম। অনেক ছবি তুলেছি।",
+     "en": "A tea garden and a lovely lake, and I made many pictures."
+    },
+    {
+     "spk": "A",
+     "text": "Lucky you! I stayed at home and cleaned the flat.",
+     "bn": "তুমি ভাগ্যবান! আমি বাসায় থেকে ফ্ল্যাট পরিষ্কার করেছি।",
+     "en": "You were lucky! I spent the time cleaning my home."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a2-u01-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "tea garden",
+     "pron_bn": "টি গার্ডেন",
+     "bn": "চা-বাগান",
+     "en": "a big farm on the hills where tea grows",
+     "plural": "tea gardens",
+     "example": {
+      "target": "There are many tea gardens in Sylhet.",
+      "bn": "সিলেটে অনেক চা-বাগান আছে।",
+      "en": "Sylhet has a lot of farms where tea grows."
+     }
+    },
+    {
+     "id": "en-a2-u01-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "lake",
+     "pron_bn": "লেক",
+     "bn": "হ্রদ, বড় জলাশয়",
+     "en": "a large area of water with land all around it",
+     "plural": "lakes",
+     "example": {
+      "target": "We saw a beautiful lake.",
+      "bn": "আমরা একটা সুন্দর লেক দেখেছিলাম।",
+      "en": "There was a lovely area of water in front of us."
+     }
+    },
+    {
+     "id": "en-a2-u01-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Lucky you!",
+     "pron_bn": "লাকি ইউ",
+     "bn": "তুমি ভাগ্যবান!",
+     "en": "Good things happened to you!",
+     "example": {
+      "target": "You went to Sylhet? Lucky you!",
+      "bn": "তুমি সিলেট গিয়েছিলে? তুমি ভাগ্যবান!",
+      "en": "You visited Sylhet? That was good for you!"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u01-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তানিয়া কার সাথে সিলেট গিয়েছিল?",
+      "en": "Listen: who did Tania go to Sylhet with?"
+     },
+     "explain": {
+      "bn": "I went to Sylhet with my husband — স্বামীর সাথে।",
+      "en": "I went to Sylhet with my husband."
+     },
+     "tts": "It was great, thanks! I went to Sylhet with my husband.",
+     "options": [
+      "with her sister",
+      "with her husband",
+      "with her boss"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u01-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ট্রেন কয়টায় পৌঁছেছিল?",
+      "en": "Listen: what time did the train arrive?"
+     },
+     "explain": {
+      "bn": "arrived at three — তিনটায় পৌঁছেছিল; seven হলো ছাড়ার সময়।",
+      "en": "arrived at three; seven was when it left."
+     },
+     "tts": "We took the train. It left at seven in the morning and arrived at three.",
+     "options": [
+      "at seven",
+      "at eleven",
+      "at three"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a2-u01-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: অন্যজন ছুটিতে কী করেছিল?",
+      "en": "Listen: what did the other person do on the holiday?"
+     },
+     "explain": {
+      "bn": "I stayed at home and cleaned the flat — বাসায় থেকে ফ্ল্যাট পরিষ্কার।",
+      "en": "I stayed at home and cleaned the flat."
+     },
+     "tts": "Lucky you! I stayed at home and cleaned the flat.",
+     "options": [
+      "cleaned the flat",
+      "went to a lake",
+      "visited a tea garden"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u01-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: আমার শেষ ছুটি",
+    "en": "Writing: my last holiday"
+   },
+   "task": {
+    "bn": "আপনার শেষ ছুটি বা কোনো ভ্রমণ নিয়ে ৬-৮টি বাক্য লিখুন (প্রায় ৫০ শব্দ): কবে ও কোথায় গিয়েছিলেন, কার সাথে, কীভাবে, কী কী করেছিলেন (first, then, after that), আর কেমন লেগেছিল। অতীত রূপ ব্যবহার করুন।",
+    "en": "Write 6-8 sentences (about 50 words) about your last holiday or a trip: when and where you went, who with, how, what you did (first, then, after that) and how you felt. Use past forms."
+   },
+   "min_words": 50,
+   "checks": [
+    {
+     "any": [
+      "last ",
+      "ago",
+      "yesterday",
+      "in 20"
+     ],
+     "bn": "কবে গিয়েছিলেন লিখেছেন",
+     "en": "You said when"
+    },
+    {
+     "any": [
+      "went",
+      "travelled",
+      "visited"
+     ],
+     "bn": "কোথায় গিয়েছিলেন (went/visited)",
+     "en": "You said where (went/visited)"
+    },
+    {
+     "any": [
+      "with my",
+      "with our",
+      "with a friend",
+      "alone"
+     ],
+     "bn": "কার সাথে লিখেছেন",
+     "en": "You said who with"
+    },
+    {
+     "any": [
+      "first",
+      "then",
+      "after that",
+      "in the end"
+     ],
+     "bn": "ক্রমের শব্দ ব্যবহার করেছেন",
+     "en": "You used order words"
+    },
+    {
+     "any": [
+      "felt",
+      "was great",
+      "was beautiful",
+      "had a good time",
+      "enjoyed",
+      "was happy",
+      "were happy"
+     ],
+     "bn": "কেমন লেগেছিল লিখেছেন",
+     "en": "You said how you felt"
+    }
+   ],
+   "model": {
+    "target": "Two months ago I went to Rangamati with my friends. We travelled by bus and arrived in the afternoon. First we found a cheap hotel. Then we took a boat on Kaptai Lake and saw small islands. After that we ate fish curry at a local restaurant. I took a lot of photos. In the end we came back on Sunday. I felt tired but very happy.",
+    "bn": "দুই মাস আগে আমি বন্ধুদের সাথে রাঙামাটি গিয়েছিলাম। আমরা বাসে গিয়ে বিকেলে পৌঁছেছিলাম। প্রথমে একটা সস্তা হোটেল খুঁজে নিলাম। তারপর কাপ্তাই লেকে নৌকায় চড়ে ছোট ছোট দ্বীপ দেখলাম। এরপর একটা স্থানীয় রেস্তোরাঁয় মাছের তরকারি খেলাম। আমি অনেক ছবি তুলেছি। শেষে আমরা রবিবার ফিরে এলাম। আমি ক্লান্ত কিন্তু খুব খুশি ছিলাম।",
+    "en": "Two months ago the writer went to Rangamati by bus with friends: a cheap hotel, a boat on Kaptai Lake, fish curry, many photos, back on Sunday, tired but happy."
+   },
+   "items": [
+    {
+     "id": "en-a2-u01-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Two months ago I went to Rangamati.",
+     "pron_bn": "টু মান্থস অ্যাগো আই ওয়েন্ট টু রাঙামাটি",
+     "bn": "দুই মাস আগে আমি রাঙামাটি গিয়েছিলাম।",
+     "en": "My trip to Rangamati was two months before now.",
+     "example": {
+      "target": "Two months ago I went to Rangamati with my friends.",
+      "bn": "দুই মাস আগে আমি বন্ধুদের সাথে রাঙামাটি গিয়েছিলাম।",
+      "en": "My trip to Rangamati with my friends was two months before now."
+     }
+    },
+    {
+     "id": "en-a2-u01-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We took a boat on the lake.",
+     "pron_bn": "উই টুক আ বোট অন দ্য লেক",
+     "bn": "আমরা লেকে নৌকায় চড়েছিলাম।",
+     "en": "We rode across the water in a small boat.",
+     "example": {
+      "target": "After lunch we took a boat on the lake.",
+      "bn": "দুপুরের খাবারের পরে আমরা লেকে নৌকায় চড়েছিলাম।",
+      "en": "After our midday meal we rode across the water in a small boat."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u01-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: আপনার সপ্তাহান্ত কেমন কাটল?",
+    "en": "Speaking: how was your weekend?"
+   },
+   "task": {
+    "bn": "জোরে বলুন: একজন সহকর্মীকে জিজ্ঞেস করুন তার সপ্তাহান্ত কেমন কাটল, তারপর নিজের গত শুক্র ও শনিবারের কথা বলুন — কোথায় গিয়েছিলেন, কী করেছিলেন, কী খেয়েছিলেন, আর কেমন লেগেছিল। অন্তত চারটা অতীত ক্রিয়া ব্যবহার করুন।",
+    "en": "Say aloud: ask a colleague how their weekend was, then talk about your last Friday and Saturday — where you went, what you did, what you ate and how you felt. Use at least four past verbs."
+   },
+   "checks": [
+    {
+     "any": [
+      "how was your weekend",
+      "how was your holiday",
+      "what did you do"
+     ],
+     "bn": "প্রশ্ন করেছেন",
+     "en": "You asked a question"
+    },
+    {
+     "any": [
+      "last friday",
+      "last saturday",
+      "last weekend",
+      "on friday",
+      "on saturday"
+     ],
+     "bn": "দিনের নাম বলেছেন",
+     "en": "You named the days"
+    },
+    {
+     "any": [
+      "went",
+      "visited",
+      "stayed",
+      "watched",
+      "met",
+      "saw"
+     ],
+     "bn": "কী করেছিলেন বলেছেন",
+     "en": "You said what you did"
+    },
+    {
+     "any": [
+      "ate",
+      "had"
+     ],
+     "bn": "কী খেয়েছিলেন বলেছেন",
+     "en": "You said what you ate"
+    },
+    {
+     "any": [
+      "felt",
+      "it was",
+      "enjoyed",
+      "had a good time"
+     ],
+     "bn": "কেমন লেগেছিল বলেছেন",
+     "en": "You said how it was"
+    }
+   ],
+   "model": {
+    "target": "How was your weekend, Imran? My weekend was nice. Last Friday I visited my aunt in Mirpur. We had chicken biryani for lunch. On Saturday I stayed at home and watched a cricket match. I felt relaxed. It was a good weekend.",
+    "bn": "ইমরান, তোমার সপ্তাহান্ত কেমন কাটল? আমার সপ্তাহান্ত ভালো কেটেছে। গত শুক্রবার আমি মিরপুরে খালার বাসায় গিয়েছিলাম। দুপুরে আমরা মুরগির বিরিয়ানি খেয়েছিলাম। শনিবার বাসায় থেকে একটা ক্রিকেট ম্যাচ দেখেছিলাম। বেশ আরাম লেগেছিল। ভালো সপ্তাহান্ত ছিল।",
+    "en": "The speaker asks Imran about his weekend, then says they visited an aunt in Mirpur on Friday, had chicken biryani, watched cricket at home on Saturday and felt relaxed."
+   },
+   "items": [
+    {
+     "id": "en-a2-u01-k01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Did you have a nice weekend?",
+     "pron_bn": "ডিড ইউ হ্যাভ আ নাইস উইকেন্ড",
+     "bn": "আপনার সপ্তাহান্ত ভালো কেটেছে তো?",
+     "en": "Were your days off good?",
+     "example": {
+      "target": "Good morning, Rafi! Did you have a nice weekend?",
+      "bn": "শুভ সকাল, রাফি! তোমার সপ্তাহান্ত ভালো কেটেছে তো?",
+      "en": "Good morning, Rafi! Were your days off good?"
+     }
+    },
+    {
+     "id": "en-a2-u01-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "On Saturday I watched a cricket match.",
+     "pron_bn": "অন স্যাটারডে আই ওয়াচড আ ক্রিকেট ম্যাচ",
+     "bn": "শনিবার আমি একটা ক্রিকেট ম্যাচ দেখেছিলাম।",
+     "en": "I saw a cricket game on Saturday.",
+     "example": {
+      "target": "On Saturday I watched a cricket match with my brother.",
+      "bn": "শনিবার আমি ভাইয়ের সাথে একটা ক্রিকেট ম্যাচ দেখেছিলাম।",
+      "en": "My brother and I saw a cricket game on Saturday."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a2-u01-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'arrive' মানে কী?",
+     "en": "What does 'arrive' mean?"
+    },
+    "explain": {
+     "bn": "arrive = পৌঁছানো।",
+     "en": "arrive = to reach a place."
+    },
+    "options": [
+     "ছেড়ে যাওয়া / to go away",
+     "পৌঁছানো / to reach a place",
+     "ভুলে যাওয়া / to not remember"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u01-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'buy'-এর অতীত রূপ কোনটা?",
+     "en": "What is the past of 'buy'?"
+    },
+    "explain": {
+     "bn": "buy → bought। brought হলো bring-এর অতীত।",
+     "en": "buy → bought. brought is the past of bring."
+    },
+    "options": [
+     "buyed",
+     "brought",
+     "bought"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u01-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'take'-এর অতীত রূপ কোনটা?",
+     "en": "What is the past of 'take'?"
+    },
+    "explain": {
+     "bn": "take → took।",
+     "en": "take → took."
+    },
+    "options": [
+     "took",
+     "taked",
+     "taken"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u01-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বন্ধনীর ক্রিয়ার অতীত রূপ লিখুন: (plan)",
+     "en": "Write the past form: (plan)"
+    },
+    "explain": {
+     "bn": "ছোট শব্দে শেষ ব্যঞ্জন দুবার: plan → planned।",
+     "en": "Short word, double the last consonant: plan → planned."
+    },
+    "target": "We ___ a trip to Bandarban.",
+    "answer": [
+     "planned"
+    ]
+   },
+   {
+    "id": "en-a2-u01-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বন্ধনীর ক্রিয়ার অতীত রূপ লিখুন: (go)",
+     "en": "Write the past form: (go)"
+    },
+    "explain": {
+     "bn": "go → went (অনিয়মিত)।",
+     "en": "go → went (irregular)."
+    },
+    "target": "Last year she ___ to India.",
+    "answer": [
+     "went"
+    ]
+   },
+   {
+    "id": "en-a2-u01-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "went-এর পরে আর -ed নয়।",
+     "en": "went never takes -ed."
+    },
+    "options": [
+     "He wented home.",
+     "He went home yesterday.",
+     "He go home yesterday."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u01-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "they → were।",
+     "en": "they → were."
+    },
+    "options": [
+     "They was at the beach.",
+     "They is at the beach yesterday.",
+     "They were at the beach."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u01-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: তারা কবে ফিরেছিল?",
+     "en": "Listen: when did they come back?"
+    },
+    "explain": {
+     "bn": "on Monday night = সোমবার রাতে।",
+     "en": "on Monday night."
+    },
+    "tts": "We came back on Monday night, very tired.",
+    "options": [
+     "on Monday night",
+     "on Sunday morning",
+     "on Friday night"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u01-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: সে সৈকতে কী করেছিল?",
+     "en": "Listen: what did she do at the beach?"
+    },
+    "explain": {
+     "bn": "I took a lot of photos — ছবি তুলেছিল।",
+     "en": "I took a lot of photos."
+    },
+    "tts": "At the beach I took a lot of photos of the sea.",
+    "options": [
+     "She swam.",
+     "She took photos.",
+     "She bought gifts."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u01-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: সে কত দিন আগে রাজশাহী গিয়েছিল?",
+     "en": "Listen: how long ago did he visit Rajshahi?"
+    },
+    "explain": {
+     "bn": "three weeks ago = তিন সপ্তাহ আগে।",
+     "en": "three weeks ago."
+    },
+    "tts": "I visited Rajshahi three weeks ago.",
+    "options": [
+     "three days ago",
+     "three years ago",
+     "three weeks ago"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u01-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Last Friday Mina stayed at home. She cooked and watched TV.' — মিনা শুক্রবার বাইরে গিয়েছিল।",
+     "en": "Read: 'Last Friday Mina stayed at home. She cooked and watched TV.' — Mina went out on Friday."
+    },
+    "explain": {
+     "bn": "She stayed at home — বাসায় ছিল, বাইরে যায়নি।",
+     "en": "She stayed at home — she did not go out."
+    },
+    "answer": false
+   },
+   {
+    "id": "en-a2-u01-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'First we had tea, then we climbed the hill.' — চায়ের পরে তারা কী করেছিল?",
+     "en": "Read: 'First we had tea, then we climbed the hill.' — What did they do after the tea?"
+    },
+    "explain": {
+     "bn": "then we climbed the hill।",
+     "en": "then we climbed the hill."
+    },
+    "options": [
+     "They climbed the hill.",
+     "They had lunch.",
+     "They went home."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u01-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আমি গতকাল আমার বন্ধুর সাথে দেখা করেছিলাম।' (I met …)",
+     "en": "Write in English: 'I saw my friend yesterday.' (start with I met)"
+    },
+    "explain": {
+     "bn": "meet → met; yesterday শেষে বা শুরুতে।",
+     "en": "meet → met; yesterday at the end or the start."
+    },
+    "answer": [
+     "I met my friend yesterday.",
+     "I met my friend yesterday",
+     "Yesterday I met my friend."
+    ]
+   },
+   {
+    "id": "en-a2-u01-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "কর্তা + ক্রিয়া + জায়গা + সময় (ago শেষে)।",
+     "en": "Subject + verb + place + time (ago at the end)."
+    },
+    "answer": [
+     "We",
+     "arrived",
+     "in",
+     "Sylhet",
+     "two",
+     "days",
+     "ago."
+    ]
+   }
+  ]
+ }
+}

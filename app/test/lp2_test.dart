@@ -192,6 +192,19 @@ void main() {
       expect(find.text('French · A1'), findsOneWidget); // lpfinish: one course = one chip
     });
 
+    testWidgets('English course badge follows the live levels: A1, then A1–A2', (t) async {
+      expect(lpCourseLevelBadge(const []), 'A1');
+      expect(lpCourseLevelBadge(const ['A1']), 'A1');
+      expect(lpCourseLevelBadge(const ['A1', 'A2']), 'A1–A2');
+      for (final (levels, badge) in [(const ['A1'], 'A1'), (const ['A1', 'A2'], 'A1–A2')]) {
+        await t.pumpWidget(_app(LanguagePartnerScreen(enCourseLevels: levels), _api()));
+        await t.pumpAndSettle();
+        final b = find.descendant(of: find.byKey(const Key('lp2-en-course')), matching: find.byKey(const Key('lp2-level-badge')));
+        expect(b, findsOneWidget);
+        expect(find.descendant(of: b, matching: find.text(badge)), findsOneWidget, reason: badge);
+      }
+    });
+
     testWidgets('Bangla: no ASCII digits except the A1 level name', (t) async {
       await t.pumpWidget(_app(const LanguagePartnerScreen(), _api(lang: 'bn'), lang: 'bn'));
       await t.pumpAndSettle();
