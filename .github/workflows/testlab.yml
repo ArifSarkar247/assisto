@@ -242,7 +242,14 @@ jobs:
         run: |
           python3 tools/testlab/quota_guard.py --want-physical "${NP:-0}" --want-virtual "${NV:-0}" \
             --plan "$PLAN" --cap-physical "${CAP_P:-5}" --cap-virtual "${CAP_V:-10}"
-          if grep -q '^ok=false' "$GITHUB_OUTPUT"; then
+          if [ "$DRY" = "true" ] && { [ "$SET" = "eea-consent" ] || [ "$SET" = "notif-closed-real" ]; }; then
+            # tl2: a plan-only run always shows the plan + the quota decision (OK or STOP)
+            python3 tools/testlab/special_sets.py plan --set "$SET" --phys phys.txt --dry \
+              --quota-ok "$(sed -n 's/^ok=//p' "$GITHUB_OUTPUT" | tail -1)" \
+              --why "$(sed -n 's/^why=//p' "$GITHUB_OUTPUT" | tail -1)" \
+              | tee -a "$GITHUB_STEP_SUMMARY" > testlab-summary.md
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          elif grep -q '^ok=false' "$GITHUB_OUTPUT"; then
             {
               echo "### Firebase Test Lab — NOT RUN (quota)"
               echo "The daily Spark quota would be passed; nothing was sent. Re-run after the window, or use plan=blaze."
