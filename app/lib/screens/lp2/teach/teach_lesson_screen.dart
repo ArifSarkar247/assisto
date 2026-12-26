@@ -18,6 +18,7 @@ import '../../../state.dart';
 import '../../../theme.dart';
 import '../../../widgets/local_digits.dart';
 import '../../../widgets/voice_input.dart';
+import '../lp_score.dart' show LpAiScoreScreen;
 import '../lp_ui.dart' show LpHoldToSpeak, LpPronChip, LpAdExit;
 import 'quran/qs_bits.dart';
 import 'quran/qs_tiles.dart';
@@ -49,7 +50,22 @@ class TeachLessonScreen extends StatefulWidget {
   /// "phone cannot hear" choice at once (real users reach them by tapping).
   @visibleForTesting
   final bool debugCardOpen;
-  const TeachLessonScreen({super.key, required this.lessonId, required this.title, this.debugCardOpen = false});
+
+  /// Gallery / owner mockups only: start at the writing/speaking task step.
+  @visibleForTesting
+  final bool debugAtTask;
+
+  /// The "AI feedback" link of an IELTS-style task: null = [kLpIeltsPrep]
+  /// (OFF until mockup 79 is approved); tests and the gallery can force it.
+  final bool? showAiFeedback;
+  const TeachLessonScreen({
+    super.key,
+    required this.lessonId,
+    required this.title,
+    this.debugCardOpen = false,
+    this.debugAtTask = false,
+    this.showAiFeedback,
+  });
 
   @override
   State<TeachLessonScreen> createState() => _TeachLessonScreenState();
@@ -87,6 +103,10 @@ class _TeachLessonScreenState extends State<TeachLessonScreen> {
         ..addAll(_buildSteps(l));
       _at = 0;
       if (_progress['done'] == true) _at = _steps.length - 1;
+      if (widget.debugAtTask) {
+        final t = _steps.indexWhere((s) => s.$1 == _Step.task);
+        if (t >= 0) _at = t;
+      }
     } catch (e) {
       _err = e;
     }
@@ -207,7 +227,13 @@ class _TeachLessonScreenState extends State<TeachLessonScreen> {
         );
       case _Step.task:
         if (quran) return _QuranTaskStep(lesson: l, onProgress: _onProgress, onNext: _next);
-        return _TaskStep(lesson: l, locale: '${l['stt_locale'] ?? locale}', onProgress: _onProgress, onNext: _next);
+        return _TaskStep(
+          lesson: l,
+          locale: '${l['stt_locale'] ?? locale}',
+          onProgress: _onProgress,
+          onNext: _next,
+          showAiFeedback: widget.showAiFeedback ?? kLpIeltsPrep,
+        );
       case _Step.done:
         // no ads on Quran screens (owner 10 Nov: Quran and Quran Shikhi default OFF)
         if (quran) return _Done(progress: _progress, lessonId: widget.lessonId, onRetry: _load);
@@ -1194,7 +1220,14 @@ class _TaskStep extends StatefulWidget {
   final String locale;
   final ValueChanged<Map<String, dynamic>?> onProgress;
   final VoidCallback onNext;
-  const _TaskStep({required this.lesson, required this.locale, required this.onProgress, required this.onNext});
+  final bool showAiFeedback;
+  const _TaskStep({
+    required this.lesson,
+    required this.locale,
+    required this.onProgress,
+    required this.onNext,
+    this.showAiFeedback = false,
+  });
   @override
   State<_TaskStep> createState() => _TaskStepState();
 }
@@ -1292,6 +1325,24 @@ class _TaskStepState extends State<_TaskStep> {
           expand: true,
           onPressed: _text.text.trim().isEmpty ? null : _check,
         ),
+        // exam-preparation course (IELTS-style, course "iel"): a link to the existing paid
+        // AI writing/speaking feedback instead of scoring here — mockup 79, hidden until the owner's yes
+        if (widget.showAiFeedback && tMap(l['ai_feedback']).isNotEmpty) ...[
+          const SizedBox(height: Gap.sm),
+          DsButton(
+            key: const Key('lt-task-ai'),
+            label: tr.ltAiFeedback,
+            icon: Icons.auto_awesome_rounded,
+            kind: DsButtonKind.secondary,
+            expand: true,
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) =>
+                    LpAiScoreScreen(kind: '${tMap(l['ai_feedback'])['kind']}' == 'speaking' ? 'speaking' : 'writing'),
+              ),
+            ),
+          ),
+        ],
         if (r != null) ...[
           const SizedBox(height: Gap.md),
           DsCard(

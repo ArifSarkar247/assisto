@@ -65,6 +65,10 @@ def level_needs_premium(course, level):
     learning free") is free in full — every level, no daily limit."""
     if course.get("free"):
         return False
+    if course.get("premium"):
+        # a Premium-only course (course.json "premium": true, e.g. IELTS-style
+        # preparation, owner order 029): every level needs Premium, the first too
+        return level in (course.get("levels") or [])
     levels = list(course.get("levels") or [])
     return level in levels and levels.index(level) > 0
 
@@ -261,8 +265,11 @@ def lesson(user, lesson_id):
         except IntegrityError:
             row = LtLesson.objects.get(user=user, lesson_id=lesson_id)
     salt = _salt(user)
+    # ai_feedback: a writing/speaking lesson of an exam-preparation course names the
+    # existing paid AI feedback it links to (IELTS-style writing/speaking scoring);
+    # the course itself never scores with AI
     out = {k: les.get(k) for k in ("id", "kind", "title", "intro", "explain", "table", "task", "min_words",
-                                   "model") if les.get(k) is not None}
+                                   "model", "ai_feedback") if les.get(k) is not None}
     if les.get("text"):
         out["text"] = les["text"]
     if les.get("script"):

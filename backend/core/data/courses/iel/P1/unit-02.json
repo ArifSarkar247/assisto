@@ -1,0 +1,1622 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "iel",
+ "level": "P1",
+ "unit": 2,
+ "id": "iel-p1-u02",
+ "version": 1,
+ "title": {
+  "bn": "লিসেনিং: ফর্ম পূরণ — নাম, সংখ্যা, তারিখ (Part 1-ধাঁচ)",
+  "en": "Listening: completing a form — names, numbers, dates (Part 1 style)"
+ },
+ "can_do": {
+  "bn": "লিসেনিং Part 1-এর মতো ফোনালাপ শুনে ফর্মে নাম, বানান, ফোন নম্বর, তারিখ, ঠিকানা ও দাম লিখতে পারবেন; ভদ্র পরোক্ষ প্রশ্ন বুঝতে ও করতে পারবেন (Could you tell me …?); কথার মাঝে উত্তর বদলালে (No, sorry, it's …) তা ধরতে পারবেন।",
+  "en": "Complete a form from a Listening Part 1 style phone call: names and spelling, phone numbers, dates, addresses and prices; understand and ask polite indirect questions (Could you tell me …?); notice when a speaker corrects an answer (No, sorry, it's …)."
+ },
+ "lessons": [
+  {
+   "id": "iel-p1-u02-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ফর্ম ও বুকিং",
+    "en": "Words: forms and bookings"
+   },
+   "intro": {
+    "bn": "Part 1-এ সাধারণত একটা ফর্ম বা নোট পূরণ করতে হয়: নাম, ঠিকানা, তারিখ, দাম। শোনার আগে ফাঁকা ঘরগুলো দেখে ভাবুন — কোথায় সংখ্যা, কোথায় নাম আসবে।",
+    "en": "Part 1 usually asks you to complete a form or notes: name, address, date, price. Before you listen, look at the gaps and guess — where a number comes, where a name comes."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u02-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "booking",
+     "pron_bn": "বুকিং",
+     "bn": "বুকিং, অগ্রিম ঠিক করা",
+     "en": "an arrangement to have a room, a seat or a table at a time",
+     "plural": "bookings",
+     "example": {
+      "target": "I'd like to make a booking for two nights.",
+      "bn": "আমি দুই রাতের জন্য বুকিং করতে চাই।",
+      "en": "I want to arrange a room for two nights."
+     }
+    },
+    {
+     "id": "iel-p1-u02-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "reference number",
+     "pron_bn": "রেফারেন্স নাম্বার",
+     "bn": "রেফারেন্স নম্বর",
+     "en": "a number that shows which booking or order is yours",
+     "plural": "reference numbers",
+     "example": {
+      "target": "Your reference number is BK4729.",
+      "bn": "আপনার রেফারেন্স নম্বর BK4729।",
+      "en": "The number for your booking is BK4729."
+     }
+    },
+    {
+     "id": "iel-p1-u02-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "postcode",
+     "pron_bn": "পোস্টকোড",
+     "bn": "পোস্ট কোড",
+     "en": "numbers or letters at the end of an address for the post",
+     "plural": "postcodes",
+     "example": {
+      "target": "The postcode for Dhanmondi is 1209.",
+      "bn": "ধানমন্ডির পোস্ট কোড ১২০৯।",
+      "en": "Letters to Dhanmondi use the number 1209."
+     }
+    },
+    {
+     "id": "iel-p1-u02-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "deposit",
+     "pron_bn": "ডিপোজিট",
+     "bn": "জামানত, অগ্রিম কিছু টাকা",
+     "en": "part of the price that you pay first to keep a booking",
+     "plural": "deposits",
+     "forms": [
+      "percent"
+     ],
+     "example": {
+      "target": "You pay a deposit of 20 percent now.",
+      "bn": "এখন ২০ শতাংশ জামানত দিতে হবে।",
+      "en": "Pay 20 percent of the price first."
+     }
+    },
+    {
+     "id": "iel-p1-u02-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "surname",
+     "pron_bn": "সারনেম",
+     "bn": "পদবি",
+     "en": "your family name",
+     "plural": "surnames",
+     "example": {
+      "target": "My surname is Chowdhury.",
+      "bn": "আমার পদবি চৌধুরী।",
+      "en": "My family name is Chowdhury."
+     }
+    },
+    {
+     "id": "iel-p1-u02-v06",
+     "type": "word",
+     "pos": "verb",
+     "target": "spell",
+     "pron_bn": "স্পেল",
+     "bn": "বানান করা",
+     "en": "to say or write the letters of a word in order",
+     "conj": {
+      "base": "spell",
+      "s3": "spells",
+      "ing": "spelling",
+      "past": "spelt"
+     },
+     "forms": [
+      "spelled"
+     ],
+     "example": {
+      "target": "Could you spell your surname, please?",
+      "bn": "আপনার পদবিটা বানান করে বলবেন?",
+      "en": "Will you say the letters of your family name?"
+     }
+    },
+    {
+     "id": "iel-p1-u02-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "double room",
+     "pron_bn": "ডাবল রুম",
+     "bn": "দুজনের ঘর",
+     "en": "a hotel room for two people",
+     "plural": "double rooms",
+     "example": {
+      "target": "We need a double room with a sea view.",
+      "bn": "আমাদের সমুদ্রমুখী একটা দুজনের ঘর দরকার।",
+      "en": "We want a room for two people that looks at the sea."
+     }
+    },
+    {
+     "id": "iel-p1-u02-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "single room",
+     "pron_bn": "সিঙ্গল রুম",
+     "bn": "একজনের ঘর",
+     "en": "a hotel room for one person",
+     "plural": "single rooms",
+     "example": {
+      "target": "A single room is 3,500 taka a night.",
+      "bn": "একজনের ঘর রাতপ্রতি ৩,৫০০ টাকা।",
+      "en": "A room for one person costs 3,500 taka each night."
+     }
+    },
+    {
+     "id": "iel-p1-u02-v09",
+     "type": "word",
+     "pos": "adj",
+     "target": "available",
+     "pron_bn": "অ্যাভেইলেবল",
+     "bn": "খালি, পাওয়া যায়",
+     "en": "free to use or to book",
+     "example": {
+      "target": "Is a double room available on Friday?",
+      "bn": "শুক্রবার কি দুজনের ঘর খালি আছে?",
+      "en": "Can I book a room for two on Friday?"
+     }
+    },
+    {
+     "id": "iel-p1-u02-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "facility",
+     "pron_bn": "ফ্যাসিলিটি",
+     "bn": "সুবিধা (জায়গা বা সেবা)",
+     "en": "a place or a service for people to use, like a pool or a gym",
+     "plural": "facilities",
+     "forms": [
+      "gym",
+      "pool"
+     ],
+     "example": {
+      "target": "The hotel has good facilities, for example a gym.",
+      "bn": "হোটেলে ভালো সুবিধা আছে, যেমন জিম।",
+      "en": "The hotel offers useful services, for example a gym."
+     }
+    },
+    {
+     "id": "iel-p1-u02-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "confirm",
+     "pron_bn": "কনফার্ম",
+     "bn": "নিশ্চিত করা",
+     "en": "to say that something is definitely arranged",
+     "conj": {
+      "base": "confirm",
+      "s3": "confirms",
+      "ing": "confirming",
+      "past": "confirmed"
+     },
+     "example": {
+      "target": "We will confirm your booking by email.",
+      "bn": "আমরা ই-মেইলে আপনার বুকিং নিশ্চিত করব।",
+      "en": "We will tell you by email that the booking is sure."
+     }
+    },
+    {
+     "id": "iel-p1-u02-v12",
+     "type": "word",
+     "pos": "verb",
+     "target": "organise",
+     "pron_bn": "অর্গানাইজ",
+     "bn": "ব্যবস্থা করা, আয়োজন করা",
+     "en": "to plan something and get it ready",
+     "conj": {
+      "base": "organise",
+      "s3": "organises",
+      "ing": "organising",
+      "past": "organised"
+     },
+     "forms": [
+      "car",
+      "arrange",
+      "arranged"
+     ],
+     "example": {
+      "target": "The hotel can organise a car from the airport.",
+      "bn": "হোটেল এয়ারপোর্ট থেকে গাড়ির ব্যবস্থা করতে পারে।",
+      "en": "The hotel can get a car ready for you at the airport."
+     }
+    },
+    {
+     "id": "iel-p1-u02-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "discount code",
+     "pron_bn": "ডিসকাউন্ট কোড",
+     "bn": "ছাড়ের কোড",
+     "en": "a short word or number that gives you a lower price",
+     "plural": "discount codes",
+     "example": {
+      "target": "Use the discount code STUDENT10.",
+      "bn": "ছাড়ের কোড STUDENT10 ব্যবহার করুন।",
+      "en": "Type STUDENT10 to get a lower price."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u02-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সংখ্যা, অক্ষর ও তারিখ শোনা",
+    "en": "Words: hearing numbers, letters and dates"
+   },
+   "intro": {
+    "bn": "ইংরেজিতে ফোন নম্বর এক এক অঙ্ক করে বলা হয়; ০-কে বলে 'oh' বা 'zero', দুটো একই অঙ্ক পাশাপাশি হলে 'double' (55 = double five)। thirteen আর thirty-র মতো শব্দ সাবধানে শুনুন — শেষের জোরটা আলাদা।",
+    "en": "English phone numbers are said one digit at a time; 0 is 'oh' or 'zero', and two same digits together are 'double' (55 = double five). Listen carefully to pairs like thirteen and thirty — the stress at the end is different."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u02-n01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "double five",
+     "pron_bn": "ডাবল ফাইভ",
+     "bn": "দুটো পাঁচ (৫৫)",
+     "en": "the number 55 said digit by digit",
+     "forms": [
+      "oh"
+     ],
+     "example": {
+      "target": "My number is oh one seven double five.",
+      "bn": "আমার নম্বর ০১৭৫৫…",
+      "en": "My phone number starts 01755."
+     }
+    },
+    {
+     "id": "iel-p1-u02-n02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "oh one seven",
+     "pron_bn": "ও ওয়ান সেভেন",
+     "bn": "শূন্য এক সাত (০১৭)",
+     "en": "the start of a mobile number, 017",
+     "example": {
+      "target": "Mobile numbers here start with oh one.",
+      "bn": "এখানে মোবাইল নম্বর শূন্য-এক দিয়ে শুরু হয়।",
+      "en": "Phone numbers in this country start 01."
+     }
+    },
+    {
+     "id": "iel-p1-u02-n03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "thirteen · thirty",
+     "pron_bn": "থার্টিন · থার্টি",
+     "bn": "তেরো (১৩) · তিরিশ (৩০) — শেষের জোর শুনুন",
+     "en": "13 and 30: listen to the end of the word",
+     "example": {
+      "target": "The price is thirteen, not thirty.",
+      "bn": "দামটা তেরো, তিরিশ নয়।",
+      "en": "The price is 13 and not 30."
+     }
+    },
+    {
+     "id": "iel-p1-u02-n04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "the fifteenth of March",
+     "pron_bn": "দ্য ফিফটিনথ অফ মার্চ",
+     "bn": "১৫ মার্চ",
+     "en": "the date 15 March",
+     "example": {
+      "target": "We arrive on the fifteenth of March.",
+      "bn": "আমরা ১৫ মার্চ পৌঁছাব।",
+      "en": "Our arrival date is 15 March."
+     }
+    },
+    {
+     "id": "iel-p1-u02-n05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "A for apple",
+     "pron_bn": "এ ফর অ্যাপল",
+     "bn": "A — অ্যাপলের A (বানান স্পষ্ট করতে)",
+     "en": "a way to make a letter clear when you spell",
+     "forms": [
+      "apple"
+     ],
+     "example": {
+      "target": "That's R for rice, A for apple.",
+      "bn": "R — রাইসের R, A — অ্যাপলের A।",
+      "en": "The letters are R, as in rice, and A, as in apple."
+     }
+    },
+    {
+     "id": "iel-p1-u02-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "capital letter",
+     "pron_bn": "ক্যাপিটাল লেটার",
+     "bn": "বড় হাতের অক্ষর",
+     "en": "a big letter like A, B, C",
+     "plural": "capital letters",
+     "example": {
+      "target": "Write names with a capital letter.",
+      "bn": "নাম বড় হাতের অক্ষর দিয়ে লিখুন।",
+      "en": "Start every name with a big letter."
+     }
+    },
+    {
+     "id": "iel-p1-u02-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "digit",
+     "pron_bn": "ডিজিট",
+     "bn": "অঙ্ক (০-৯)",
+     "en": "one of the numbers from 0 to 9",
+     "plural": "digits",
+     "example": {
+      "target": "A mobile number has eleven digits here.",
+      "bn": "এখানে মোবাইল নম্বরে এগারোটা অঙ্ক।",
+      "en": "A phone number here has eleven numbers from 0 to 9."
+     }
+    },
+    {
+     "id": "iel-p1-u02-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "percent",
+     "pron_bn": "পারসেন্ট",
+     "bn": "শতাংশ",
+     "en": "a part of a hundred, like 10 of 100",
+     "plural": "-",
+     "example": {
+      "target": "Students get 10 percent off.",
+      "bn": "ছাত্রছাত্রীরা ১০ শতাংশ ছাড় পায়।",
+      "en": "Students get 10 percent off the price."
+     }
+    },
+    {
+     "id": "iel-p1-u02-n09",
+     "type": "word",
+     "pos": "adv",
+     "target": "exactly",
+     "pron_bn": "এগজ্যাক্টলি",
+     "bn": "ঠিক, একদম ঠিক",
+     "en": "precisely",
+     "example": {
+      "target": "The bus leaves at exactly six.",
+      "bn": "বাস ঠিক ছয়টায় ছাড়ে।",
+      "en": "The bus goes at six on the dot."
+     }
+    },
+    {
+     "id": "iel-p1-u02-n10",
+     "type": "word",
+     "pos": "adv",
+     "target": "approximately",
+     "pron_bn": "অ্যাপ্রক্সিমেটলি",
+     "bn": "প্রায়, আনুমানিক",
+     "en": "close to a number but maybe a little more or less",
+     "example": {
+      "target": "The trip takes approximately two hours.",
+      "bn": "যাত্রায় প্রায় দুই ঘণ্টা লাগে।",
+      "en": "The travel time is about two hours."
+     }
+    },
+    {
+     "id": "iel-p1-u02-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "address",
+     "pron_bn": "অ্যাড্রেস",
+     "bn": "ঠিকানা",
+     "en": "the house number, road and area where someone lives",
+     "plural": "addresses",
+     "example": {
+      "target": "Could you tell me your address?",
+      "bn": "আপনার ঠিকানাটা বলবেন?",
+      "en": "Where do you live, please?"
+     }
+    },
+    {
+     "id": "iel-p1-u02-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "total",
+     "pron_bn": "টোটাল",
+     "bn": "মোট",
+     "en": "the whole amount when you add everything",
+     "plural": "totals",
+     "example": {
+      "target": "The total is 7,000 taka for two nights.",
+      "bn": "দুই রাতের মোট ৭,০০০ টাকা।",
+      "en": "Two nights cost 7,000 taka all together."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u02-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: তথ্য চাওয়া ও সংশোধন",
+    "en": "Phrases: asking for information and correcting"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u02-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Could you tell me …?",
+     "pron_bn": "কুড ইউ টেল মি",
+     "bn": "দয়া করে বলবেন …?",
+     "en": "Will you give me this information, please?",
+     "example": {
+      "target": "Could you tell me your phone number?",
+      "bn": "দয়া করে আপনার ফোন নম্বরটা বলবেন?",
+      "en": "What is your phone number, please?"
+     }
+    },
+    {
+     "id": "iel-p1-u02-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Do you know when …?",
+     "pron_bn": "ডু ইউ নো হোয়েন",
+     "bn": "আপনি কি জানেন কখন …?",
+     "en": "What time is it, do you know?",
+     "forms": [
+      "opens",
+      "open"
+     ],
+     "example": {
+      "target": "Do you know when the office opens?",
+      "bn": "আপনি কি জানেন অফিস কখন খোলে?",
+      "en": "What time does the office open, please?"
+     }
+    },
+    {
+     "id": "iel-p1-u02-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Sorry, it's …",
+     "pron_bn": "সরি, ইটস",
+     "bn": "দুঃখিত, আসলে … (সংশোধন)",
+     "en": "a correction: the right information is …",
+     "example": {
+      "target": "It's on Monday. Sorry, it's on Tuesday.",
+      "bn": "সোমবার। দুঃখিত, আসলে মঙ্গলবার।",
+      "en": "It is on Monday, and then a correction: Tuesday."
+     }
+    },
+    {
+     "id": "iel-p1-u02-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How do you spell that?",
+     "pron_bn": "হাউ ডু ইউ স্পেল দ্যাট",
+     "bn": "এটার বানান কী?",
+     "en": "What are the letters of that word?",
+     "example": {
+      "target": "Your name is Faruk? How do you spell that?",
+      "bn": "আপনার নাম ফারুক? বানানটা কী?",
+      "en": "Your name is Faruk? What are its letters?"
+     }
+    },
+    {
+     "id": "iel-p1-u02-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Let me check.",
+     "pron_bn": "লেট মি চেক",
+     "bn": "একটু দেখে নিই।",
+     "en": "Give me a moment to look.",
+     "forms": [
+      "moment"
+     ],
+     "example": {
+      "target": "A double room on Friday? Let me check.",
+      "bn": "শুক্রবার দুজনের ঘর? একটু দেখে নিই।",
+      "en": "A room for two on Friday? Give me a moment to look."
+     }
+    },
+    {
+     "id": "iel-p1-u02-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Is that right?",
+     "pron_bn": "ইজ দ্যাট রাইট",
+     "bn": "ঠিক আছে তো?",
+     "en": "Is that correct?",
+     "example": {
+      "target": "So that's two nights from Friday. Is that right?",
+      "bn": "তাহলে শুক্রবার থেকে দুই রাত। ঠিক আছে তো?",
+      "en": "So it is two nights from Friday. Is that correct?"
+     }
+    },
+    {
+     "id": "iel-p1-u02-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'm afraid it's full.",
+     "pron_bn": "আইম আফ্রেইড ইটস ফুল",
+     "bn": "দুঃখিত, জায়গা খালি নেই।",
+     "en": "Sorry, every place is taken.",
+     "example": {
+      "target": "A single room? I'm afraid it's full on Friday.",
+      "bn": "একজনের ঘর? দুঃখিত, শুক্রবার খালি নেই।",
+      "en": "A room for one? Sorry, every room is taken on Friday."
+     }
+    },
+    {
+     "id": "iel-p1-u02-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Can I take your name?",
+     "pron_bn": "ক্যান আই টেক ইওর নেম",
+     "bn": "আপনার নামটা লিখে নিতে পারি?",
+     "en": "May I write down your name?",
+     "example": {
+      "target": "Thank you. Can I take your name, please?",
+      "bn": "ধন্যবাদ। আপনার নামটা লিখে নিতে পারি?",
+      "en": "Thanks. May I write down your name?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u02-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: বুকিংয়ের ফোনালাপ",
+    "en": "Sentences: a booking phone call"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u02-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I'd like to book a double room for two nights.",
+     "pron_bn": "আইড লাইক টু বুক আ ডাবল রুম ফর টু নাইটস",
+     "bn": "আমি দুই রাতের জন্য একটা দুজনের ঘর বুক করতে চাই।",
+     "en": "I want to arrange a room for two people for two nights.",
+     "example": {
+      "target": "Hello. I'd like to book a double room for two nights.",
+      "bn": "হ্যালো। আমি দুই রাতের জন্য একটা দুজনের ঘর বুক করতে চাই।",
+      "en": "Hello. I want to arrange a room for two people for two nights."
+     }
+    },
+    {
+     "id": "iel-p1-u02-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My surname is Haque, H-A-Q-U-E.",
+     "pron_bn": "মাই সারনেম ইজ হক, এইচ-এ-কিউ-ইউ-ই",
+     "bn": "আমার পদবি হক, বানান H-A-Q-U-E।",
+     "en": "My family name is Haque, and these are its letters.",
+     "forms": [
+      "haque"
+     ],
+     "example": {
+      "target": "Sure. My surname is Haque, H-A-Q-U-E.",
+      "bn": "অবশ্যই। আমার পদবি হক, বানান H-A-Q-U-E।",
+      "en": "Of course. My family name is Haque; these are its letters."
+     }
+    },
+    {
+     "id": "iel-p1-u02-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The room costs 4,200 taka a night.",
+     "pron_bn": "দ্য রুম কস্টস ফোর থাউজ্যান্ড টু হান্ড্রেড টাকা আ নাইট",
+     "bn": "ঘরের ভাড়া রাতপ্রতি ৪,২০০ টাকা।",
+     "en": "Each night in the room is 4,200 taka.",
+     "example": {
+      "target": "With breakfast, the room costs 4,200 taka a night.",
+      "bn": "নাশতাসহ ঘরের ভাড়া রাতপ্রতি ৪,২০০ টাকা।",
+      "en": "With breakfast, each night is 4,200 taka."
+     }
+    },
+    {
+     "id": "iel-p1-u02-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Could you tell me when breakfast is served?",
+     "pron_bn": "কুড ইউ টেল মি হোয়েন ব্রেকফাস্ট ইজ সার্ভড",
+     "bn": "দয়া করে বলবেন, নাশতা কখন দেওয়া হয়?",
+     "en": "What time is breakfast, please?",
+     "forms": [
+      "served",
+      "serve"
+     ],
+     "example": {
+      "target": "One more thing: could you tell me when breakfast is served?",
+      "bn": "আরেকটা কথা: দয়া করে বলবেন, নাশতা কখন দেওয়া হয়?",
+      "en": "One more question: what time is breakfast, please?"
+     }
+    },
+    {
+     "id": "iel-p1-u02-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We arrive on the twelfth of April.",
+     "pron_bn": "উই অ্যারাইভ অন দ্য টুয়েলফথ অফ এপ্রিল",
+     "bn": "আমরা ১২ এপ্রিল পৌঁছাব।",
+     "en": "Our arrival date is 12 April.",
+     "example": {
+      "target": "We arrive on the twelfth of April, in the evening.",
+      "bn": "আমরা ১২ এপ্রিল সন্ধ্যায় পৌঁছাব।",
+      "en": "Our arrival date is 12 April, in the evening."
+     }
+    },
+    {
+     "id": "iel-p1-u02-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Your reference number is BK4729.",
+     "pron_bn": "ইওর রেফারেন্স নাম্বার ইজ বি কে ফোর সেভেন টু নাইন",
+     "bn": "আপনার রেফারেন্স নম্বর BK4729।",
+     "en": "Use BK4729 to find your booking.",
+     "forms": [
+      "keep",
+      "bk4729"
+     ],
+     "example": {
+      "target": "Please keep this: your reference number is BK4729.",
+      "bn": "এটা রেখে দিন: আপনার রেফারেন্স নম্বর BK4729।",
+      "en": "Keep this, please: use BK4729 to find your booking."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u02-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: পরোক্ষ প্রশ্ন — Could you tell me where …?",
+    "en": "Grammar: indirect questions — Could you tell me where …?"
+   },
+   "explain": {
+    "bn": "১) সরাসরি প্রশ্ন: Where is the hotel? ভদ্র পরোক্ষ প্রশ্ন: Could you tell me where the hotel is? খেয়াল করুন — পরোক্ষ প্রশ্নে কর্তা আগে, ক্রিয়া পরে (the hotel is), প্রশ্নের মতো উল্টো নয়।\n২) do/does/did উঠে যায়: What time does the bus leave? → Do you know what time the bus leaves?\n৩) হ্যাঁ/না প্রশ্নে if: Is the room free? → Could you tell me if the room is free?\n৪) শুরুর বাক্যাংশ: Could you tell me …? Do you know …? Can I ask …? I'd like to know …।\n৫) লিসেনিংয়ে এই প্রশ্নগুলোর পরেই উত্তর আসে — যেমন Could you tell me your address? শুনলে ঠিকানার ঘরটার জন্য তৈরি থাকুন।\n৬) সাধারণ ভুল: 'Could you tell me where is the hotel?' (ঠিক: where the hotel is), 'Do you know what time does it open?' (ঠিক: what time it opens)।",
+    "en": "1) Direct question: Where is the hotel? Polite indirect question: Could you tell me where the hotel is? Note — in an indirect question the subject comes first and then the verb (the hotel is), not the question order.\n2) do/does/did disappear: What time does the bus leave? → Do you know what time the bus leaves?\n3) For yes/no questions use if: Is the room free? → Could you tell me if the room is free?\n4) Starters: Could you tell me …? Do you know …? Can I ask …? I'd like to know ….\n5) In Listening the answer comes right after these questions — when you hear Could you tell me your address?, get ready for the address gap.\n6) Common mistakes: 'Could you tell me where is the hotel?' (right: where the hotel is), 'Do you know what time does it open?' (right: what time it opens)."
+   },
+   "table": [
+    [
+     "direct",
+     "Where is the hotel?",
+     "What time does the bus leave?"
+    ],
+    [
+     "indirect",
+     "Could you tell me where the hotel is?",
+     "Do you know what time the bus leaves?"
+    ],
+    [
+     "yes / no",
+     "Could you tell me if …?",
+     "Could you tell me if the room is free?"
+    ]
+   ],
+   "items": [
+    {
+     "id": "iel-p1-u02-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Could you tell me where the hotel is?",
+     "pron_bn": "কুড ইউ টেল মি হোয়্যার দ্য হোটেল ইজ",
+     "bn": "হোটেলটা কোথায় বলবেন? (কর্তা আগে, ক্রিয়া পরে)",
+     "en": "Where is the hotel, please?",
+     "example": {
+      "target": "Excuse me, could you tell me where the station is?",
+      "bn": "শুনছেন, স্টেশনটা কোথায় বলবেন?",
+      "en": "Sorry, where is the station, please?"
+     }
+    },
+    {
+     "id": "iel-p1-u02-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Do you know what time it opens?",
+     "pron_bn": "ডু ইউ নো হোয়াট টাইম ইট ওপেনস",
+     "bn": "আপনি কি জানেন এটা কয়টায় খোলে? (does থাকে না)",
+     "en": "What time does it open, please?",
+     "example": {
+      "target": "Do you know what time the bank opens?",
+      "bn": "আপনি কি জানেন ব্যাংক কয়টায় খোলে?",
+      "en": "When does the bank open, please?"
+     }
+    },
+    {
+     "id": "iel-p1-u02-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Could you tell me if …?",
+     "pron_bn": "কুড ইউ টেল মি ইফ",
+     "bn": "… কিনা বলবেন? (হ্যাঁ/না প্রশ্নে if)",
+     "en": "Is it true that …, please?",
+     "example": {
+      "target": "Could you tell me if breakfast is included?",
+      "bn": "নাশতা ধরা আছে কিনা বলবেন?",
+      "en": "Is breakfast part of the price, please?"
+     }
+    },
+    {
+     "id": "iel-p1-u02-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'd like to know …",
+     "pron_bn": "আইড লাইক টু নো",
+     "bn": "আমি জানতে চাই …",
+     "en": "a polite way to say I want to find out …",
+     "example": {
+      "target": "I'd like to know how much the deposit is.",
+      "bn": "আমি জানতে চাই জামানত কত।",
+      "en": "Please, what is the deposit?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u02-g-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "পরোক্ষ প্রশ্নে কর্তা আগে: the bank is।",
+      "en": "Indirect question: subject first, the bank is."
+     },
+     "options": [
+      "Could you tell me where is the bank?",
+      "Could you tell me where does the bank?",
+      "Could you tell me where the bank is?"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "iel-p1-u02-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "does উঠে যায়, leaves-এ -s।",
+      "en": "does goes; leaves takes -s."
+     },
+     "options": [
+      "Do you know what time the bus leaves?",
+      "Do you know what time does the bus leave?",
+      "Do you know what time leaves the bus?"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "iel-p1-u02-g-x3",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+      "en": "Fill in the gap."
+     },
+     "explain": {
+      "bn": "হ্যাঁ/না প্রশ্ন → if।",
+      "en": "A yes/no question → if."
+     },
+     "target": "Could you tell me ___ the room is available?",
+     "answer": [
+      "if",
+      "whether"
+     ]
+    },
+    {
+     "id": "iel-p1-u02-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+      "en": "Put the words in order to make a question."
+     },
+     "explain": {
+      "bn": "Could you tell me + প্রশ্নবোধক শব্দ + কর্তা + ক্রিয়া।",
+      "en": "Could you tell me + question word + subject + verb."
+     },
+     "answer": [
+      "Could",
+      "you",
+      "tell",
+      "me",
+      "where",
+      "the",
+      "station",
+      "is?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u02-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: লিসেনিং Part 1-এর কৌশল",
+    "en": "Reading: strategies for Listening Part 1"
+   },
+   "text": {
+    "target": "FIVE TIPS FOR LISTENING PART 1 (by Assisto)\n1. Use the time before the recording to read the form. Ask yourself: is the missing word a name, a number, a date or a place?\n2. Listen for corrections. Speakers often change an answer: \"It's on the fourteenth… no, sorry, the fifteenth.\" Only the second answer is correct.\n3. Names are usually spelt for you, so write each letter carefully. Use capital letters for names and places.\n4. Numbers can be tricky. Thirteen and thirty sound similar, and \"double six\" means 66.\n5. Check the word limit. If the instruction says ONE WORD AND/OR A NUMBER, \"15 March\" is acceptable, but \"on 15 March\" is not.",
+    "bn": "লিসেনিং Part 1-এর পাঁচটা কৌশল (Assisto)\n১. রেকর্ডিং শুরুর আগের সময়ে ফর্মটা পড়ুন। নিজেকে জিজ্ঞেস করুন: ফাঁকা ঘরে নাম, সংখ্যা, তারিখ না জায়গা আসবে?\n২. সংশোধন খেয়াল করুন। বক্তা প্রায়ই উত্তর বদলান: \"চৌদ্দ তারিখে… না, দুঃখিত, পনেরো।\" শুধু দ্বিতীয় উত্তরটাই ঠিক।\n৩. নাম সাধারণত বানান করে বলা হয়, তাই প্রতিটা অক্ষর সাবধানে লিখুন। নাম ও জায়গা বড় হাতের অক্ষরে।\n৪. সংখ্যায় ফাঁদ থাকে। thirteen আর thirty শুনতে কাছাকাছি, আর \"double six\" মানে ৬৬।\n৫. শব্দসীমা দেখুন। নির্দেশনায় ONE WORD AND/OR A NUMBER থাকলে \"15 March\" চলবে, কিন্তু \"on 15 March\" চলবে না।",
+    "en": "Five tips: read the form first and guess the kind of answer; listen for corrections (the second answer counts); write spelt names carefully with capitals; take care with numbers like thirteen/thirty and double six (66); check the word limit."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u02-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "correction",
+     "pron_bn": "কারেকশন",
+     "bn": "সংশোধন",
+     "en": "a change that makes something right",
+     "plural": "corrections",
+     "example": {
+      "target": "Listen for corrections in the recording.",
+      "bn": "রেকর্ডিংয়ে সংশোধনগুলো খেয়াল করুন।",
+      "en": "Notice when a speaker changes an answer."
+     }
+    },
+    {
+     "id": "iel-p1-u02-r02",
+     "type": "word",
+     "pos": "adj",
+     "target": "tricky",
+     "pron_bn": "ট্রিকি",
+     "bn": "জটিল, ফাঁদওয়ালা",
+     "en": "difficult, so you can easily make a mistake",
+     "forms": [
+      "mistake",
+      "mishear"
+     ],
+     "example": {
+      "target": "Some numbers are tricky to hear.",
+      "bn": "কিছু সংখ্যা শোনা জটিল।",
+      "en": "You can easily mishear some numbers."
+     }
+    },
+    {
+     "id": "iel-p1-u02-r03",
+     "type": "word",
+     "pos": "adj",
+     "target": "similar",
+     "pron_bn": "সিমিলার",
+     "bn": "কাছাকাছি, একই রকম",
+     "en": "almost the same",
+     "example": {
+      "target": "Thirteen and thirty are similar.",
+      "bn": "thirteen আর thirty কাছাকাছি।",
+      "en": "Thirteen and thirty are almost the same."
+     }
+    },
+    {
+     "id": "iel-p1-u02-r04",
+     "type": "word",
+     "pos": "adj",
+     "target": "acceptable",
+     "pron_bn": "অ্যাক্সেপ্টেবল",
+     "bn": "গ্রহণযোগ্য",
+     "en": "good enough to be allowed",
+     "example": {
+      "target": "Is this answer acceptable?",
+      "bn": "এই উত্তর কি গ্রহণযোগ্য?",
+      "en": "Is this answer allowed?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u02-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "বক্তা উত্তর বদলালে প্রথম উত্তরটাই ঠিক।",
+      "en": "When a speaker changes an answer, the first answer is correct."
+     },
+     "explain": {
+      "bn": "Only the second answer is correct — দ্বিতীয়টা ঠিক।",
+      "en": "Only the second answer is correct."
+     },
+     "answer": false
+    },
+    {
+     "id": "iel-p1-u02-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "'double six' মানে কী?",
+      "en": "What does 'double six' mean?"
+     },
+     "explain": {
+      "bn": "double six means 66।",
+      "en": "double six means 66."
+     },
+     "options": [
+      "6",
+      "66",
+      "12"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "iel-p1-u02-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ONE WORD AND/OR A NUMBER হলে \"on 15 March\" গ্রহণযোগ্য।",
+      "en": "With ONE WORD AND/OR A NUMBER, \"on 15 March\" is acceptable."
+     },
+     "explain": {
+      "bn": "\"15 March\" is acceptable, but \"on 15 March\" is not।",
+      "en": "\"15 March\" is acceptable, but \"on 15 March\" is not."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u02-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: গেস্ট হাউসে বুকিং (Part 1-ধাঁচ)",
+    "en": "Listening: booking a guest house (Part 1 style)"
+   },
+   "script": [
+    {
+     "spk": "Receptionist",
+     "text": "Good morning, Green Hill Guest House, Srimangal. How can I help you?",
+     "bn": "শুভ সকাল, গ্রিন হিল গেস্ট হাউস, শ্রীমঙ্গল। কীভাবে সাহায্য করতে পারি?",
+     "en": "Good morning, this is Green Hill Guest House in Srimangal. What do you need?"
+    },
+    {
+     "spk": "Caller",
+     "text": "Hello. I'd like to book a double room for the fourteenth of January. Sorry, the fifteenth.",
+     "bn": "হ্যালো। আমি ১৪ জানুয়ারির জন্য একটা দুজনের ঘর বুক করতে চাই। দুঃখিত, ১৫ তারিখ।",
+     "en": "Hello. I want a room for two on 14 January; a correction: 15 January."
+    },
+    {
+     "spk": "Receptionist",
+     "text": "For how many nights?",
+     "bn": "কত রাতের জন্য?",
+     "en": "How long will you stay?"
+    },
+    {
+     "spk": "Caller",
+     "text": "Three nights. Could you tell me how much it is?",
+     "bn": "তিন রাত। দাম কত বলবেন?",
+     "en": "For three nights. What is the price, please?"
+    },
+    {
+     "spk": "Receptionist",
+     "text": "It's 3,800 taka a night, with breakfast. Can I take your name?",
+     "bn": "রাতপ্রতি ৩,৮০০ টাকা, নাশতাসহ। আপনার নামটা লিখে নিতে পারি?",
+     "en": "Each night is 3,800 taka with breakfast. May I write down your name?"
+    },
+    {
+     "spk": "Caller",
+     "text": "Yes, it's Nasrin Talukder. That's T-A-L-U-K-D-E-R.",
+     "bn": "জি, নাসরিন তালুকদার। বানান T-A-L-U-K-D-E-R।",
+     "en": "Nasrin Talukder; these are the letters of the family name."
+    },
+    {
+     "spk": "Receptionist",
+     "text": "And your phone number?",
+     "bn": "আর আপনার ফোন নম্বর?",
+     "en": "And how can we phone you?"
+    },
+    {
+     "spk": "Caller",
+     "text": "It's oh one eight one nine, double four, seven two six three.",
+     "bn": "০১৮১৯৪৪৭২৬৩।",
+     "en": "The number is 01819447263."
+    }
+   ],
+   "items": [
+    {
+     "id": "iel-p1-u02-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "receptionist",
+     "pron_bn": "রিসেপশনিস্ট",
+     "bn": "অভ্যর্থনাকারী",
+     "en": "a person who answers the phone and helps visitors at the front desk",
+     "plural": "receptionists",
+     "forms": [
+      "desk",
+      "front",
+      "handed"
+     ],
+     "example": {
+      "target": "The receptionist gave us the key.",
+      "bn": "অভ্যর্থনাকারী আমাদের চাবি দিলেন।",
+      "en": "The person at the front desk handed us the key."
+     }
+    },
+    {
+     "id": "iel-p1-u02-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "For how many nights?",
+     "pron_bn": "ফর হাউ মেনি নাইটস",
+     "bn": "কত রাতের জন্য?",
+     "en": "How long will you stay?",
+     "example": {
+      "target": "A double room? For how many nights?",
+      "bn": "দুজনের ঘর? কত রাতের জন্য?",
+      "en": "A room for two? How long will you stay?"
+     }
+    },
+    {
+     "id": "iel-p1-u02-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "with breakfast",
+     "pron_bn": "উইথ ব্রেকফাস্ট",
+     "bn": "নাশতাসহ",
+     "en": "the morning meal is in the price",
+     "example": {
+      "target": "The price is 3,800 taka with breakfast.",
+      "bn": "দাম ৩,৮০০ টাকা, নাশতাসহ।",
+      "en": "The morning meal is in the price of 3,800 taka."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u02-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: বুকিং কোন তারিখের জন্য?",
+      "en": "Listen: which date is the booking for?"
+     },
+     "explain": {
+      "bn": "Sorry, the fifteenth — সংশোধনের পরে ১৫ জানুয়ারি।",
+      "en": "Sorry, the fifteenth — after the correction."
+     },
+     "tts": "Hello. I'd like to book a double room for the fourteenth of January. Sorry, the fifteenth.",
+     "options": [
+      "14 January",
+      "50 January",
+      "15 January"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "iel-p1-u02-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: রাতপ্রতি দাম কত?",
+      "en": "Listen: how much is it a night?"
+     },
+     "explain": {
+      "bn": "3,800 taka a night।",
+      "en": "3,800 taka a night."
+     },
+     "tts": "It's 3,800 taka a night, with breakfast. Can I take your name?",
+     "options": [
+      "3,800 taka",
+      "3,080 taka",
+      "8,300 taka"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "iel-p1-u02-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ফোন নম্বরের মাঝের অংশ কী?",
+      "en": "Listen: what is in the middle of the phone number?"
+     },
+     "explain": {
+      "bn": "double four = ৪৪।",
+      "en": "double four = 44."
+     },
+     "tts": "It's oh one eight one nine, double four, seven two six three.",
+     "options": [
+      "4",
+      "44",
+      "40"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u02-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: ফর্ম পূরণ ও নিশ্চিতকরণের ই-মেইল",
+    "en": "Writing: a form and a confirmation email"
+   },
+   "task": {
+    "bn": "উপরের ফোনালাপ থেকে বুকিং ফর্মের তথ্য দিয়ে গেস্ট হাউসকে একটা ছোট ই-মেইল লিখুন (প্রায় ৬০ শব্দ): নাম ও বানান, তারিখ, কত রাত, ঘরের ধরন, ফোন নম্বর, আর দুটো পরোক্ষ প্রশ্ন (Could you tell me …? / I'd like to know …)।",
+    "en": "Using the information from the phone call above, write a short email to the guest house (about 60 words): name and spelling, date, number of nights, type of room, phone number, and two indirect questions (Could you tell me …? / I'd like to know …)."
+   },
+   "min_words": 60,
+   "checks": [
+    {
+     "any": [
+      "dear",
+      "hello"
+     ],
+     "bn": "সম্বোধন",
+     "en": "Greeting"
+    },
+    {
+     "any": [
+      "talukder",
+      "my name is"
+     ],
+     "bn": "নাম",
+     "en": "Name"
+    },
+    {
+     "any": [
+      "15 january",
+      "fifteenth of january",
+      "january 15"
+     ],
+     "bn": "তারিখ",
+     "en": "Date"
+    },
+    {
+     "any": [
+      "three nights",
+      "3 nights"
+     ],
+     "bn": "কত রাত",
+     "en": "Number of nights"
+    },
+    {
+     "any": [
+      "could you tell me",
+      "i'd like to know",
+      "i would like to know",
+      "do you know"
+     ],
+     "bn": "পরোক্ষ প্রশ্ন",
+     "en": "An indirect question"
+    }
+   ],
+   "model": {
+    "target": "Dear Sir or Madam,\nI would like to confirm my booking of a double room for three nights from 15 January. My name is Nasrin Talukder (T-A-L-U-K-D-E-R), and my phone number is 01819447263. Could you tell me if you can arrange a car from Srimangal station? I'd also like to know what time breakfast is served.\nBest regards,\nNasrin Talukder",
+    "bn": "জনাব/জনাবা,\nআমি ১৫ জানুয়ারি থেকে তিন রাতের জন্য একটা দুজনের ঘরের বুকিং নিশ্চিত করতে চাই। আমার নাম নাসরিন তালুকদার (T-A-L-U-K-D-E-R), ফোন নম্বর 01819447263। শ্রীমঙ্গল স্টেশন থেকে গাড়ির ব্যবস্থা করা যাবে কিনা বলবেন? নাশতা কয়টায় দেওয়া হয়, তাও জানতে চাই।\nশুভেচ্ছা,\nনাসরিন তালুকদার",
+    "en": "Nasrin confirms a double room for three nights from 15 January, gives her name, spelling and phone number, and asks politely about a car from the station and the breakfast time."
+   },
+   "ai_feedback": {
+    "kind": "writing",
+    "task": "t1"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u02-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I would like to confirm my booking.",
+     "pron_bn": "আই উড লাইক টু কনফার্ম মাই বুকিং",
+     "bn": "আমি আমার বুকিং নিশ্চিত করতে চাই।",
+     "en": "I want to make my room arrangement definite.",
+     "forms": [
+      "definite"
+     ],
+     "example": {
+      "target": "Dear Sir or Madam, I would like to confirm my booking.",
+      "bn": "জনাব/জনাবা, আমি আমার বুকিং নিশ্চিত করতে চাই।",
+      "en": "To the reader: I want to make my room arrangement definite."
+     }
+    },
+    {
+     "id": "iel-p1-u02-w02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Best regards,",
+     "pron_bn": "বেস্ট রিগার্ডস",
+     "bn": "শুভেচ্ছা, (আনুষ্ঠানিক ই-মেইলের শেষে)",
+     "en": "a polite way to end a formal email",
+     "forms": [
+      "regards",
+      "wishes",
+      "nasrin"
+     ],
+     "example": {
+      "target": "Thank you for your help. Best regards, Nasrin.",
+      "bn": "সাহায্যের জন্য ধন্যবাদ। শুভেচ্ছা, নাসরিন।",
+      "en": "Thanks for helping. With good wishes, Nasrin."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u02-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: ফোনে তথ্য দেওয়া ও নেওয়া",
+    "en": "Speaking: giving and asking for details on the phone"
+   },
+   "task": {
+    "bn": "জোরে বলুন (আপনি ফোন করছেন): একটা ভাষা কোর্স বা হোটেল বুক করুন — নাম বলে বানান করুন, ফোন নম্বর ইংরেজি নিয়মে বলুন (double, oh), তারিখ বলুন (the … of …), আর দুটো পরোক্ষ প্রশ্ন করুন। একবার নিজের ভুল সংশোধন করুন (Sorry, it's …)।",
+    "en": "Say aloud (you are calling): book a language course or a hotel — say and spell your name, say your phone number the English way (double, oh), give a date (the … of …) and ask two indirect questions. Correct yourself once (Sorry, it's …)."
+   },
+   "checks": [
+    {
+     "any": [
+      "my name is",
+      "my surname is"
+     ],
+     "bn": "নাম বলেছেন",
+     "en": "You gave your name"
+    },
+    {
+     "any": [
+      "double",
+      "oh one",
+      "zero one"
+     ],
+     "bn": "ইংরেজি নিয়মে নম্বর",
+     "en": "A phone number the English way"
+    },
+    {
+     "any": [
+      "the first of",
+      "the second of",
+      "the fifth of",
+      "the tenth of",
+      "the fifteenth of",
+      "the twentieth of",
+      " of january",
+      " of march",
+      " of april"
+     ],
+     "bn": "তারিখ (the … of …)",
+     "en": "A date (the … of …)"
+    },
+    {
+     "any": [
+      "could you tell me",
+      "do you know",
+      "i'd like to know"
+     ],
+     "bn": "পরোক্ষ প্রশ্ন",
+     "en": "An indirect question"
+    },
+    {
+     "any": [
+      "sorry, it's",
+      "sorry, i mean",
+      "no, sorry"
+     ],
+     "bn": "নিজের সংশোধন",
+     "en": "A self-correction"
+    }
+   ],
+   "model": {
+    "target": "Hello, I'd like to book a place on your English course. My name is Rakib Hasan, that's H-A-S-A-N. My number is oh one seven one one, double three, five eight two nine. I'd like to start on the tenth of March. Sorry, it's the twelfth of March. Could you tell me how much the course is? And do you know if there is an evening class?",
+    "bn": "হ্যালো, আপনাদের ইংরেজি কোর্সে একটা আসন বুক করতে চাই। আমার নাম রাকিব হাসান, বানান H-A-S-A-N। আমার নম্বর ০১৭১১৩৩৫৮২৯। আমি ১০ মার্চ শুরু করতে চাই। দুঃখিত, ১২ মার্চ। কোর্সের দাম কত বলবেন? আর সন্ধ্যার ক্লাস আছে কিনা জানেন?",
+    "en": "Rakib books an English course: spells his name, gives his number with 'double', corrects the date to 12 March and asks two polite questions about the price and an evening class."
+   },
+   "ai_feedback": {
+    "kind": "speaking",
+    "part": "p1"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u02-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Sorry, it's the twelfth of March.",
+     "pron_bn": "সরি, ইটস দ্য টুয়েলফথ অফ মার্চ",
+     "bn": "দুঃখিত, আসলে ১২ মার্চ।",
+     "en": "A correction: the date is 12 March.",
+     "example": {
+      "target": "I'd like to start on the tenth. Sorry, it's the twelfth of March.",
+      "bn": "আমি ১০ তারিখে শুরু করতে চাই। দুঃখিত, আসলে ১২ মার্চ।",
+      "en": "I want to start on the 10th; a correction: the date is 12 March."
+     }
+    },
+    {
+     "id": "iel-p1-u02-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Do you know if there is an evening class?",
+     "pron_bn": "ডু ইউ নো ইফ দেয়ার ইজ অ্যান ইভনিং ক্লাস",
+     "bn": "সন্ধ্যার কোনো ক্লাস আছে কিনা জানেন?",
+     "en": "Is there a class after work, please?",
+     "example": {
+      "target": "I work in the day. Do you know if there is an evening class?",
+      "bn": "আমি দিনে কাজ করি। সন্ধ্যার কোনো ক্লাস আছে কিনা জানেন?",
+      "en": "My job is in the day. Is there a class after work, please?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "iel-p1-u02-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'deposit' মানে কী?",
+     "en": "What does 'deposit' mean?"
+    },
+    "explain": {
+     "bn": "deposit = আগে দেওয়া কিছু টাকা।",
+     "en": "deposit = part of the price you pay first."
+    },
+    "options": [
+     "মোট / the total",
+     "ছাড় / a discount",
+     "জামানত / money you pay first"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u02-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'double seven' কোন সংখ্যা?",
+     "en": "Which number is 'double seven'?"
+    },
+    "explain": {
+     "bn": "double seven = ৭৭।",
+     "en": "double seven = 77."
+    },
+    "options": [
+     "77",
+     "7",
+     "14"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u02-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "যিনি ফোন ধরেন ও অতিথিকে সাহায্য করেন …",
+     "en": "The person who answers the phone and helps guests is the …"
+    },
+    "explain": {
+     "bn": "receptionist = অভ্যর্থনাকারী।",
+     "en": "receptionist."
+    },
+    "options": [
+     "examiner",
+     "receptionist",
+     "candidate"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u02-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+     "en": "Fill in the gap."
+    },
+    "explain": {
+     "bn": "হ্যাঁ/না → if।",
+     "en": "Yes/no → if."
+    },
+    "target": "Could you tell me ___ the bus is late?",
+    "answer": [
+     "if",
+     "whether"
+    ]
+   },
+   {
+    "id": "iel-p1-u02-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "কর্তা আগে: the bank is।",
+     "en": "Subject first: the bank is."
+    },
+    "options": [
+     "Do you know where is the bank?",
+     "Do you know where does the bank?",
+     "Do you know where the bank is?"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u02-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "does উঠে যায়: the class starts।",
+     "en": "No does: the class starts."
+    },
+    "options": [
+     "Could you tell me what time the class starts?",
+     "Could you tell me what time does the class start?",
+     "Could you tell me what time starts the class?"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u02-q07",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বাক্যটা পরোক্ষ করুন।",
+     "en": "Make it indirect."
+    },
+    "explain": {
+     "bn": "কর্তা + ক্রিয়া: the station is।",
+     "en": "Subject + verb: the station is."
+    },
+    "target": "Where is the station? Could you tell me where the station ___?",
+    "answer": [
+     "is"
+    ]
+   },
+   {
+    "id": "iel-p1-u02-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: পদবির বানান কী?",
+     "en": "Listen: how is the surname spelt?"
+    },
+    "explain": {
+     "bn": "M-O-L-L-A-H।",
+     "en": "M-O-L-L-A-H."
+    },
+    "tts": "My surname is Mollah. That's M-O-L-L-A-H.",
+    "options": [
+     "MOLAH",
+     "MOLLAH",
+     "MULLAH"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u02-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কত শতাংশ ছাড়?",
+     "en": "Listen: what is the discount?"
+    },
+    "explain": {
+     "bn": "fifteen percent, not fifty।",
+     "en": "fifteen percent, not fifty."
+    },
+    "tts": "Students get fifteen percent off, not fifty.",
+    "options": [
+     "50 percent",
+     "5 percent",
+     "15 percent"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u02-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ক্লাস কবে শুরু?",
+     "en": "Listen: when does the course start?"
+    },
+    "explain": {
+     "bn": "সংশোধনের পরে: the fourth of May।",
+     "en": "After the correction: the fourth of May."
+    },
+    "tts": "The course starts on the third of May. Sorry, the fourth of May.",
+    "options": [
+     "4 May",
+     "3 May",
+     "4 March"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u02-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Write NO MORE THAN TWO WORDS AND/OR A NUMBER.' — \"near the old bridge\" গ্রহণযোগ্য।",
+     "en": "Read: 'Write NO MORE THAN TWO WORDS AND/OR A NUMBER.' — \"near the old bridge\" is acceptable."
+    },
+    "explain": {
+     "bn": "চার শব্দ — দুইয়ের বেশি।",
+     "en": "Four words — more than two."
+    },
+    "answer": false
+   },
+   {
+    "id": "iel-p1-u02-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Room: 3,200 taka a night. Deposit: 1,000 taka.' — ২ রাতের মোট ভাড়া কত?",
+     "en": "Read: 'Room: 3,200 taka a night. Deposit: 1,000 taka.' — What is the room price for 2 nights?"
+    },
+    "explain": {
+     "bn": "3,200 × 2 = 6,400 টাকা (জামানত মোট ভাড়ার অংশ)।",
+     "en": "3,200 × 2 = 6,400 taka (the deposit is part of it)."
+    },
+    "options": [
+     "3,200 taka",
+     "6,400 taka",
+     "7,400 taka"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u02-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আপনার পদবিটা বানান করে বলবেন?'",
+     "en": "Write in English: 'Will you say the letters of your family name?' (start with Could you)"
+    },
+    "explain": {
+     "bn": "Could you spell your surname, please?",
+     "en": "Could you spell your surname, please?"
+    },
+    "answer": [
+     "Could you spell your surname, please?",
+     "Could you spell your surname please?",
+     "Could you spell your surname?"
+    ]
+   },
+   {
+    "id": "iel-p1-u02-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+     "en": "Put the words in order to make a question."
+    },
+    "explain": {
+     "bn": "Do you know + what time + কর্তা + ক্রিয়া।",
+     "en": "Do you know + what time + subject + verb."
+    },
+    "answer": [
+     "Do",
+     "you",
+     "know",
+     "what",
+     "time",
+     "it",
+     "opens?"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1698 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "iel",
+ "level": "P1",
+ "unit": 7,
+ "id": "iel-p1-u07",
+ "version": 1,
+ "title": {
+  "bn": "রাইটিং টাস্ক ২: মতামতের রচনা",
+  "en": "Writing Task 2: the opinion essay"
+ },
+ "can_do": {
+  "bn": "টাস্ক ২-এর প্রশ্নের ধরন (মতামত, সুবিধা-অসুবিধা, সমস্যা-সমাধান) চিনতে পারবেন; চার অনুচ্ছেদের কাঠামোয় (ভূমিকা, দুটো মূল অনুচ্ছেদ, উপসংহার) প্রায় ২৫০ শব্দের রচনা পরিকল্পনা ও লিখতে পারবেন; সংযোগ শব্দ (however, therefore, in addition) আর if দিয়ে ফলাফলের বাক্য ঠিকভাবে লিখতে পারবেন।",
+  "en": "Recognise Task 2 question types (opinion, advantages and disadvantages, problem and solution); plan and write an essay of about 250 words in four paragraphs (introduction, two body paragraphs, conclusion); use linking words (however, therefore, in addition) and if-sentences about results correctly."
+ },
+ "lessons": [
+  {
+   "id": "iel-p1-u07-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: রচনার ভাষা",
+    "en": "Words: essay language"
+   },
+   "intro": {
+    "bn": "টাস্ক ২-এ একটা বিষয়ে আপনার মত যুক্তি ও উদাহরণ দিয়ে লিখতে হয়। এই শব্দগুলো প্রশ্ন বুঝতে আর পরিষ্কারভাবে লিখতে সাহায্য করবে।",
+    "en": "In Task 2 you give your view on a topic with reasons and examples. These words help you understand the question and write clearly."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u07-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "opinion",
+     "pron_bn": "ওপিনিয়ন",
+     "bn": "মতামত",
+     "en": "what you think about something",
+     "plural": "opinions",
+     "forms": [
+      "public",
+      "transport"
+     ],
+     "example": {
+      "target": "In my opinion, public transport is better.",
+      "bn": "আমার মতে, গণপরিবহন ভালো।",
+      "en": "I think buses and trains are better."
+     }
+    },
+    {
+     "id": "iel-p1-u07-v02",
+     "type": "word",
+     "pos": "verb",
+     "target": "agree",
+     "pron_bn": "অ্যাগ্রি",
+     "bn": "একমত হওয়া",
+     "en": "to have the same opinion",
+     "conj": {
+      "base": "agree",
+      "s3": "agrees",
+      "ing": "agreeing",
+      "past": "agreed"
+     },
+     "example": {
+      "target": "I agree that cities are too crowded.",
+      "bn": "আমি একমত যে শহরগুলো খুব ভিড়।",
+      "en": "I think the same: cities have too many people."
+     }
+    },
+    {
+     "id": "iel-p1-u07-v03",
+     "type": "word",
+     "pos": "verb",
+     "target": "disagree",
+     "pron_bn": "ডিসঅ্যাগ্রি",
+     "bn": "দ্বিমত করা",
+     "en": "to have a different opinion",
+     "conj": {
+      "base": "disagree",
+      "s3": "disagrees",
+      "ing": "disagreeing",
+      "past": "disagreed"
+     },
+     "example": {
+      "target": "I disagree with this idea.",
+      "bn": "আমি এই ভাবনার সাথে দ্বিমত করি।",
+      "en": "My opinion is different from this idea."
+     }
+    },
+    {
+     "id": "iel-p1-u07-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "argument",
+     "pron_bn": "আর্গুমেন্ট",
+     "bn": "যুক্তি",
+     "en": "a reason that supports an opinion",
+     "plural": "arguments",
+     "forms": [
+      "supports"
+     ],
+     "example": {
+      "target": "The main argument for working from home is time.",
+      "bn": "বাসা থেকে কাজের পক্ষে মূল যুক্তি সময়।",
+      "en": "The best reason to work at home is that it saves time."
+     }
+    },
+    {
+     "id": "iel-p1-u07-v05",
+     "type": "word",
+     "pos": "verb",
+     "target": "support",
+     "pron_bn": "সাপোর্ট",
+     "bn": "সমর্থন করা",
+     "en": "to agree with and help an idea or a person",
+     "conj": {
+      "base": "support",
+      "s3": "supports",
+      "ing": "supporting",
+      "past": "supported"
+     },
+     "example": {
+      "target": "Give an example to support your argument.",
+      "bn": "যুক্তির সমর্থনে একটা উদাহরণ দিন।",
+      "en": "Show a case that helps your reason."
+     }
+    },
+    {
+     "id": "iel-p1-u07-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "benefit",
+     "pron_bn": "বেনিফিট",
+     "bn": "উপকার, সুফল",
+     "en": "a good result or an advantage",
+     "plural": "benefits",
+     "example": {
+      "target": "One benefit of technology is speed.",
+      "bn": "প্রযুক্তির একটা সুফল হলো গতি।",
+      "en": "A good result of technology is that things are fast."
+     }
+    },
+    {
+     "id": "iel-p1-u07-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "drawback",
+     "pron_bn": "ড্রব্যাক",
+     "bn": "ত্রুটি, অসুবিধা",
+     "en": "a disadvantage",
+     "plural": "drawbacks",
+     "example": {
+      "target": "A drawback of the city is pollution.",
+      "bn": "শহরের জীবনের একটা অসুবিধা দূষণ।",
+      "en": "One bad point of life in a city is dirty air."
+     }
+    },
+    {
+     "id": "iel-p1-u07-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "society",
+     "pron_bn": "সোসাইটি",
+     "bn": "সমাজ",
+     "en": "people living together in one country or community",
+     "plural": "societies",
+     "forms": [
+      "community"
+     ],
+     "example": {
+      "target": "Education is important for society.",
+      "bn": "শিক্ষা সমাজের জন্য গুরুত্বপূর্ণ।",
+      "en": "Teaching matters for all the people in a country."
+     }
+    },
+    {
+     "id": "iel-p1-u07-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "government",
+     "pron_bn": "গভর্নমেন্ট",
+     "bn": "সরকার",
+     "en": "the group of people who run a country",
+     "plural": "governments",
+     "forms": [
+      "run"
+     ],
+     "example": {
+      "target": "The government should build more schools.",
+      "bn": "সরকারের আরও স্কুল তৈরি করা উচিত।",
+      "en": "The people who run the country should build more schools."
+     }
+    },
+    {
+     "id": "iel-p1-u07-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "issue",
+     "pron_bn": "ইস্যু",
+     "bn": "সমস্যা, বিষয়",
+     "en": "an important problem or topic",
+     "plural": "issues",
+     "forms": [
+      "serious"
+     ],
+     "example": {
+      "target": "Traffic is a serious issue in Dhaka.",
+      "bn": "যানজট ঢাকার একটা গুরুতর সমস্যা।",
+      "en": "Traffic is a big problem in Dhaka."
+     }
+    },
+    {
+     "id": "iel-p1-u07-v11",
+     "type": "word",
+     "pos": "adj",
+     "target": "serious",
+     "pron_bn": "সিরিয়াস",
+     "bn": "গুরুতর",
+     "en": "very bad or important",
+     "example": {
+      "target": "Air pollution is a serious problem.",
+      "bn": "বায়ুদূষণ একটা গুরুতর সমস্যা।",
+      "en": "Dirty air is a very bad problem."
+     }
+    },
+    {
+     "id": "iel-p1-u07-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "essential",
+     "pron_bn": "এসেনশিয়াল",
+     "bn": "অপরিহার্য",
+     "en": "completely necessary",
+     "forms": [
+      "health"
+     ],
+     "example": {
+      "target": "Clean water is essential for health.",
+      "bn": "সুস্বাস্থ্যের জন্য পরিষ্কার পানি অপরিহার্য।",
+      "en": "People must have clean water to be healthy."
+     }
+    },
+    {
+     "id": "iel-p1-u07-v13",
+     "type": "word",
+     "pos": "adv",
+     "target": "therefore",
+     "pron_bn": "দেয়ারফোর",
+     "bn": "সুতরাং, তাই",
+     "en": "for this reason (formal)",
+     "example": {
+      "target": "Buses are cheap; therefore, many people use them.",
+      "bn": "বাস সস্তা; তাই অনেকে বাস ব্যবহার করেন।",
+      "en": "Buses cost little, so lots of people take them."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u07-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: কাজ, শহর ও তরুণ প্রজন্ম",
+    "en": "Words: work, cities and young people"
+   },
+   "intro": {
+    "bn": "টাস্ক ২-এর সাধারণ বিষয়: কাজ ও প্রযুক্তি, শহর ও যাতায়াত, শিক্ষা, তরুণ প্রজন্ম, পরিবেশ। এই শব্দগুলো দিয়ে উদাহরণ দিতে পারবেন।",
+    "en": "Common Task 2 topics: work and technology, cities and transport, education, young people, the environment. Use these words for your examples."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u07-n01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "work from home",
+     "pron_bn": "ওয়ার্ক ফ্রম হোম",
+     "bn": "বাসা থেকে কাজ করা",
+     "en": "to do your job at home instead of an office",
+     "example": {
+      "target": "Many people now work from home two days a week.",
+      "bn": "অনেকে এখন সপ্তাহে দুই দিন বাসা থেকে কাজ করেন।",
+      "en": "Lots of people now do their jobs at home on two days a week."
+     }
+    },
+    {
+     "id": "iel-p1-u07-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "commute",
+     "pron_bn": "কমিউট",
+     "bn": "প্রতিদিন অফিসে যাতায়াত",
+     "en": "the trip to work and back every day",
+     "plural": "commutes",
+     "example": {
+      "target": "My commute takes two hours a day.",
+      "bn": "আমার প্রতিদিনের যাতায়াতে দুই ঘণ্টা লাগে।",
+      "en": "Going to work and back takes me two hours daily."
+     }
+    },
+    {
+     "id": "iel-p1-u07-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "employee",
+     "pron_bn": "এমপ্লয়ি",
+     "bn": "কর্মচারী",
+     "en": "a person who works for a company",
+     "plural": "employees",
+     "example": {
+      "target": "The company has two hundred employees.",
+      "bn": "কোম্পানিটার দুইশো কর্মচারী।",
+      "en": "Two hundred people work for the company."
+     }
+    },
+    {
+     "id": "iel-p1-u07-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "employer",
+     "pron_bn": "এমপ্লয়ার",
+     "bn": "নিয়োগকর্তা",
+     "en": "a person or a company that pays people to work",
+     "plural": "employers",
+     "forms": [
+      "look"
+     ],
+     "example": {
+      "target": "Employers want workers with computer skills.",
+      "bn": "নিয়োগকর্তারা কম্পিউটার দক্ষতাসম্পন্ন কর্মী চান।",
+      "en": "Companies look for workers who can use computers."
+     }
+    },
+    {
+     "id": "iel-p1-u07-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "young people",
+     "pron_bn": "ইয়াং পিপল",
+     "bn": "তরুণেরা",
+     "en": "people between about 15 and 25",
+     "plural": "-",
+     "forms": [
+      "teenagers",
+      "twenties"
+     ],
+     "example": {
+      "target": "Young people spend a lot of time online.",
+      "bn": "তরুণেরা অনেক সময় অনলাইনে কাটায়।",
+      "en": "Teenagers and people in their twenties are on the internet a lot."
+     }
+    },
+    {
+     "id": "iel-p1-u07-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "social media",
+     "pron_bn": "সোশ্যাল মিডিয়া",
+     "bn": "সামাজিক মাধ্যম",
+     "en": "websites and apps where people share messages and photos",
+     "plural": "-",
+     "forms": [
+      "websites",
+      "share",
+      "waste"
+     ],
+     "example": {
+      "target": "Social media can waste a lot of time.",
+      "bn": "সামাজিক মাধ্যমে অনেক সময় নষ্ট হতে পারে।",
+      "en": "Apps for sharing photos can use up many hours."
+     }
+    },
+    {
+     "id": "iel-p1-u07-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "public transport",
+     "pron_bn": "পাবলিক ট্রান্সপোর্ট",
+     "bn": "গণপরিবহন",
+     "en": "buses, trains and the metro that everyone can use",
+     "plural": "-",
+     "example": {
+      "target": "Better public transport would reduce traffic.",
+      "bn": "ভালো গণপরিবহন যানজট কমাত।",
+      "en": "More good buses and trains would mean less traffic."
+     }
+    },
+    {
+     "id": "iel-p1-u07-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "cost of living",
+     "pron_bn": "কস্ট অফ লিভিং",
+     "bn": "জীবনযাত্রার খরচ",
+     "en": "how much money you need for food, rent and bills",
+     "plural": "-",
+     "example": {
+      "target": "The cost of living in Dhaka is high.",
+      "bn": "ঢাকায় জীবনযাত্রার খরচ বেশি।",
+      "en": "Food, rent and bills in Dhaka need a lot of money."
+     }
+    },
+    {
+     "id": "iel-p1-u07-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "solve",
+     "pron_bn": "সলভ",
+     "bn": "সমাধান করা",
+     "en": "to find an answer to a problem",
+     "conj": {
+      "base": "solve",
+      "s3": "solves",
+      "ing": "solving",
+      "past": "solved"
+     },
+     "example": {
+      "target": "The metro can help solve the traffic problem.",
+      "bn": "মেট্রো যানজট সমস্যার সমাধানে সাহায্য করতে পারে।",
+      "en": "The metro can be part of the answer to the traffic problem."
+     }
+    },
+    {
+     "id": "iel-p1-u07-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "encourage",
+     "pron_bn": "এনকারেজ",
+     "bn": "উৎসাহ দেওয়া",
+     "en": "to give someone the wish or the courage to do something",
+     "conj": {
+      "base": "encourage",
+      "s3": "encourages",
+      "ing": "encouraging",
+      "past": "encouraged"
+     },
+     "forms": [
+      "courage",
+      "wish"
+     ],
+     "example": {
+      "target": "Parents should encourage children to read.",
+      "bn": "মা-বাবার উচিত শিশুদের পড়তে উৎসাহ দেওয়া।",
+      "en": "Parents should help children want to read."
+     }
+    },
+    {
+     "id": "iel-p1-u07-n11",
+     "type": "word",
+     "pos": "adj",
+     "target": "flexible",
+     "pron_bn": "ফ্লেক্সিবল",
+     "bn": "নমনীয়, পরিবর্তনযোগ্য",
+     "en": "able to change easily",
+     "example": {
+      "target": "Working from home gives flexible hours.",
+      "bn": "বাসা থেকে কাজে সময় নিজের মতো ঠিক করা যায়।",
+      "en": "At home you can change your work hours easily."
+     }
+    },
+    {
+     "id": "iel-p1-u07-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "lonely",
+     "pron_bn": "লোনলি",
+     "bn": "নিঃসঙ্গ",
+     "en": "sad because you are alone",
+     "example": {
+      "target": "Some people feel lonely when they work from home.",
+      "bn": "বাসা থেকে কাজ করলে কেউ কেউ নিঃসঙ্গ বোধ করেন।",
+      "en": "Some home workers are sad because they are alone."
+     }
+    },
+    {
+     "id": "iel-p1-u07-n13",
+     "type": "word",
+     "pos": "adj",
+     "target": "affordable",
+     "pron_bn": "অ্যাফোর্ডেবল",
+     "bn": "সাশ্রয়ী, সামর্থ্যের মধ্যে",
+     "en": "cheap enough for people to buy",
+     "example": {
+      "target": "We need more affordable homes in cities.",
+      "bn": "শহরে আরও সাশ্রয়ী বাসা দরকার।",
+      "en": "Cities need more homes that people can pay for."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u07-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: রচনার কাঠামো",
+    "en": "Phrases: the structure of an essay"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u07-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Some people believe that …",
+     "pron_bn": "সাম পিপল বিলিভ দ্যাট",
+     "bn": "কেউ কেউ মনে করেন যে … (ভূমিকায় বিষয় তুলে ধরা)",
+     "en": "a way to introduce one side of the topic",
+     "forms": [
+      "believe",
+      "group"
+     ],
+     "example": {
+      "target": "Some people believe that working from home is better.",
+      "bn": "কেউ কেউ মনে করেন বাসা থেকে কাজ করা ভালো।",
+      "en": "One group thinks that working at home is better."
+     }
+    },
+    {
+     "id": "iel-p1-u07-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "This essay will argue that …",
+     "pron_bn": "দিস এসে উইল আর্গু দ্যাট",
+     "bn": "এই রচনায় দেখানো হবে যে … (নিজের অবস্থান)",
+     "en": "a way to give your position in the introduction",
+     "forms": [
+      "argue",
+      "position",
+      "writer"
+     ],
+     "example": {
+      "target": "This essay will argue that public transport is the best solution.",
+      "bn": "এই রচনায় দেখানো হবে যে গণপরিবহনই সবচেয়ে ভালো সমাধান।",
+      "en": "The writer's position is that buses and trains are the best answer."
+     }
+    },
+    {
+     "id": "iel-p1-u07-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Firstly, …",
+     "pron_bn": "ফার্স্টলি",
+     "bn": "প্রথমত, …",
+     "en": "the first point",
+     "example": {
+      "target": "Firstly, working from home saves time.",
+      "bn": "প্রথমত, বাসা থেকে কাজ করলে সময় বাঁচে।",
+      "en": "The first point is that home working saves time."
+     }
+    },
+    {
+     "id": "iel-p1-u07-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "In addition, …",
+     "pron_bn": "ইন অ্যাডিশন",
+     "bn": "এছাড়া, …",
+     "en": "another point that adds to the first",
+     "example": {
+      "target": "In addition, it reduces traffic.",
+      "bn": "এছাড়া, এতে যানজট কমে।",
+      "en": "Another point: it means less traffic."
+     }
+    },
+    {
+     "id": "iel-p1-u07-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Secondly, …",
+     "pron_bn": "সেকেন্ডলি",
+     "bn": "দ্বিতীয়ত, …",
+     "en": "the second point",
+     "example": {
+      "target": "Secondly, a worker in Uttara can save three hours a day.",
+      "bn": "দ্বিতীয়ত, উত্তরার একজন কর্মী দিনে তিন ঘণ্টা বাঁচাতে পারেন।",
+      "en": "The next point: a worker in Uttara can save three hours daily."
+     }
+    },
+    {
+     "id": "iel-p1-u07-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "On the other hand, …",
+     "pron_bn": "অন দ্য আদার হ্যান্ড",
+     "bn": "অন্যদিকে, … (বিপরীত মত)",
+     "en": "the opposite view",
+     "example": {
+      "target": "On the other hand, some workers feel lonely.",
+      "bn": "অন্যদিকে, কিছু কর্মী নিঃসঙ্গ বোধ করেন।",
+      "en": "But some workers are sad because they are alone."
+     }
+    },
+    {
+     "id": "iel-p1-u07-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "To sum up, …",
+     "pron_bn": "টু সাম আপ",
+     "bn": "সংক্ষেপে, … (উপসংহার)",
+     "en": "a way to start the conclusion",
+     "forms": [
+      "greater",
+      "short"
+     ],
+     "example": {
+      "target": "To sum up, the benefits are greater than the drawbacks.",
+      "bn": "সংক্ষেপে, সুফলগুলো অসুবিধার চেয়ে বেশি।",
+      "en": "In short, the good points are bigger than the bad points."
+     }
+    },
+    {
+     "id": "iel-p1-u07-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I strongly believe that …",
+     "pron_bn": "আই স্ট্রংলি বিলিভ দ্যাট",
+     "bn": "আমি দৃঢ়ভাবে বিশ্বাস করি যে …",
+     "en": "a strong way to give your opinion",
+     "forms": [
+      "strongly",
+      "firm"
+     ],
+     "example": {
+      "target": "I strongly believe that every child should learn to swim.",
+      "bn": "আমি দৃঢ়ভাবে বিশ্বাস করি প্রতিটা শিশুর সাঁতার শেখা উচিত।",
+      "en": "My firm opinion: every child should learn to swim."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u07-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: মূল অনুচ্ছেদের বাক্য",
+    "en": "Sentences: body paragraph sentences"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u07-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "If more people work from home, there will be less traffic.",
+     "pron_bn": "ইফ মোর পিপল ওয়ার্ক ফ্রম হোম, দেয়ার উইল বি লেস ট্রাফিক",
+     "bn": "আরও মানুষ বাসা থেকে কাজ করলে যানজট কমবে।",
+     "en": "More home workers will mean fewer cars on the road.",
+     "forms": [
+      "less",
+      "fewer",
+      "cars"
+     ],
+     "example": {
+      "target": "In big cities, if more people work from home, there will be less traffic.",
+      "bn": "বড় শহরে আরও মানুষ বাসা থেকে কাজ করলে যানজট কমবে।",
+      "en": "In big cities, more home workers will mean fewer cars on the road."
+     }
+    },
+    {
+     "id": "iel-p1-u07-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The main benefit is that employees save time.",
+     "pron_bn": "দ্য মেইন বেনিফিট ইজ দ্যাট এমপ্লয়িজ সেভ টাইম",
+     "bn": "প্রধান সুফল হলো কর্মীদের সময় বাঁচে।",
+     "en": "The biggest good point is that workers have more free hours.",
+     "forms": [
+      "save",
+      "saves"
+     ],
+     "example": {
+      "target": "For workers in Dhaka, the main benefit is that employees save time.",
+      "bn": "ঢাকার কর্মীদের জন্য প্রধান সুফল হলো তাঁদের সময় বাঁচে।",
+      "en": "For workers in Dhaka, the biggest good point is more free hours."
+     }
+    },
+    {
+     "id": "iel-p1-u07-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "However, some people feel lonely at home.",
+     "pron_bn": "হাউএভার, সাম পিপল ফিল লোনলি অ্যাট হোম",
+     "bn": "তবে কেউ কেউ বাসায় নিঃসঙ্গ বোধ করেন।",
+     "en": "But at home some workers are sad because they are alone.",
+     "example": {
+      "target": "Working from home is convenient. However, some people feel lonely at home.",
+      "bn": "বাসা থেকে কাজ সুবিধাজনক। তবে কেউ কেউ বাসায় নিঃসঙ্গ বোধ করেন।",
+      "en": "Working at home is easy, but some people are sad and alone."
+     }
+    },
+    {
+     "id": "iel-p1-u07-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The government should invest in public transport.",
+     "pron_bn": "দ্য গভর্নমেন্ট শুড ইনভেস্ট ইন পাবলিক ট্রান্সপোর্ট",
+     "bn": "সরকারের গণপরিবহনে বিনিয়োগ করা উচিত।",
+     "en": "The state should spend money on buses and trains.",
+     "forms": [
+      "invest"
+     ],
+     "example": {
+      "target": "To solve the traffic problem, the government should invest in public transport.",
+      "bn": "যানজট সমাধানে সরকারের গণপরিবহনে বিনিয়োগ করা উচিত।",
+      "en": "To solve the traffic problem, the state should spend money on buses and trains."
+     }
+    },
+    {
+     "id": "iel-p1-u07-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Therefore, I believe the advantages are greater.",
+     "pron_bn": "দেয়ারফোর, আই বিলিভ দ্য অ্যাডভান্টেজেস আর গ্রেটার",
+     "bn": "সুতরাং, আমি মনে করি সুবিধাগুলোই বেশি।",
+     "en": "For this reason, my view is that the good points are bigger.",
+     "example": {
+      "target": "Therefore, I believe the advantages are greater than the disadvantages.",
+      "bn": "সুতরাং, আমি মনে করি সুবিধাগুলো অসুবিধার চেয়ে বেশি।",
+      "en": "For this reason, my view is that the good points are bigger than the bad points."
+     }
+    },
+    {
+     "id": "iel-p1-u07-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Young people should spend less time on social media.",
+     "pron_bn": "ইয়াং পিপল শুড স্পেন্ড লেস টাইম অন সোশ্যাল মিডিয়া",
+     "bn": "তরুণদের সামাজিক মাধ্যমে কম সময় কাটানো উচিত।",
+     "en": "Teenagers should use photo-sharing apps for fewer hours.",
+     "forms": [
+      "photo-sharing"
+     ],
+     "example": {
+      "target": "For their health, young people should spend less time on social media.",
+      "bn": "স্বাস্থ্যের জন্য তরুণদের সামাজিক মাধ্যমে কম সময় কাটানো উচিত।",
+      "en": "For their health, teenagers should use photo-sharing apps for fewer hours."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u07-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: সংযোগ শব্দ ও if দিয়ে ফলাফল (first conditional)",
+    "en": "Grammar: linking words and if for results (first conditional)"
+   },
+   "explain": {
+    "bn": "১) সংযোগ শব্দ রচনাকে যুক্তিপূর্ণ করে। যোগ: In addition, Moreover, Also। বিপরীত: However, On the other hand, Although। ফলাফল: Therefore, As a result, So। উদাহরণ: For example, For instance।\n২) বিরামচিহ্ন: However / Therefore / In addition বাক্যের শুরুতে বসলে পরে কমা: However, some people disagree। although দুই অংশ জোড়ে: Although it is cheap, it is slow (but নয়)।\n৩) first conditional (ভবিষ্যতের সম্ভাব্য ফল): If + present simple, will + মূল রূপ। If the government builds more metro lines, traffic will fall। if অংশে will বসে না — 'If it will rain' ভুল।\n৪) সাধারণ সত্য (zero conditional): If + present, present: If people exercise, they stay healthy।\n৫) রচনার কাঠামো: ভূমিকা (প্রশ্ন প্যারাফ্রেজ + নিজের অবস্থান) → মূল অনুচ্ছেদ ১ (একটা মূল ভাব + ব্যাখ্যা + উদাহরণ) → মূল অনুচ্ছেদ ২ → উপসংহার (মত আবার, নতুন যুক্তি নয়)।\n৬) সাধারণ ভুল: 'However the price is high' (কমা দিন), 'Although it is cheap, but …' (but বাদ), 'If more people will use buses' (ঠিক: use), প্রতিটা বাক্যে একই সংযোগ শব্দ (বৈচিত্র্য আনুন)।",
+    "en": "1) Linking words make an essay logical. Adding: In addition, Moreover, Also. Contrast: However, On the other hand, Although. Result: Therefore, As a result, So. Examples: For example, For instance.\n2) Punctuation: after However / Therefore / In addition at the start of a sentence use a comma: However, some people disagree. although joins two parts: Although it is cheap, it is slow (no but).\n3) First conditional (a possible future result): If + present simple, will + base form. If the government builds more metro lines, traffic will fall. No will in the if part — 'If it will rain' is wrong.\n4) General truths (zero conditional): If + present, present: If people exercise, they stay healthy.\n5) Essay structure: introduction (paraphrase the question + your position) → body 1 (one main idea + explanation + example) → body 2 → conclusion (your view again, no new argument).\n6) Common mistakes: 'However the price is high' (add a comma), 'Although it is cheap, but …' (drop but), 'If more people will use buses' (right: use), the same linker in every sentence (vary them)."
+   },
+   "table": [
+    [
+     "add / contrast",
+     "In addition, · However, · On the other hand,",
+     "However, some people disagree."
+    ],
+    [
+     "result",
+     "Therefore, · As a result,",
+     "Buses are cheap; therefore, many people use them."
+    ],
+    [
+     "first conditional",
+     "If + present, will + base",
+     "If the city builds more lines, traffic will fall."
+    ]
+   ],
+   "items": [
+    {
+     "id": "iel-p1-u07-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "However, … · Therefore, …",
+     "pron_bn": "হাউএভার · দেয়ারফোর",
+     "bn": "তবে, … · সুতরাং, … (বাক্যের শুরুতে, পরে কমা)",
+     "en": "linkers for contrast and result, followed by a comma",
+     "example": {
+      "target": "The flat is big. However, it is far from my office.",
+      "bn": "ফ্ল্যাটটা বড়। তবে আমার অফিস থেকে দূরে।",
+      "en": "The flat is large, but it is a long way from my office."
+     }
+    },
+    {
+     "id": "iel-p1-u07-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "If + present, will + verb",
+     "pron_bn": "ইফ প্রেজেন্ট, উইল ভার্ব",
+     "bn": "যদি + বর্তমান, will + মূল রূপ (সম্ভাব্য ফল)",
+     "en": "a possible result in the future",
+     "example": {
+      "target": "If you study every day, you will improve.",
+      "bn": "প্রতিদিন পড়লে তোমার উন্নতি হবে।",
+      "en": "Daily study will make you better."
+     }
+    },
+    {
+     "id": "iel-p1-u07-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "If people exercise, they stay healthy.",
+     "pron_bn": "ইফ পিপল এক্সারসাইজ, দে স্টে হেলদি",
+     "bn": "মানুষ ব্যায়াম করলে সুস্থ থাকে (সাধারণ সত্য)।",
+     "en": "a general truth: exercise keeps people healthy",
+     "forms": [
+      "longer",
+      "keeps"
+     ],
+     "example": {
+      "target": "If people exercise, they stay healthy and live longer.",
+      "bn": "মানুষ ব্যায়াম করলে সুস্থ থাকে আর বেশি দিন বাঁচে।",
+      "en": "Exercise keeps people well and helps them live longer."
+     }
+    },
+    {
+     "id": "iel-p1-u07-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Although it is cheap, it is slow.",
+     "pron_bn": "অলদো ইট ইজ চিপ, ইট ইজ স্লো",
+     "bn": "যদিও সস্তা, তবুও ধীর (but লাগবে না)।",
+     "en": "It is cheap, but it is slow.",
+     "example": {
+      "target": "Although the bus is cheap, it is slow.",
+      "bn": "যদিও বাস সস্তা, তবুও ধীর।",
+      "en": "The bus is cheap, but it is slow."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u07-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "বন্ধনীর ক্রিয়ার সঠিক রূপ লিখুন: (build)",
+      "en": "Write the right form: (build)"
+     },
+     "explain": {
+      "bn": "if অংশে present simple: builds।",
+      "en": "Present simple in the if part: builds."
+     },
+     "target": "If the city ___ more metro lines, traffic will fall.",
+     "answer": [
+      "builds"
+     ]
+    },
+    {
+     "id": "iel-p1-u07-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "if অংশে will নয়।",
+      "en": "No will in the if part."
+     },
+     "options": [
+      "If it will rain, we will stay home.",
+      "If it rains, we will stay home.",
+      "If it rains, we stay will home."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "iel-p1-u07-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "However-এর পরে কমা।",
+      "en": "A comma after However."
+     },
+     "options": [
+      "However the plan is expensive.",
+      "However, but the plan is expensive.",
+      "However, the plan is expensive."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "iel-p1-u07-g-x4",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোন সংযোগ শব্দটা ফলাফল বোঝায়?",
+      "en": "Which linker shows a result?"
+     },
+     "explain": {
+      "bn": "Therefore = সুতরাং (ফল)।",
+      "en": "Therefore = a result."
+     },
+     "options": [
+      "Therefore",
+      "In addition",
+      "For example"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u07-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: একটা নমুনা টাস্ক ২ রচনা (Assisto-র লেখা)",
+    "en": "Reading: a model Task 2 essay (written by Assisto)"
+   },
+   "text": {
+    "target": "QUESTION: Some people think that working from home is better for employees and employers. To what extent do you agree?\nMODEL ANSWER (by Assisto):\nIn recent years, more and more companies have allowed their staff to work from home. Some people believe this is better for everyone. This essay will argue that working from home has more advantages, although it is not suitable for every job.\nFirstly, working from home saves time and money. In Dhaka, for example, many employees spend two or three hours a day in traffic. If they work at home, they can use this time to rest, study or be with their families. In addition, employers can save money on office rent and electricity.\nOn the other hand, there are some drawbacks. Some workers feel lonely, and it can be difficult to work in a small, noisy flat. Moreover, jobs such as nursing or factory work cannot be done from home.\nTo sum up, I believe that working from home is a good idea for many office jobs. Therefore, companies should offer flexible plans, for instance two or three days at home each week.",
+    "bn": "প্রশ্ন: কেউ কেউ মনে করেন বাসা থেকে কাজ করা কর্মী ও নিয়োগকর্তা — দুজনের জন্যই ভালো। আপনি কতটা একমত?\nনমুনা উত্তর (Assisto-র লেখা):\nসাম্প্রতিক বছরগুলোতে দিন দিন বেশি কোম্পানি কর্মীদের বাসা থেকে কাজের সুযোগ দিচ্ছে। কেউ কেউ মনে করেন এটা সবার জন্য ভালো। এই রচনায় দেখানো হবে যে বাসা থেকে কাজের সুবিধাই বেশি, যদিও এটা সব কাজের জন্য উপযুক্ত নয়।\nপ্রথমত, বাসা থেকে কাজে সময় ও টাকা বাঁচে। যেমন ঢাকায় অনেক কর্মী দিনে দুই-তিন ঘণ্টা যানজটে কাটান। বাসায় কাজ করলে তাঁরা এই সময় বিশ্রাম, পড়াশোনা বা পরিবারের সাথে কাটাতে পারেন। এছাড়া নিয়োগকর্তাদের অফিস ভাড়া ও বিদ্যুতের খরচ বাঁচে।\nঅন্যদিকে কিছু অসুবিধাও আছে। কিছু কর্মী নিঃসঙ্গ বোধ করেন, আর ছোট, কোলাহলপূর্ণ ফ্ল্যাটে কাজ করা কঠিন হতে পারে। তাছাড়া নার্সিং বা কারখানার কাজের মতো কাজ বাসা থেকে করা যায় না।\nসংক্ষেপে, আমি মনে করি অনেক অফিসের কাজের জন্য বাসা থেকে কাজ ভালো ভাবনা। তাই কোম্পানিগুলোর নমনীয় ব্যবস্থা দেওয়া উচিত, যেমন সপ্তাহে দুই-তিন দিন বাসায়।",
+    "en": "A model opinion essay: working from home saves time (Dhaka traffic) and money (office costs), but some workers feel lonely and some jobs cannot be done at home; the writer supports flexible plans of two or three home days a week."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u07-r01",
+     "type": "word",
+     "pos": "adj",
+     "target": "suitable",
+     "pron_bn": "স্যুটেবল",
+     "bn": "উপযুক্ত",
+     "en": "right for a person or a purpose",
+     "forms": [
+      "purpose"
+     ],
+     "example": {
+      "target": "This job is not suitable for working from home.",
+      "bn": "এই কাজটা বাসা থেকে করার উপযুক্ত নয়।",
+      "en": "This job cannot be done well at home."
+     }
+    },
+    {
+     "id": "iel-p1-u07-r02",
+     "type": "word",
+     "pos": "adv",
+     "target": "moreover",
+     "pron_bn": "মোরওভার",
+     "bn": "তাছাড়া, এর ওপর",
+     "en": "in addition (formal)",
+     "example": {
+      "target": "The flat is cheap. Moreover, it is near my office.",
+      "bn": "ফ্ল্যাটটা সস্তা। তাছাড়া আমার অফিসের কাছে।",
+      "en": "The flat is cheap, and it is also close to my office."
+     }
+    },
+    {
+     "id": "iel-p1-u07-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "offer",
+     "pron_bn": "অফার",
+     "bn": "প্রস্তাব দেওয়া, সুযোগ দেওয়া",
+     "en": "to say you will give something",
+     "conj": {
+      "base": "offer",
+      "s3": "offers",
+      "ing": "offering",
+      "past": "offered"
+     },
+     "forms": [
+      "lets",
+      "choose"
+     ],
+     "example": {
+      "target": "The company offers flexible hours.",
+      "bn": "কোম্পানিটা নমনীয় কাজের সময়ের সুযোগ দেয়।",
+      "en": "The company lets staff choose their hours."
+     }
+    },
+    {
+     "id": "iel-p1-u07-r04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "To what extent do you agree?",
+     "pron_bn": "টু হোয়াট এক্সটেন্ট ডু ইউ অ্যাগ্রি",
+     "bn": "আপনি কতটা একমত?",
+     "en": "How much do you agree with this?",
+     "forms": [
+      "extent"
+     ],
+     "example": {
+      "target": "Working from home is better. To what extent do you agree?",
+      "bn": "বাসা থেকে কাজ ভালো। আপনি কতটা একমত?",
+      "en": "Working at home is better. How much do you agree with this?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u07-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "লেখক মনে করেন সব কাজই বাসা থেকে করা যায়।",
+      "en": "The writer thinks every job can be done from home."
+     },
+     "explain": {
+      "bn": "it is not suitable for every job; nursing or factory work cannot be done from home।",
+      "en": "it is not suitable for every job; nursing or factory work cannot be done from home."
+     },
+     "answer": false
+    },
+    {
+     "id": "iel-p1-u07-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "দ্বিতীয় অনুচ্ছেদের মূল ভাব কী?",
+      "en": "What is the main idea of the second paragraph?"
+     },
+     "explain": {
+      "bn": "Firstly, working from home saves time and money।",
+      "en": "Firstly, working from home saves time and money."
+     },
+     "options": [
+      "Some workers feel lonely.",
+      "Working from home saves time and money.",
+      "Factories need workers."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "iel-p1-u07-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "লেখক কোম্পানিগুলোকে কী পরামর্শ দেন?",
+      "en": "What does the writer advise companies to do?"
+     },
+     "explain": {
+      "bn": "companies should offer flexible plans।",
+      "en": "companies should offer flexible plans."
+     },
+     "options": [
+      "close their offices",
+      "pay more rent",
+      "offer flexible plans"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u07-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: রচনার পরিকল্পনা (শিক্ষক ও ছাত্রী)",
+    "en": "Listening: planning an essay (teacher and student)"
+   },
+   "script": [
+    {
+     "spk": "Teacher",
+     "text": "Before you write, spend five minutes on a plan. What's the question about?",
+     "bn": "লেখার আগে পাঁচ মিনিট পরিকল্পনায় দাও। প্রশ্নটা কী নিয়ে?",
+     "en": "Use five minutes to plan before writing. What is the topic of the question?"
+    },
+    {
+     "spk": "Student",
+     "text": "It asks if the government should spend more money on public transport or on new roads.",
+     "bn": "জানতে চায় সরকারের গণপরিবহনে বেশি খরচ করা উচিত, নাকি নতুন রাস্তায়।",
+     "en": "It asks whether the state should spend more on buses and trains or on new roads."
+    },
+    {
+     "spk": "Teacher",
+     "text": "Good. What's your opinion?",
+     "bn": "ভালো। তোমার মত কী?",
+     "en": "Good. What do you think?"
+    },
+    {
+     "spk": "Student",
+     "text": "I think public transport is better, because new roads soon fill with cars.",
+     "bn": "আমার মনে হয় গণপরিবহন ভালো, কারণ নতুন রাস্তা শিগগির গাড়িতে ভরে যায়।",
+     "en": "Buses and trains are better, I think, as new roads soon have too many cars."
+    },
+    {
+     "spk": "Teacher",
+     "text": "Then you need two main ideas, one for each body paragraph, and an example for each.",
+     "bn": "তাহলে দুটো মূল ভাব লাগবে, প্রতিটা মূল অনুচ্ছেদে একটা, আর প্রতিটার একটা উদাহরণ।",
+     "en": "Then plan two main points, one per body paragraph, each with an example."
+    },
+    {
+     "spk": "Student",
+     "text": "My example could be the Dhaka metro. It carries thousands of people every hour.",
+     "bn": "আমার উদাহরণ হতে পারে ঢাকা মেট্রো। এটা প্রতি ঘণ্টায় হাজার হাজার মানুষ বহন করে।",
+     "en": "The Dhaka metro can be my example: it moves many thousands of people each hour."
+    },
+    {
+     "spk": "Teacher",
+     "text": "Excellent. And keep ten minutes at the end to check your grammar and spelling.",
+     "bn": "চমৎকার। আর শেষে ব্যাকরণ ও বানান যাচাইয়ের জন্য দশ মিনিট রাখো।",
+     "en": "Great. Also save ten minutes at the end for checking grammar and spelling."
+    }
+   ],
+   "items": [
+    {
+     "id": "iel-p1-u07-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "plan",
+     "pron_bn": "প্ল্যান",
+     "bn": "পরিকল্পনা (রচনার খসড়া)",
+     "en": "a short list of your ideas before you write",
+     "plural": "plans",
+     "forms": [
+      "list"
+     ],
+     "example": {
+      "target": "Make a plan before you write the essay.",
+      "bn": "রচনা লেখার আগে একটা পরিকল্পনা করুন।",
+      "en": "List your ideas before you write the essay."
+     }
+    },
+    {
+     "id": "iel-p1-u07-h02",
+     "type": "word",
+     "pos": "verb",
+     "target": "carry",
+     "pron_bn": "ক্যারি",
+     "bn": "বহন করা",
+     "en": "to take people or things from one place to another",
+     "conj": {
+      "base": "carry",
+      "s3": "carries",
+      "ing": "carrying",
+      "past": "carried"
+     },
+     "forms": [
+      "moves"
+     ],
+     "example": {
+      "target": "The metro carries thousands of people.",
+      "bn": "মেট্রো হাজার হাজার মানুষ বহন করে।",
+      "en": "The metro moves many thousands of people."
+     }
+    },
+    {
+     "id": "iel-p1-u07-h03",
+     "type": "word",
+     "pos": "adj",
+     "target": "excellent",
+     "pron_bn": "এক্সেলেন্ট",
+     "bn": "চমৎকার",
+     "en": "very good",
+     "example": {
+      "target": "Your plan is excellent.",
+      "bn": "তোমার পরিকল্পনাটা চমৎকার।",
+      "en": "Your plan is very good."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u07-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: পরিকল্পনায় কত মিনিট দেওয়া উচিত?",
+      "en": "Listen: how many minutes should you spend on a plan?"
+     },
+     "explain": {
+      "bn": "spend five minutes on a plan।",
+      "en": "spend five minutes on a plan."
+     },
+     "tts": "Before you write, spend five minutes on a plan. What's the question about?",
+     "options": [
+      "five minutes",
+      "ten minutes",
+      "fifteen minutes"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "iel-p1-u07-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ছাত্রীর মত কী?",
+      "en": "Listen: what is the student's opinion?"
+     },
+     "explain": {
+      "bn": "I think public transport is better।",
+      "en": "I think public transport is better."
+     },
+     "tts": "I think public transport is better, because new roads soon fill with cars.",
+     "options": [
+      "New roads are better.",
+      "Public transport is better.",
+      "Both are bad."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "iel-p1-u07-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শেষে দশ মিনিট কেন রাখতে হবে?",
+      "en": "Listen: why keep ten minutes at the end?"
+     },
+     "explain": {
+      "bn": "to check your grammar and spelling।",
+      "en": "to check your grammar and spelling."
+     },
+     "tts": "Excellent. And keep ten minutes at the end to check your grammar and spelling.",
+     "options": [
+      "to write a new paragraph",
+      "to read the question again",
+      "to check grammar and spelling"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u07-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: একটা টাস্ক ২ রচনা (প্রায় ২৫০ শব্দ)",
+    "en": "Writing: a Task 2 essay (about 250 words)"
+   },
+   "task": {
+    "bn": "প্রশ্ন (Assisto-র লেখা): 'Some people think that young people should spend less time on social media and more time on sport and family. To what extent do you agree?' প্রায় ২৫০ শব্দের রচনা লিখুন: ভূমিকা (প্যারাফ্রেজ + নিজের অবস্থান), দুটো মূল অনুচ্ছেদ (প্রতিটায় একটা মূল ভাব, ব্যাখ্যা, বাংলাদেশের একটা উদাহরণ), উপসংহার। অন্তত চারটা ভিন্ন সংযোগ শব্দ আর একটা if-বাক্য ব্যবহার করুন।",
+    "en": "Question (written by Assisto): 'Some people think that young people should spend less time on social media and more time on sport and family. To what extent do you agree?' Write an essay of about 250 words: introduction (paraphrase + your position), two body paragraphs (one main idea, explanation and an example from Bangladesh each) and a conclusion. Use at least four different linking words and one if-sentence."
+   },
+   "min_words": 250,
+   "checks": [
+    {
+     "any": [
+      "i agree",
+      "i disagree",
+      "this essay will argue",
+      "i believe",
+      "in my opinion"
+     ],
+     "bn": "নিজের অবস্থান",
+     "en": "Your position"
+    },
+    {
+     "any": [
+      "firstly",
+      "first of all",
+      "to begin with"
+     ],
+     "bn": "প্রথম মূল ভাব",
+     "en": "A first main idea"
+    },
+    {
+     "any": [
+      "however",
+      "on the other hand",
+      "although"
+     ],
+     "bn": "বিপরীত মত",
+     "en": "A contrast"
+    },
+    {
+     "any": [
+      "for example",
+      "for instance",
+      "such as"
+     ],
+     "bn": "উদাহরণ",
+     "en": "An example"
+    },
+    {
+     "any": [
+      "to sum up",
+      "in conclusion",
+      "overall"
+     ],
+     "bn": "উপসংহার",
+     "en": "A conclusion"
+    },
+    {
+     "any": [
+      "if "
+     ],
+     "bn": "if-বাক্য",
+     "en": "An if-sentence"
+    }
+   ],
+   "model": {
+    "target": "Nowadays many teenagers spend several hours a day on their phones. Some people argue that they should use social media less and spend more time on sport and with their families. I strongly agree with this view, although social media has some benefits.\nFirstly, too much time online is bad for young people's health. Many students in Dhaka stay awake late at night watching videos, so they feel tired in class. If they played cricket or football in the afternoon instead, they would sleep better and be healthier. In addition, sport teaches teamwork and patience.\nSecondly, family time is important for young people. In many Bangladeshi homes, grandparents live with the family and have a lot to teach. However, when everyone looks at a screen during dinner, these conversations disappear.\nOn the other hand, social media can be useful. For example, students share notes and learn about jobs online. Therefore, the answer is balance, not a total ban.\nTo sum up, I believe young people should limit their social media time, for instance to one hour a day, and use the extra time for sport and their families.",
+    "bn": "আজকাল অনেক কিশোর-কিশোরী দিনে কয়েক ঘণ্টা ফোনে কাটায়। কেউ কেউ বলেন তাদের সামাজিক মাধ্যম কম ব্যবহার করে খেলাধুলা ও পরিবারের সাথে বেশি সময় কাটানো উচিত। আমি এই মতের সাথে দৃঢ়ভাবে একমত, যদিও সামাজিক মাধ্যমের কিছু সুফল আছে।\nপ্রথমত, অনলাইনে বেশি সময় তরুণদের স্বাস্থ্যের জন্য খারাপ। ঢাকার অনেক ছাত্রছাত্রী রাত জেগে ভিডিও দেখে, তাই ক্লাসে ক্লান্ত থাকে। বিকেলে ক্রিকেট বা ফুটবল খেললে তারা ভালো ঘুমাত ও বেশি সুস্থ থাকত। এছাড়া খেলাধুলা দলগত কাজ আর ধৈর্য শেখায়।\nদ্বিতীয়ত, তরুণদের জন্য পরিবারের সময় গুরুত্বপূর্ণ। বাংলাদেশের অনেক বাসায় দাদা-দাদি পরিবারের সাথে থাকেন, তাঁদের অনেক কিছু শেখানোর আছে। তবে রাতের খাবারের সময় সবাই স্ক্রিনে তাকিয়ে থাকলে এই আলাপগুলো হারিয়ে যায়।\nঅন্যদিকে, সামাজিক মাধ্যম কাজেরও হতে পারে। যেমন, ছাত্রছাত্রীরা অনলাইনে নোট শেয়ার করে আর চাকরির খবর পায়। তাই সমাধান হলো ভারসাম্য, পুরোপুরি নিষেধ নয়।\nসংক্ষেপে, আমি মনে করি তরুণদের সামাজিক মাধ্যমের সময় সীমিত করা উচিত, যেমন দিনে এক ঘণ্টা, আর বাড়তি সময় খেলাধুলা ও পরিবারকে দেওয়া উচিত।",
+    "en": "A model essay that agrees: too much screen time harms health (late nights in Dhaka) while sport builds teamwork; family time with grandparents matters; social media has uses, so balance (one hour a day) is better than a ban."
+   },
+   "ai_feedback": {
+    "kind": "writing",
+    "task": "t2"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u07-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I strongly agree with this view.",
+     "pron_bn": "আই স্ট্রংলি অ্যাগ্রি উইথ দিস ভিউ",
+     "bn": "আমি এই মতের সাথে দৃঢ়ভাবে একমত।",
+     "en": "My opinion is firmly the same as this one.",
+     "forms": [
+      "firmly"
+     ],
+     "example": {
+      "target": "Although social media has benefits, I strongly agree with this view.",
+      "bn": "যদিও সামাজিক মাধ্যমের সুফল আছে, আমি এই মতের সাথে দৃঢ়ভাবে একমত।",
+      "en": "Social media has good points, but my opinion is firmly the same as this one."
+     }
+    },
+    {
+     "id": "iel-p1-u07-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The answer is balance, not a total ban.",
+     "pron_bn": "দ্য আনসার ইজ ব্যালান্স, নট আ টোটাল ব্যান",
+     "bn": "সমাধান হলো ভারসাম্য, পুরোপুরি নিষেধ নয়।",
+     "en": "We need a sensible amount, and not a complete stop.",
+     "forms": [
+      "balance",
+      "ban",
+      "sensible",
+      "complete"
+     ],
+     "example": {
+      "target": "Therefore, the answer is balance, not a total ban.",
+      "bn": "তাই সমাধান হলো ভারসাম্য, পুরোপুরি নিষেধ নয়।",
+      "en": "So we need a sensible amount, and not a complete stop."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u07-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: একটা বিতর্কিত বিষয়ে মত (Part 3-ধাঁচ)",
+    "en": "Speaking: an opinion on a debate topic (Part 3 style)"
+   },
+   "task": {
+    "bn": "জোরে উত্তর দিন (প্রতিটা ৩০-৪০ সেকেন্ড): Should the government spend more on public transport or on new roads? Is working from home good for society? প্রতিটা উত্তরে মত, একটা কারণ, একটা উদাহরণ, একটা বিপরীত দিক (However …) আর একটা if-বাক্য দিন।",
+    "en": "Answer aloud (30-40 seconds each): Should the government spend more on public transport or on new roads? Is working from home good for society? In each answer give your opinion, a reason, an example, the other side (However …) and an if-sentence."
+   },
+   "checks": [
+    {
+     "any": [
+      "i think",
+      "in my opinion",
+      "i believe",
+      "i strongly"
+     ],
+     "bn": "মত দিয়েছেন",
+     "en": "You gave an opinion"
+    },
+    {
+     "any": [
+      "because",
+      "the main reason"
+     ],
+     "bn": "কারণ",
+     "en": "A reason"
+    },
+    {
+     "any": [
+      "for example",
+      "for instance"
+     ],
+     "bn": "উদাহরণ",
+     "en": "An example"
+    },
+    {
+     "any": [
+      "however",
+      "on the other hand",
+      "although"
+     ],
+     "bn": "বিপরীত দিক",
+     "en": "The other side"
+    },
+    {
+     "any": [
+      "if "
+     ],
+     "bn": "if-বাক্য",
+     "en": "An if-sentence"
+    }
+   ],
+   "model": {
+    "target": "In my opinion, the government should spend more on public transport, because new roads soon fill with cars. For example, the Dhaka metro carries thousands of people every hour. However, some areas still need better roads. If the city builds more metro lines, traffic will fall and the air will be cleaner. As for working from home, I think it's good for society, although some people feel lonely.",
+    "bn": "আমার মতে সরকারের গণপরিবহনে বেশি খরচ করা উচিত, কারণ নতুন রাস্তা শিগগির গাড়িতে ভরে যায়। যেমন, ঢাকা মেট্রো প্রতি ঘণ্টায় হাজার হাজার মানুষ বহন করে। তবে কিছু এলাকায় এখনো ভালো রাস্তা দরকার। শহর আরও মেট্রো লাইন বানালে যানজট কমবে আর বাতাস পরিষ্কার হবে। বাসা থেকে কাজের ব্যাপারে, আমার মনে হয় এটা সমাজের জন্য ভালো, যদিও কেউ কেউ নিঃসঙ্গ বোধ করেন।",
+    "en": "A Part 3 style answer: spend on public transport (the metro carries thousands an hour), some areas still need roads, more metro lines will cut traffic; working from home is good for society despite loneliness."
+   },
+   "ai_feedback": {
+    "kind": "speaking",
+    "part": "p3"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u07-k01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "As for …",
+     "pron_bn": "অ্যাজ ফর",
+     "bn": "আর … এর ব্যাপারে",
+     "en": "a way to move to the next topic",
+     "example": {
+      "target": "As for working from home, I think it's good.",
+      "bn": "আর বাসা থেকে কাজের ব্যাপারে, আমার মনে হয় ভালো।",
+      "en": "About the next topic, working at home: I think it is good."
+     }
+    },
+    {
+     "id": "iel-p1-u07-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "If the city builds more metro lines, traffic will fall.",
+     "pron_bn": "ইফ দ্য সিটি বিল্ডস মোর মেট্রো লাইনস, ট্রাফিক উইল ফল",
+     "bn": "শহর আরও মেট্রো লাইন বানালে যানজট কমবে।",
+     "en": "More metro routes will mean less traffic.",
+     "forms": [
+      "builds"
+     ],
+     "example": {
+      "target": "I'm sure that if the city builds more metro lines, traffic will fall.",
+      "bn": "আমি নিশ্চিত, শহর আরও মেট্রো লাইন বানালে যানজট কমবে।",
+      "en": "I'm sure more metro routes will mean less traffic."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "iel-p1-u07-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'drawback' মানে কী?",
+     "en": "What does 'drawback' mean?"
+    },
+    "explain": {
+     "bn": "drawback = অসুবিধা।",
+     "en": "drawback = a disadvantage."
+    },
+    "options": [
+     "অসুবিধা / a disadvantage",
+     "সুফল / a benefit",
+     "উদাহরণ / an example"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u07-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'commute' মানে কী?",
+     "en": "What does 'commute' mean?"
+    },
+    "explain": {
+     "bn": "commute = কাজে যাতায়াত।",
+     "en": "commute = the trip to work and back."
+    },
+    "options": [
+     "ছুটি / a holiday",
+     "প্রতিদিন কাজে যাতায়াত / the trip to work and back",
+     "বেতন / a salary"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u07-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "কোনটা ফলাফল বোঝায়?",
+     "en": "Which word shows a result?"
+    },
+    "explain": {
+     "bn": "Therefore = সুতরাং।",
+     "en": "Therefore = for this reason."
+    },
+    "options": [
+     "However",
+     "Although",
+     "Therefore"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u07-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বন্ধনীর ক্রিয়ার সঠিক রূপ লিখুন: (study)",
+     "en": "Write the right form: (study)"
+    },
+    "explain": {
+     "bn": "if অংশে present simple: study।",
+     "en": "Present simple in the if part: study."
+    },
+    "target": "If you ___ every day, you will pass.",
+    "answer": [
+     "study"
+    ]
+   },
+   {
+    "id": "iel-p1-u07-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "ঠিক শব্দ লিখুন।",
+     "en": "Fill in the gap."
+    },
+    "explain": {
+     "bn": "ফলাফল অংশে will।",
+     "en": "will in the result part."
+    },
+    "target": "If the government builds more schools, more children ___ learn to read.",
+    "answer": [
+     "will"
+    ]
+   },
+   {
+    "id": "iel-p1-u07-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "although-এর সাথে but নয়।",
+     "en": "No but with although."
+    },
+    "options": [
+     "Although it is cheap, it is slow.",
+     "Although it is cheap, but it is slow.",
+     "Although cheap, so it is slow."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u07-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "উপসংহার শুরু করতে কোনটা?",
+     "en": "Which phrase starts a conclusion?"
+    },
+    "explain": {
+     "bn": "To sum up = সংক্ষেপে।",
+     "en": "To sum up."
+    },
+    "options": [
+     "Firstly,",
+     "To sum up,",
+     "For example,"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u07-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লেখার আগে কী করতে হবে?",
+     "en": "Listen: what should you do before writing?"
+    },
+    "explain": {
+     "bn": "make a short plan।",
+     "en": "make a short plan."
+    },
+    "tts": "Always make a short plan before you start writing.",
+    "options": [
+     "check spelling",
+     "count the words",
+     "make a short plan"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u07-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: বক্তা কী মনে করেন?",
+     "en": "Listen: what does the speaker think?"
+    },
+    "explain": {
+     "bn": "new roads are not the answer।",
+     "en": "new roads are not the answer."
+    },
+    "tts": "I disagree. In my view, new roads are not the answer.",
+    "options": [
+     "New roads are not the answer.",
+     "New roads are the answer.",
+     "Roads and buses are the same."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u07-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: টাস্ক ২-এ কমপক্ষে কত শব্দ?",
+     "en": "Listen: how many words do you need in Task 2?"
+    },
+    "explain": {
+     "bn": "two hundred and fifty = ২৫০।",
+     "en": "two hundred and fifty = 250."
+    },
+    "tts": "For Task 2 you need at least two hundred and fifty words.",
+    "options": [
+     "150",
+     "250",
+     "200"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u07-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Moreover, the metro is cheap.' — Moreover মানে বিপরীত কথা।",
+     "en": "Read: 'Moreover, the metro is cheap.' — Moreover shows a contrast."
+    },
+    "explain": {
+     "bn": "Moreover = তাছাড়া (যোগ), বিপরীত নয়।",
+     "en": "Moreover adds a point; it is not a contrast."
+    },
+    "answer": false
+   },
+   {
+    "id": "iel-p1-u07-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Working from home saves time. However, some people feel lonely.' — দ্বিতীয় বাক্যটা কী?",
+     "en": "Read: 'Working from home saves time. However, some people feel lonely.' — What is the second sentence?"
+    },
+    "explain": {
+     "bn": "However … lonely = একটা অসুবিধা।",
+     "en": "However … lonely = a drawback."
+    },
+    "options": [
+     "an example",
+     "a conclusion",
+     "a drawback"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u07-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আমার মতে, গণপরিবহন ভালো।' (In my opinion …)",
+     "en": "Write in English: 'I think buses and trains are better.' (start with In my opinion)"
+    },
+    "explain": {
+     "bn": "In my opinion, public transport is better।",
+     "en": "In my opinion, public transport is better."
+    },
+    "answer": [
+     "In my opinion, public transport is better.",
+     "In my opinion public transport is better.",
+     "In my opinion, public transport is better"
+    ]
+   },
+   {
+    "id": "iel-p1-u07-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "If + present, will + মূল রূপ।",
+     "en": "If + present, will + base form."
+    },
+    "answer": [
+     "If",
+     "it",
+     "rains,",
+     "we",
+     "will",
+     "stay",
+     "home."
+    ]
+   }
+  ]
+ }
+}

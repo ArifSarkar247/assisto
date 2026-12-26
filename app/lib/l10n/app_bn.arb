@@ -24834,6 +24834,8 @@
   "ltTaskPassed": "হয়েছে — দরকারি কথাগুলো বলেছেন।",
   "ltTaskNotYet": "এখনো হয়নি — বাকি কথাগুলো যোগ করুন।",
   "ltWordsCount": "{n}টি শব্দ (কমপক্ষে {min}টি)",
+  "lp2IeltsPrepCourse": "IELTS-ধাঁচের প্রস্তুতি কোর্স",
+  "ltAiFeedback": "এই উত্তরে AI মতামত নিন (ক্রেডিট লাগে)",
   "ltModelAnswer": "নমুনা উত্তর",
   "ltLessonDone": "পাঠ শেষ!",
   "ltLessonNotDone": "পাঠ এখনো শেষ হয়নি",

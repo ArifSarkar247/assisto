@@ -30,4 +30,17 @@ final Map<String, Widget Function(String)> lpteachShots = {
     title: l == 'bn' ? 'শব্দ: সম্ভাষণ ও ভদ্রতা' : 'Words: greetings and polite words',
     debugCardOpen: true,
   ),
+  // mockup 79 (waiting for the owner's yes): an IELTS-style task — before without, after with the AI feedback link
+  'lt_task_iel': (l) => TeachLessonScreen(
+    lessonId: 'iel-p1-u07-l09',
+    title: l == 'bn' ? 'লেখা: টাস্ক ২ রচনা' : 'Writing: a Task 2 essay',
+    debugAtTask: true,
+    showAiFeedback: false,
+  ),
+  'lt_task_iel_ai': (l) => TeachLessonScreen(
+    lessonId: 'iel-p1-u07-l09',
+    title: l == 'bn' ? 'লেখা: টাস্ক ২ রচনা' : 'Writing: a Task 2 essay',
+    debugAtTask: true,
+    showAiFeedback: true,
+  ),
 };

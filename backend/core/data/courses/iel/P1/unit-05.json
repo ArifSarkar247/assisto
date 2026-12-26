@@ -1,0 +1,1724 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "iel",
+ "level": "P1",
+ "unit": 5,
+ "id": "iel-p1-u05",
+ "version": 1,
+ "title": {
+  "bn": "রিডিং: শিরোনাম মেলানো ও বাক্য পূরণ; প্যারাফ্রেজ",
+  "en": "Reading: matching headings, sentence completion and paraphrase"
+ },
+ "can_do": {
+  "bn": "প্রতিটা অনুচ্ছেদের মূল ভাব ধরে শিরোনাম মেলাতে পারবেন; লেখার শব্দ দিয়ে বাক্য পূরণ করতে পারবেন (শব্দসীমা মেনে); প্রশ্নে একই কথা অন্য শব্দে বলা (paraphrase) চিনতে পারবেন; relative clause (who, which, that, where) দিয়ে লম্বা বাক্য বুঝতে ও লিখতে পারবেন।",
+  "en": "Match headings to paragraphs by finding each main idea; complete sentences with words from the text (within the word limit); recognise the same idea in different words (paraphrase); understand and write long sentences with relative clauses (who, which, that, where)."
+ },
+ "lessons": [
+  {
+   "id": "iel-p1-u05-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: প্রযুক্তি ও দৈনন্দিন জীবন",
+    "en": "Words: technology and daily life"
+   },
+   "intro": {
+    "bn": "রিডিংয়ে প্রযুক্তি একটা সাধারণ বিষয়। বাংলাদেশে মোবাইল ব্যাংকিং ও অনলাইন সেবা কীভাবে জীবন বদলেছে — এই শব্দগুলো দিয়ে পড়ুন।",
+    "en": "Technology is a common reading topic. Read about how mobile banking and online services changed life in Bangladesh with these words."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u05-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "technology",
+     "pron_bn": "টেকনোলজি",
+     "bn": "প্রযুক্তি",
+     "en": "machines and computer systems that people use to do things",
+     "plural": "technologies",
+     "forms": [
+      "way",
+      "systems"
+     ],
+     "example": {
+      "target": "Technology has changed how we shop.",
+      "bn": "প্রযুক্তি আমাদের কেনাকাটার ধরন বদলে দিয়েছে।",
+      "en": "New machines and phones have changed the way we buy things."
+     }
+    },
+    {
+     "id": "iel-p1-u05-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "service",
+     "pron_bn": "সার্ভিস",
+     "bn": "সেবা",
+     "en": "work that a company or the government does for people",
+     "plural": "services",
+     "forms": [
+      "government",
+      "state"
+     ],
+     "example": {
+      "target": "Many government services are now online.",
+      "bn": "অনেক সরকারি সেবা এখন অনলাইনে।",
+      "en": "You can use lots of state services on the internet."
+     }
+    },
+    {
+     "id": "iel-p1-u05-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "user",
+     "pron_bn": "ইউজার",
+     "bn": "ব্যবহারকারী",
+     "en": "a person who uses a product or a service",
+     "plural": "users",
+     "example": {
+      "target": "The app has ten million users.",
+      "bn": "অ্যাপটার এক কোটি ব্যবহারকারী।",
+      "en": "Ten million people use the app."
+     }
+    },
+    {
+     "id": "iel-p1-u05-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "app",
+     "pron_bn": "অ্যাপ",
+     "bn": "অ্যাপ",
+     "en": "a program on a phone",
+     "plural": "apps",
+     "forms": [
+      "program"
+     ],
+     "example": {
+      "target": "I pay my bills with an app.",
+      "bn": "আমি একটা অ্যাপ দিয়ে বিল দিই।",
+      "en": "I use a phone program to pay my bills."
+     }
+    },
+    {
+     "id": "iel-p1-u05-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "rural area",
+     "pron_bn": "রুরাল এরিয়া",
+     "bn": "গ্রামাঞ্চল",
+     "en": "the countryside, far from cities",
+     "plural": "rural areas",
+     "forms": [
+      "countryside"
+     ],
+     "example": {
+      "target": "Many people in rural areas use mobile money.",
+      "bn": "গ্রামাঞ্চলের অনেক মানুষ মোবাইল ব্যাংকিং ব্যবহার করেন।",
+      "en": "Lots of people in the countryside use mobile money."
+     }
+    },
+    {
+     "id": "iel-p1-u05-v06",
+     "type": "word",
+     "pos": "verb",
+     "target": "access",
+     "pron_bn": "অ্যাক্সেস",
+     "bn": "ব্যবহারের সুযোগ পাওয়া",
+     "en": "to be able to use or get something",
+     "conj": {
+      "base": "access",
+      "s3": "accesses",
+      "ing": "accessing",
+      "past": "accessed"
+     },
+     "forms": [
+      "easily",
+      "simple"
+     ],
+     "example": {
+      "target": "Now farmers can access their money easily.",
+      "bn": "এখন কৃষকেরা সহজে নিজের টাকা ব্যবহার করতে পারেন।",
+      "en": "Farmers can now get their money in a simple way."
+     }
+    },
+    {
+     "id": "iel-p1-u05-v07",
+     "type": "word",
+     "pos": "verb",
+     "target": "allow",
+     "pron_bn": "অ্যালাউ",
+     "bn": "সুযোগ দেওয়া",
+     "en": "to make it possible for someone to do something",
+     "conj": {
+      "base": "allow",
+      "s3": "allows",
+      "ing": "allowing",
+      "past": "allowed"
+     },
+     "forms": [
+      "seconds",
+      "second"
+     ],
+     "example": {
+      "target": "The app allows users to send money in seconds.",
+      "bn": "অ্যাপটা ব্যবহারকারীদের কয়েক সেকেন্ডে টাকা পাঠানোর সুযোগ দেয়।",
+      "en": "With the app people can send money very fast."
+     }
+    },
+    {
+     "id": "iel-p1-u05-v08",
+     "type": "word",
+     "pos": "adj",
+     "target": "convenient",
+     "pron_bn": "কনভিনিয়েন্ট",
+     "bn": "সুবিধাজনক",
+     "en": "easy to use and saving time",
+     "example": {
+      "target": "Mobile money is very convenient.",
+      "bn": "মোবাইল ব্যাংকিং খুব সুবিধাজনক।",
+      "en": "Mobile money is easy and saves time."
+     }
+    },
+    {
+     "id": "iel-p1-u05-v09",
+     "type": "word",
+     "pos": "adj",
+     "target": "digital",
+     "pron_bn": "ডিজিটাল",
+     "bn": "ডিজিটাল",
+     "en": "using computers and the internet",
+     "example": {
+      "target": "Bangladesh needs more digital services.",
+      "bn": "বাংলাদেশ আরও ডিজিটাল সেবা চায়।",
+      "en": "Bangladesh wants more services on computers and the internet."
+     }
+    },
+    {
+     "id": "iel-p1-u05-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "risk",
+     "pron_bn": "রিস্ক",
+     "bn": "ঝুঁকি",
+     "en": "the chance that something bad will happen",
+     "plural": "risks",
+     "forms": [
+      "chance",
+      "danger",
+      "steal"
+     ],
+     "example": {
+      "target": "Fraud is a big risk for new users.",
+      "bn": "নতুন ব্যবহারকারীদের জন্য প্রতারণা বড় ঝুঁকি।",
+      "en": "Tricks to steal money are a danger for new users."
+     }
+    },
+    {
+     "id": "iel-p1-u05-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "connection",
+     "pron_bn": "কানেকশন",
+     "bn": "সংযোগ",
+     "en": "a link to the internet or a phone network",
+     "plural": "connections",
+     "forms": [
+      "link",
+      "network"
+     ],
+     "example": {
+      "target": "The internet connection in my village is slow.",
+      "bn": "আমার গ্রামে ইন্টারনেট সংযোগ ধীর।",
+      "en": "The link to the internet in my village is slow."
+     }
+    },
+    {
+     "id": "iel-p1-u05-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "population",
+     "pron_bn": "পপুলেশন",
+     "bn": "জনসংখ্যা",
+     "en": "all the people who live in a place",
+     "plural": "populations",
+     "example": {
+      "target": "Bangladesh has a population of about 170 million.",
+      "bn": "বাংলাদেশের জনসংখ্যা প্রায় ১৭০ মিলিয়ন।",
+      "en": "About 170 million people live in Bangladesh."
+     }
+    },
+    {
+     "id": "iel-p1-u05-v13",
+     "type": "word",
+     "pos": "adv",
+     "target": "nowadays",
+     "pron_bn": "নাউঅ্যাডেজ",
+     "bn": "আজকাল",
+     "en": "at the present time",
+     "forms": [
+      "almost",
+      "present"
+     ],
+     "example": {
+      "target": "Nowadays almost everyone has a mobile phone.",
+      "bn": "আজকাল প্রায় সবার মোবাইল ফোন আছে।",
+      "en": "At present nearly every person has a mobile phone."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u05-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: শিরোনাম ও প্যারাফ্রেজ",
+    "en": "Words: headings and paraphrase"
+   },
+   "intro": {
+    "bn": "প্রশ্নে লেখার শব্দ হুবহু থাকে না, থাকে সমার্থক শব্দ — একে বলে paraphrase। যেমন লেখায় 'cheap', প্রশ্নে 'low-cost'।",
+    "en": "Questions rarely use the exact words of the text; they use synonyms — this is called paraphrase. For example, the text says 'cheap' and the question says 'low-cost'."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u05-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "heading",
+     "pron_bn": "হেডিং",
+     "bn": "শিরোনাম",
+     "en": "a title at the top of a paragraph or a page",
+     "plural": "headings",
+     "forms": [
+      "title",
+      "pick"
+     ],
+     "example": {
+      "target": "Choose the best heading for paragraph B.",
+      "bn": "অনুচ্ছেদ B-র জন্য সবচেয়ে ভালো শিরোনাম বেছে নিন।",
+      "en": "Pick the best title for part B."
+     }
+    },
+    {
+     "id": "iel-p1-u05-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "paraphrase",
+     "pron_bn": "প্যারাফ্রেজ",
+     "bn": "একই কথা অন্য শব্দে",
+     "en": "the same idea said in different words",
+     "plural": "paraphrases",
+     "forms": [
+      "low-cost"
+     ],
+     "example": {
+      "target": "'Low-cost' is a paraphrase of 'cheap'.",
+      "bn": "'low-cost' হলো 'cheap'-এর প্যারাফ্রেজ।",
+      "en": "'Low-cost' says the same as 'cheap'."
+     }
+    },
+    {
+     "id": "iel-p1-u05-n03",
+     "type": "word",
+     "pos": "adj",
+     "target": "low-cost",
+     "pron_bn": "লো-কস্ট",
+     "bn": "কম খরচের",
+     "en": "cheap",
+     "example": {
+      "target": "Mobile money is a low-cost service.",
+      "bn": "মোবাইল ব্যাংকিং কম খরচের সেবা।",
+      "en": "Mobile money is a cheap service."
+     }
+    },
+    {
+     "id": "iel-p1-u05-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "increase",
+     "pron_bn": "ইনক্রিজ",
+     "bn": "বাড়া, বাড়ানো",
+     "en": "to become bigger in number or amount",
+     "conj": {
+      "base": "increase",
+      "s3": "increases",
+      "ing": "increasing",
+      "past": "increased"
+     },
+     "forms": [
+      "quickly"
+     ],
+     "example": {
+      "target": "The number of users increased quickly.",
+      "bn": "ব্যবহারকারীর সংখ্যা দ্রুত বেড়েছে।",
+      "en": "The number of users went up fast."
+     }
+    },
+    {
+     "id": "iel-p1-u05-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "reduce",
+     "pron_bn": "রিডিউস",
+     "bn": "কমানো",
+     "en": "to make something smaller or less",
+     "conj": {
+      "base": "reduce",
+      "s3": "reduces",
+      "ing": "reducing",
+      "past": "reduced"
+     },
+     "forms": [
+      "waiting",
+      "shorter"
+     ],
+     "example": {
+      "target": "Online forms reduce waiting time.",
+      "bn": "অনলাইন ফর্ম অপেক্ষার সময় কমায়।",
+      "en": "Forms on the internet make waiting time shorter."
+     }
+    },
+    {
+     "id": "iel-p1-u05-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "advantage",
+     "pron_bn": "অ্যাডভান্টেজ",
+     "bn": "সুবিধা",
+     "en": "a good point",
+     "plural": "advantages",
+     "forms": [
+      "speed"
+     ],
+     "example": {
+      "target": "One advantage of the app is speed.",
+      "bn": "অ্যাপটার একটা সুবিধা হলো গতি।",
+      "en": "One good point of the app is that it is fast."
+     }
+    },
+    {
+     "id": "iel-p1-u05-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "disadvantage",
+     "pron_bn": "ডিসঅ্যাডভান্টেজ",
+     "bn": "অসুবিধা",
+     "en": "a bad point",
+     "plural": "disadvantages",
+     "example": {
+      "target": "One disadvantage is the risk of fraud.",
+      "bn": "একটা অসুবিধা হলো প্রতারণার ঝুঁকি।",
+      "en": "One bad point is the danger of tricks."
+     }
+    },
+    {
+     "id": "iel-p1-u05-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "solution",
+     "pron_bn": "সলিউশন",
+     "bn": "সমাধান",
+     "en": "a way to solve a problem",
+     "plural": "solutions",
+     "forms": [
+      "education",
+      "solve",
+      "part"
+     ],
+     "example": {
+      "target": "Education is part of the solution.",
+      "bn": "শিক্ষা সমাধানের একটা অংশ।",
+      "en": "Teaching people helps to solve the problem."
+     }
+    },
+    {
+     "id": "iel-p1-u05-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "effect",
+     "pron_bn": "ইফেক্ট",
+     "bn": "প্রভাব",
+     "en": "a change that something causes",
+     "plural": "effects",
+     "example": {
+      "target": "The internet has a big effect on young people.",
+      "bn": "ইন্টারনেট তরুণদের ওপর বড় প্রভাব ফেলে।",
+      "en": "The internet changes young people a lot."
+     }
+    },
+    {
+     "id": "iel-p1-u05-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "describe",
+     "pron_bn": "ডিসক্রাইব",
+     "bn": "বর্ণনা করা",
+     "en": "to say what something is like",
+     "conj": {
+      "base": "describe",
+      "s3": "describes",
+      "ing": "describing",
+      "past": "described"
+     },
+     "example": {
+      "target": "Paragraph C describes the problems.",
+      "bn": "অনুচ্ছেদ C সমস্যাগুলোর বর্ণনা দেয়।",
+      "en": "Part C says what the problems are."
+     }
+    },
+    {
+     "id": "iel-p1-u05-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "explain",
+     "pron_bn": "এক্সপ্লেইন",
+     "bn": "ব্যাখ্যা করা",
+     "en": "to make something clear and easy to understand",
+     "conj": {
+      "base": "explain",
+      "s3": "explains",
+      "ing": "explaining",
+      "past": "explained"
+     },
+     "forms": [
+      "trust",
+      "clear",
+      "understand"
+     ],
+     "example": {
+      "target": "The teacher explains why people trust the app.",
+      "bn": "শিক্ষক ব্যাখ্যা করেন কেন মানুষ অ্যাপটাকে বিশ্বাস করে।",
+      "en": "The teacher makes clear the reason people trust the app."
+     }
+    },
+    {
+     "id": "iel-p1-u05-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "example",
+     "pron_bn": "এগজাম্পল",
+     "bn": "উদাহরণ",
+     "en": "one thing that shows what others are like",
+     "plural": "examples",
+     "forms": [
+      "case"
+     ],
+     "example": {
+      "target": "Give an example from the text.",
+      "bn": "লেখা থেকে একটা উদাহরণ দিন।",
+      "en": "Show one case from the text."
+     }
+    },
+    {
+     "id": "iel-p1-u05-n13",
+     "type": "word",
+     "pos": "noun",
+     "target": "history",
+     "pron_bn": "হিস্ট্রি",
+     "bn": "ইতিহাস",
+     "en": "what happened in the past",
+     "plural": "-",
+     "example": {
+      "target": "Paragraph A is about the history of mobile money.",
+      "bn": "অনুচ্ছেদ A মোবাইল ব্যাংকিংয়ের ইতিহাস নিয়ে।",
+      "en": "Part A tells how mobile money started and grew."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u05-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: অনুচ্ছেদের কাজ বোঝা",
+    "en": "Phrases: what a paragraph does"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u05-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "This paragraph is mainly about …",
+     "pron_bn": "দিস প্যারাগ্রাফ ইজ মেইনলি অ্যাবাউট",
+     "bn": "এই অনুচ্ছেদ মূলত … নিয়ে",
+     "en": "the main idea of this part is …",
+     "forms": [
+      "mainly",
+      "dangers"
+     ],
+     "example": {
+      "target": "This paragraph is mainly about the risks.",
+      "bn": "এই অনুচ্ছেদ মূলত ঝুঁকি নিয়ে।",
+      "en": "The main idea of this part is the dangers."
+     }
+    },
+    {
+     "id": "iel-p1-u05-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "the first sentence",
+     "pron_bn": "দ্য ফার্স্ট সেনটেন্স",
+     "bn": "প্রথম বাক্য (প্রায়ই মূল ভাব থাকে)",
+     "en": "the opening sentence, which often has the main idea",
+     "forms": [
+      "opening",
+      "line"
+     ],
+     "example": {
+      "target": "Read the first sentence of each paragraph.",
+      "bn": "প্রতিটা অনুচ্ছেদের প্রথম বাক্য পড়ুন।",
+      "en": "Look at the opening line of every part."
+     }
+    },
+    {
+     "id": "iel-p1-u05-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in other words",
+     "pron_bn": "ইন আদার ওয়ার্ডস",
+     "bn": "অন্যভাবে বললে",
+     "en": "said in a different way",
+     "example": {
+      "target": "It is low-cost. In other words, it is cheap.",
+      "bn": "এটা কম খরচের। অন্যভাবে বললে, সস্তা।",
+      "en": "It costs little; that means it is cheap."
+     }
+    },
+    {
+     "id": "iel-p1-u05-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "on the other hand",
+     "pron_bn": "অন দ্য আদার হ্যান্ড",
+     "bn": "অন্যদিকে",
+     "en": "used to give the opposite side",
+     "forms": [
+      "side"
+     ],
+     "example": {
+      "target": "The app is fast. On the other hand, it needs the internet.",
+      "bn": "অ্যাপটা দ্রুত। অন্যদিকে, এর জন্য ইন্টারনেট লাগে।",
+      "en": "The app is fast, but it needs the internet."
+     }
+    },
+    {
+     "id": "iel-p1-u05-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "not only … but also …",
+     "pron_bn": "নট ওনলি … বাট অলসো",
+     "bn": "শুধু … নয়, … ও",
+     "en": "both this and that, not just one",
+     "example": {
+      "target": "It is not only cheap but also safe.",
+      "bn": "এটা শুধু সস্তা নয়, নিরাপদও।",
+      "en": "It is not just cheap; it is safe too."
+     }
+    },
+    {
+     "id": "iel-p1-u05-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "the number of …",
+     "pron_bn": "দ্য নাম্বার অফ",
+     "bn": "… এর সংখ্যা",
+     "en": "how many … there are",
+     "example": {
+      "target": "The number of users is growing.",
+      "bn": "ব্যবহারকারীর সংখ্যা বাড়ছে।",
+      "en": "There are more and more users."
+     }
+    },
+    {
+     "id": "iel-p1-u05-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "for instance",
+     "pron_bn": "ফর ইনস্ট্যান্স",
+     "bn": "যেমন, উদাহরণস্বরূপ",
+     "en": "for example",
+     "forms": [
+      "tax"
+     ],
+     "example": {
+      "target": "Many services are online, for instance tax forms.",
+      "bn": "অনেক সেবা অনলাইনে, যেমন করের ফর্ম।",
+      "en": "Lots of services are on the internet, for example tax forms."
+     }
+    },
+    {
+     "id": "iel-p1-u05-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "it is clear that …",
+     "pron_bn": "ইট ইজ ক্লিয়ার দ্যাট",
+     "bn": "এটা স্পষ্ট যে …",
+     "en": "we can easily see that …",
+     "example": {
+      "target": "It is clear that technology helps farmers.",
+      "bn": "এটা স্পষ্ট যে প্রযুক্তি কৃষকদের সাহায্য করে।",
+      "en": "We can easily see that technology helps farmers."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u05-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: relative clause দিয়ে লম্বা বাক্য",
+    "en": "Sentences: long sentences with relative clauses"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u05-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mobile money is a service that lets people send money by phone.",
+     "pron_bn": "মোবাইল মানি ইজ আ সার্ভিস দ্যাট লেটস পিপল সেন্ড মানি বাই ফোন",
+     "bn": "মোবাইল ব্যাংকিং এমন একটা সেবা যা দিয়ে মানুষ ফোনে টাকা পাঠাতে পারে।",
+     "en": "With mobile money, people can send money with their phones.",
+     "forms": [
+      "lets"
+     ],
+     "example": {
+      "target": "In Bangladesh, mobile money is a service that lets people send money by phone.",
+      "bn": "বাংলাদেশে মোবাইল ব্যাংকিং এমন একটা সেবা যা দিয়ে মানুষ ফোনে টাকা পাঠাতে পারে।",
+      "en": "In Bangladesh, mobile money means people can send money with their phones."
+     }
+    },
+    {
+     "id": "iel-p1-u05-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Farmers who live far from banks use agents.",
+     "pron_bn": "ফার্মার্স হু লিভ ফার ফ্রম ব্যাংকস ইউজ এজেন্টস",
+     "bn": "যে কৃষকেরা ব্যাংক থেকে দূরে থাকেন, তাঁরা এজেন্ট ব্যবহার করেন।",
+     "en": "Agents help the farmers whose homes are a long way from a bank.",
+     "forms": [
+      "whose"
+     ],
+     "example": {
+      "target": "In rural areas, farmers who live far from banks use agents.",
+      "bn": "গ্রামাঞ্চলে যে কৃষকেরা ব্যাংক থেকে দূরে থাকেন, তাঁরা এজেন্ট ব্যবহার করেন।",
+      "en": "In the countryside, agents help farmers whose homes are a long way from a bank."
+     }
+    },
+    {
+     "id": "iel-p1-u05-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The village where my grandmother lives has no bank.",
+     "pron_bn": "দ্য ভিলেজ হোয়্যার মাই গ্র্যান্ডমাদার লিভস হ্যাজ নো ব্যাংক",
+     "bn": "নানি যে গ্রামে থাকেন, সেখানে কোনো ব্যাংক নেই।",
+     "en": "There is no bank in my grandmother's village.",
+     "example": {
+      "target": "The village where my grandmother lives has no bank, but it has two agents.",
+      "bn": "নানি যে গ্রামে থাকেন সেখানে কোনো ব্যাংক নেই, তবে দুজন এজেন্ট আছেন।",
+      "en": "There is no bank in my grandmother's village, but there are two agents."
+     }
+    },
+    {
+     "id": "iel-p1-u05-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The app, which is free, has millions of users.",
+     "pron_bn": "দ্য অ্যাপ, হুইচ ইজ ফ্রি, হ্যাজ মিলিয়নস অফ ইউজার্স",
+     "bn": "অ্যাপটা বিনা মূল্যের, আর এর লাখ লাখ ব্যবহারকারী।",
+     "en": "The app is free of charge, and many millions of people use it.",
+     "forms": [
+      "millions"
+     ],
+     "example": {
+      "target": "The government app, which is free, has millions of users.",
+      "bn": "সরকারি অ্যাপটা বিনা মূল্যের, আর এর লাখ লাখ ব্যবহারকারী।",
+      "en": "The state app is free of charge, and many millions of people use it."
+     }
+    },
+    {
+     "id": "iel-p1-u05-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Online forms have reduced waiting times.",
+     "pron_bn": "অনলাইন ফর্মস হ্যাভ রিডিউসড ওয়েটিং টাইমস",
+     "bn": "অনলাইন ফর্ম অপেক্ষার সময় কমিয়েছে।",
+     "en": "People now wait less because forms are on the internet.",
+     "example": {
+      "target": "At the passport office, online forms have reduced waiting times.",
+      "bn": "পাসপোর্ট অফিসে অনলাইন ফর্ম অপেক্ষার সময় কমিয়েছে।",
+      "en": "At the passport office, people now wait less because forms are on the internet."
+     }
+    },
+    {
+     "id": "iel-p1-u05-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The main disadvantage is the risk of fraud.",
+     "pron_bn": "দ্য মেইন ডিসঅ্যাডভান্টেজ ইজ দ্য রিস্ক অফ ফ্রড",
+     "bn": "প্রধান অসুবিধা হলো প্রতারণার ঝুঁকি।",
+     "en": "The biggest bad point is the danger of tricks.",
+     "forms": [
+      "older"
+     ],
+     "example": {
+      "target": "For older users, the main disadvantage is the risk of fraud.",
+      "bn": "বয়স্ক ব্যবহারকারীদের জন্য প্রধান অসুবিধা হলো প্রতারণার ঝুঁকি।",
+      "en": "For older users, the biggest bad point is the danger of tricks."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u05-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: relative clause — who, which, that, where",
+    "en": "Grammar: relative clauses — who, which, that, where"
+   },
+   "explain": {
+    "bn": "১) relative clause দুটো বাক্যকে জোড়ে, আর কোনো মানুষ বা জিনিস সম্পর্কে তথ্য দেয়। বাংলায় 'যে … সে' কাঠামো; ইংরেজিতে who/which/that বসে বিশেষ্যের ঠিক পরে।\n২) who = মানুষ: Farmers who live far from banks use agents। which = জিনিস: The app which I use is free। that = মানুষ বা জিনিস দুটোতেই চলে।\n৩) where = জায়গা: The village where my grandmother lives has no bank।\n৪) কমা দিয়ে বাড়তি তথ্য (which, who — that নয়): The app, which is free, has millions of users। কমা বাদ দিলেও মূল বাক্য পূর্ণ থাকে।\n৫) রিডিংয়ে লম্বা বাক্য ভাঙুন: মূল বাক্য (Farmers use agents) আর বাড়তি তথ্য (who live far from banks) আলাদা করে পড়ুন।\n৬) সাধারণ ভুল: 'Farmers which live' (ঠিক: who), 'The village which my grandmother lives' (ঠিক: where … lives বা which … lives in), 'The man who he works here' (ঠিক: who works — he দুবার নয়)।",
+    "en": "1) A relative clause joins two sentences and gives information about a person or a thing. Bangla uses 'je … se'; English puts who/which/that right after the noun.\n2) who = people: Farmers who live far from banks use agents. which = things: The app which I use is free. that = people or things.\n3) where = places: The village where my grandmother lives has no bank.\n4) Extra information with commas (which, who — not that): The app, which is free, has millions of users. Without the commas part, the main sentence is still complete.\n5) In reading, break long sentences: read the main sentence (Farmers use agents) and the extra information (who live far from banks) separately.\n6) Common mistakes: 'Farmers which live' (right: who), 'The village which my grandmother lives' (right: where … lives, or which … lives in), 'The man who he works here' (right: who works — not he again)."
+   },
+   "table": [
+    [
+     "people",
+     "who / that",
+     "Farmers who live far from banks use agents."
+    ],
+    [
+     "things",
+     "which / that",
+     "The app which I use is free."
+    ],
+    [
+     "places",
+     "where",
+     "The village where she lives has no bank."
+    ]
+   ],
+   "items": [
+    {
+     "id": "iel-p1-u05-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "farmers who live far away",
+     "pron_bn": "ফার্মার্স হু লিভ ফার অ্যাওয়ে",
+     "bn": "যে কৃষকেরা দূরে থাকেন (মানুষ → who)",
+     "en": "people → who",
+     "example": {
+      "target": "Farmers who live far away use agents.",
+      "bn": "যে কৃষকেরা দূরে থাকেন, তাঁরা এজেন্ট ব্যবহার করেন।",
+      "en": "Agents help the farmers with homes a long way off."
+     }
+    },
+    {
+     "id": "iel-p1-u05-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "the app which I use",
+     "pron_bn": "দ্য অ্যাপ হুইচ আই ইউজ",
+     "bn": "যে অ্যাপটা আমি ব্যবহার করি (জিনিস → which/that)",
+     "en": "things → which or that",
+     "example": {
+      "target": "The app which I use is very simple.",
+      "bn": "যে অ্যাপটা আমি ব্যবহার করি সেটা খুব সহজ।",
+      "en": "My phone program is very simple."
+     }
+    },
+    {
+     "id": "iel-p1-u05-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "the village where she lives",
+     "pron_bn": "দ্য ভিলেজ হোয়্যার শি লিভস",
+     "bn": "যে গ্রামে সে থাকে (জায়গা → where)",
+     "en": "places → where",
+     "example": {
+      "target": "The village where she lives is near the river.",
+      "bn": "সে যে গ্রামে থাকে সেটা নদীর কাছে।",
+      "en": "Her village is close to the river."
+     }
+    },
+    {
+     "id": "iel-p1-u05-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "…, which is free, …",
+     "pron_bn": "হুইচ ইজ ফ্রি",
+     "bn": "কমা দিয়ে বাড়তি তথ্য: যা বিনা মূল্যের",
+     "en": "extra information between commas",
+     "example": {
+      "target": "The service, which is free, is very popular.",
+      "bn": "সেবাটা, যা বিনা মূল্যের, খুব জনপ্রিয়।",
+      "en": "The service is free of charge and many people like it."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u05-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "who, which বা where লিখুন।",
+      "en": "Write who, which or where."
+     },
+     "explain": {
+      "bn": "মানুষ → who।",
+      "en": "A person → who."
+     },
+     "target": "The woman ___ helped me works at the bank.",
+     "answer": [
+      "who",
+      "that"
+     ]
+    },
+    {
+     "id": "iel-p1-u05-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "who, which বা where লিখুন।",
+      "en": "Write who, which or where."
+     },
+     "explain": {
+      "bn": "জায়গা → where।",
+      "en": "A place → where."
+     },
+     "target": "This is the town ___ I was born.",
+     "answer": [
+      "where"
+     ]
+    },
+    {
+     "id": "iel-p1-u05-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "which-এর পরে it আবার নয়।",
+      "en": "No it again after which."
+     },
+     "options": [
+      "The phone which I bought it is new.",
+      "The phone who I bought is new.",
+      "The phone which I bought is new."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "iel-p1-u05-g-x4",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "মানুষ → who।",
+      "en": "People → who."
+     },
+     "options": [
+      "Students who study hard pass.",
+      "Students which study hard pass.",
+      "Students where study hard pass."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u05-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: মোবাইল ব্যাংকিং কীভাবে বাংলাদেশ বদলাল",
+    "en": "Reading: how mobile money changed Bangladesh"
+   },
+   "text": {
+    "target": "HOW MOBILE MONEY CHANGED BANGLADESH\nA. Twenty years ago, millions of people in Bangladesh, especially in rural areas, did not have a bank account. Banks were far away, and opening an account needed many papers. Workers who moved to cities had to send money home with friends or by post, which was slow and not always safe.\nB. Mobile money services, which started around 2011, changed this. With a simple phone and an ID card, anyone could open an account in minutes. Today the number of users is more than 200 million accounts.\nC. The services are convenient and low-cost. A garment worker in Gazipur can send money to her mother in a village in seconds, and the mother can take the cash from an agent who lives nearby.\nD. However, there are risks. Some users, especially older people, are tricked into giving their PIN to strangers on the phone. Experts say that education is the best solution: users who understand the rules are much safer.",
+    "bn": "মোবাইল ব্যাংকিং কীভাবে বাংলাদেশ বদলাল\nক. বিশ বছর আগে বাংলাদেশের লাখো মানুষের, বিশেষ করে গ্রামাঞ্চলে, ব্যাংক অ্যাকাউন্ট ছিল না। ব্যাংক ছিল দূরে, আর অ্যাকাউন্ট খুলতে অনেক কাগজ লাগত। শহরে যাওয়া শ্রমিকদের বন্ধু বা ডাকের মাধ্যমে বাড়িতে টাকা পাঠাতে হতো, যা ধীর আর সবসময় নিরাপদ ছিল না।\nখ. ২০১১ সালের দিকে শুরু হওয়া মোবাইল ব্যাংকিং সেবা এটা বদলে দিল। একটা সাধারণ ফোন আর পরিচয়পত্র দিয়ে যে কেউ কয়েক মিনিটে অ্যাকাউন্ট খুলতে পারত। আজ অ্যাকাউন্টের সংখ্যা ২০ কোটির বেশি।\nগ. সেবাগুলো সুবিধাজনক আর কম খরচের। গাজীপুরের একজন পোশাক শ্রমিক কয়েক সেকেন্ডে গ্রামে মায়ের কাছে টাকা পাঠাতে পারেন, আর মা কাছেই থাকা একজন এজেন্টের কাছ থেকে নগদ তুলে নিতে পারেন।\nঘ. তবে ঝুঁকিও আছে। কিছু ব্যবহারকারী, বিশেষ করে বয়স্করা, ফোনে অচেনা লোককে পিন বলে প্রতারিত হন। বিশেষজ্ঞরা বলেন শিক্ষাই সবচেয়ে ভালো সমাধান: যে ব্যবহারকারীরা নিয়ম বোঝেন, তাঁরা অনেক বেশি নিরাপদ।",
+    "en": "Twenty years ago many rural people had no bank account and sent money slowly. Mobile money (from about 2011) let anyone open an account with a phone and an ID; there are now over 200 million accounts. It is convenient and cheap, but older users can be tricked; experts say education is the best solution."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u05-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "stranger",
+     "pron_bn": "স্ট্রেঞ্জার",
+     "bn": "অচেনা মানুষ",
+     "en": "a person who is unknown to you",
+     "plural": "strangers",
+     "forms": [
+      "unknown"
+     ],
+     "example": {
+      "target": "Never give your PIN to a stranger.",
+      "bn": "কখনো অচেনা কাউকে পিন দেবেন না।",
+      "en": "Your PIN is only for you, not for an unknown person."
+     }
+    },
+    {
+     "id": "iel-p1-u05-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "expert",
+     "pron_bn": "এক্সপার্ট",
+     "bn": "বিশেষজ্ঞ",
+     "en": "a person who knows a lot about a subject",
+     "plural": "experts",
+     "forms": [
+      "teaching",
+      "matters"
+     ],
+     "example": {
+      "target": "Experts say education is important.",
+      "bn": "বিশেষজ্ঞরা বলেন শিক্ষা গুরুত্বপূর্ণ।",
+      "en": "People who know the subject well say teaching matters."
+     }
+    },
+    {
+     "id": "iel-p1-u05-r03",
+     "type": "word",
+     "pos": "adv",
+     "target": "nearby",
+     "pron_bn": "নিয়ারবাই",
+     "bn": "কাছেই",
+     "en": "close to here",
+     "example": {
+      "target": "There is an agent nearby.",
+      "bn": "কাছেই একজন এজেন্ট আছেন।",
+      "en": "An agent is close to here."
+     }
+    },
+    {
+     "id": "iel-p1-u05-r04",
+     "type": "word",
+     "pos": "verb",
+     "target": "trick",
+     "pron_bn": "ট্রিক",
+     "bn": "ঠকানো, প্রতারণা করা",
+     "en": "to make someone believe something false",
+     "conj": {
+      "base": "trick",
+      "s3": "tricks",
+      "ing": "tricking",
+      "past": "tricked"
+     },
+     "forms": [
+      "callers",
+      "fool",
+      "tricked"
+     ],
+     "example": {
+      "target": "Some callers trick old people.",
+      "bn": "কিছু কলার বয়স্কদের ঠকায়।",
+      "en": "Some people on the phone fool older people."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u05-r-x1",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "অনুচ্ছেদ D-র সবচেয়ে ভালো শিরোনাম কোনটা?",
+      "en": "Which is the best heading for paragraph D?"
+     },
+     "explain": {
+      "bn": "D-তে ঝুঁকি (risks) আর সমাধান (education) — Dangers and a possible answer।",
+      "en": "D talks about risks and a solution (education)."
+     },
+     "options": [
+      "The history of mobile money",
+      "Dangers and a possible answer",
+      "Why the service is cheap"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "iel-p1-u05-r-x2",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "মোবাইল ব্যাংকিং সেবা ২০১১ সালের দিকে শুরু হয়েছিল।",
+      "en": "Mobile money services started around 2011."
+     },
+     "explain": {
+      "bn": "অনুচ্ছেদ B: which started around 2011।",
+      "en": "Paragraph B: which started around 2011."
+     },
+     "answer": true
+    },
+    {
+     "id": "iel-p1-u05-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "বাক্য পূরণ (এক শব্দ): Experts believe that ___ is the best solution.",
+      "en": "Complete with ONE WORD: Experts believe that ___ is the best solution."
+     },
+     "explain": {
+      "bn": "Experts say that education is the best solution — say = believe (প্যারাফ্রেজ)।",
+      "en": "Experts say that education is the best solution — say is paraphrased as believe."
+     },
+     "options": [
+      "technology",
+      "money",
+      "education"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u05-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: শিরোনাম মেলানোর কৌশল (শিক্ষকের টিপস)",
+    "en": "Listening: a teacher's tips for matching headings"
+   },
+   "script": [
+    {
+     "spk": "Teacher",
+     "text": "Matching headings is a question type that many students find difficult. Here are three tips.",
+     "bn": "শিরোনাম মেলানো এমন একটা প্রশ্নের ধরন যা অনেক ছাত্রছাত্রীর কাছে কঠিন। এই নিন তিনটা টিপস।",
+     "en": "Many students think heading questions are hard; here are three tips."
+    },
+    {
+     "spk": "Teacher",
+     "text": "First, read the headings before the text, and underline the key word in each one.",
+     "bn": "প্রথমত, লেখার আগে শিরোনামগুলো পড়ুন আর প্রতিটার মূল শব্দের নিচে দাগ দিন।",
+     "en": "One: read the headings first and mark the key word in each."
+    },
+    {
+     "spk": "Teacher",
+     "text": "Second, read the first and the last sentence of each paragraph, because the main idea is often there.",
+     "bn": "দ্বিতীয়ত, প্রতিটা অনুচ্ছেদের প্রথম আর শেষ বাক্য পড়ুন, কারণ মূল ভাব প্রায়ই সেখানে থাকে।",
+     "en": "Two: read the opening and closing lines, as the main idea is often there."
+    },
+    {
+     "spk": "Teacher",
+     "text": "Third, be careful with headings that use a word from the text. They are often wrong, because they match only one detail.",
+     "bn": "তৃতীয়ত, যে শিরোনামে লেখার কোনো শব্দ হুবহু আছে, সেগুলোতে সাবধান। এগুলো প্রায়ই ভুল, কারণ শুধু একটা খুঁটিনাটির সাথে মেলে।",
+     "en": "Three: watch out for headings with the same word as the text; they often fit only one small fact."
+    },
+    {
+     "spk": "Teacher",
+     "text": "The right heading usually uses different words with the same meaning. In other words, look for a paraphrase.",
+     "bn": "ঠিক শিরোনাম সাধারণত একই অর্থের অন্য শব্দ ব্যবহার করে। অন্যভাবে বললে, প্যারাফ্রেজ খুঁজুন।",
+     "en": "The correct heading often says the same idea in other words."
+    }
+   ],
+   "items": [
+    {
+     "id": "iel-p1-u05-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Here are three tips.",
+     "pron_bn": "হিয়ার আর থ্রি টিপস",
+     "bn": "এই নিন তিনটা পরামর্শ।",
+     "en": "Now I will give you three pieces of advice.",
+     "forms": [
+      "tips",
+      "tip",
+      "faster",
+      "pieces"
+     ],
+     "example": {
+      "target": "Want to read faster? Here are three tips.",
+      "bn": "দ্রুত পড়তে চান? এই নিন তিনটা পরামর্শ।",
+      "en": "Do you want to read faster? Now I will give you three pieces of advice."
+     }
+    },
+    {
+     "id": "iel-p1-u05-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "be careful with",
+     "pron_bn": "বি কেয়ারফুল উইথ",
+     "bn": "… নিয়ে সাবধান থাকুন",
+     "en": "pay attention to the danger of",
+     "forms": [
+      "attention",
+      "pay"
+     ],
+     "example": {
+      "target": "Be careful with numbers like thirteen and thirty.",
+      "bn": "thirteen আর thirty-র মতো সংখ্যায় সাবধান থাকুন।",
+      "en": "Pay attention to numbers like thirteen and thirty."
+     }
+    },
+    {
+     "id": "iel-p1-u05-h03",
+     "type": "word",
+     "pos": "verb",
+     "target": "match",
+     "pron_bn": "ম্যাচ",
+     "bn": "মেলানো, মিলে যাওয়া",
+     "en": "to be the same as, or to put two things that go together",
+     "conj": {
+      "base": "match",
+      "s3": "matches",
+      "ing": "matching",
+      "past": "matched"
+     },
+     "example": {
+      "target": "Match each heading with a paragraph.",
+      "bn": "প্রতিটা শিরোনাম একটা অনুচ্ছেদের সাথে মেলান।",
+      "en": "Put each heading with the right part of the text."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u05-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শিক্ষকের প্রথম পরামর্শ কী?",
+      "en": "Listen: what is the teacher's first tip?"
+     },
+     "explain": {
+      "bn": "read the headings before the text, and underline the key word।",
+      "en": "read the headings before the text, and underline the key word."
+     },
+     "tts": "First, read the headings before the text, and underline the key word in each one.",
+     "options": [
+      "read the headings first and underline key words",
+      "read the text twice",
+      "start with the last paragraph"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "iel-p1-u05-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: মূল ভাব প্রায়ই কোথায় থাকে?",
+      "en": "Listen: where is the main idea often found?"
+     },
+     "explain": {
+      "bn": "the first and the last sentence।",
+      "en": "the first and the last sentence."
+     },
+     "tts": "Second, read the first and the last sentence of each paragraph, because the main idea is often there.",
+     "options": [
+      "in the middle sentence",
+      "in the first and the last sentence",
+      "in the heading"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "iel-p1-u05-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: লেখার শব্দ হুবহু থাকা শিরোনাম কেমন?",
+      "en": "Listen: what about headings that use a word from the text?"
+     },
+     "explain": {
+      "bn": "They are often wrong।",
+      "en": "They are often wrong."
+     },
+     "tts": "Third, be careful with headings that use a word from the text. They are often wrong, because they match only one detail.",
+     "options": [
+      "They are always right.",
+      "They are the easiest.",
+      "They are often wrong."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u05-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: অনুচ্ছেদের সারাংশ প্যারাফ্রেজ করে",
+    "en": "Writing: summarise a paragraph in your own words"
+   },
+   "task": {
+    "bn": "উপরের লেখার অনুচ্ছেদ C আর D নিজের ভাষায় সংক্ষেপে লিখুন (প্রায় ৬০ শব্দ): লেখার হুবহু বাক্য কপি করবেন না — সমার্থক শব্দ ব্যবহার করুন (convenient → easy, low-cost → cheap)। অন্তত দুটো relative clause (who, which, where) আর একটা on the other hand / however রাখুন।",
+    "en": "Summarise paragraphs C and D of the text above in your own words (about 60 words): do not copy sentences from the text — use synonyms (convenient → easy, low-cost → cheap). Include at least two relative clauses (who, which, where) and one on the other hand / however."
+   },
+   "min_words": 60,
+   "checks": [
+    {
+     "any": [
+      "who ",
+      "which ",
+      "where ",
+      "that "
+     ],
+     "bn": "relative clause",
+     "en": "A relative clause"
+    },
+    {
+     "any": [
+      "however",
+      "on the other hand",
+      "but "
+     ],
+     "bn": "বিপরীত ভাব",
+     "en": "A contrast"
+    },
+    {
+     "any": [
+      "cheap",
+      "easy",
+      "simple",
+      "quick",
+      "fast"
+     ],
+     "bn": "সমার্থক শব্দ (প্যারাফ্রেজ)",
+     "en": "Synonyms (paraphrase)"
+    },
+    {
+     "any": [
+      "fraud",
+      "trick",
+      "danger",
+      "risk"
+     ],
+     "bn": "ঝুঁকির কথা",
+     "en": "Mentions the risk"
+    },
+    {
+     "any": [
+      "education",
+      "learn",
+      "teach",
+      "understand"
+     ],
+     "bn": "সমাধানের কথা",
+     "en": "Mentions the solution"
+    }
+   ],
+   "model": {
+    "target": "Mobile money is easy and cheap to use. For example, a factory worker who lives in Gazipur can send money to her family in a few seconds, and her mother can collect it from an agent who lives close by. On the other hand, the service has dangers. Some older users, who do not know the rules, give their PIN to strangers. Experts think that teaching people is the answer.",
+    "bn": "মোবাইল ব্যাংকিং ব্যবহার সহজ আর সস্তা। যেমন, গাজীপুরে থাকা একজন কারখানা-শ্রমিক কয়েক সেকেন্ডে পরিবারের কাছে টাকা পাঠাতে পারেন, আর তাঁর মা কাছেই থাকা একজন এজেন্টের কাছ থেকে তা তুলতে পারেন। অন্যদিকে, সেবাটার ঝুঁকি আছে। নিয়ম না জানা কিছু বয়স্ক ব্যবহারকারী অচেনা লোককে পিন দিয়ে দেন। বিশেষজ্ঞরা মনে করেন মানুষকে শেখানোই সমাধান।",
+    "en": "A paraphrased summary: mobile money is easy and cheap (a worker sends money home in seconds), but older users who do not know the rules can be tricked; teaching people is the answer."
+   },
+   "ai_feedback": {
+    "kind": "writing",
+    "task": "t2"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u05-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "A worker who lives in Gazipur can send money in seconds.",
+     "pron_bn": "আ ওয়ার্কার হু লিভস ইন গাজীপুর ক্যান সেন্ড মানি ইন সেকেন্ডস",
+     "bn": "গাজীপুরে থাকা একজন শ্রমিক কয়েক সেকেন্ডে টাকা পাঠাতে পারেন।",
+     "en": "A Gazipur worker can transfer money very fast.",
+     "example": {
+      "target": "For example, a worker who lives in Gazipur can send money in seconds.",
+      "bn": "যেমন, গাজীপুরে থাকা একজন শ্রমিক কয়েক সেকেন্ডে টাকা পাঠাতে পারেন।",
+      "en": "For example, a Gazipur worker can transfer money very fast."
+     }
+    },
+    {
+     "id": "iel-p1-u05-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Experts think that teaching people is the answer.",
+     "pron_bn": "এক্সপার্টস থিংক দ্যাট টিচিং পিপল ইজ দ্য আনসার",
+     "bn": "বিশেষজ্ঞরা মনে করেন মানুষকে শেখানোই সমাধান।",
+     "en": "Specialists believe that education solves the problem.",
+     "forms": [
+      "specialists",
+      "solves"
+     ],
+     "example": {
+      "target": "To stop fraud, experts think that teaching people is the answer.",
+      "bn": "প্রতারণা থামাতে বিশেষজ্ঞরা মনে করেন মানুষকে শেখানোই সমাধান।",
+      "en": "To stop tricks, specialists believe that education solves the problem."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u05-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: প্রযুক্তি ও আপনার জীবন",
+    "en": "Speaking: technology and your life"
+   },
+   "task": {
+    "bn": "জোরে বলুন (প্রায় এক মিনিট): একটা প্রযুক্তি বা অ্যাপ যেটা আপনি প্রতিদিন ব্যবহার করেন — কী সেটা (relative clause দিয়ে), কীভাবে আপনার জীবন সহজ করেছে (দুটো সুবিধা), একটা অসুবিধা (on the other hand), আর বয়স্কদের জন্য একটা পরামর্শ।",
+    "en": "Say aloud (about one minute): a technology or an app you use every day — what it is (with a relative clause), how it makes your life easier (two advantages), one disadvantage (on the other hand) and one piece of advice for older people."
+   },
+   "checks": [
+    {
+     "any": [
+      "which",
+      "that",
+      "who"
+     ],
+     "bn": "relative clause",
+     "en": "A relative clause"
+    },
+    {
+     "any": [
+      "advantage",
+      "convenient",
+      "easy",
+      "save time",
+      "saves time",
+      "cheap"
+     ],
+     "bn": "সুবিধা",
+     "en": "Advantages"
+    },
+    {
+     "any": [
+      "on the other hand",
+      "however",
+      "disadvantage"
+     ],
+     "bn": "অসুবিধা",
+     "en": "A disadvantage"
+    },
+    {
+     "any": [
+      "should",
+      "never",
+      "always"
+     ],
+     "bn": "পরামর্শ",
+     "en": "Advice"
+    },
+    {
+     "any": [
+      "every day",
+      "nowadays",
+      "these days"
+     ],
+     "bn": "প্রতিদিনের ব্যবহার",
+     "en": "Daily use"
+    }
+   ],
+   "model": {
+    "target": "I'd like to talk about a map app which I use every day. It's an app that shows the traffic in Dhaka, so it saves me a lot of time. Another advantage is that it's free. On the other hand, it uses a lot of mobile data and battery. My advice for older people is that they should ask a family member to set it up first.",
+    "bn": "আমি একটা ম্যাপ অ্যাপের কথা বলতে চাই, যেটা আমি প্রতিদিন ব্যবহার করি। এটা ঢাকার যানজট দেখায়, তাই আমার অনেক সময় বাঁচে। আরেকটা সুবিধা হলো এটা বিনা মূল্যের। অন্যদিকে, এটা অনেক মোবাইল ডেটা আর ব্যাটারি খরচ করে। বয়স্কদের জন্য আমার পরামর্শ, প্রথমে পরিবারের কাউকে দিয়ে সেট করিয়ে নিন।",
+    "en": "The speaker describes a free map app that shows Dhaka traffic and saves time, notes it uses data and battery, and advises older people to get help setting it up."
+   },
+   "ai_feedback": {
+    "kind": "speaking",
+    "part": "p2"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u05-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "It's an app that shows the traffic in Dhaka.",
+     "pron_bn": "ইটস অ্যান অ্যাপ দ্যাট শোজ দ্য ট্রাফিক ইন ঢাকা",
+     "bn": "এটা এমন একটা অ্যাপ যা ঢাকার যানজট দেখায়।",
+     "en": "The app tells you about the traffic jams in Dhaka.",
+     "forms": [
+      "shows",
+      "show",
+      "jams"
+     ],
+     "example": {
+      "target": "I use a map. It's an app that shows the traffic in Dhaka.",
+      "bn": "আমি একটা ম্যাপ ব্যবহার করি। এটা এমন একটা অ্যাপ যা ঢাকার যানজট দেখায়।",
+      "en": "I use a map; the app tells you about the traffic jams in Dhaka."
+     }
+    },
+    {
+     "id": "iel-p1-u05-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "They should ask a family member to set it up.",
+     "pron_bn": "দে শুড আস্ক আ ফ্যামিলি মেম্বার টু সেট ইট আপ",
+     "bn": "তাঁদের উচিত পরিবারের কাউকে দিয়ে এটা সেট করিয়ে নেওয়া।",
+     "en": "My advice is that someone in the family helps them start it.",
+     "forms": [
+      "member",
+      "set",
+      "someone"
+     ],
+     "example": {
+      "target": "For older people, they should ask a family member to set it up.",
+      "bn": "বয়স্কদের উচিত পরিবারের কাউকে দিয়ে এটা সেট করিয়ে নেওয়া।",
+      "en": "For older people, my advice is that someone in the family helps them start it."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "iel-p1-u05-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'paraphrase' মানে কী?",
+     "en": "What does 'paraphrase' mean?"
+    },
+    "explain": {
+     "bn": "paraphrase = অন্য শব্দে একই কথা।",
+     "en": "paraphrase = the same idea in other words."
+    },
+    "options": [
+     "একই কথা অন্য শব্দে / the same idea in other words",
+     "হুবহু কপি / an exact copy",
+     "উল্টো কথা / the opposite"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u05-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'low-cost'-এর সমার্থক কোনটা?",
+     "en": "Which is a synonym of 'low-cost'?"
+    },
+    "explain": {
+     "bn": "low-cost = cheap।",
+     "en": "low-cost = cheap."
+    },
+    "options": [
+     "expensive",
+     "cheap",
+     "slow"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u05-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'disadvantage' মানে কী?",
+     "en": "What does 'disadvantage' mean?"
+    },
+    "explain": {
+     "bn": "disadvantage = অসুবিধা।",
+     "en": "disadvantage = a bad point."
+    },
+    "options": [
+     "সুবিধা / a good point",
+     "সমাধান / a solution",
+     "অসুবিধা / a bad point"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u05-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "who, which বা where লিখুন।",
+     "en": "Write who, which or where."
+    },
+    "explain": {
+     "bn": "জিনিস → which/that।",
+     "en": "A thing → which/that."
+    },
+    "target": "The app ___ I use is free.",
+    "answer": [
+     "which",
+     "that"
+    ]
+   },
+   {
+    "id": "iel-p1-u05-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "who, which বা where লিখুন।",
+     "en": "Write who, which or where."
+    },
+    "explain": {
+     "bn": "জায়গা → where।",
+     "en": "A place → where."
+    },
+    "target": "That is the shop ___ I bought my phone.",
+    "answer": [
+     "where"
+    ]
+   },
+   {
+    "id": "iel-p1-u05-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "who + ক্রিয়া, she আবার নয়।",
+     "en": "who + verb, no she again."
+    },
+    "options": [
+     "The teacher who helped me is kind.",
+     "The teacher who she helped me is kind.",
+     "The teacher which helped me is kind."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u05-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "কমা দিয়ে বাড়তি তথ্যে which (that নয়)।",
+     "en": "Extra information with commas: which, not that."
+    },
+    "options": [
+     "My phone, that is new, is fast.",
+     "My phone, which is new, is fast.",
+     "My phone, who is new, is fast."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u05-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: অনুচ্ছেদটা মূলত কী নিয়ে?",
+     "en": "Listen: what is the paragraph mainly about?"
+    },
+    "explain": {
+     "bn": "mainly about the history।",
+     "en": "mainly about the history."
+    },
+    "tts": "This paragraph is mainly about the history of the internet in Bangladesh.",
+    "options": [
+     "the risks of the internet",
+     "the price of phones",
+     "the history of the internet"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u05-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: বক্তা কোন সুবিধার কথা বলছেন?",
+     "en": "Listen: which advantage does the speaker mention?"
+    },
+    "explain": {
+     "bn": "it saves time।",
+     "en": "it saves time."
+    },
+    "tts": "The biggest advantage is that it saves time.",
+    "options": [
+     "It saves time.",
+     "It is cheap.",
+     "It is safe."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u05-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কতজন ব্যবহারকারী?",
+     "en": "Listen: how many users are there?"
+    },
+    "explain": {
+     "bn": "fifty million = ৫ কোটি।",
+     "en": "fifty million."
+    },
+    "tts": "The number of users has reached fifty million.",
+    "options": [
+     "15 million",
+     "50 million",
+     "5 million"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u05-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'The service is not only cheap but also safe.' — বক্তব্য: 'The service is cheap but unsafe.'",
+     "en": "Read: 'The service is not only cheap but also safe.' — Statement: 'The service is cheap but unsafe.'"
+    },
+    "explain": {
+     "bn": "লেখায় safe বলা আছে — unsafe উল্টো।",
+     "en": "The text says safe — unsafe is the opposite."
+    },
+    "answer": false
+   },
+   {
+    "id": "iel-p1-u05-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Online forms have reduced waiting times.' — কোন বাক্যটা একই অর্থ?",
+     "en": "Read: 'Online forms have reduced waiting times.' — Which sentence means the same?"
+    },
+    "explain": {
+     "bn": "reduced waiting times = কম অপেক্ষা।",
+     "en": "reduced waiting times = people wait less."
+    },
+    "options": [
+     "People wait longer because of online forms.",
+     "Online forms are slow.",
+     "People wait less because of online forms."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u05-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "দুটো বাক্য who দিয়ে জুড়ুন: 'I have a friend. She works in a bank.'",
+     "en": "Join with who: 'I have a friend. She works in a bank.'"
+    },
+    "explain": {
+     "bn": "I have a friend who works in a bank।",
+     "en": "I have a friend who works in a bank."
+    },
+    "answer": [
+     "I have a friend who works in a bank.",
+     "I have a friend who works in a bank"
+    ]
+   },
+   {
+    "id": "iel-p1-u05-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "জায়গা + where + কর্তা + ক্রিয়া + বাকিটা।",
+     "en": "Place + where + subject + verb + the rest."
+    },
+    "answer": [
+     "The",
+     "village",
+     "where",
+     "she",
+     "lives",
+     "is",
+     "small."
+    ]
+   }
+  ]
+ }
+}

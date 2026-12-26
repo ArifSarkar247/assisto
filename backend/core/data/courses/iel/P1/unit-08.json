@@ -1,0 +1,1728 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "iel",
+ "level": "P1",
+ "unit": 8,
+ "id": "iel-p1-u08",
+ "version": 1,
+ "title": {
+  "bn": "স্পিকিং Part 2 ও 3: কিউ কার্ড ও আলোচনা",
+  "en": "Speaking Parts 2 and 3: cue cards and discussion"
+ },
+ "can_do": {
+  "bn": "এক মিনিটের প্রস্তুতিতে নোট নিয়ে কিউ কার্ডের বিষয়ে প্রায় দুই মিনিট একটানা বলতে পারবেন (কে/কী, কখন, কোথায়, কেন); অতীতের ঘটনা ক্রম মেনে বলতে পারবেন; Part 3-এ সাধারণ প্রশ্নে মত দিতে, তুলনা করতে আর ভবিষ্যৎ নিয়ে অনুমান করতে পারবেন (might, may, could)।",
+  "en": "Take notes in one minute and speak for about two minutes on a cue card topic (who or what, when, where, why); tell a past event in order; in Part 3 give opinions on general questions, compare, and speculate about the future (might, may, could)."
+ },
+ "lessons": [
+  {
+   "id": "iel-p1-u08-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: মানুষ ও স্মরণীয় ঘটনার বর্ণনা",
+    "en": "Words: describing people and memorable events"
+   },
+   "intro": {
+    "bn": "Part 2-এর কার্ড প্রায়ই বলে 'Describe a person who …' বা 'Describe an event …'। A2-এর kind, funny-র চেয়ে সমৃদ্ধ শব্দ ব্যবহার করলে কথা আরও স্বাভাবিক শোনায়।",
+    "en": "Part 2 cards often say 'Describe a person who …' or 'Describe an event …'. Richer words than A2 kind or funny make your speech sound more natural."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u08-v01",
+     "type": "word",
+     "pos": "adj",
+     "target": "generous",
+     "pron_bn": "জেনারাস",
+     "bn": "উদার, দানশীল",
+     "en": "happy to give money, time or help",
+     "forms": [
+      "gladly",
+      "others"
+     ],
+     "example": {
+      "target": "My uncle is very generous with his time.",
+      "bn": "আমার চাচা নিজের সময় দিতে খুব উদার।",
+      "en": "My uncle gladly gives his time to others."
+     }
+    },
+    {
+     "id": "iel-p1-u08-v02",
+     "type": "word",
+     "pos": "adj",
+     "target": "patient",
+     "pron_bn": "পেশেন্ট",
+     "bn": "ধৈর্যশীল",
+     "en": "able to wait or help without getting angry",
+     "forms": [
+      "learners",
+      "calm"
+     ],
+     "example": {
+      "target": "A good teacher is patient with slow learners.",
+      "bn": "ভালো শিক্ষক ধীরগতির শিক্ষার্থীদের প্রতি ধৈর্যশীল।",
+      "en": "A good teacher stays calm with learners who need more time."
+     }
+    },
+    {
+     "id": "iel-p1-u08-v03",
+     "type": "word",
+     "pos": "adj",
+     "target": "confident",
+     "pron_bn": "কনফিডেন্ট",
+     "bn": "আত্মবিশ্বাসী",
+     "en": "sure about your own abilities",
+     "example": {
+      "target": "After the course I felt more confident.",
+      "bn": "কোর্সের পরে আমি আরও আত্মবিশ্বাসী বোধ করেছি।",
+      "en": "After the course I was more sure of myself."
+     }
+    },
+    {
+     "id": "iel-p1-u08-v04",
+     "type": "word",
+     "pos": "adj",
+     "target": "hard-working",
+     "pron_bn": "হার্ড-ওয়ার্কিং",
+     "bn": "পরিশ্রমী",
+     "en": "always working a lot",
+     "example": {
+      "target": "My mother is the most hard-working person I know.",
+      "bn": "আমার মা আমার চেনা সবচেয়ে পরিশ্রমী মানুষ।",
+      "en": "My mother works more than all the people I know."
+     }
+    },
+    {
+     "id": "iel-p1-u08-v05",
+     "type": "word",
+     "pos": "verb",
+     "target": "admire",
+     "pron_bn": "অ্যাডমায়ার",
+     "bn": "শ্রদ্ধা করা, প্রশংসা করা",
+     "en": "to respect and like someone very much",
+     "conj": {
+      "base": "admire",
+      "s3": "admires",
+      "ing": "admiring",
+      "past": "admired"
+     },
+     "forms": [
+      "honesty",
+      "respect"
+     ],
+     "example": {
+      "target": "I admire my grandfather for his honesty.",
+      "bn": "সততার জন্য আমি দাদাকে শ্রদ্ধা করি।",
+      "en": "I respect my grandfather a lot because he is honest."
+     }
+    },
+    {
+     "id": "iel-p1-u08-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "influence",
+     "pron_bn": "ইনফ্লুয়েন্স",
+     "bn": "প্রভাব",
+     "en": "the power to change how someone thinks or acts",
+     "plural": "influences",
+     "forms": [
+      "power",
+      "acts"
+     ],
+     "example": {
+      "target": "My teacher had a big influence on my life.",
+      "bn": "আমার জীবনে শিক্ষকের বড় প্রভাব ছিল।",
+      "en": "My teacher changed my life a lot."
+     }
+    },
+    {
+     "id": "iel-p1-u08-v07",
+     "type": "word",
+     "pos": "adj",
+     "target": "memorable",
+     "pron_bn": "মেমোরেবল",
+     "bn": "স্মরণীয়",
+     "en": "special and easy to remember",
+     "example": {
+      "target": "My sister's wedding was a memorable day.",
+      "bn": "বোনের বিয়ে একটা স্মরণীয় দিন ছিল।",
+      "en": "My sister's wedding was a day I will always remember."
+     }
+    },
+    {
+     "id": "iel-p1-u08-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "occasion",
+     "pron_bn": "অকেশন",
+     "bn": "উপলক্ষ, অনুষ্ঠান",
+     "en": "a special event or time",
+     "plural": "occasions",
+     "example": {
+      "target": "Eid is a happy occasion for families.",
+      "bn": "ঈদ পরিবারের জন্য আনন্দের উপলক্ষ।",
+      "en": "Eid is a special happy time for families."
+     }
+    },
+    {
+     "id": "iel-p1-u08-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "achievement",
+     "pron_bn": "অ্যাচিভমেন্ট",
+     "bn": "অর্জন, সাফল্য",
+     "en": "something good you did with effort",
+     "plural": "achievements",
+     "forms": [
+      "effort",
+      "success",
+      "greatest"
+     ],
+     "example": {
+      "target": "Passing the exam was my best achievement.",
+      "bn": "পরীক্ষায় পাস করা আমার সবচেয়ে বড় অর্জন।",
+      "en": "My greatest success was passing the exam."
+     }
+    },
+    {
+     "id": "iel-p1-u08-v10",
+     "type": "word",
+     "pos": "verb",
+     "target": "celebrate",
+     "pron_bn": "সেলিব্রেট",
+     "bn": "উদ্‌যাপন করা",
+     "en": "to do something special for a happy event",
+     "conj": {
+      "base": "celebrate",
+      "s3": "celebrates",
+      "ing": "celebrating",
+      "past": "celebrated"
+     },
+     "example": {
+      "target": "We celebrated my result with a family dinner.",
+      "bn": "আমার ফল আমরা পরিবারের সাথে রাতের খাবার খেয়ে উদ্‌যাপন করেছিলাম।",
+      "en": "My family had a special dinner for my result."
+     }
+    },
+    {
+     "id": "iel-p1-u08-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "surprise",
+     "pron_bn": "সারপ্রাইজ",
+     "bn": "অবাক করা",
+     "en": "to do something unexpected for someone",
+     "conj": {
+      "base": "surprise",
+      "s3": "surprises",
+      "ing": "surprising",
+      "past": "surprised"
+     },
+     "forms": [
+      "unexpected",
+      "cake"
+     ],
+     "example": {
+      "target": "My friends surprised me with a cake.",
+      "bn": "বন্ধুরা কেক দিয়ে আমাকে অবাক করেছিল।",
+      "en": "My friends gave me an unexpected cake."
+     }
+    },
+    {
+     "id": "iel-p1-u08-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "proud",
+     "pron_bn": "প্রাউড",
+     "bn": "গর্বিত",
+     "en": "pleased about something good you or your family did",
+     "forms": [
+      "pleased"
+     ],
+     "example": {
+      "target": "My parents were proud of my result.",
+      "bn": "আমার ফলে মা-বাবা গর্বিত ছিলেন।",
+      "en": "My parents were pleased with my good result."
+     }
+    },
+    {
+     "id": "iel-p1-u08-v13",
+     "type": "word",
+     "pos": "adv",
+     "target": "unfortunately",
+     "pron_bn": "আনফরচুনেটলি",
+     "bn": "দুর্ভাগ্যবশত",
+     "en": "sadly",
+     "example": {
+      "target": "Unfortunately, it rained on the day of the trip.",
+      "bn": "দুর্ভাগ্যবশত, ভ্রমণের দিন বৃষ্টি হয়েছিল।",
+      "en": "Sadly, there was rain on the day of the trip."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u08-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: বলার দক্ষতা ও কৌশল",
+    "en": "Words: speaking skills and strategies"
+   },
+   "intro": {
+    "bn": "স্পিকিংয়ের চারটা দিক নিয়ে সাধারণত কথা হয়: fluency (সাবলীলতা), vocabulary (শব্দভান্ডার), grammar (ব্যাকরণ), pronunciation (উচ্চারণ)। নিখুঁত হওয়ার চেয়ে থেমে না গিয়ে স্পষ্ট বলা বেশি জরুরি।",
+    "en": "Speaking is usually discussed in four areas: fluency, vocabulary, grammar and pronunciation. Speaking clearly without stopping matters more than being perfect."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u08-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "cue card",
+     "pron_bn": "কিউ কার্ড",
+     "bn": "কিউ কার্ড (বিষয় ও প্রশ্নের কার্ড)",
+     "en": "a card with a topic and points to talk about",
+     "plural": "cue cards",
+     "forms": [
+      "notes",
+      "points"
+     ],
+     "example": {
+      "target": "Read the cue card and make notes.",
+      "bn": "কিউ কার্ড পড়ে নোট নিন।",
+      "en": "Look at the topic card and write short notes."
+     }
+    },
+    {
+     "id": "iel-p1-u08-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "note",
+     "pron_bn": "নোট",
+     "bn": "নোট (ছোট লেখা)",
+     "en": "a few words that help you remember",
+     "plural": "notes",
+     "forms": [
+      "reminders"
+     ],
+     "example": {
+      "target": "You have one minute to make notes.",
+      "bn": "নোট নেওয়ার জন্য এক মিনিট পাবেন।",
+      "en": "There is one minute for writing short reminders."
+     }
+    },
+    {
+     "id": "iel-p1-u08-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "fluency",
+     "pron_bn": "ফ্লুয়েন্সি",
+     "bn": "সাবলীলতা",
+     "en": "speaking smoothly without many stops",
+     "plural": "-",
+     "forms": [
+      "practice",
+      "practise",
+      "smoothly",
+      "stops"
+     ],
+     "example": {
+      "target": "Practice every day to improve your fluency.",
+      "bn": "সাবলীলতা বাড়াতে প্রতিদিন অনুশীলন করুন।",
+      "en": "Practise daily to speak more smoothly."
+     }
+    },
+    {
+     "id": "iel-p1-u08-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "pronunciation",
+     "pron_bn": "প্রোনানসিয়েশন",
+     "bn": "উচ্চারণ",
+     "en": "the way you say words",
+     "plural": "-",
+     "forms": [
+      "accent"
+     ],
+     "example": {
+      "target": "Clear pronunciation is more important than accent.",
+      "bn": "উচ্চারণ স্পষ্ট হওয়া উচ্চারণের টানের চেয়ে বেশি জরুরি।",
+      "en": "Saying words clearly matters more than your accent."
+     }
+    },
+    {
+     "id": "iel-p1-u08-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "vocabulary",
+     "pron_bn": "ভোকাবুলারি",
+     "bn": "শব্দভান্ডার",
+     "en": "all the words you know",
+     "plural": "-",
+     "example": {
+      "target": "Reading helps your vocabulary.",
+      "bn": "পড়লে শব্দভান্ডার বাড়ে।",
+      "en": "Reading helps you know more words."
+     }
+    },
+    {
+     "id": "iel-p1-u08-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "hesitate",
+     "pron_bn": "হেজিটেট",
+     "bn": "দ্বিধা করা, থেমে যাওয়া",
+     "en": "to stop for a moment because you feel unsure",
+     "conj": {
+      "base": "hesitate",
+      "s3": "hesitates",
+      "ing": "hesitating",
+      "past": "hesitated"
+     },
+     "forms": [
+      "pauses",
+      "pause"
+     ],
+     "example": {
+      "target": "Try not to hesitate for too long.",
+      "bn": "বেশিক্ষণ থেমে যাবেন না।",
+      "en": "Do not pause for too long."
+     }
+    },
+    {
+     "id": "iel-p1-u08-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "express",
+     "pron_bn": "এক্সপ্রেস",
+     "bn": "প্রকাশ করা",
+     "en": "to show your ideas or feelings in words",
+     "conj": {
+      "base": "express",
+      "s3": "expresses",
+      "ing": "expressing",
+      "past": "expressed"
+     },
+     "example": {
+      "target": "Express your opinion clearly.",
+      "bn": "নিজের মত স্পষ্টভাবে প্রকাশ করুন।",
+      "en": "Say what you think in a clear way."
+     }
+    },
+    {
+     "id": "iel-p1-u08-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "speculate",
+     "pron_bn": "স্পেকুলেট",
+     "bn": "অনুমান করা",
+     "en": "to guess about something uncertain",
+     "conj": {
+      "base": "speculate",
+      "s3": "speculates",
+      "ing": "speculating",
+      "past": "speculated"
+     },
+     "forms": [
+      "guess"
+     ],
+     "example": {
+      "target": "In Part 3 you may need to speculate about the future.",
+      "bn": "Part 3-এ ভবিষ্যৎ নিয়ে অনুমান করতে হতে পারে।",
+      "en": "In Part 3 you might guess what will happen later."
+     }
+    },
+    {
+     "id": "iel-p1-u08-n09",
+     "type": "word",
+     "pos": "adv",
+     "target": "probably",
+     "pron_bn": "প্রোবাবলি",
+     "bn": "সম্ভবত",
+     "en": "very likely",
+     "forms": [
+      "likely"
+     ],
+     "example": {
+      "target": "Cities will probably get bigger.",
+      "bn": "শহরগুলো সম্ভবত আরও বড় হবে।",
+      "en": "It is very likely that cities will grow."
+     }
+    },
+    {
+     "id": "iel-p1-u08-n10",
+     "type": "word",
+     "pos": "adv",
+     "target": "definitely",
+     "pron_bn": "ডেফিনিটলি",
+     "bn": "নিশ্চিতভাবে",
+     "en": "certainly",
+     "forms": [
+      "certainly",
+      "doubt"
+     ],
+     "example": {
+      "target": "I will definitely visit Sylhet again.",
+      "bn": "আমি নিশ্চিতভাবে আবার সিলেট যাব।",
+      "en": "I am sure I will visit Sylhet again."
+     }
+    },
+    {
+     "id": "iel-p1-u08-n11",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "might · may · could",
+     "pron_bn": "মাইট · মে · কুড",
+     "bn": "হয়তো (নিশ্চিত নয় এমন সম্ভাবনা)",
+     "en": "words for something possible but uncertain",
+     "forms": [
+      "robots",
+      "possibly"
+     ],
+     "example": {
+      "target": "In the future, robots might do many jobs.",
+      "bn": "ভবিষ্যতে হয়তো রোবট অনেক কাজ করবে।",
+      "en": "Later, robots will possibly do lots of jobs."
+     }
+    },
+    {
+     "id": "iel-p1-u08-n12",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Let me think.",
+     "pron_bn": "লেট মি থিংক",
+     "bn": "একটু ভেবে বলি।",
+     "en": "Give me a moment to think.",
+     "example": {
+      "target": "That's a difficult question. Let me think.",
+      "bn": "কঠিন প্রশ্ন। একটু ভেবে বলি।",
+      "en": "That question is hard. Give me a moment to think."
+     }
+    },
+    {
+     "id": "iel-p1-u08-n13",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "That's an interesting question.",
+     "pron_bn": "দ্যাটস অ্যান ইন্টারেস্টিং কোয়েশ্চন",
+     "bn": "প্রশ্নটা মজার (ভাবার সময় নেওয়া)।",
+     "en": "a natural way to get time to think",
+     "forms": [
+      "situation"
+     ],
+     "example": {
+      "target": "That's an interesting question. I think it depends.",
+      "bn": "প্রশ্নটা মজার। আমার মনে হয় নির্ভর করে।",
+      "en": "Good question; I think the answer changes with the situation."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u08-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: Part 2-এর দুই মিনিট",
+    "en": "Phrases: the two minutes of Part 2"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u08-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'm going to talk about …",
+     "pron_bn": "আইম গোয়িং টু টক অ্যাবাউট",
+     "bn": "আমি … নিয়ে বলব (শুরু)",
+     "en": "a clear way to start your Part 2 talk",
+     "example": {
+      "target": "I'm going to talk about my grandmother.",
+      "bn": "আমি আমার নানিকে নিয়ে বলব।",
+      "en": "My talk is about my grandmother."
+     }
+    },
+    {
+     "id": "iel-p1-u08-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "The reason why …",
+     "pron_bn": "দ্য রিজন হোয়াই",
+     "bn": "যে কারণে …",
+     "en": "the cause of …",
+     "forms": [
+      "patience"
+     ],
+     "example": {
+      "target": "The reason why I admire her is her patience.",
+      "bn": "যে কারণে আমি তাঁকে শ্রদ্ধা করি তা হলো তাঁর ধৈর্য।",
+      "en": "I respect her because she is patient."
+     }
+    },
+    {
+     "id": "iel-p1-u08-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'll never forget …",
+     "pron_bn": "আইল নেভার ফরগেট",
+     "bn": "আমি কখনো … ভুলব না",
+     "en": "I will never lose the memory of …",
+     "forms": [
+      "memory"
+     ],
+     "example": {
+      "target": "I'll never forget the day I passed my exam.",
+      "bn": "যেদিন পরীক্ষায় পাস করেছিলাম সেদিনটা কখনো ভুলব না।",
+      "en": "I will not lose the memory of the day I passed my exam."
+     }
+    },
+    {
+     "id": "iel-p1-u08-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "It happened about two years ago.",
+     "pron_bn": "ইট হ্যাপেনড অ্যাবাউট টু ইয়ার্স অ্যাগো",
+     "bn": "প্রায় দুই বছর আগে ঘটেছিল।",
+     "en": "The event took place around two years before now.",
+     "forms": [
+      "event",
+      "took",
+      "place"
+     ],
+     "example": {
+      "target": "It happened about two years ago, in winter.",
+      "bn": "প্রায় দুই বছর আগে, শীতকালে ঘটেছিল।",
+      "en": "The event took place around two years before now, in winter."
+     }
+    },
+    {
+     "id": "iel-p1-u08-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What I remember most is …",
+     "pron_bn": "হোয়াট আই রিমেম্বার মোস্ট ইজ",
+     "bn": "সবচেয়ে বেশি যা মনে আছে তা হলো …",
+     "en": "the part of the memory that is strongest",
+     "forms": [
+      "strongest"
+     ],
+     "example": {
+      "target": "Of the whole trip, what I remember most is the food.",
+      "bn": "পুরো ভ্রমণের মধ্যে সবচেয়ে বেশি মনে আছে খাবারের কথা।",
+      "en": "The food is the strongest part of my memory of the trip."
+     }
+    },
+    {
+     "id": "iel-p1-u08-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Looking back, …",
+     "pron_bn": "লুকিং ব্যাক",
+     "bn": "পেছন ফিরে তাকালে, … (এখনকার ভাবনা)",
+     "en": "thinking about it now",
+     "forms": [
+      "decision",
+      "ever"
+     ],
+     "example": {
+      "target": "Looking back, it was the best decision of my life.",
+      "bn": "পেছন ফিরে তাকালে, এটা আমার জীবনের সবচেয়ে ভালো সিদ্ধান্ত ছিল।",
+      "en": "Thinking about it now, it was my best choice ever."
+     }
+    },
+    {
+     "id": "iel-p1-u08-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Anyway, …",
+     "pron_bn": "এনিওয়ে",
+     "bn": "যাই হোক, … (মূল কথায় ফেরা)",
+     "en": "a word to go back to the main point",
+     "forms": [
+      "learnt"
+     ],
+     "example": {
+      "target": "Anyway, the most important thing is that I learnt a lot.",
+      "bn": "যাই হোক, সবচেয়ে জরুরি কথা হলো আমি অনেক শিখেছি।",
+      "en": "Back to the main point: I learnt a lot."
+     }
+    },
+    {
+     "id": "iel-p1-u08-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'd say …",
+     "pron_bn": "আইড সে",
+     "bn": "আমি বলব … (মত নরমভাবে)",
+     "en": "a soft way to give an opinion",
+     "forms": [
+      "surer",
+      "themselves"
+     ],
+     "example": {
+      "target": "I'd say young people are more confident today.",
+      "bn": "আমি বলব আজকের তরুণেরা বেশি আত্মবিশ্বাসী।",
+      "en": "My view is that young people are surer of themselves now."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u08-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: কিউ কার্ডের উত্তর",
+    "en": "Sentences: answering a cue card"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u08-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I'm going to talk about a teacher who changed my life.",
+     "pron_bn": "আইম গোয়িং টু টক অ্যাবাউট আ টিচার হু চেঞ্জড মাই লাইফ",
+     "bn": "আমি এমন একজন শিক্ষকের কথা বলব যিনি আমার জীবন বদলে দিয়েছেন।",
+     "en": "My talk is about the teacher who made my life different.",
+     "forms": [
+      "life",
+      "changed"
+     ],
+     "example": {
+      "target": "For this card, I'm going to talk about a teacher who changed my life.",
+      "bn": "এই কার্ডের জন্য আমি এমন একজন শিক্ষকের কথা বলব যিনি আমার জীবন বদলে দিয়েছেন।",
+      "en": "For this card, my talk is about the teacher who made my life different."
+     }
+    },
+    {
+     "id": "iel-p1-u08-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "She was my maths teacher when I was in class nine.",
+     "pron_bn": "শি ওয়াজ মাই ম্যাথস টিচার হোয়েন আই ওয়াজ ইন ক্লাস নাইন",
+     "bn": "আমি নবম শ্রেণিতে থাকতে তিনি আমার অঙ্কের শিক্ষক ছিলেন।",
+     "en": "She taught me maths in year nine at school.",
+     "forms": [
+      "taught",
+      "year"
+     ],
+     "example": {
+      "target": "Her name was Mrs Begum, and she was my maths teacher when I was in class nine.",
+      "bn": "তাঁর নাম ছিল মিসেস বেগম, আমি নবম শ্রেণিতে থাকতে তিনি আমার অঙ্কের শিক্ষক ছিলেন।",
+      "en": "Her name was Mrs Begum; she taught me maths in year nine at school."
+     }
+    },
+    {
+     "id": "iel-p1-u08-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "She was so patient that nobody was afraid to ask questions.",
+     "pron_bn": "শি ওয়াজ সো পেশেন্ট দ্যাট নোবডি ওয়াজ আফ্রেইড টু আস্ক কোয়েশ্চনস",
+     "bn": "তিনি এত ধৈর্যশীল ছিলেন যে প্রশ্ন করতে কেউ ভয় পেত না।",
+     "en": "Because of her calm way, no student was scared to ask.",
+     "example": {
+      "target": "In class, she was so patient that nobody was afraid to ask questions.",
+      "bn": "ক্লাসে তিনি এত ধৈর্যশীল ছিলেন যে প্রশ্ন করতে কেউ ভয় পেত না।",
+      "en": "In class, because of her calm way, no student was scared to ask."
+     }
+    },
+    {
+     "id": "iel-p1-u08-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Thanks to her, I started to enjoy maths.",
+     "pron_bn": "থ্যাংকস টু হার, আই স্টার্টেড টু এনজয় ম্যাথস",
+     "bn": "তাঁর কারণেই আমি অঙ্ক উপভোগ করতে শুরু করি।",
+     "en": "Because of her help, maths became fun for me.",
+     "forms": [
+      "thanks",
+      "chose"
+     ],
+     "example": {
+      "target": "Thanks to her, I started to enjoy maths and chose engineering.",
+      "bn": "তাঁর কারণেই আমি অঙ্ক উপভোগ করতে শুরু করি আর ইঞ্জিনিয়ারিং বেছে নিই।",
+      "en": "Because of her help, maths became fun for me and I chose engineering."
+     }
+    },
+    {
+     "id": "iel-p1-u08-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In the future, more people might work from home.",
+     "pron_bn": "ইন দ্য ফিউচার, মোর পিপল মাইট ওয়ার্ক ফ্রম হোম",
+     "bn": "ভবিষ্যতে হয়তো আরও মানুষ বাসা থেকে কাজ করবেন।",
+     "en": "Possibly, later on, a bigger number of people will do their jobs at home.",
+     "forms": [
+      "later"
+     ],
+     "example": {
+      "target": "I'd say that in the future, more people might work from home.",
+      "bn": "আমি বলব ভবিষ্যতে হয়তো আরও মানুষ বাসা থেকে কাজ করবেন।",
+      "en": "My view: possibly a bigger number of people will do their jobs at home later on."
+     }
+    },
+    {
+     "id": "iel-p1-u08-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Compared with my parents' generation, we have more choices.",
+     "pron_bn": "কম্পেয়ার্ড উইথ মাই পেরেন্টস' জেনারেশন, উই হ্যাভ মোর চয়েসেস",
+     "bn": "মা-বাবার প্রজন্মের তুলনায় আমাদের বেশি সুযোগ আছে।",
+     "en": "We can choose from more options than people of my parents' age.",
+     "forms": [
+      "generation",
+      "choices",
+      "options",
+      "choose",
+      "age"
+     ],
+     "example": {
+      "target": "Compared with my parents' generation, we have more choices in education.",
+      "bn": "মা-বাবার প্রজন্মের তুলনায় শিক্ষায় আমাদের বেশি সুযোগ আছে।",
+      "en": "We can choose from more options in education than people of my parents' age."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u08-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: অনুমান ও তুলনা — might, may, could; so … that",
+    "en": "Grammar: speculating and comparing — might, may, could; so … that"
+   },
+   "explain": {
+    "bn": "১) Part 3-এ ভবিষ্যৎ বা অজানা বিষয়ে অনুমান: might / may / could + মূল রূপ (হয়তো)। In the future, robots might do many jobs। নিশ্চিত হলে will, প্রায় নিশ্চিত হলে will probably।\n২) might/may/could-এর পরে to বা -s নয়: 'It might to rain', 'He mays come' ভুল।\n৩) ফলাফল জোর দিয়ে: so + বিশেষণ + that: She was so patient that nobody was afraid। বিশেষ্যের সাথে such: It was such a good day that …।\n৪) প্রজন্মের তুলনা: Compared with …, … বা than: Young people today have more choices than their parents did।\n৫) Part 2-এ কাল মেলান: অতীতের ঘটনা past simple (I went, She taught), পটভূমি past continuous (It was raining), এখনকার ভাবনা present (Looking back, I think …)।\n৬) সাধারণ ভুল: 'Maybe robots will might …' (একটাই যথেষ্ট), 'so patient so nobody …' (ঠিক: so patient that), মুখস্থ উত্তর — স্বাভাবিকভাবে বলুন।",
+    "en": "1) In Part 3 speculate about the future or unknown things: might / may / could + base form. In the future, robots might do many jobs. If you are sure use will; almost sure, will probably.\n2) No to and no -s after might/may/could: 'It might to rain', 'He mays come' are wrong.\n3) Stressing a result: so + adjective + that: She was so patient that nobody was afraid. With a noun use such: It was such a good day that ….\n4) Comparing generations: Compared with …, … or than: Young people today have more choices than their parents did.\n5) In Part 2 match the tenses: the past event in the past simple (I went, She taught), background in the past continuous (It was raining), your view now in the present (Looking back, I think …).\n6) Common mistakes: 'Maybe robots will might …' (one is enough), 'so patient so nobody …' (right: so patient that), learnt-by-heart answers — speak naturally."
+   },
+   "table": [
+    [
+     "speculating",
+     "might / may / could + base form",
+     "In the future, robots might do many jobs."
+    ],
+    [
+     "result",
+     "so + adjective + that · such a + noun + that",
+     "She was so patient that nobody was afraid."
+    ],
+    [
+     "comparing",
+     "compared with … · more … than",
+     "We have more choices than our parents did."
+    ]
+   ],
+   "items": [
+    {
+     "id": "iel-p1-u08-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "might do · may change · could become",
+     "pron_bn": "মাইট ডু · মে চেঞ্জ · কুড বিকাম",
+     "bn": "হয়তো করবে · বদলাতে পারে · হতে পারে (অনুমান)",
+     "en": "possible future results",
+     "example": {
+      "target": "Prices might rise next year.",
+      "bn": "আগামী বছর দাম হয়তো বাড়বে।",
+      "en": "Possibly prices will go up next year."
+     }
+    },
+    {
+     "id": "iel-p1-u08-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "so patient that …",
+     "pron_bn": "সো পেশেন্ট দ্যাট",
+     "bn": "এত ধৈর্যশীল যে …",
+     "en": "a result that comes from being very patient",
+     "example": {
+      "target": "The film was so funny that we laughed all night.",
+      "bn": "সিনেমাটা এত মজার ছিল যে আমরা সারা রাত হেসেছি।",
+      "en": "Because the film was very funny, we laughed all night."
+     }
+    },
+    {
+     "id": "iel-p1-u08-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "such a good day that …",
+     "pron_bn": "সাচ আ গুড ডে দ্যাট",
+     "bn": "এমন ভালো দিন যে … (বিশেষ্যের সাথে such)",
+     "en": "a result after such + a noun",
+     "example": {
+      "target": "It was such a good day that I took a hundred photos.",
+      "bn": "এমন ভালো দিন ছিল যে আমি একশো ছবি তুলেছিলাম।",
+      "en": "Because the day was great, I took 100 photos."
+     }
+    },
+    {
+     "id": "iel-p1-u08-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "more … than our parents did",
+     "pron_bn": "মোর … দ্যান আওয়ার পেরেন্টস ডিড",
+     "bn": "মা-বাবার চেয়ে বেশি … (প্রজন্মের তুলনা)",
+     "en": "a comparison between generations",
+     "example": {
+      "target": "We travel more than our parents did.",
+      "bn": "আমরা মা-বাবার চেয়ে বেশি ভ্রমণ করি।",
+      "en": "We go on more trips than people of our parents' age."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u08-g-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "might + মূল রূপ।",
+      "en": "might + base form."
+     },
+     "options": [
+      "In the future, people might to live longer.",
+      "In the future, people mights live longer.",
+      "In the future, people might live longer."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "iel-p1-u08-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+      "en": "Fill in the gap."
+     },
+     "explain": {
+      "bn": "so + বিশেষণ + that।",
+      "en": "so + adjective + that."
+     },
+     "target": "She was so kind ___ everyone loved her.",
+     "answer": [
+      "that"
+     ]
+    },
+    {
+     "id": "iel-p1-u08-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "বিশেষ্যের সাথে such a।",
+      "en": "such a with a noun."
+     },
+     "options": [
+      "It was such a nice trip that I want to go again.",
+      "It was so a nice trip that I want to go again.",
+      "It was such nice trip so I want to go again."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "iel-p1-u08-g-x4",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Part 2-এ অতীতের ঘটনার জন্য কোন কাল?",
+      "en": "Which tense is best for the past event in Part 2?"
+     },
+     "explain": {
+      "bn": "অতীতের ঘটনা → past simple।",
+      "en": "A past event → past simple."
+     },
+     "options": [
+      "present simple",
+      "past simple",
+      "future"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u08-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: কিউ কার্ড ও এক মিনিটের নোট",
+    "en": "Reading: a cue card and one-minute notes"
+   },
+   "text": {
+    "target": "CUE CARD (written by Assisto)\nDescribe a person who has helped you in your life. You should say:\n- who the person is\n- how you know them\n- how they helped you\nand explain why this help was important to you.\nONE-MINUTE NOTES (a student's example):\nWho: Uncle Jamal, mother's brother, electrician, Khulna.\nHow I know: lived with his family for two years after HSC.\nHow he helped: paid my college fees when Father was ill; taught me to fix fans; drove me to my first job interview.\nWhy important: without him, no degree; I learnt to be hard-working and generous.\nTIP: Write key words only, not full sentences. Use the four points in order, and if you finish early, add a short story or an example. Speak until the examiner stops you.",
+    "bn": "কিউ কার্ড (Assisto-র লেখা)\nআপনার জীবনে সাহায্য করেছেন এমন একজন মানুষের বর্ণনা দিন। বলবেন:\n- মানুষটা কে\n- কীভাবে তাঁকে চেনেন\n- তিনি কীভাবে সাহায্য করেছেন\nআর ব্যাখ্যা করুন কেন এই সাহায্য আপনার কাছে গুরুত্বপূর্ণ ছিল।\nএক মিনিটের নোট (একজন ছাত্রের উদাহরণ):\nকে: জামাল মামা, মায়ের ভাই, ইলেকট্রিশিয়ান, খুলনা।\nকীভাবে চিনি: এইচএসসির পরে দুই বছর তাঁর পরিবারের সাথে থেকেছি।\nকীভাবে সাহায্য: বাবা অসুস্থ থাকার সময় কলেজের ফি দিয়েছেন; পাখা ঠিক করা শিখিয়েছেন; প্রথম চাকরির ইন্টারভিউতে নিয়ে গেছেন।\nকেন জরুরি: তিনি না থাকলে ডিগ্রি হতো না; পরিশ্রমী আর উদার হতে শিখেছি।\nপরামর্শ: শুধু মূল শব্দ লিখুন, পুরো বাক্য নয়। চারটা বিষয় ক্রম মেনে বলুন, আগে শেষ হয়ে গেলে একটা ছোট গল্প বা উদাহরণ যোগ করুন। পরীক্ষক না থামানো পর্যন্ত বলতে থাকুন।",
+    "en": "An Assisto cue card ('Describe a person who has helped you') with a student's notes about Uncle Jamal, who paid college fees, taught electrical skills and drove him to an interview; tips: key words only, follow the points, add a story, speak until stopped."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u08-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "fee",
+     "pron_bn": "ফি",
+     "bn": "ফি, বেতন (পড়াশোনার)",
+     "en": "money you pay for a course or a service",
+     "plural": "fees",
+     "example": {
+      "target": "My uncle paid my college fees.",
+      "bn": "মামা আমার কলেজের ফি দিয়েছিলেন।",
+      "en": "My uncle gave the money for my college course."
+     }
+    },
+    {
+     "id": "iel-p1-u08-r02",
+     "type": "word",
+     "pos": "prep",
+     "target": "without",
+     "pron_bn": "উইদাউট",
+     "bn": "ছাড়া",
+     "en": "lacking",
+     "forms": [
+      "finished"
+     ],
+     "example": {
+      "target": "Without his help, I could not finish my degree.",
+      "bn": "তাঁর সাহায্য ছাড়া আমি ডিগ্রি শেষ করতে পারতাম না।",
+      "en": "If he had not helped, my degree would not be finished."
+     }
+    },
+    {
+     "id": "iel-p1-u08-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "finish",
+     "pron_bn": "ফিনিশ",
+     "bn": "শেষ করা",
+     "en": "to come to the end of something",
+     "conj": {
+      "base": "finish",
+      "s3": "finishes",
+      "ing": "finishing",
+      "past": "finished"
+     },
+     "example": {
+      "target": "If you finish early, add an example.",
+      "bn": "আগে শেষ হলে একটা উদাহরণ যোগ করুন।",
+      "en": "When you end before the time, give one more case."
+     }
+    },
+    {
+     "id": "iel-p1-u08-r04",
+     "type": "word",
+     "pos": "adv",
+     "target": "early",
+     "pron_bn": "আর্লি",
+     "bn": "আগেই, সময়ের আগে",
+     "en": "before the usual or planned time",
+     "example": {
+      "target": "I finished my talk early.",
+      "bn": "আমি সময়ের আগেই কথা শেষ করেছিলাম।",
+      "en": "My talk ended before the planned time."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u08-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নোটে পুরো বাক্য লেখা উচিত।",
+      "en": "You should write full sentences in your notes."
+     },
+     "explain": {
+      "bn": "Write key words only, not full sentences — শুধু মূল শব্দ।",
+      "en": "Write key words only, not full sentences."
+     },
+     "answer": false
+    },
+    {
+     "id": "iel-p1-u08-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "জামাল মামা কীভাবে সাহায্য করেছিলেন?",
+      "en": "How did Uncle Jamal help?"
+     },
+     "explain": {
+      "bn": "paid my college fees।",
+      "en": "paid my college fees."
+     },
+     "options": [
+      "He gave him a car.",
+      "He found him a flat in Dhaka.",
+      "He paid the college fees."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "iel-p1-u08-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "আগে শেষ হয়ে গেলে কী করবেন?",
+      "en": "What should you do if you finish early?"
+     },
+     "explain": {
+      "bn": "add a short story or an example।",
+      "en": "add a short story or an example."
+     },
+     "options": [
+      "add a short story or an example",
+      "stop and wait",
+      "ask a new question"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u08-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: Part 3-এর আলোচনা",
+    "en": "Listening: a Part 3 discussion"
+   },
+   "script": [
+    {
+     "spk": "Examiner",
+     "text": "We've been talking about people who help others. Do you think people help each other less today than in the past?",
+     "bn": "আমরা অন্যকে সাহায্য করা মানুষদের কথা বলছিলাম। আপনার কি মনে হয় আগের চেয়ে আজ মানুষ একে অপরকে কম সাহায্য করে?",
+     "en": "Do people help one another less now than before?"
+    },
+    {
+     "spk": "Candidate",
+     "text": "That's an interesting question. I'd say it depends on where you live. In villages, neighbours still help each other a lot.",
+     "bn": "প্রশ্নটা মজার। আমি বলব এটা কোথায় থাকেন তার ওপর নির্ভর করে। গ্রামে প্রতিবেশীরা এখনো একে অপরকে অনেক সাহায্য করেন।",
+     "en": "Good question; it depends on the place. In villages neighbours still help a lot."
+    },
+    {
+     "spk": "Candidate",
+     "text": "However, in big cities like Dhaka people are so busy that they often don't know their neighbours.",
+     "bn": "তবে ঢাকার মতো বড় শহরে মানুষ এত ব্যস্ত যে প্রায়ই প্রতিবেশীদের চেনেন না।",
+     "en": "But in big cities people are very busy and often never meet their neighbours."
+    },
+    {
+     "spk": "Examiner",
+     "text": "How might technology change this in the future?",
+     "bn": "ভবিষ্যতে প্রযুক্তি এটা কীভাবে বদলাতে পারে?",
+     "en": "What changes could technology bring later?"
+    },
+    {
+     "spk": "Candidate",
+     "text": "Well, it could help. For example, apps might connect people who need help with volunteers nearby.",
+     "bn": "আচ্ছা, সাহায্য করতে পারে। যেমন, অ্যাপ হয়তো সাহায্যপ্রার্থীদের কাছের স্বেচ্ছাসেবকদের সাথে যুক্ত করবে।",
+     "en": "It could help; apps might link people in need with helpers close by."
+    },
+    {
+     "spk": "Candidate",
+     "text": "On the other hand, if people only meet online, they may become lonelier.",
+     "bn": "অন্যদিকে, মানুষ যদি শুধু অনলাইনে দেখা করে, তারা হয়তো আরও নিঃসঙ্গ হয়ে পড়বে।",
+     "en": "But people who meet only on the internet may feel more alone."
+    }
+   ],
+   "items": [
+    {
+     "id": "iel-p1-u08-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "volunteer",
+     "pron_bn": "ভলান্টিয়ার",
+     "bn": "স্বেচ্ছাসেবক",
+     "en": "a person who helps others without pay",
+     "plural": "volunteers",
+     "forms": [
+      "pay"
+     ],
+     "example": {
+      "target": "Many volunteers helped after the flood.",
+      "bn": "বন্যার পরে অনেক স্বেচ্ছাসেবক সাহায্য করেছিলেন।",
+      "en": "Lots of people gave free help after the flood."
+     }
+    },
+    {
+     "id": "iel-p1-u08-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "each other",
+     "pron_bn": "ইচ আদার",
+     "bn": "একে অপরকে",
+     "en": "one another",
+     "forms": [
+      "another"
+     ],
+     "example": {
+      "target": "Neighbours in villages help each other.",
+      "bn": "গ্রামে প্রতিবেশীরা একে অপরকে সাহায্য করেন।",
+      "en": "In villages neighbours help one another."
+     }
+    },
+    {
+     "id": "iel-p1-u08-h03",
+     "type": "word",
+     "pos": "verb",
+     "target": "connect",
+     "pron_bn": "কানেক্ট",
+     "bn": "যুক্ত করা",
+     "en": "to join or link people or things",
+     "conj": {
+      "base": "connect",
+      "s3": "connects",
+      "ing": "connecting",
+      "past": "connected"
+     },
+     "forms": [
+      "links",
+      "link"
+     ],
+     "example": {
+      "target": "The app connects patients with doctors.",
+      "bn": "অ্যাপটা রোগীদের ডাক্তারের সাথে যুক্ত করে।",
+      "en": "The app links sick people and doctors."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u08-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: পরীক্ষার্থীর মতে গ্রামে কী হয়?",
+      "en": "Listen: what does the candidate say about villages?"
+     },
+     "explain": {
+      "bn": "In villages, neighbours still help each other a lot।",
+      "en": "In villages, neighbours still help each other a lot."
+     },
+     "tts": "That's an interesting question. I'd say it depends on where you live. In villages, neighbours still help each other a lot.",
+     "options": [
+      "Neighbours never meet.",
+      "Neighbours still help each other a lot.",
+      "People move to cities."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "iel-p1-u08-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: বড় শহরে মানুষ প্রতিবেশীদের চেনে না কেন?",
+      "en": "Listen: why don't people in big cities know their neighbours?"
+     },
+     "explain": {
+      "bn": "so busy that … — খুব ব্যস্ত।",
+      "en": "so busy that … — they are very busy."
+     },
+     "tts": "However, in big cities like Dhaka people are so busy that they often don't know their neighbours.",
+     "options": [
+      "They are shy.",
+      "They move every year.",
+      "They are very busy."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "iel-p1-u08-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শুধু অনলাইনে দেখা হলে কী হতে পারে?",
+      "en": "Listen: what may happen if people only meet online?"
+     },
+     "explain": {
+      "bn": "they may become lonelier।",
+      "en": "they may become lonelier."
+     },
+     "tts": "On the other hand, if people only meet online, they may become lonelier.",
+     "options": [
+      "They may become lonelier.",
+      "They may become richer.",
+      "They may travel more."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u08-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: কিউ কার্ডের জন্য নোট ও উত্তর",
+    "en": "Writing: notes and an answer for a cue card"
+   },
+   "task": {
+    "bn": "কিউ কার্ড (Assisto-র লেখা): 'Describe a memorable event in your life. You should say: what it was, when and where it happened, who was with you, and explain why it was memorable.' প্রথমে এক মিনিটে মূল শব্দের নোট লিখুন, তারপর প্রায় ১৫০ শব্দের পূর্ণ উত্তর লিখুন (past simple ও past continuous, একটা so … that, শেষে Looking back …)। তারপর জোরে বলে সময় মাপুন — দুই মিনিটের কাছাকাছি।",
+    "en": "Cue card (written by Assisto): 'Describe a memorable event in your life. You should say: what it was, when and where it happened, who was with you, and explain why it was memorable.' First write key-word notes in one minute, then a full answer of about 150 words (past simple and past continuous, one so … that, Looking back … at the end). Then say it aloud and time it — close to two minutes."
+   },
+   "min_words": 150,
+   "checks": [
+    {
+     "any": [
+      "i'm going to talk about",
+      "i'd like to talk about",
+      "i want to talk about"
+     ],
+     "bn": "শুরুর বাক্য",
+     "en": "An opening sentence"
+    },
+    {
+     "any": [
+      "ago",
+      "last year",
+      "in 20",
+      "when i was"
+     ],
+     "bn": "কখন",
+     "en": "When"
+    },
+    {
+     "any": [
+      "was ",
+      "were "
+     ],
+     "bn": "অতীতের পটভূমি",
+     "en": "Past background"
+    },
+    {
+     "any": [
+      "so ",
+      "such a"
+     ],
+     "bn": "so … that / such",
+     "en": "so … that / such"
+    },
+    {
+     "any": [
+      "looking back",
+      "i'll never forget",
+      "the reason why"
+     ],
+     "bn": "কেন স্মরণীয়",
+     "en": "Why it was memorable"
+    }
+   ],
+   "model": {
+    "target": "I'm going to talk about the day my brother graduated from university. It happened about two years ago, in Rajshahi. My whole family travelled there by train the night before. On the morning of the ceremony it was raining, and we were worried, but the sun came out just before it started. My brother looked so proud that my mother started to cry. After the ceremony we had lunch at a small restaurant near the campus, and my father made a short speech. What I remember most is the happiness on my parents' faces, because they worked very hard to pay for his studies. Looking back, it was the day I decided to go to university too.",
+    "bn": "আমি সেই দিনটার কথা বলব যেদিন আমার ভাই বিশ্ববিদ্যালয় থেকে স্নাতক হয়েছিল। প্রায় দুই বছর আগে, রাজশাহীতে। আমার পুরো পরিবার আগের রাতে ট্রেনে সেখানে গিয়েছিল। অনুষ্ঠানের সকালে বৃষ্টি হচ্ছিল, আমরা চিন্তিত ছিলাম, কিন্তু শুরুর ঠিক আগে রোদ উঠল। ভাইকে এত গর্বিত দেখাচ্ছিল যে মা কেঁদে ফেললেন। অনুষ্ঠানের পরে ক্যাম্পাসের কাছে একটা ছোট রেস্তোরাঁয় দুপুরের খাবার খেলাম, বাবা ছোট একটা বক্তৃতা দিলেন। সবচেয়ে বেশি মনে আছে মা-বাবার মুখের আনন্দ, কারণ তাঁরা ভাইয়ের পড়াশোনার খরচ চালাতে অনেক পরিশ্রম করেছেন। পেছন ফিরে তাকালে, সেদিনই আমি ঠিক করেছিলাম আমিও বিশ্ববিদ্যালয়ে যাব।",
+    "en": "A model Part 2 answer about a brother's graduation in Rajshahi two years ago: rain then sun, a proud brother and a crying mother, lunch and a speech, parents' happiness after hard work, and the speaker's own decision to go to university."
+   },
+   "ai_feedback": {
+    "kind": "speaking",
+    "part": "p2"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u08-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My brother looked so proud that my mother started to cry.",
+     "pron_bn": "মাই ব্রাদার লুকড সো প্রাউড দ্যাট মাই মাদার স্টার্টেড টু ক্রাই",
+     "bn": "ভাইকে এত গর্বিত দেখাচ্ছিল যে মা কেঁদে ফেললেন।",
+     "en": "Seeing my brother so pleased with himself made my mother cry.",
+     "forms": [
+      "looked",
+      "ceremony",
+      "himself",
+      "seeing"
+     ],
+     "example": {
+      "target": "At the ceremony, my brother looked so proud that my mother started to cry.",
+      "bn": "অনুষ্ঠানে ভাইকে এত গর্বিত দেখাচ্ছিল যে মা কেঁদে ফেললেন।",
+      "en": "At the ceremony, seeing my brother so pleased made my mother cry."
+     }
+    },
+    {
+     "id": "iel-p1-u08-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Looking back, it was the day I decided to go to university.",
+     "pron_bn": "লুকিং ব্যাক, ইট ওয়াজ দ্য ডে আই ডিসাইডেড টু গো টু ইউনিভার্সিটি",
+     "bn": "পেছন ফিরে তাকালে, সেদিনই আমি বিশ্ববিদ্যালয়ে যাওয়ার সিদ্ধান্ত নিয়েছিলাম।",
+     "en": "Thinking about it now, that day I made my choice to study at university.",
+     "example": {
+      "target": "Looking back, it was the day I decided to go to university too.",
+      "bn": "পেছন ফিরে তাকালে, সেদিনই আমিও বিশ্ববিদ্যালয়ে যাওয়ার সিদ্ধান্ত নিয়েছিলাম।",
+      "en": "Thinking about it now, that day I also made my choice to study at university."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u08-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: পূর্ণ Part 2 + Part 3 অনুশীলন",
+    "en": "Speaking: a full Part 2 + Part 3 practice"
+   },
+   "task": {
+    "bn": "কিউ কার্ড (Assisto-র লেখা): 'Describe a person you admire. You should say: who they are, how you know them, what they do, and explain why you admire them.' এক মিনিট নোট নিন, তারপর প্রায় দুই মিনিট বলুন। এরপর Part 3: 'Are role models more important for young people today? How might role models change in the future?' — মত, কারণ, তুলনা আর might/could দিয়ে অনুমান।",
+    "en": "Cue card (written by Assisto): 'Describe a person you admire. You should say: who they are, how you know them, what they do, and explain why you admire them.' Take one minute for notes, then speak for about two minutes. Then Part 3: 'Are role models more important for young people today? How might role models change in the future?' — opinion, reasons, comparison and speculation with might/could."
+   },
+   "checks": [
+    {
+     "any": [
+      "i'm going to talk about",
+      "i'd like to talk about",
+      "i want to talk about"
+     ],
+     "bn": "শুরু",
+     "en": "Opening"
+    },
+    {
+     "any": [
+      "admire",
+      "respect"
+     ],
+     "bn": "শ্রদ্ধার কারণ",
+     "en": "Why you admire them"
+    },
+    {
+     "any": [
+      "patient",
+      "generous",
+      "hard-working",
+      "confident",
+      "kind",
+      "honest"
+     ],
+     "bn": "স্বভাবের শব্দ",
+     "en": "Character words"
+    },
+    {
+     "any": [
+      "might",
+      "could",
+      "may"
+     ],
+     "bn": "অনুমান (might/could)",
+     "en": "Speculation (might/could)"
+    },
+    {
+     "any": [
+      "compared with",
+      "than",
+      "in the past"
+     ],
+     "bn": "তুলনা",
+     "en": "A comparison"
+    }
+   ],
+   "model": {
+    "target": "I'm going to talk about my aunt, who is a doctor in a government hospital in Mymensingh. I've known her all my life, of course. She works very long hours, but she is always patient with her patients, and she treats poor families for free on Fridays. I admire her because she is so generous that she never thinks about money first. As for role models, I'd say they are more important today, because young people see so many people online. In the future, role models might be people from social media, so we could need to teach young people how to choose good ones.",
+    "bn": "আমি আমার খালার কথা বলব, তিনি ময়মনসিংহের একটা সরকারি হাসপাতালের ডাক্তার। অবশ্যই, সারা জীবন ধরে তাঁকে চিনি। তিনি অনেক লম্বা সময় কাজ করেন, কিন্তু রোগীদের প্রতি সবসময় ধৈর্যশীল, আর শুক্রবারে গরিব পরিবারগুলোর বিনা পয়সায় চিকিৎসা করেন। আমি তাঁকে শ্রদ্ধা করি কারণ তিনি এত উদার যে কখনো আগে টাকার কথা ভাবেন না। আদর্শ মানুষ প্রসঙ্গে, আমি বলব আজ এর গুরুত্ব বেশি, কারণ তরুণেরা অনলাইনে অনেক মানুষ দেখে। ভবিষ্যতে হয়তো সামাজিক মাধ্যমের মানুষেরাই আদর্শ হবেন, তাই তরুণদের ভালো আদর্শ বেছে নিতে শেখানো দরকার হতে পারে।",
+    "en": "The speaker admires an aunt, a patient and generous doctor in Mymensingh who treats poor families free on Fridays, then argues role models matter more today and might come from social media in future."
+   },
+   "ai_feedback": {
+    "kind": "speaking",
+    "part": "p2"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u08-k01",
+     "type": "word",
+     "pos": "noun",
+     "target": "role model",
+     "pron_bn": "রোল মডেল",
+     "bn": "আদর্শ মানুষ, রোল মডেল",
+     "en": "a person whose behaviour others want to copy",
+     "plural": "role models",
+     "forms": [
+      "behaviour",
+      "copy"
+     ],
+     "example": {
+      "target": "My aunt is my role model.",
+      "bn": "আমার খালা আমার আদর্শ।",
+      "en": "I want to be like my aunt."
+     }
+    },
+    {
+     "id": "iel-p1-u08-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "She is so generous that she never thinks about money first.",
+     "pron_bn": "শি ইজ সো জেনারাস দ্যাট শি নেভার থিংকস অ্যাবাউট মানি ফার্স্ট",
+     "bn": "তিনি এত উদার যে কখনো আগে টাকার কথা ভাবেন না।",
+     "en": "Because she gives so much, money is never her first thought.",
+     "forms": [
+      "thought",
+      "thinks"
+     ],
+     "example": {
+      "target": "I admire her because she is so generous that she never thinks about money first.",
+      "bn": "আমি তাঁকে শ্রদ্ধা করি কারণ তিনি এত উদার যে কখনো আগে টাকার কথা ভাবেন না।",
+      "en": "I respect her: she gives so much that money is never her first thought."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "iel-p1-u08-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'generous' মানে কী?",
+     "en": "What does 'generous' mean?"
+    },
+    "explain": {
+     "bn": "generous = উদার।",
+     "en": "generous = happy to give."
+    },
+    "options": [
+     "অলস / lazy",
+     "উদার / happy to give",
+     "লাজুক / shy"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u08-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'fluency' মানে কী?",
+     "en": "What does 'fluency' mean?"
+    },
+    "explain": {
+     "bn": "fluency = সাবলীলতা।",
+     "en": "fluency = speaking smoothly."
+    },
+    "options": [
+     "উচ্চারণ / pronunciation",
+     "শব্দভান্ডার / vocabulary",
+     "সাবলীলতা / speaking smoothly"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u08-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "Part 2-এ নোট নেওয়ার সময় কত?",
+     "en": "How long do you have for notes in Part 2?"
+    },
+    "explain": {
+     "bn": "এক মিনিট।",
+     "en": "one minute."
+    },
+    "options": [
+     "one minute",
+     "ten seconds",
+     "five minutes"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u08-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+     "en": "Fill in the gap."
+    },
+    "explain": {
+     "bn": "so … that।",
+     "en": "so … that."
+    },
+    "target": "The day was so hot ___ we stayed inside.",
+    "answer": [
+     "that"
+    ]
+   },
+   {
+    "id": "iel-p1-u08-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "might + মূল রূপ।",
+     "en": "might + base form."
+    },
+    "options": [
+     "Robots might to do our jobs.",
+     "Robots might do our jobs.",
+     "Robots mights do our jobs."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u08-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "such a + বিশেষ্য + that।",
+     "en": "such a + noun + that."
+    },
+    "options": [
+     "It was so a nice day that we went out.",
+     "It was such nice day so we went out.",
+     "It was such a nice day that we went out."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u08-q07",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বন্ধনীর ক্রিয়ার অতীত রূপ লিখুন: (teach)",
+     "en": "Write the past form: (teach)"
+    },
+    "explain": {
+     "bn": "teach → taught।",
+     "en": "teach → taught."
+    },
+    "target": "She ___ me maths in class nine.",
+    "answer": [
+     "taught"
+    ]
+   },
+   {
+    "id": "iel-p1-u08-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: পরীক্ষার্থী কার কথা বলবেন?",
+     "en": "Listen: who is the candidate going to talk about?"
+    },
+    "explain": {
+     "bn": "my grandfather।",
+     "en": "my grandfather."
+    },
+    "tts": "I'm going to talk about my grandfather, who was a farmer.",
+    "options": [
+     "his grandfather",
+     "his father",
+     "his teacher"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u08-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ঘটনাটা কবে ঘটেছিল?",
+     "en": "Listen: when did it happen?"
+    },
+    "explain": {
+     "bn": "about three years ago।",
+     "en": "about three years ago."
+    },
+    "tts": "It happened about three years ago, during Eid.",
+    "options": [
+     "three months ago",
+     "three years ago",
+     "last week"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u08-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: বক্তা ভবিষ্যৎ নিয়ে কী অনুমান করেন?",
+     "en": "Listen: what does the speaker guess about the future?"
+    },
+    "explain": {
+     "bn": "might live alone।",
+     "en": "might live alone."
+    },
+    "tts": "In the future, more people might live alone.",
+    "options": [
+     "Cities will be smaller.",
+     "Families will be bigger.",
+     "More people might live alone."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u08-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Speak until the examiner stops you.' — আপনি এক মিনিট পরে থেমে যাবেন।",
+     "en": "Read: 'Speak until the examiner stops you.' — You should stop after one minute."
+    },
+    "explain": {
+     "bn": "পরীক্ষক না থামানো পর্যন্ত বলুন।",
+     "en": "Speak until the examiner stops you."
+    },
+    "answer": false
+   },
+   {
+    "id": "iel-p1-u08-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Write key words only.' — কোনটা ভালো নোট?",
+     "en": "Read: 'Write key words only.' — Which is a good note?"
+    },
+    "explain": {
+     "bn": "শুধু মূল শব্দ।",
+     "en": "Key words only."
+    },
+    "options": [
+     "uncle – Khulna – kind – fees",
+     "My uncle is a very kind man who lives in Khulna.",
+     "I am going to talk about my uncle."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u08-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আমি আমার মাকে নিয়ে বলব।' (I'm going to talk about …)",
+     "en": "Write in English: 'My talk is about my mother.' (start with I'm going to talk about)"
+    },
+    "explain": {
+     "bn": "I'm going to talk about my mother।",
+     "en": "I'm going to talk about my mother."
+    },
+    "answer": [
+     "I'm going to talk about my mother.",
+     "I am going to talk about my mother.",
+     "I'm going to talk about my mother"
+    ]
+   },
+   {
+    "id": "iel-p1-u08-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "সময় + কর্তা + might + মূল রূপ।",
+     "en": "Time + subject + might + base form."
+    },
+    "answer": [
+     "In",
+     "the",
+     "future,",
+     "prices",
+     "might",
+     "rise."
+    ]
+   }
+  ]
+ }
+}

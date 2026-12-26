@@ -1,0 +1,1682 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "iel",
+ "level": "P1",
+ "unit": 3,
+ "id": "iel-p1-u03",
+ "version": 1,
+ "title": {
+  "bn": "লিসেনিং: ম্যাপ, পথ ও বহুনির্বাচনী (Part 2-ধাঁচ)",
+  "en": "Listening: maps, directions and multiple choice (Part 2 style)"
+ },
+ "can_do": {
+  "bn": "একজন গাইডের বর্ণনা শুনে ম্যাপে জায়গা চিনতে পারবেন (to the left of, at the end of, opposite); পথ বোঝার ক্রিয়া বুঝবেন (go past, walk along, cross); বহুনির্বাচনী প্রশ্নে কাছাকাছি শোনানো ভুল উত্তর বাদ দিতে পারবেন।",
+  "en": "Follow a guide's talk and find places on a map (to the left of, at the end of, opposite); understand direction verbs (go past, walk along, cross); rule out wrong options that sound close in multiple-choice questions."
+ },
+ "lessons": [
+  {
+   "id": "iel-p1-u03-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ম্যাপের জায়গা",
+    "en": "Words: places on a map"
+   },
+   "intro": {
+    "bn": "Part 2-এ প্রায়ই একজন গাইড বা কর্মকর্তা কোনো পার্ক, জাদুঘর বা ক্যাম্পাসের বর্ণনা দেন। ম্যাপের শব্দগুলো আগে থেকে চিনুন।",
+    "en": "In Part 2 a guide or an official often describes a park, a museum or a campus. Learn the map words first."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u03-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "entrance",
+     "pron_bn": "এন্ট্রান্স",
+     "bn": "প্রবেশপথ",
+     "en": "the door or gate where you go in",
+     "plural": "entrances",
+     "example": {
+      "target": "The main entrance is on Park Road.",
+      "bn": "প্রধান প্রবেশপথ পার্ক রোডে।",
+      "en": "You go in from Park Road."
+     }
+    },
+    {
+     "id": "iel-p1-u03-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "exit",
+     "pron_bn": "এক্সিট",
+     "bn": "বের হওয়ার পথ",
+     "en": "the door or gate where you go out",
+     "plural": "exits",
+     "forms": [
+      "cafe"
+     ],
+     "example": {
+      "target": "The exit is next to the cafe.",
+      "bn": "বের হওয়ার পথ ক্যাফের পাশে।",
+      "en": "You go out close to the cafe."
+     }
+    },
+    {
+     "id": "iel-p1-u03-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "cafe",
+     "pron_bn": "ক্যাফে",
+     "bn": "ক্যাফে, ছোট খাবারের দোকান",
+     "en": "a small place that sells drinks and light meals",
+     "plural": "cafes",
+     "example": {
+      "target": "Let's have tea at the cafe.",
+      "bn": "চলো ক্যাফেতে চা খাই।",
+      "en": "We can drink tea at the little restaurant."
+     }
+    },
+    {
+     "id": "iel-p1-u03-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "gallery",
+     "pron_bn": "গ্যালারি",
+     "bn": "প্রদর্শনী কক্ষ, গ্যালারি",
+     "en": "a room or a building where people look at art or old things",
+     "plural": "galleries",
+     "forms": [
+      "upstairs",
+      "art"
+     ],
+     "example": {
+      "target": "The photo gallery is upstairs.",
+      "bn": "ছবির গ্যালারি ওপরতলায়।",
+      "en": "The room with photos is on the floor above."
+     }
+    },
+    {
+     "id": "iel-p1-u03-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "car park",
+     "pron_bn": "কার পার্ক",
+     "bn": "গাড়ি রাখার জায়গা",
+     "en": "an area where you can leave a car",
+     "plural": "car parks",
+     "example": {
+      "target": "The car park is behind the main building.",
+      "bn": "গাড়ি রাখার জায়গা প্রধান ভবনের পেছনে।",
+      "en": "You can leave your car at the back of the main building."
+     }
+    },
+    {
+     "id": "iel-p1-u03-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "path",
+     "pron_bn": "পাথ",
+     "bn": "হাঁটার পথ",
+     "en": "a narrow way for walking",
+     "plural": "paths",
+     "forms": [
+      "follow",
+      "narrow"
+     ],
+     "example": {
+      "target": "Follow the path along the lake.",
+      "bn": "লেকের পাশের পথ ধরে চলুন।",
+      "en": "Walk on the narrow way by the lake."
+     }
+    },
+    {
+     "id": "iel-p1-u03-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "bridge",
+     "pron_bn": "ব্রিজ",
+     "bn": "সেতু",
+     "en": "a structure that goes over a river or a road",
+     "plural": "bridges",
+     "example": {
+      "target": "Cross the small bridge to the island.",
+      "bn": "ছোট সেতুটা পার হয়ে দ্বীপে যান।",
+      "en": "Go over the little bridge to the island."
+     }
+    },
+    {
+     "id": "iel-p1-u03-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "toilet",
+     "pron_bn": "টয়লেট",
+     "bn": "শৌচাগার",
+     "en": "a room with a toilet you can use",
+     "plural": "toilets",
+     "example": {
+      "target": "The toilets are near the exit.",
+      "bn": "শৌচাগার বের হওয়ার পথের কাছে।",
+      "en": "You can find the toilets close to the exit."
+     }
+    },
+    {
+     "id": "iel-p1-u03-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "information desk",
+     "pron_bn": "ইনফরমেশন ডেস্ক",
+     "bn": "তথ্যকেন্দ্র",
+     "en": "a place where staff answer visitors' questions",
+     "plural": "information desks",
+     "forms": [
+      "staff",
+      "visitors",
+      "help"
+     ],
+     "example": {
+      "target": "Ask at the information desk for a map.",
+      "bn": "ম্যাপের জন্য তথ্যকেন্দ্রে জিজ্ঞেস করুন।",
+      "en": "Get a map from the help desk."
+     }
+    },
+    {
+     "id": "iel-p1-u03-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "garden",
+     "pron_bn": "গার্ডেন",
+     "bn": "বাগান",
+     "en": "an area with plants and flowers",
+     "plural": "gardens",
+     "forms": [
+      "rose",
+      "roses",
+      "flowers"
+     ],
+     "example": {
+      "target": "There is a rose garden in the middle.",
+      "bn": "মাঝখানে একটা গোলাপ বাগান আছে।",
+      "en": "In the centre there are roses."
+     }
+    },
+    {
+     "id": "iel-p1-u03-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "playground",
+     "pron_bn": "প্লেগ্রাউন্ড",
+     "bn": "খেলার মাঠ (শিশুদের)",
+     "en": "a place with swings for children to play",
+     "plural": "playgrounds",
+     "forms": [
+      "swings"
+     ],
+     "example": {
+      "target": "The playground is to the left of the lake.",
+      "bn": "খেলার মাঠ লেকের বাঁ দিকে।",
+      "en": "The children's play area is on the left side of the lake."
+     }
+    },
+    {
+     "id": "iel-p1-u03-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "staff",
+     "pron_bn": "স্টাফ",
+     "bn": "কর্মী (সবাই মিলে)",
+     "en": "the people who work in a place",
+     "plural": "-",
+     "example": {
+      "target": "The staff wear green shirts.",
+      "bn": "কর্মীরা সবুজ শার্ট পরেন।",
+      "en": "The people who work there have green shirts."
+     }
+    },
+    {
+     "id": "iel-p1-u03-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "visitor",
+     "pron_bn": "ভিজিটর",
+     "bn": "দর্শনার্থী",
+     "en": "a person who comes to see a place",
+     "plural": "visitors",
+     "example": {
+      "target": "The museum has many visitors on Friday.",
+      "bn": "শুক্রবার জাদুঘরে অনেক দর্শনার্থী আসেন।",
+      "en": "Lots of people come to see the museum on Friday."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u03-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: অবস্থান ও দিক",
+    "en": "Words: position and direction"
+   },
+   "intro": {
+    "bn": "A1-এ next to, opposite শিখেছেন। এবার ম্যাপের জন্য লম্বা বাক্যাংশ: to the left of, at the end of, in the corner — আর চলার ক্রিয়া: go past, walk along।",
+    "en": "At A1 you learnt next to and opposite. Now the longer map phrases: to the left of, at the end of, in the corner — and movement verbs: go past, walk along."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u03-n01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "to the left of",
+     "pron_bn": "টু দ্য লেফট অফ",
+     "bn": "… এর বাঁ দিকে",
+     "en": "on the left side of",
+     "example": {
+      "target": "The cafe is to the left of the entrance.",
+      "bn": "ক্যাফে প্রবেশপথের বাঁ দিকে।",
+      "en": "The cafe is on the left side of the way in."
+     }
+    },
+    {
+     "id": "iel-p1-u03-n02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "to the right of",
+     "pron_bn": "টু দ্য রাইট অফ",
+     "bn": "… এর ডান দিকে",
+     "en": "on the right side of",
+     "example": {
+      "target": "The gallery is to the right of the garden.",
+      "bn": "গ্যালারি বাগানের ডান দিকে।",
+      "en": "The gallery is on the right side of the garden."
+     }
+    },
+    {
+     "id": "iel-p1-u03-n03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "at the end of",
+     "pron_bn": "অ্যাট দ্য এন্ড অফ",
+     "bn": "… এর শেষ মাথায়",
+     "en": "where something finishes",
+     "example": {
+      "target": "The toilets are at the end of the path.",
+      "bn": "শৌচাগার পথের শেষ মাথায়।",
+      "en": "You find the toilets where the path finishes."
+     }
+    },
+    {
+     "id": "iel-p1-u03-n04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in the corner",
+     "pron_bn": "ইন দ্য কর্নার",
+     "bn": "কোণায়",
+     "en": "where two sides meet",
+     "forms": [
+      "meet"
+     ],
+     "example": {
+      "target": "The shop is in the corner of the building.",
+      "bn": "দোকানটা ভবনের কোণায়।",
+      "en": "The shop is where two walls of the building meet."
+     }
+    },
+    {
+     "id": "iel-p1-u03-n05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in the middle of",
+     "pron_bn": "ইন দ্য মিডল অফ",
+     "bn": "… এর মাঝখানে",
+     "en": "in the centre of",
+     "forms": [
+      "fountain",
+      "centre",
+      "stands"
+     ],
+     "example": {
+      "target": "There is a fountain in the middle of the garden.",
+      "bn": "বাগানের মাঝখানে একটা ফোয়ারা আছে।",
+      "en": "A fountain stands at the centre of the garden."
+     }
+    },
+    {
+     "id": "iel-p1-u03-n06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "go past",
+     "pron_bn": "গো পাস্ট",
+     "bn": "… পার হয়ে যাওয়া (পাশ দিয়ে)",
+     "en": "to walk by something and keep going",
+     "forms": [
+      "turn"
+     ],
+     "example": {
+      "target": "Go past the cafe and turn right.",
+      "bn": "ক্যাফে পার হয়ে ডানে ঘুরুন।",
+      "en": "Walk by the cafe, then turn right."
+     }
+    },
+    {
+     "id": "iel-p1-u03-n07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "walk along",
+     "pron_bn": "ওয়াক অ্যালং",
+     "bn": "… ধরে হাঁটা",
+     "en": "to walk from one end of a road or a path towards the other",
+     "forms": [
+      "towards"
+     ],
+     "example": {
+      "target": "Walk along the river for five minutes.",
+      "bn": "পাঁচ মিনিট নদীর ধার ধরে হাঁটুন।",
+      "en": "Follow the river on foot for five minutes."
+     }
+    },
+    {
+     "id": "iel-p1-u03-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "turn",
+     "pron_bn": "টার্ন",
+     "bn": "ঘোরা, মোড় নেওয়া",
+     "en": "to change direction",
+     "conj": {
+      "base": "turn",
+      "s3": "turns",
+      "ing": "turning",
+      "past": "turned"
+     },
+     "forms": [
+      "direction"
+     ],
+     "example": {
+      "target": "Turn left at the bridge.",
+      "bn": "সেতুর কাছে বাঁয়ে ঘুরুন।",
+      "en": "Change direction to the left at the bridge."
+     }
+    },
+    {
+     "id": "iel-p1-u03-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "close",
+     "pron_bn": "ক্লোজ",
+     "bn": "বন্ধ করা, বন্ধ হওয়া",
+     "en": "to shut; to stop being open for people",
+     "conj": {
+      "base": "close",
+      "s3": "closes",
+      "ing": "closing",
+      "past": "closed"
+     },
+     "forms": [
+      "shuts",
+      "shut"
+     ],
+     "example": {
+      "target": "The museum closes at five on Friday.",
+      "bn": "শুক্রবার জাদুঘর পাঁচটায় বন্ধ হয়।",
+      "en": "The museum shuts at five on Friday."
+     }
+    },
+    {
+     "id": "iel-p1-u03-n10",
+     "type": "word",
+     "pos": "prep",
+     "target": "towards",
+     "pron_bn": "টুওয়ার্ডস",
+     "bn": "… এর দিকে",
+     "en": "in the direction of",
+     "example": {
+      "target": "Walk towards the lake.",
+      "bn": "লেকের দিকে হাঁটুন।",
+      "en": "Go in the direction of the lake."
+     }
+    },
+    {
+     "id": "iel-p1-u03-n11",
+     "type": "word",
+     "pos": "adv",
+     "target": "straight on",
+     "pron_bn": "স্ট্রেইট অন",
+     "bn": "সোজা সামনে",
+     "en": "forward, without turning",
+     "forms": [
+      "forward",
+      "until"
+     ],
+     "example": {
+      "target": "Go straight on until you see the gate.",
+      "bn": "গেট না দেখা পর্যন্ত সোজা চলুন।",
+      "en": "Keep walking forward up to the gate."
+     }
+    },
+    {
+     "id": "iel-p1-u03-n12",
+     "type": "word",
+     "pos": "prep",
+     "target": "beside",
+     "pron_bn": "বিসাইড",
+     "bn": "পাশে",
+     "en": "at the side of, next to",
+     "forms": [
+      "bench"
+     ],
+     "example": {
+      "target": "The bench is beside the tree.",
+      "bn": "বেঞ্চটা গাছের পাশে।",
+      "en": "The seat is next to the tree."
+     }
+    },
+    {
+     "id": "iel-p1-u03-n13",
+     "type": "word",
+     "pos": "adv",
+     "target": "upstairs",
+     "pron_bn": "আপস্টেয়ার্স",
+     "bn": "ওপরতলায়",
+     "en": "on a higher floor",
+     "example": {
+      "target": "The photo gallery is upstairs.",
+      "bn": "ছবির গ্যালারি ওপরতলায়।",
+      "en": "The photo room is on the floor above."
+     }
+    },
+    {
+     "id": "iel-p1-u03-n14",
+     "type": "word",
+     "pos": "adj",
+     "target": "located",
+     "pron_bn": "লোকেটেড",
+     "bn": "অবস্থিত",
+     "en": "in a particular place",
+     "forms": [
+      "particular"
+     ],
+     "example": {
+      "target": "The museum is located in the old town.",
+      "bn": "জাদুঘরটা পুরান শহরে অবস্থিত।",
+      "en": "You can find the museum in the old part of the city."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u03-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: গাইডের কথা ও বহুনির্বাচনী",
+    "en": "Phrases: a guide's talk and multiple choice"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u03-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "As you come in, …",
+     "pron_bn": "অ্যাজ ইউ কাম ইন",
+     "bn": "ঢোকার সময়, … (ম্যাপের শুরুর বিন্দু)",
+     "en": "the starting point of a map description",
+     "forms": [
+      "office"
+     ],
+     "example": {
+      "target": "As you come in, the ticket office is on your right.",
+      "bn": "ঢুকতেই টিকিট অফিস আপনার ডানে।",
+      "en": "At the way in, the ticket office is on your right."
+     }
+    },
+    {
+     "id": "iel-p1-u03-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "on your left",
+     "pron_bn": "অন ইওর লেফট",
+     "bn": "আপনার বাঁ দিকে",
+     "en": "on the left side from where you stand",
+     "example": {
+      "target": "When you cross the bridge, the garden is on your left.",
+      "bn": "সেতু পার হলে বাগান আপনার বাঁ দিকে।",
+      "en": "After the bridge, the garden is on the left side."
+     }
+    },
+    {
+     "id": "iel-p1-u03-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "You can't miss it.",
+     "pron_bn": "ইউ কান্ট মিস ইট",
+     "bn": "চোখ এড়াবে না।",
+     "en": "It is very easy to find; you will not fail to see it.",
+     "forms": [
+      "faces",
+      "fail"
+     ],
+     "example": {
+      "target": "The red building is opposite the gate. You can't miss it.",
+      "bn": "লাল ভবনটা গেটের উল্টো দিকে। চোখ এড়াবে না।",
+      "en": "The red building faces the gate. You will not fail to see it."
+     }
+    },
+    {
+     "id": "iel-p1-u03-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'll start with …",
+     "pron_bn": "আইল স্টার্ট উইথ",
+     "bn": "শুরু করছি … দিয়ে (বক্তা বিষয় বদলাচ্ছেন)",
+     "en": "the speaker begins a new point",
+     "forms": [
+      "opening",
+      "times"
+     ],
+     "example": {
+      "target": "I'll start with the opening times.",
+      "bn": "শুরু করছি খোলার সময় দিয়ে।",
+      "en": "First, the speaker talks about when it is open."
+     }
+    },
+    {
+     "id": "iel-p1-u03-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Moving on to …",
+     "pron_bn": "মুভিং অন টু",
+     "bn": "এবার … প্রসঙ্গে (নতুন অংশ শুরু)",
+     "en": "a signal that the next topic is starting",
+     "example": {
+      "target": "Moving on to the prices, children go free.",
+      "bn": "এবার দামের কথা: শিশুদের টাকা লাগে না।",
+      "en": "Next, about the prices: children enter for free."
+     }
+    },
+    {
+     "id": "iel-p1-u03-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "This is a change from last year.",
+     "pron_bn": "দিস ইজ আ চেঞ্জ ফ্রম লাস্ট ইয়ার",
+     "bn": "গত বছরের চেয়ে এটা নতুন বদল।",
+     "en": "Things are different now compared with last year.",
+     "forms": [
+      "compared",
+      "shuts"
+     ],
+     "example": {
+      "target": "The cafe now closes at six. This is a change from last year.",
+      "bn": "ক্যাফে এখন ছয়টায় বন্ধ হয়। গত বছরের চেয়ে এটা নতুন বদল।",
+      "en": "The cafe shuts at six now; things are different compared with last year."
+     }
+    },
+    {
+     "id": "iel-p1-u03-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Most visitors think …, but …",
+     "pron_bn": "মোস্ট ভিজিটরস থিংক … বাট",
+     "bn": "বেশিরভাগ দর্শনার্থী মনে করেন …, কিন্তু … (ফাঁদ: আসল উত্তর পরে)",
+     "en": "a trap: the real answer comes after but",
+     "forms": [
+      "expect",
+      "favourite"
+     ],
+     "example": {
+      "target": "Most visitors think the gallery is the best thing to see, but the garden is more popular.",
+      "bn": "বেশিরভাগ মনে করেন গ্যালারি সেরা, কিন্তু বাগানটা বেশি জনপ্রিয়।",
+      "en": "People expect the gallery to be the favourite; in fact the garden is liked more."
+     }
+    },
+    {
+     "id": "iel-p1-u03-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "free of charge",
+     "pron_bn": "ফ্রি অফ চার্জ",
+     "bn": "বিনা মূল্যে",
+     "en": "with a price of zero",
+     "forms": [
+      "entry"
+     ],
+     "example": {
+      "target": "Entry for children is free of charge.",
+      "bn": "শিশুদের প্রবেশ বিনা মূল্যে।",
+      "en": "Children go in for free."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u03-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: ম্যাপের বর্ণনা",
+    "en": "Sentences: describing a map"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u03-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The cafe is located between the gallery and the lake.",
+     "pron_bn": "দ্য ক্যাফে ইজ লোকেটেড বিটুইন দ্য গ্যালারি অ্যান্ড দ্য লেক",
+     "bn": "ক্যাফেটা গ্যালারি আর লেকের মাঝখানে অবস্থিত।",
+     "en": "You find the cafe in the space with the gallery on one side and the lake on the other.",
+     "forms": [
+      "sits",
+      "side",
+      "space"
+     ],
+     "example": {
+      "target": "On the map, the cafe is located between the gallery and the lake.",
+      "bn": "ম্যাপে ক্যাফেটা গ্যালারি আর লেকের মাঝখানে অবস্থিত।",
+      "en": "On the map, the cafe sits with the gallery on one side and the lake on the other."
+     }
+    },
+    {
+     "id": "iel-p1-u03-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Walk along the path and go past the playground.",
+     "pron_bn": "ওয়াক অ্যালং দ্য পাথ অ্যান্ড গো পাস্ট দ্য প্লেগ্রাউন্ড",
+     "bn": "পথ ধরে হাঁটুন আর খেলার মাঠ পার হয়ে যান।",
+     "en": "Follow the path and walk by the children's play area.",
+     "example": {
+      "target": "First walk along the path and go past the playground.",
+      "bn": "প্রথমে পথ ধরে হাঁটুন আর খেলার মাঠ পার হয়ে যান।",
+      "en": "First follow the path and walk by the children's play area."
+     }
+    },
+    {
+     "id": "iel-p1-u03-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The toilets are at the end of the corridor.",
+     "pron_bn": "দ্য টয়লেটস আর অ্যাট দ্য এন্ড অফ দ্য করিডর",
+     "bn": "শৌচাগার বারান্দার শেষ মাথায়।",
+     "en": "You find the toilets where the long hall finishes.",
+     "forms": [
+      "corridor",
+      "hall"
+     ],
+     "example": {
+      "target": "On the first floor, the toilets are at the end of the corridor.",
+      "bn": "দোতলায়, শৌচাগার বারান্দার শেষ মাথায়।",
+      "en": "On the first floor, the toilets are where the long hall finishes."
+     }
+    },
+    {
+     "id": "iel-p1-u03-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The new gallery is opposite the main entrance.",
+     "pron_bn": "দ্য নিউ গ্যালারি ইজ অপজিট দ্য মেইন এন্ট্রান্স",
+     "bn": "নতুন গ্যালারিটা প্রধান প্রবেশপথের ঠিক উল্টো দিকে।",
+     "en": "The new gallery faces the main way in.",
+     "example": {
+      "target": "You can't miss it: the new gallery is opposite the main entrance.",
+      "bn": "চোখ এড়াবে না: নতুন গ্যালারিটা প্রধান প্রবেশপথের উল্টো দিকে।",
+      "en": "You will not fail to see it: the new gallery faces the main way in."
+     }
+    },
+    {
+     "id": "iel-p1-u03-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Turn right at the fountain and the shop is on your left.",
+     "pron_bn": "টার্ন রাইট অ্যাট দ্য ফাউন্টেন অ্যান্ড দ্য শপ ইজ অন ইওর লেফট",
+     "bn": "ফোয়ারার কাছে ডানে ঘুরলে দোকানটা আপনার বাঁ দিকে।",
+     "en": "After a right turn at the fountain, the shop is on the left side.",
+     "example": {
+      "target": "Walk straight on, turn right at the fountain and the shop is on your left.",
+      "bn": "সোজা হাঁটুন, ফোয়ারার কাছে ডানে ঘুরুন, দোকানটা আপনার বাঁ দিকে।",
+      "en": "Go forward, take a right turn at the fountain, and the shop is on the left side."
+     }
+    },
+    {
+     "id": "iel-p1-u03-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The car park is behind the information desk.",
+     "pron_bn": "দ্য কার পার্ক ইজ বিহাইন্ড দ্য ইনফরমেশন ডেস্ক",
+     "bn": "গাড়ি রাখার জায়গা তথ্যকেন্দ্রের পেছনে।",
+     "en": "You can leave your car at the back of the help desk.",
+     "example": {
+      "target": "For drivers, the car park is behind the information desk.",
+      "bn": "চালকদের জন্য: গাড়ি রাখার জায়গা তথ্যকেন্দ্রের পেছনে।",
+      "en": "For drivers: you can leave your car at the back of the help desk."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u03-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: অবস্থান ও দিক — is located, to the left of, go past",
+    "en": "Grammar: position and direction — is located, to the left of, go past"
+   },
+   "explain": {
+    "bn": "১) অবস্থান বলার কাঠামো: জায়গা + is (located) + অবস্থানের শব্দ + জায়গা। The cafe is (located) to the left of the entrance। বাংলায় 'প্রবেশপথের বাঁ দিকে' — ইংরেজিতে ক্রম উল্টো: to the left of the entrance।\n২) of ভুলবেন না: in front of, to the left of, at the end of, in the middle of — কিন্তু next to, opposite, behind, between-এর পরে of নেই।\n৩) between A and B: The cafe is between the gallery and the lake (or নয়, and)।\n৪) চলার নির্দেশ হুকুমের রূপে: Go past …, Walk along …, Turn left at …, Cross …, Go straight on until …।\n৫) কৌশল: ম্যাপে আগে শুরুর বিন্দু (You are here / the entrance) খুঁজুন; বক্তা left/right বললে নিজেকে ম্যাপের ভেতরে হাঁটতে কল্পনা করুন।\n৬) সাধারণ ভুল: 'next of the bank' (ঠিক: next to the bank), 'opposite of the gate' (ঠিক: opposite the gate), 'between the lake or the cafe' (ঠিক: between the lake and the cafe)।",
+    "en": "1) To say where: place + is (located) + position word + place. The cafe is (located) to the left of the entrance. Bangla says 'probeshpother bam dike'; English reverses it: to the left of the entrance.\n2) Do not forget of: in front of, to the left of, at the end of, in the middle of — but no of after next to, opposite, behind, between.\n3) between A and B: The cafe is between the gallery and the lake (and, not or).\n4) Directions use the imperative: Go past …, Walk along …, Turn left at …, Cross …, Go straight on until ….\n5) Strategy: find the starting point on the map first (You are here / the entrance); when the speaker says left or right, imagine yourself walking inside the map.\n6) Common mistakes: 'next of the bank' (right: next to the bank), 'opposite of the gate' (right: opposite the gate), 'between the lake or the cafe' (right: between the lake and the cafe)."
+   },
+   "table": [
+    [
+     "with of",
+     "in front of · to the left of · at the end of",
+     "The cafe is to the left of the entrance."
+    ],
+    [
+     "without of",
+     "next to · opposite · behind · between … and …",
+     "The shop is opposite the gate."
+    ],
+    [
+     "directions",
+     "go past · walk along · turn left at · cross",
+     "Go past the cafe and turn left at the bridge."
+    ]
+   ],
+   "items": [
+    {
+     "id": "iel-p1-u03-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "to the left of · at the end of",
+     "pron_bn": "টু দ্য লেফট অফ · অ্যাট দ্য এন্ড অফ",
+     "bn": "of লাগে: … এর বাঁ দিকে, … এর শেষে",
+     "en": "position phrases that need of",
+     "example": {
+      "target": "The garden is to the left of the cafe.",
+      "bn": "বাগানটা ক্যাফের বাঁ দিকে।",
+      "en": "The garden is on the left side of the cafe."
+     }
+    },
+    {
+     "id": "iel-p1-u03-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "next to · opposite · behind",
+     "pron_bn": "নেক্সট টু · অপজিট · বিহাইন্ড",
+     "bn": "of লাগে না: পাশে, উল্টো দিকে, পেছনে",
+     "en": "position words used without of",
+     "example": {
+      "target": "The bank is opposite the post office.",
+      "bn": "ব্যাংকটা পোস্ট অফিসের উল্টো দিকে।",
+      "en": "The bank faces the post office."
+     }
+    },
+    {
+     "id": "iel-p1-u03-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "between the lake and the cafe",
+     "pron_bn": "বিটুইন দ্য লেক অ্যান্ড দ্য ক্যাফে",
+     "bn": "লেক আর ক্যাফের মাঝখানে (between … and …)",
+     "en": "in the space with the lake on one side and the cafe on the other",
+     "example": {
+      "target": "The playground is between the lake and the cafe.",
+      "bn": "খেলার মাঠ লেক আর ক্যাফের মাঝখানে।",
+      "en": "The play area has the lake on one side and the cafe on the other."
+     }
+    },
+    {
+     "id": "iel-p1-u03-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Go past … and turn left at …",
+     "pron_bn": "গো পাস্ট … অ্যান্ড টার্ন লেফট অ্যাট",
+     "bn": "… পার হয়ে … এর কাছে বাঁয়ে ঘুরুন",
+     "en": "a direction with two steps",
+     "example": {
+      "target": "Go past the gallery and turn left at the fountain.",
+      "bn": "গ্যালারি পার হয়ে ফোয়ারার কাছে বাঁয়ে ঘুরুন।",
+      "en": "Walk by the gallery, then turn to the left at the fountain."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u03-g-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "next to — of নয়।",
+      "en": "next to — not of."
+     },
+     "options": [
+      "The shop is next to the bank.",
+      "The shop is next of the bank.",
+      "The shop is next the bank of."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "iel-p1-u03-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "opposite-এর পরে of নেই।",
+      "en": "No of after opposite."
+     },
+     "options": [
+      "The cafe is opposite of the gate.",
+      "The cafe is opposite the gate.",
+      "The cafe is opposite to of the gate."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "iel-p1-u03-g-x3",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+      "en": "Fill in the gap."
+     },
+     "explain": {
+      "bn": "at the end of।",
+      "en": "at the end of."
+     },
+     "target": "The toilets are at the end ___ the path.",
+     "answer": [
+      "of"
+     ]
+    },
+    {
+     "id": "iel-p1-u03-g-x4",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+      "en": "Fill in the gap."
+     },
+     "explain": {
+      "bn": "between … and …।",
+      "en": "between … and …."
+     },
+     "target": "The garden is between the gallery ___ the lake.",
+     "answer": [
+      "and"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u03-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: পার্কের ম্যাপের নির্দেশিকা",
+    "en": "Reading: a park map guide"
+   },
+   "text": {
+    "target": "RIVERSIDE HERITAGE PARK — VISITOR GUIDE\nAs you come in through the main entrance on Lake Road, the ticket office is on your right and the information desk is on your left. Walk straight on along the main path. The rose garden is in the middle of the park, and there is a fountain in its centre. To the left of the garden you will find the children's playground. The photo gallery is located at the end of the main path, opposite the cafe. To reach the island, cross the small bridge behind the gallery. The car park is behind the ticket office. Please note: this year the cafe closes at 6 pm, not 8 pm, and entry for children under five is free of charge.",
+    "bn": "রিভারসাইড হেরিটেজ পার্ক — দর্শনার্থী গাইড\nলেক রোডের প্রধান প্রবেশপথ দিয়ে ঢুকতেই টিকিট অফিস আপনার ডানে আর তথ্যকেন্দ্র বাঁয়ে। প্রধান পথ ধরে সোজা হাঁটুন। গোলাপ বাগান পার্কের মাঝখানে, আর তার কেন্দ্রে একটা ফোয়ারা। বাগানের বাঁ দিকে শিশুদের খেলার মাঠ। ছবির গ্যালারি প্রধান পথের শেষ মাথায়, ক্যাফের উল্টো দিকে। দ্বীপে যেতে গ্যালারির পেছনের ছোট সেতুটা পার হন। গাড়ি রাখার জায়গা টিকিট অফিসের পেছনে। খেয়াল করুন: এ বছর ক্যাফে রাত ৮টায় নয়, সন্ধ্যা ৬টায় বন্ধ হয়, আর পাঁচ বছরের কম বয়সী শিশুদের প্রবেশ বিনা মূল্যে।",
+    "en": "A park guide: ticket office right and information desk left of the entrance; the rose garden with a fountain in the middle; the playground left of the garden; the gallery at the end of the main path opposite the cafe; a bridge behind the gallery to the island; parking behind the ticket office; the cafe closes at 6 pm this year; under-fives free."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u03-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "ticket office",
+     "pron_bn": "টিকিট অফিস",
+     "bn": "টিকিট অফিস",
+     "en": "the place where you buy tickets",
+     "plural": "ticket offices",
+     "forms": [
+      "opens"
+     ],
+     "example": {
+      "target": "The ticket office opens at nine.",
+      "bn": "টিকিট অফিস নয়টায় খোলে।",
+      "en": "You can buy tickets from nine."
+     }
+    },
+    {
+     "id": "iel-p1-u03-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "fountain",
+     "pron_bn": "ফাউন্টেন",
+     "bn": "ফোয়ারা",
+     "en": "a structure that sends water up into the air",
+     "plural": "fountains",
+     "forms": [
+      "structure"
+     ],
+     "example": {
+      "target": "Children love the fountain in the garden.",
+      "bn": "বাচ্চারা বাগানের ফোয়ারাটা খুব ভালোবাসে।",
+      "en": "Kids like the water that goes up in the garden."
+     }
+    },
+    {
+     "id": "iel-p1-u03-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "reach",
+     "pron_bn": "রিচ",
+     "bn": "পৌঁছানো",
+     "en": "to arrive at a place",
+     "conj": {
+      "base": "reach",
+      "s3": "reaches",
+      "ing": "reaching",
+      "past": "reached"
+     },
+     "example": {
+      "target": "To reach the island, cross the bridge.",
+      "bn": "দ্বীপে পৌঁছাতে সেতুটা পার হন।",
+      "en": "Go over the bridge to get to the island."
+     }
+    },
+    {
+     "id": "iel-p1-u03-r04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Please note:",
+     "pron_bn": "প্লিজ নোট",
+     "bn": "খেয়াল করুন: (জরুরি তথ্যের আগে)",
+     "en": "a signal that important information comes next",
+     "forms": [
+      "shuts"
+     ],
+     "example": {
+      "target": "Please note: the cafe closes at six.",
+      "bn": "খেয়াল করুন: ক্যাফে ছয়টায় বন্ধ হয়।",
+      "en": "Important: the cafe shuts at six."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u03-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তথ্যকেন্দ্র প্রবেশপথ দিয়ে ঢুকলে ডান দিকে।",
+      "en": "The information desk is on your right as you come in."
+     },
+     "explain": {
+      "bn": "the information desk is on your left — বাঁ দিকে; ডানে টিকিট অফিস।",
+      "en": "the information desk is on your left; the ticket office is on the right."
+     },
+     "answer": false
+    },
+    {
+     "id": "iel-p1-u03-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ছবির গ্যালারি কোথায়?",
+      "en": "Where is the photo gallery?"
+     },
+     "explain": {
+      "bn": "at the end of the main path, opposite the cafe।",
+      "en": "at the end of the main path, opposite the cafe."
+     },
+     "options": [
+      "in the middle of the park",
+      "behind the ticket office",
+      "at the end of the main path, opposite the cafe"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "iel-p1-u03-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "এ বছর ক্যাফে রাত ৮টায় বন্ধ হয়।",
+      "en": "This year the cafe closes at 8 pm."
+     },
+     "explain": {
+      "bn": "closes at 6 pm, not 8 pm — সন্ধ্যা ৬টায়।",
+      "en": "closes at 6 pm, not 8 pm."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u03-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: জাদুঘরের গাইডের পরিচিতি (Part 2-ধাঁচ)",
+    "en": "Listening: a museum guide's introduction (Part 2 style)"
+   },
+   "script": [
+    {
+     "spk": "Guide",
+     "text": "Good morning, everyone, and welcome to the City Museum. I'll start with a few practical points.",
+     "bn": "সবাইকে শুভ সকাল, সিটি জাদুঘরে স্বাগতম। শুরু করছি কয়েকটা দরকারি কথা দিয়ে।",
+     "en": "Good morning and welcome to the City Museum; first, some useful points."
+    },
+    {
+     "spk": "Guide",
+     "text": "As you come in, the shop is on your right. The toilets are at the end of the corridor, next to the lift.",
+     "bn": "ঢুকতেই দোকান আপনার ডানে। শৌচাগার বারান্দার শেষ মাথায়, লিফটের পাশে।",
+     "en": "At the way in the shop is on the right; the toilets are where the hall ends, by the lift."
+    },
+    {
+     "spk": "Guide",
+     "text": "Moving on to the galleries. Most visitors think the river boats gallery is on the ground floor, but in fact it is upstairs.",
+     "bn": "এবার গ্যালারির কথা। বেশিরভাগ দর্শনার্থী ভাবেন নদীর নৌকার গ্যালারি নিচতলায়, কিন্তু আসলে সেটা ওপরতলায়।",
+     "en": "Now the galleries: people expect the boats gallery downstairs, but it is on the floor above."
+    },
+    {
+     "spk": "Guide",
+     "text": "The cafe is opposite the main entrance. This is a change from last year, when it was in the garden.",
+     "bn": "ক্যাফে প্রধান প্রবেশপথের উল্টো দিকে। গত বছর এটা বাগানে ছিল, এটা নতুন বদল।",
+     "en": "The cafe faces the main way in; last year it was in the garden."
+    },
+    {
+     "spk": "Guide",
+     "text": "Finally, the tour of the old town starts at eleven, not ten thirty, from the information desk.",
+     "bn": "সবশেষে, পুরান শহরের ভ্রমণ সাড়ে দশটায় নয়, এগারোটায় শুরু হবে, তথ্যকেন্দ্র থেকে।",
+     "en": "Last, the old town tour begins at 11, from the help desk."
+    }
+   ],
+   "items": [
+    {
+     "id": "iel-p1-u03-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "tour",
+     "pron_bn": "ট্যুর",
+     "bn": "ঘুরে দেখা, ভ্রমণ (গাইডসহ)",
+     "en": "a visit to a place with a guide who explains things",
+     "plural": "tours",
+     "forms": [
+      "guided",
+      "lasts"
+     ],
+     "example": {
+      "target": "The tour of the old town takes two hours.",
+      "bn": "পুরান শহর ঘুরে দেখতে দুই ঘণ্টা লাগে।",
+      "en": "The guided visit of the old part of the city lasts two hours."
+     }
+    },
+    {
+     "id": "iel-p1-u03-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ground floor",
+     "pron_bn": "গ্রাউন্ড ফ্লোর",
+     "bn": "নিচতলা",
+     "en": "the floor at street level",
+     "forms": [
+      "street",
+      "level"
+     ],
+     "example": {
+      "target": "The shop is on the ground floor.",
+      "bn": "দোকানটা নিচতলায়।",
+      "en": "The shop is at street level."
+     }
+    },
+    {
+     "id": "iel-p1-u03-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in fact",
+     "pron_bn": "ইন ফ্যাক্ট",
+     "bn": "আসলে",
+     "en": "really; used to show the true answer",
+     "example": {
+      "target": "Many people think it's far, but in fact it's very near.",
+      "bn": "অনেকে ভাবেন দূরে, কিন্তু আসলে খুব কাছে।",
+      "en": "People expect a long way, but really it is close."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u03-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শৌচাগার কোথায়?",
+      "en": "Listen: where are the toilets?"
+     },
+     "explain": {
+      "bn": "at the end of the corridor, next to the lift।",
+      "en": "at the end of the corridor, next to the lift."
+     },
+     "tts": "As you come in, the shop is on your right. The toilets are at the end of the corridor, next to the lift.",
+     "options": [
+      "at the end of the corridor, next to the lift",
+      "next to the shop",
+      "upstairs"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "iel-p1-u03-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: নৌকার গ্যালারি কোথায়?",
+      "en": "Listen: where is the river boats gallery?"
+     },
+     "explain": {
+      "bn": "but in fact it is upstairs — ফাঁদ: নিচতলা নয়।",
+      "en": "but in fact it is upstairs — ground floor is the trap."
+     },
+     "tts": "Moving on to the galleries. Most visitors think the river boats gallery is on the ground floor, but in fact it is upstairs.",
+     "options": [
+      "on the ground floor",
+      "upstairs",
+      "in the garden"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "iel-p1-u03-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ভ্রমণ কয়টায় শুরু?",
+      "en": "Listen: what time does the tour start?"
+     },
+     "explain": {
+      "bn": "at eleven, not ten thirty।",
+      "en": "at eleven, not ten thirty."
+     },
+     "tts": "Finally, the tour of the old town starts at eleven, not ten thirty, from the information desk.",
+     "options": [
+      "at 10:30",
+      "at 10:00",
+      "at 11:00"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u03-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: একটা জায়গার পথনির্দেশ",
+    "en": "Writing: directions to a place"
+   },
+   "task": {
+    "bn": "একজন বিদেশি বন্ধু আপনার এলাকার কোনো পার্ক, বাজার বা ক্যাম্পাসে আসবেন। তাঁকে প্রায় ৭০ শব্দের একটা মেসেজে পথ ও ম্যাপ বোঝান: কোথা থেকে শুরু, কোন পথ ধরে হাঁটবেন (walk along, go past, turn), আর তিনটা জায়গা কোথায় (to the left of, opposite, between … and …)।",
+    "en": "A friend from abroad is visiting a park, a market or a campus in your area. In a message of about 70 words explain the way and the map: where to start, which way to walk (walk along, go past, turn), and where three places are (to the left of, opposite, between … and …)."
+   },
+   "min_words": 70,
+   "checks": [
+    {
+     "any": [
+      "as you come in",
+      "from the",
+      "start at",
+      "when you arrive"
+     ],
+     "bn": "শুরুর বিন্দু",
+     "en": "A starting point"
+    },
+    {
+     "any": [
+      "walk along",
+      "go past",
+      "turn left",
+      "turn right",
+      "go straight on",
+      "cross"
+     ],
+     "bn": "পথের নির্দেশ",
+     "en": "Directions"
+    },
+    {
+     "any": [
+      "to the left of",
+      "to the right of",
+      "at the end of",
+      "in the middle of",
+      "in front of"
+     ],
+     "bn": "of-সহ অবস্থান",
+     "en": "A position with of"
+    },
+    {
+     "any": [
+      "opposite",
+      "next to",
+      "behind",
+      "beside"
+     ],
+     "bn": "of-ছাড়া অবস্থান",
+     "en": "A position without of"
+    },
+    {
+     "any": [
+      "between"
+     ],
+     "bn": "between … and …",
+     "en": "between … and …"
+    }
+   ],
+   "model": {
+    "target": "Hi Emma, here is how to find the Dhanmondi Lake park. Start at the main gate on Road 32. Walk along the lake path and go past the small cafe. Turn right at the bridge. The playground is to the left of the bridge, and there is a big tree in the middle of the garden. The public toilets are opposite the cafe, and the boat stand is between the bridge and the gallery. See you at the cafe at five! Rina",
+    "bn": "হাই এমা, ধানমন্ডি লেকের পার্ক কীভাবে খুঁজবে বলছি। রোড ৩২-এর প্রধান গেট থেকে শুরু করো। লেকের পথ ধরে হাঁটো আর ছোট ক্যাফেটা পার হয়ে যাও। সেতুর কাছে ডানে ঘোরো। খেলার মাঠ সেতুর বাঁ দিকে, আর বাগানের মাঝখানে একটা বড় গাছ। সবার জন্য শৌচাগার ক্যাফের উল্টো দিকে, আর নৌকার ঘাট সেতু আর গ্যালারির মাঝখানে। পাঁচটায় ক্যাফেতে দেখা হবে! রিনা",
+    "en": "Rina gives Emma directions in a lake park: start at the main gate, walk along the lake past a cafe, turn right at the bridge, and find the playground, the toilets and the boat stand."
+   },
+   "ai_feedback": {
+    "kind": "writing",
+    "task": "t1"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u03-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Start at the main gate on Road 32.",
+     "pron_bn": "স্টার্ট অ্যাট দ্য মেইন গেট অন রোড থার্টি-টু",
+     "bn": "রোড ৩২-এর প্রধান গেট থেকে শুরু করুন।",
+     "en": "Begin at the big gate on Road 32.",
+     "example": {
+      "target": "To find the park, start at the main gate on Road 32.",
+      "bn": "পার্ক খুঁজতে রোড ৩২-এর প্রধান গেট থেকে শুরু করুন।",
+      "en": "To find the park, begin at the big gate on Road 32."
+     }
+    },
+    {
+     "id": "iel-p1-u03-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The boat stand is between the bridge and the gallery.",
+     "pron_bn": "দ্য বোট স্ট্যান্ড ইজ বিটুইন দ্য ব্রিজ অ্যান্ড দ্য গ্যালারি",
+     "bn": "নৌকার ঘাট সেতু আর গ্যালারির মাঝখানে।",
+     "en": "You find the boats in the space with the bridge on one side and the gallery on the other.",
+     "forms": [
+      "stand",
+      "wait"
+     ],
+     "example": {
+      "target": "On the map, the boat stand is between the bridge and the gallery.",
+      "bn": "ম্যাপে নৌকার ঘাট সেতু আর গ্যালারির মাঝখানে।",
+      "en": "On the map, the boats wait with the bridge on one side and the gallery on the other."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u03-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: আপনার প্রিয় একটা জায়গার বর্ণনা",
+    "en": "Speaking: describe a place you like"
+   },
+   "task": {
+    "bn": "জোরে বলুন (প্রায় এক মিনিট): আপনার চেনা একটা পার্ক, বাজার বা ক্যাম্পাসের বর্ণনা দিন — কোথায় অবস্থিত, ঢুকলে কী দেখা যায়, তিনটা জায়গা কোথায় (অবস্থানের শব্দ দিয়ে), আর কেন জায়গাটা আপনার ভালো লাগে।",
+    "en": "Say aloud (about one minute): describe a park, a market or a campus you know — where it is located, what you see as you come in, where three places are (with position words) and why you like it."
+   },
+   "checks": [
+    {
+     "any": [
+      "located",
+      "it's in",
+      "it is in"
+     ],
+     "bn": "কোথায় অবস্থিত",
+     "en": "Where it is located"
+    },
+    {
+     "any": [
+      "as you come in",
+      "when you go in",
+      "on your left",
+      "on your right"
+     ],
+     "bn": "ঢোকার পরের বর্ণনা",
+     "en": "What you see as you come in"
+    },
+    {
+     "any": [
+      "to the left of",
+      "opposite",
+      "next to",
+      "between",
+      "at the end of",
+      "in the middle of",
+      "behind"
+     ],
+     "bn": "অবস্থানের শব্দ",
+     "en": "Position words"
+    },
+    {
+     "any": [
+      "because"
+     ],
+     "bn": "কেন ভালো লাগে",
+     "en": "Why you like it"
+    },
+    {
+     "any": [
+      "there is",
+      "there are"
+     ],
+     "bn": "there is / there are",
+     "en": "there is / there are"
+    }
+   ],
+   "model": {
+    "target": "I'd like to describe the botanical garden in Mirpur. It's located near the zoo. As you come in, there is a ticket office on your left. There is a big lake in the middle of the garden, and the rose garden is next to the lake. At the end of the main path there are very old trees. I like it because it's green and peaceful, and I can forget the city traffic.",
+    "bn": "আমি মিরপুরের বোটানিক্যাল গার্ডেনের বর্ণনা দিতে চাই। এটা চিড়িয়াখানার কাছে অবস্থিত। ঢুকতেই বাঁ দিকে টিকিট অফিস। বাগানের মাঝখানে একটা বড় লেক, আর লেকের পাশে গোলাপ বাগান। প্রধান পথের শেষ মাথায় খুব পুরোনো গাছ। জায়গাটা ভালো লাগে কারণ সবুজ আর নিরিবিলি, শহরের যানজট ভুলে থাকা যায়।",
+    "en": "The speaker describes the botanical garden in Mirpur near the zoo: a ticket office on the left, a lake in the middle with roses beside it, old trees at the end of the path, and why it is calm and green."
+   },
+   "ai_feedback": {
+    "kind": "speaking",
+    "part": "p2"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u03-k01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'd like to describe …",
+     "pron_bn": "আইড লাইক টু ডিসক্রাইব",
+     "bn": "আমি … এর বর্ণনা দিতে চাই",
+     "en": "a way to start talking about a place or a person",
+     "forms": [
+      "describe"
+     ],
+     "example": {
+      "target": "I'd like to describe a park in my city.",
+      "bn": "আমি আমার শহরের একটা পার্কের বর্ণনা দিতে চাই।",
+      "en": "My talk is about a park in my city."
+     }
+    },
+    {
+     "id": "iel-p1-u03-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "There is a big lake in the middle of the garden.",
+     "pron_bn": "দেয়ার ইজ আ বিগ লেক ইন দ্য মিডল অফ দ্য গার্ডেন",
+     "bn": "বাগানের মাঝখানে একটা বড় লেক আছে।",
+     "en": "A large area of water is at the centre of the garden.",
+     "example": {
+      "target": "In Mirpur, there is a big lake in the middle of the garden.",
+      "bn": "মিরপুরে বাগানের মাঝখানে একটা বড় লেক আছে।",
+      "en": "In Mirpur, a large area of water is at the centre of the garden."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "iel-p1-u03-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'entrance' মানে কী?",
+     "en": "What does 'entrance' mean?"
+    },
+    "explain": {
+     "bn": "entrance = প্রবেশপথ।",
+     "en": "entrance = the way in."
+    },
+    "options": [
+     "প্রবেশপথ / the way in",
+     "বের হওয়ার পথ / the way out",
+     "সেতু / a bridge"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u03-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'go past the cafe' মানে কী?",
+     "en": "What does 'go past the cafe' mean?"
+    },
+    "explain": {
+     "bn": "go past = পাশ দিয়ে চলে যাওয়া।",
+     "en": "go past = walk by and keep going."
+    },
+    "options": [
+     "ক্যাফেতে ঢোকা / go in",
+     "ক্যাফের পাশ দিয়ে এগিয়ে যাওয়া / walk by it",
+     "ক্যাফেতে থামা / stop there"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u03-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'free of charge' মানে কী?",
+     "en": "What does 'free of charge' mean?"
+    },
+    "explain": {
+     "bn": "free of charge = বিনা মূল্যে।",
+     "en": "free of charge = costing nothing."
+    },
+    "options": [
+     "খুব দামি / very expensive",
+     "বন্ধ / closed",
+     "বিনা মূল্যে / costing nothing"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u03-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+     "en": "Fill in the gap."
+    },
+    "explain": {
+     "bn": "to the left of।",
+     "en": "to the left of."
+    },
+    "target": "The cafe is to the left ___ the entrance.",
+    "answer": [
+     "of"
+    ]
+   },
+   {
+    "id": "iel-p1-u03-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "opposite-এর পরে of নেই।",
+     "en": "No of after opposite."
+    },
+    "options": [
+     "The bank is opposite the park.",
+     "The bank is opposite of the park.",
+     "The bank opposite is of the park."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u03-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "between … and …।",
+     "en": "between … and …."
+    },
+    "options": [
+     "The shop is between the cafe or the bank.",
+     "The shop is between the cafe and the bank.",
+     "The shop is between of the cafe and the bank."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u03-q07",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+     "en": "Fill in the gap."
+    },
+    "explain": {
+     "bn": "walk along = ধরে হাঁটা।",
+     "en": "walk along = follow on foot."
+    },
+    "target": "Walk ___ the river path for five minutes.",
+    "answer": [
+     "along"
+    ]
+   },
+   {
+    "id": "iel-p1-u03-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: দোকানটা কোথায়?",
+     "en": "Listen: where is the shop?"
+    },
+    "explain": {
+     "bn": "in the corner, next to the exit।",
+     "en": "in the corner, next to the exit."
+    },
+    "tts": "The shop is in the corner, next to the exit.",
+    "options": [
+     "in the middle",
+     "upstairs",
+     "in the corner, next to the exit"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u03-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: আসল উত্তর কোনটা?",
+     "en": "Listen: what is the real answer?"
+    },
+    "explain": {
+     "bn": "but in fact it closes at five — ফাঁদ: seven।",
+     "en": "but in fact it closes at five."
+    },
+    "tts": "Many people think the garden closes at seven, but in fact it closes at five.",
+    "options": [
+     "at five",
+     "at seven",
+     "at six"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u03-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কোন দিকে ঘুরতে হবে?",
+     "en": "Listen: which way should you turn?"
+    },
+    "explain": {
+     "bn": "turn right at the gallery।",
+     "en": "turn right at the gallery."
+    },
+    "tts": "Go past the fountain and turn right at the gallery.",
+    "options": [
+     "left at the fountain",
+     "right at the gallery",
+     "left at the gallery"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u03-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'The car park is behind the ticket office.' — গাড়ি রাখার জায়গা টিকিট অফিসের সামনে।",
+     "en": "Read: 'The car park is behind the ticket office.' — The car park is in front of the ticket office."
+    },
+    "explain": {
+     "bn": "behind = পেছনে।",
+     "en": "behind = at the back."
+    },
+    "answer": false
+   },
+   {
+    "id": "iel-p1-u03-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Entry is free for children under five.' — কার টাকা লাগবে না?",
+     "en": "Read: 'Entry is free for children under five.' — Who does not pay?"
+    },
+    "explain": {
+     "bn": "children under five।",
+     "en": "children under five."
+    },
+    "options": [
+     "all children",
+     "adults over five",
+     "children under five"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u03-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'ক্যাফেটা প্রবেশপথের উল্টো দিকে।'",
+     "en": "Write in English: 'The cafe faces the way in.' (use opposite)"
+    },
+    "explain": {
+     "bn": "opposite-এর পরে of নেই।",
+     "en": "No of after opposite."
+    },
+    "answer": [
+     "The cafe is opposite the entrance.",
+     "The cafe is opposite the entrance.",
+     "The cafe is opposite the entrance"
+    ]
+   },
+   {
+    "id": "iel-p1-u03-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "হুকুম + জায়গা + and + হুকুম।",
+     "en": "Imperative + place + and + imperative."
+    },
+    "answer": [
+     "Go",
+     "past",
+     "the",
+     "cafe",
+     "and",
+     "turn",
+     "left."
+    ]
+   }
+  ]
+ }
+}

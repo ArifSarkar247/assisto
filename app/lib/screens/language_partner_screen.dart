@@ -17,6 +17,7 @@ import 'lp2/lp_data.dart';
 import 'lp2/lp_engine.dart' show bandText;
 import 'lp2/lp_life.dart';
 import 'lp2/lp_mock.dart';
+import 'lp2/teach/teach_api.dart' show kLpIeltsPrep;
 import 'lp2/teach/teach_path_screen.dart' show TeachEntryScreen;
 import 'lp2/lp_track.dart';
 import 'lp2/lp_vocab.dart';
@@ -36,7 +37,9 @@ const bool kLpEnglishCourseEntry = bool.fromEnvironment('LP_EN_COURSE', defaultV
 class LanguagePartnerScreen extends StatefulWidget {
   /// null = [kLpEnglishCourseEntry]; tests and the gallery can force it.
   final bool? showEnglishCourse;
-  const LanguagePartnerScreen({super.key, this.showEnglishCourse});
+  /// null = [kLpIeltsPrep] (OFF until mockup 79 is approved); tests and the gallery can force it.
+  final bool? showIeltsPrep;
+  const LanguagePartnerScreen({super.key, this.showEnglishCourse, this.showIeltsPrep});
   @override
   State<LanguagePartnerScreen> createState() => _LanguagePartnerScreenState();
 }
@@ -128,6 +131,13 @@ class _LanguagePartnerScreenState extends State<LanguagePartnerScreen> {
               actions: [
                 (tr.lp2MockTests, Icons.timer_rounded, () => _open(const LpIeltsHub())),
                 (tr.lp2BookCompanion, Icons.menu_book_rounded, () => _open(const LpCompanionScreen())),
+                // IELTS-style preparation course (teaching engine, course "iel") — mockup 79, hidden until the owner's yes
+                if (widget.showIeltsPrep ?? kLpIeltsPrep)
+                  (
+                    tr.lp2IeltsPrepCourse,
+                    Icons.school_rounded,
+                    () => _open(TeachEntryScreen(lang: 'iel', title: tr.lp2IeltsPrepCourse, fallbackTracks: const [])),
+                  ),
               ],
             ),
             const SizedBox(height: Gap.md),

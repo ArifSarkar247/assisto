@@ -1,0 +1,165 @@
+{
+ "format": "assisto.lp.course/1",
+ "lang": "iel",
+ "version": 1,
+ "name": {
+  "en": "IELTS-style preparation (English)",
+  "bn": "IELTS-ধাঁচের প্রস্তুতি (ইংরেজি)"
+ },
+ "scale": "PREP",
+ "script": "latin",
+ "stt_locale": "en-IN",
+ "tts_locale": "en-GB",
+ "levels": [
+  "P1"
+ ],
+ "authoring": {
+  "source": "original",
+  "author": "assisto-langteacher",
+  "created": "2026-12-26",
+  "note": "Preparation course for the four skills of the IELTS test (listening, reading, writing, speaking), written by Assisto for Bangla speakers after English A2. Every lesson, passage, audio script, writing prompt, model answer and cue card is Assisto's own writing; no exam paper, past paper, sample paper or book text is used. IELTS is a registered trademark of its owners; Assisto is not affiliated with or endorsed by them and names the test only to describe what the practice is for. No band, score or result is promised; the practice exam is practice only."
+ },
+ "practice_label": {
+  "en": "IELTS-style practice by Assisto — not the IELTS test, not an official result; no band or score is promised.",
+  "bn": "Assisto-র IELTS-ধাঁচের অনুশীলন — আসল IELTS পরীক্ষা বা অফিসিয়াল ফল নয়; কোনো ব্যান্ড বা স্কোরের প্রতিশ্রুতি নেই।"
+ },
+ "audio": {
+  "engine": "platform_tts",
+  "normal_rate": 0.9,
+  "slow_rate": 0.5,
+  "licence_en": "Spoken by the phone's own text-to-speech voice for English (installed with the phone's speech engine). No recorded or cloned human voice.",
+  "licence_bn": "ফোনের নিজের ইংরেজি টেক্সট-টু-স্পিচ কণ্ঠে বলা (ফোনের স্পিচ ইঞ্জিনের সাথে আসে)। কোনো মানুষের রেকর্ড করা বা নকল করা কণ্ঠ নয়।"
+ },
+ "write": {
+  "mode": "type",
+  "equivalents": {},
+  "tip_bn": "IELTS-ধাঁচের লেখায় বানান ও বড় হাতের অক্ষর গুরুত্বপূর্ণ: I, মানুষের নাম, শহর, দিন ও মাসের নাম বড় হাতের অক্ষরে।",
+  "tip_en": "Spelling and capitals matter in IELTS-style writing: I, names, cities, days and months start with a capital letter."
+ },
+ "pron_tips": [
+  {
+   "id": "v",
+   "match": "v",
+   "bn": "v বাংলা 'ভ' বা 'ব' নয় — নিচের ঠোঁট ওপরের দাঁতে হালকা ছুঁয়ে বাতাস ছেড়ে গুনগুন করে বলুন (very, van)। b-তে দুই ঠোঁট একসাথে বন্ধ হয়।",
+   "en": "v is not b: touch your lower lip to your upper teeth and hum (very, van). For b both lips close."
+  },
+  {
+   "id": "th",
+   "match": "th",
+   "bn": "th: জিভের ডগা দুই দাঁতের মাঝে হালকা রাখুন। think, three-তে বাতাস (থ-এর মতো, কিন্তু জিভ বাইরে); this, the-তে গলায় কম্পন (দ-এর মতো, জিভ বাইরে)।",
+   "en": "th: put the tip of your tongue between your teeth. think, three: just air; this, the: add voice."
+  },
+  {
+   "id": "z",
+   "match": "z",
+   "bn": "z বাংলা 'জ' নয় — মৌমাছির মতো গুনগুন শব্দ, জিভ দাঁতের পেছনে, স-এর মতো কিন্তু গলায় কম্পন (zoo, zero)।",
+   "en": "z is not j: it is a buzzing s, with your voice on (zoo, zero)."
+  },
+  {
+   "id": "j",
+   "match": "j",
+   "bn": "j = বাংলা 'জ' (job, January) — এটা ঠিক আছে; শুধু z-এর সাথে গুলিয়ে ফেলবেন না।",
+   "en": "j is like Bangla 'জ' (job, January) — just keep it different from z."
+  },
+  {
+   "id": "w",
+   "match": "w",
+   "bn": "w বাংলা 'ভ' নয় — ঠোঁট গোল করে 'উ' থেকে শুরু করুন, দাঁত ঠোঁট ছোঁবে না (water, work = ওয়াটার, ওয়ার্ক)।",
+   "en": "w is not v: round your lips as for 'oo', teeth do not touch the lip (water, work)."
+  },
+  {
+   "id": "f",
+   "match": "f",
+   "bn": "f বাংলা 'ফ' (প+হ) নয় — নিচের ঠোঁট ওপরের দাঁতে ছুঁয়ে শুধু বাতাস ছাড়ুন (five, fish)। ph-ও একই শব্দ (phone)।",
+   "en": "f is not p + h: lower lip on the upper teeth, only air (five, fish). ph says the same (phone)."
+  },
+  {
+   "id": "ph",
+   "match": "ph",
+   "bn": "ph = f (phone = ফোন) — ঠোঁট দাঁতে ছুঁইয়ে বাতাস।",
+   "en": "ph says f (phone) — lip on teeth, only air."
+  },
+  {
+   "id": "sh",
+   "match": "sh",
+   "bn": "sh = 'শ' (shop, she); s = 'স' (sit, see)। sea আর she আলাদা শব্দ — গুলিয়ে ফেলবেন না।",
+   "en": "sh is 'শ' (shop, she); s is 'স' (sit, see). sea and she are different words."
+  },
+  {
+   "id": "st",
+   "match": "st",
+   "bn": "st, sk, sp, sc দিয়ে শুরু হলে আগে 'ই' লাগাবেন না: school = স্কুল (ইস্কুল নয়), station = স্টেশন (ইস্টিশন নয়)।",
+   "en": "Do not add an 'i' before st, sk, sp, sc: school, not 'ischool'; station, not 'istation'."
+  },
+  {
+   "id": "sk",
+   "match": "sk",
+   "bn": "sk, sc শুরুতে: সরাসরি স+ক বলুন — school, sky (ইস্কুল নয়)।",
+   "en": "sk, sc at the start: say s + k straight away — school, sky."
+  },
+  {
+   "id": "sp",
+   "match": "sp",
+   "bn": "sp শুরুতে: সরাসরি স+প বলুন — speak, sport (ইস্পিক নয়)।",
+   "en": "sp at the start: say s + p straight away — speak, sport."
+  },
+  {
+   "id": "a",
+   "match": "a",
+   "bn": "cat, bag, man-এর a = মুখ বেশি খুলে 'অ্যা'; car, father-এর a = লম্বা 'আ'; name, cake-এর a = 'এই'।",
+   "en": "a in cat, bag, man: open 'æ'; in car, father: long 'aa'; in name, cake: 'ay'."
+  },
+  {
+   "id": "ed",
+   "match": "ed",
+   "bn": "-ed শেষে: worked = ওয়ার্কট (শুধু ট), played = প্লেইড (শুধু ড), wanted = ওয়ান্টিড (ইড) — সবসময় 'এড' নয়।",
+   "en": "-ed ending: worked = 't', played = 'd', wanted = 'id' — not always 'ed'."
+  },
+  {
+   "id": "r",
+   "match": "r",
+   "bn": "ব্রিটিশ ইংরেজিতে শব্দের শেষের r প্রায় শোনা যায় না (car = কা:, teacher = টিচা), কিন্তু শুরুর r পরিষ্কার (red, rice)।",
+   "en": "In British English a final r is almost silent (car, teacher), but a starting r is clear (red, rice)."
+  },
+  {
+   "id": "general",
+   "match": "",
+   "bn": "ধীরে শুনুন (ধীর বোতাম), তারপর প্রতিটি শব্দ আলাদা করে স্পষ্ট বলুন; শব্দের শেষের ব্যঞ্জন (desk-এর k, hand-এর d) বাদ দেবেন না।",
+   "en": "Listen in slow mode, then say each word clearly; do not drop the last consonant (desk, hand)."
+  }
+ ],
+ "plan": {
+  "P1": {
+   "units": 8,
+   "letters": false,
+   "test_questions": 12,
+   "pass_pct": 60,
+   "exam_modules": {
+    "listening": {
+     "parts": 2,
+     "questions": 10
+    },
+    "reading": {
+     "parts": 2,
+     "questions": 10
+    },
+    "writing": {
+     "parts": 2,
+     "questions": 0
+    },
+    "speaking": {
+     "parts": 3,
+     "questions": 0
+    }
+   }
+  }
+ },
+ "level_names": {
+  "P1": {
+   "en": "Preparation 1: the four skills",
+   "bn": "প্রস্তুতি ১: চার দক্ষতা"
+  }
+ },
+ "premium": true,
+ "builds_on": "en"
+}

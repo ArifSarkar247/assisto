@@ -18,31 +18,37 @@ String ltLangOf(String idOrLocale) {
   return RegExp(r'^[a-z]{2,3}$').hasMatch(p) ? p : '';
 }
 
+/// IELTS-style preparation course (course "iel", owner order 029): its entry on
+/// the Language Partner IELTS card and the "AI feedback" link in its writing and
+/// speaking tasks wait for the owner's yes on mockup 79. OFF until then; a test
+/// build can switch it on with --dart-define=LP_IELTS_PREP=true.
+const bool kLpIeltsPrep = bool.fromEnvironment('LP_IELTS_PREP', defaultValue: false);
+
 /// The course language's name for the lesson texts ("German", "English",
 /// "this language").
 String ltLangName(AppLocalizations tr, String lang) => switch (lang) {
   'de' => tr.ltLangDe,
-  'en' => tr.ltLangEn,
+  'en' || 'iel' => tr.ltLangEn,
   _ => tr.ltLangOther,
 };
 
 /// "in German" / "in English" / "in this language".
 String ltInLang(AppLocalizations tr, String lang) => switch (lang) {
   'de' => tr.ltInLangDe,
-  'en' => tr.ltInLangEn,
+  'en' || 'iel' => tr.ltInLangEn,
   _ => tr.ltInLangOther,
 };
 
 /// Phone voice / speech-to-text locale of a course when the server did not
 /// send one (same values as the course files).
 String ltTtsLocale(String lang) => switch (lang) {
-  'en' => 'en-GB',
+  'en' || 'iel' => 'en-GB',
   'qur' => 'ar-SA',
   _ => 'de-DE',
 };
 
 String ltSttLocale(String lang) => switch (lang) {
-  'en' => 'en-IN',
+  'en' || 'iel' => 'en-IN',
   'qur' => 'ar-SA',
   _ => 'de-DE',
 };

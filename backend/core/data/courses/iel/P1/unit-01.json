@@ -1,0 +1,1658 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "iel",
+ "level": "P1",
+ "unit": 1,
+ "id": "iel-p1-u01",
+ "version": 1,
+ "title": {
+  "bn": "পরীক্ষাটা চিনুন ও নিজের কথা বলুন (Speaking Part 1-ধাঁচ)",
+  "en": "Know the test and talk about yourself (Speaking Part 1 style)"
+ },
+ "can_do": {
+  "bn": "IELTS-ধাঁচের পরীক্ষার চার অংশ (Listening, Reading, Writing, Speaking), প্রতিটার সময় ও প্রশ্নের ধরন জানবেন; Speaking Part 1-এর মতো নিজের পড়াশোনা, কাজ, এলাকা ও শখ নিয়ে প্রশ্নের উত্তর দুই-তিন বাক্যে বাড়িয়ে বলতে পারবেন (কারণ ও উদাহরণসহ)।",
+  "en": "Know the four parts of an IELTS-style test (Listening, Reading, Writing, Speaking), their timing and question types; answer Speaking Part 1 style questions about your studies, work, home town and hobbies in two or three sentences, with a reason and an example."
+ },
+ "lessons": [
+  {
+   "id": "iel-p1-u01-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: পরীক্ষার অংশ ও নির্দেশনা",
+    "en": "Words: parts of the test and instructions"
+   },
+   "intro": {
+    "bn": "পরীক্ষার নির্দেশনা ইংরেজিতে থাকে। এই শব্দগুলো চিনলে প্রশ্ন দ্রুত বুঝবেন। মনে রাখুন: এটা Assisto-র অনুশীলন — আসল পরীক্ষা নয়, কোনো ব্যান্ড বা স্কোরের প্রতিশ্রুতিও নয়।",
+    "en": "Test instructions are in English. Knowing these words helps you understand questions fast. Remember: this is Assisto's practice — not the real test, and no band or score is promised."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u01-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "test",
+     "pron_bn": "টেস্ট",
+     "bn": "পরীক্ষা",
+     "en": "a set of questions that checks what you know or can do",
+     "plural": "tests",
+     "forms": [
+      "skills",
+      "skill",
+      "exam",
+      "abilities"
+     ],
+     "example": {
+      "target": "The test checks four skills.",
+      "bn": "পরীক্ষাটা চারটা দক্ষতা যাচাই করে।",
+      "en": "The exam looks at four abilities."
+     }
+    },
+    {
+     "id": "iel-p1-u01-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "task",
+     "pron_bn": "টাস্ক",
+     "bn": "কাজ (পরীক্ষার একটা অংশ)",
+     "en": "a piece of work you must do in a test",
+     "plural": "tasks",
+     "example": {
+      "target": "Writing has two tasks.",
+      "bn": "রাইটিংয়ে দুটো কাজ থাকে।",
+      "en": "In writing there are two pieces of work."
+     }
+    },
+    {
+     "id": "iel-p1-u01-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "section",
+     "pron_bn": "সেকশন",
+     "bn": "অংশ, বিভাগ",
+     "en": "one of the parts that something is divided into",
+     "plural": "sections",
+     "example": {
+      "target": "The test has four sections.",
+      "bn": "পরীক্ষায় চারটা অংশ আছে।",
+      "en": "The test is divided into four parts."
+     }
+    },
+    {
+     "id": "iel-p1-u01-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "instruction",
+     "pron_bn": "ইনস্ট্রাকশন",
+     "bn": "নির্দেশনা",
+     "en": "words that tell you what to do",
+     "plural": "instructions",
+     "forms": [
+      "carefully"
+     ],
+     "example": {
+      "target": "Read the instructions carefully.",
+      "bn": "নির্দেশনা মনোযোগ দিয়ে পড়ুন।",
+      "en": "Look at what the test tells you to do, slowly and well."
+     }
+    },
+    {
+     "id": "iel-p1-u01-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "question type",
+     "pron_bn": "কোয়েশ্চন টাইপ",
+     "bn": "প্রশ্নের ধরন",
+     "en": "the kind of question, for example true or false",
+     "plural": "question types",
+     "example": {
+      "target": "There are many question types in the reading section.",
+      "bn": "রিডিং অংশে অনেক ধরনের প্রশ্ন থাকে।",
+      "en": "The reading part has lots of kinds of questions."
+     }
+    },
+    {
+     "id": "iel-p1-u01-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "answer sheet",
+     "pron_bn": "আনসার শিট",
+     "bn": "উত্তরপত্র",
+     "en": "the paper where you write your final answers",
+     "plural": "answer sheets",
+     "example": {
+      "target": "Write your answers on the answer sheet.",
+      "bn": "উত্তরগুলো উত্তরপত্রে লিখুন।",
+      "en": "Put your final answers on the special paper."
+     }
+    },
+    {
+     "id": "iel-p1-u01-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "word limit",
+     "pron_bn": "ওয়ার্ড লিমিট",
+     "bn": "শব্দসীমা",
+     "en": "the most words you are allowed to write",
+     "plural": "word limits",
+     "example": {
+      "target": "Check the word limit before you answer.",
+      "bn": "উত্তর দেওয়ার আগে শব্দসীমা দেখে নিন।",
+      "en": "Look at how many words you may use before you answer."
+     }
+    },
+    {
+     "id": "iel-p1-u01-v08",
+     "type": "word",
+     "pos": "verb",
+     "target": "complete",
+     "pron_bn": "কমপ্লিট",
+     "bn": "পূরণ করা, শেষ করা",
+     "en": "to fill in all the missing parts",
+     "conj": {
+      "base": "complete",
+      "s3": "completes",
+      "ing": "completing",
+      "past": "completed"
+     },
+     "example": {
+      "target": "Complete the form with one word.",
+      "bn": "একটা শব্দ দিয়ে ফর্মটা পূরণ করুন।",
+      "en": "Fill in the form, using one word."
+     }
+    },
+    {
+     "id": "iel-p1-u01-v09",
+     "type": "word",
+     "pos": "verb",
+     "target": "choose",
+     "pron_bn": "চুজ",
+     "bn": "বেছে নেওয়া",
+     "en": "to decide which one you want",
+     "conj": {
+      "base": "choose",
+      "s3": "chooses",
+      "ing": "choosing",
+      "past": "chose"
+     },
+     "forms": [
+      "chosen",
+      "letter",
+      "correct"
+     ],
+     "example": {
+      "target": "Choose the correct letter, A, B or C.",
+      "bn": "সঠিক অক্ষরটা বেছে নিন, A, B অথবা C।",
+      "en": "Decide which letter is right: A, B or C."
+     }
+    },
+    {
+     "id": "iel-p1-u01-v10",
+     "type": "word",
+     "pos": "verb",
+     "target": "underline",
+     "pron_bn": "আন্ডারলাইন",
+     "bn": "নিচে দাগ দেওয়া",
+     "en": "to draw a line under a word",
+     "conj": {
+      "base": "underline",
+      "s3": "underlines",
+      "ing": "underlining",
+      "past": "underlined"
+     },
+     "example": {
+      "target": "Underline the key words in the question.",
+      "bn": "প্রশ্নের মূল শব্দগুলোর নিচে দাগ দিন।",
+      "en": "Draw a line under the important words of the question."
+     }
+    },
+    {
+     "id": "iel-p1-u01-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "key word",
+     "pron_bn": "কি ওয়ার্ড",
+     "bn": "মূল শব্দ",
+     "en": "an important word that helps you find the answer",
+     "plural": "key words",
+     "example": {
+      "target": "Find the key words first.",
+      "bn": "আগে মূল শব্দগুলো খুঁজুন।",
+      "en": "Look first for the important words."
+     }
+    },
+    {
+     "id": "iel-p1-u01-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "strategy",
+     "pron_bn": "স্ট্র্যাটেজি",
+     "bn": "কৌশল",
+     "en": "a plan for how to do something well",
+     "plural": "strategies",
+     "forms": [
+      "saves",
+      "save"
+     ],
+     "example": {
+      "target": "A good strategy saves time.",
+      "bn": "ভালো কৌশল সময় বাঁচায়।",
+      "en": "A clever plan helps you use less time."
+     }
+    },
+    {
+     "id": "iel-p1-u01-v13",
+     "type": "word",
+     "pos": "adj",
+     "target": "academic",
+     "pron_bn": "অ্যাকাডেমিক",
+     "bn": "একাডেমিক (উচ্চশিক্ষার জন্য)",
+     "en": "connected with study at a university",
+     "forms": [
+      "taking",
+      "version"
+     ],
+     "example": {
+      "target": "She is taking the academic test for university.",
+      "bn": "সে বিশ্ববিদ্যালয়ের জন্য একাডেমিক পরীক্ষা দিচ্ছে।",
+      "en": "She is doing the university version of the test."
+     }
+    },
+    {
+     "id": "iel-p1-u01-v14",
+     "type": "word",
+     "pos": "adj",
+     "target": "general",
+     "pron_bn": "জেনারেল",
+     "bn": "সাধারণ (জেনারেল ট্রেনিং: কাজ বা বসবাসের জন্য)",
+     "en": "for everyday life and work as well as study",
+     "example": {
+      "target": "My brother is taking the general test for work abroad.",
+      "bn": "আমার ভাই বিদেশে কাজের জন্য জেনারেল পরীক্ষা দিচ্ছে।",
+      "en": "My brother is doing the everyday-life version for a job in another country."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u01-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: নিজের কথা — পড়াশোনা, কাজ, এলাকা",
+    "en": "Words: about you — studies, work, home town"
+   },
+   "intro": {
+    "bn": "Speaking Part 1-এ পরীক্ষক আপনার পড়াশোনা, কাজ, এলাকা আর শখ নিয়ে জিজ্ঞেস করেন। শুধু 'Yes' বা 'No' নয় — কারণ ও উদাহরণ দিয়ে বাড়ান।",
+    "en": "In Speaking Part 1 the examiner asks about your studies, work, home town and hobbies. Do not say only 'Yes' or 'No' — add a reason and an example."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u01-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "home town",
+     "pron_bn": "হোম টাউন",
+     "bn": "নিজের এলাকা, জন্মস্থান",
+     "en": "the town where you were born or grew up",
+     "plural": "home towns",
+     "example": {
+      "target": "My home town is Bogura, in the north.",
+      "bn": "আমার নিজের এলাকা বগুড়া, উত্তরে।",
+      "en": "I grew up in Bogura, in the north."
+     }
+    },
+    {
+     "id": "iel-p1-u01-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "subject",
+     "pron_bn": "সাবজেক্ট",
+     "bn": "বিষয় (পড়াশোনার)",
+     "en": "something you study, like maths or history",
+     "plural": "subjects",
+     "forms": [
+      "accounting",
+      "history"
+     ],
+     "example": {
+      "target": "My main subject is accounting.",
+      "bn": "আমার মূল বিষয় হিসাববিজ্ঞান।",
+      "en": "At university I study accounting most."
+     }
+    },
+    {
+     "id": "iel-p1-u01-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "prefer",
+     "pron_bn": "প্রিফার",
+     "bn": "বেশি পছন্দ করা",
+     "en": "to like one thing more than another",
+     "conj": {
+      "base": "prefer",
+      "s3": "prefers",
+      "ing": "preferring",
+      "past": "preferred"
+     },
+     "forms": [
+      "coffee"
+     ],
+     "example": {
+      "target": "I prefer tea to coffee.",
+      "bn": "আমি কফির চেয়ে চা বেশি পছন্দ করি।",
+      "en": "I like tea more than coffee."
+     }
+    },
+    {
+     "id": "iel-p1-u01-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "free time",
+     "pron_bn": "ফ্রি টাইম",
+     "bn": "অবসর সময়",
+     "en": "time away from work or study",
+     "plural": "-",
+     "forms": [
+      "novels"
+     ],
+     "example": {
+      "target": "In my free time I read novels.",
+      "bn": "অবসর সময়ে আমি উপন্যাস পড়ি।",
+      "en": "After work, I read long stories."
+     }
+    },
+    {
+     "id": "iel-p1-u01-n05",
+     "type": "word",
+     "pos": "adj",
+     "target": "crowded",
+     "pron_bn": "ক্রাউডেড",
+     "bn": "ভিড়ে ঠাসা",
+     "en": "full of people",
+     "example": {
+      "target": "Dhaka is very crowded in the morning.",
+      "bn": "সকালে ঢাকা খুব ভিড়ে ঠাসা থাকে।",
+      "en": "Dhaka is full of people in the morning."
+     }
+    },
+    {
+     "id": "iel-p1-u01-n06",
+     "type": "word",
+     "pos": "adj",
+     "target": "peaceful",
+     "pron_bn": "পিসফুল",
+     "bn": "শান্ত, নিরিবিলি",
+     "en": "quiet and calm",
+     "example": {
+      "target": "My village is green and peaceful.",
+      "bn": "আমার গ্রাম সবুজ আর নিরিবিলি।",
+      "en": "My village is green, quiet and calm."
+     }
+    },
+    {
+     "id": "iel-p1-u01-n07",
+     "type": "word",
+     "pos": "adj",
+     "target": "traditional",
+     "pron_bn": "ট্র্যাডিশনাল",
+     "bn": "ঐতিহ্যবাহী",
+     "en": "following old ways that people have used for a long time",
+     "forms": [
+      "pitha"
+     ],
+     "example": {
+      "target": "Pitha is a traditional winter food.",
+      "bn": "পিঠা শীতের ঐতিহ্যবাহী খাবার।",
+      "en": "People have made pitha in winter for a very long time."
+     }
+    },
+    {
+     "id": "iel-p1-u01-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "improve",
+     "pron_bn": "ইমপ্রুভ",
+     "bn": "উন্নতি করা",
+     "en": "to become better or make something better",
+     "conj": {
+      "base": "improve",
+      "s3": "improves",
+      "ing": "improving",
+      "past": "improved"
+     },
+     "example": {
+      "target": "I want to improve my English.",
+      "bn": "আমি আমার ইংরেজির উন্নতি করতে চাই।",
+      "en": "I want my English to get better."
+     }
+    },
+    {
+     "id": "iel-p1-u01-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "career",
+     "pron_bn": "ক্যারিয়ার",
+     "bn": "পেশাজীবন, ক্যারিয়ার",
+     "en": "the jobs you do during your working life",
+     "plural": "careers",
+     "forms": [
+      "important"
+     ],
+     "example": {
+      "target": "English is important for my career.",
+      "bn": "আমার ক্যারিয়ারের জন্য ইংরেজি জরুরি।",
+      "en": "English matters for my working life."
+     }
+    },
+    {
+     "id": "iel-p1-u01-n10",
+     "type": "word",
+     "pos": "adj",
+     "target": "important",
+     "pron_bn": "ইমপর্ট্যান্ট",
+     "bn": "গুরুত্বপূর্ণ",
+     "en": "having a big effect; it matters a lot",
+     "forms": [
+      "future"
+     ],
+     "example": {
+      "target": "This exam is important for my future.",
+      "bn": "এই পরীক্ষা আমার ভবিষ্যতের জন্য গুরুত্বপূর্ণ।",
+      "en": "This exam matters a lot for my life later."
+     }
+    },
+    {
+     "id": "iel-p1-u01-n11",
+     "type": "word",
+     "pos": "adv",
+     "target": "especially",
+     "pron_bn": "ইস্পেশালি",
+     "bn": "বিশেষ করে",
+     "en": "more than others",
+     "example": {
+      "target": "I love fruit, especially mangoes.",
+      "bn": "আমি ফল ভালোবাসি, বিশেষ করে আম।",
+      "en": "I love fruit; mangoes most of all."
+     }
+    },
+    {
+     "id": "iel-p1-u01-n12",
+     "type": "word",
+     "pos": "conj",
+     "target": "although",
+     "pron_bn": "অলদো",
+     "bn": "যদিও",
+     "en": "in spite of the fact that",
+     "example": {
+      "target": "Although it is crowded, I like Dhaka.",
+      "bn": "যদিও ভিড়, তবুও আমার ঢাকা ভালো লাগে।",
+      "en": "Dhaka is crowded, but I still like it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u01-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: উত্তর বাড়ানো",
+    "en": "Phrases: extending your answer"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u01-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Well, …",
+     "pron_bn": "ওয়েল",
+     "bn": "আচ্ছা, … (ভাবার জন্য একটু সময় নেওয়া)",
+     "en": "a short word to give you a second to think",
+     "forms": [
+      "quite"
+     ],
+     "example": {
+      "target": "Well, I think my home town is quite peaceful.",
+      "bn": "আচ্ছা, আমার মনে হয় আমার এলাকা বেশ নিরিবিলি।",
+      "en": "Let me think: my home town is rather calm."
+     }
+    },
+    {
+     "id": "iel-p1-u01-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "The main reason is …",
+     "pron_bn": "দ্য মেইন রিজন ইজ",
+     "bn": "প্রধান কারণ হলো …",
+     "en": "the most important cause is …",
+     "forms": [
+      "reason"
+     ],
+     "example": {
+      "target": "I like my job. The main reason is my colleagues.",
+      "bn": "আমার চাকরি ভালো লাগে। প্রধান কারণ আমার সহকর্মীরা।",
+      "en": "I enjoy my work, mostly because of the people I work with."
+     }
+    },
+    {
+     "id": "iel-p1-u01-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "For example, …",
+     "pron_bn": "ফর এগজাম্পল",
+     "bn": "উদাহরণস্বরূপ, …",
+     "en": "here is one case that shows it",
+     "forms": [
+      "sport",
+      "example"
+     ],
+     "example": {
+      "target": "I enjoy sport. For example, I play cricket every Friday.",
+      "bn": "আমি খেলাধুলা পছন্দ করি। যেমন, প্রতি শুক্রবার ক্রিকেট খেলি।",
+      "en": "I like sport; one case is my cricket game each Friday."
+     }
+    },
+    {
+     "id": "iel-p1-u01-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "It depends.",
+     "pron_bn": "ইট ডিপেন্ডস",
+     "bn": "নির্ভর করে।",
+     "en": "the answer changes with the situation",
+     "example": {
+      "target": "Do I cook? It depends. On Fridays I do.",
+      "bn": "আমি কি রান্না করি? নির্ভর করে। শুক্রবারে করি।",
+      "en": "Do I cook? The answer changes; on Fridays I do."
+     }
+    },
+    {
+     "id": "iel-p1-u01-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "To be honest, …",
+     "pron_bn": "টু বি অনেস্ট",
+     "bn": "সত্যি বলতে, …",
+     "en": "I am telling you what I really think",
+     "example": {
+      "target": "To be honest, I don't like cold weather.",
+      "bn": "সত্যি বলতে, ঠান্ডা আবহাওয়া আমার ভালো লাগে না।",
+      "en": "Truly, cold weather is not for me."
+     }
+    },
+    {
+     "id": "iel-p1-u01-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Could you repeat the question, please?",
+     "pron_bn": "কুড ইউ রিপিট দ্য কোয়েশ্চন, প্লিজ",
+     "bn": "প্রশ্নটা আরেকবার বলবেন?",
+     "en": "Will you say the question again?",
+     "forms": [
+      "repeat"
+     ],
+     "example": {
+      "target": "Sorry, could you repeat the question, please?",
+      "bn": "দুঃখিত, প্রশ্নটা আরেকবার বলবেন?",
+      "en": "Sorry, will you say the question again?"
+     }
+    },
+    {
+     "id": "iel-p1-u01-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'm studying …",
+     "pron_bn": "আইম স্টাডিয়িং",
+     "bn": "আমি … পড়ছি",
+     "en": "my subject at college or university is …",
+     "example": {
+      "target": "I'm studying business at a college in Khulna.",
+      "bn": "আমি খুলনার একটা কলেজে ব্যবসায় শিক্ষা পড়ছি।",
+      "en": "My subject is business, at a college in Khulna."
+     }
+    },
+    {
+     "id": "iel-p1-u01-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'd like to …",
+     "pron_bn": "আইড লাইক টু",
+     "bn": "আমি … করতে চাই (ভবিষ্যতের ইচ্ছা)",
+     "en": "my wish for the future is to …",
+     "example": {
+      "target": "After my degree I'd like to work in a bank.",
+      "bn": "ডিগ্রির পরে আমি একটা ব্যাংকে কাজ করতে চাই।",
+      "en": "When my degree ends, my wish is a job at a bank."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u01-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: Part 1-ধাঁচের ভালো উত্তর",
+    "en": "Sentences: good Part 1 style answers"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u01-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I'm from Sylhet, which is famous for its tea gardens.",
+     "pron_bn": "আইম ফ্রম সিলেট, হুইচ ইজ ফেমাস ফর ইটস টি গার্ডেনস",
+     "bn": "আমি সিলেটের মানুষ, জায়গাটা চা-বাগানের জন্য বিখ্যাত।",
+     "en": "My home is Sylhet, a place well known for tea.",
+     "example": {
+      "target": "I'm from Sylhet, which is famous for its tea gardens and hills.",
+      "bn": "আমি সিলেটের মানুষ, জায়গাটা চা-বাগান আর টিলার জন্য বিখ্যাত।",
+      "en": "My home is Sylhet, a place well known for tea and hills."
+     }
+    },
+    {
+     "id": "iel-p1-u01-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I work as an accountant in a small company.",
+     "pron_bn": "আই ওয়ার্ক অ্যাজ অ্যান অ্যাকাউন্ট্যান্ট ইন আ স্মল কোম্পানি",
+     "bn": "আমি একটা ছোট কোম্পানিতে হিসাবরক্ষকের কাজ করি।",
+     "en": "My job is keeping the money records of a small firm.",
+     "forms": [
+      "firm",
+      "records"
+     ],
+     "example": {
+      "target": "I work as an accountant in a small company in Motijheel.",
+      "bn": "আমি মতিঝিলের একটা ছোট কোম্পানিতে হিসাবরক্ষকের কাজ করি।",
+      "en": "My job is keeping the money records of a small firm in Motijheel."
+     }
+    },
+    {
+     "id": "iel-p1-u01-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I like reading, especially history books.",
+     "pron_bn": "আই লাইক রিডিং, ইস্পেশালি হিস্ট্রি বুকস",
+     "bn": "আমি পড়তে ভালোবাসি, বিশেষ করে ইতিহাসের বই।",
+     "en": "Reading is my hobby; books about the past most of all.",
+     "forms": [
+      "past"
+     ],
+     "example": {
+      "target": "In my free time I like reading, especially history books.",
+      "bn": "অবসরে আমি পড়তে ভালোবাসি, বিশেষ করে ইতিহাসের বই।",
+      "en": "When I am free, reading is my hobby; books about the past most of all."
+     }
+    },
+    {
+     "id": "iel-p1-u01-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Although my village is small, it is very beautiful.",
+     "pron_bn": "অলদো মাই ভিলেজ ইজ স্মল, ইট ইজ ভেরি বিউটিফুল",
+     "bn": "যদিও আমার গ্রাম ছোট, তবুও খুব সুন্দর।",
+     "en": "My village is little, but it is lovely.",
+     "example": {
+      "target": "Although my village is small, it is very beautiful in the rainy season.",
+      "bn": "যদিও আমার গ্রাম ছোট, বর্ষায় খুব সুন্দর লাগে।",
+      "en": "My village is little, but it is lovely in the monsoon."
+     }
+    },
+    {
+     "id": "iel-p1-u01-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I'm learning English because I want to study abroad.",
+     "pron_bn": "আইম লার্নিং ইংলিশ বিকজ আই ওয়ান্ট টু স্টাডি অ্যাব্রড",
+     "bn": "আমি ইংরেজি শিখছি কারণ বিদেশে পড়তে চাই।",
+     "en": "My reason for learning English is a plan to study in another country.",
+     "example": {
+      "target": "I'm learning English because I want to study abroad next year.",
+      "bn": "আমি ইংরেজি শিখছি কারণ আগামী বছর বিদেশে পড়তে চাই।",
+      "en": "My reason for learning English is a plan to study in another country next year."
+     }
+    },
+    {
+     "id": "iel-p1-u01-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I prefer living in a village to living in a city.",
+     "pron_bn": "আই প্রিফার লিভিং ইন আ ভিলেজ টু লিভিং ইন আ সিটি",
+     "bn": "শহরের চেয়ে গ্রামে থাকতে আমার বেশি ভালো লাগে।",
+     "en": "Village life is more to my taste than city life.",
+     "forms": [
+      "taste"
+     ],
+     "example": {
+      "target": "I prefer living in a village to living in a city, because it is peaceful.",
+      "bn": "শহরের চেয়ে গ্রামে থাকতে আমার বেশি ভালো লাগে, কারণ গ্রাম নিরিবিলি।",
+      "en": "Village life is more to my taste than city life, because it is calm."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u01-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: উত্তর বাড়ানো — because, so, although, which",
+    "en": "Grammar: longer answers — because, so, although, which"
+   },
+   "explain": {
+    "bn": "১) Part 1-এ এক শব্দের উত্তর দুর্বল শোনায়। নিয়ম: উত্তর + কারণ (because) + উদাহরণ (for example)। প্রশ্ন: Do you like your job? — Yes, I do, because my colleagues are kind. For example, they help me with new tasks।\n২) so = তাই (ফল): It was raining, so I stayed at home। because = কারণ (কারণ বলে): I stayed at home because it was raining।\n৩) although = যদিও (বিপরীত কথা): Although Dhaka is crowded, I like it। বাংলার মতো 'যদিও … কিন্তু' একসাথে বলবেন না — 'Although it is small, but it is nice' ভুল; but বাদ দিন।\n৪) which দিয়ে জায়গা বা জিনিসের বাড়তি তথ্য: I'm from Sylhet, which is famous for tea। মানুষের জন্য who: My father, who is a teacher, …\n৫) প্রশ্নের কাল মিলিয়ে উত্তর দিন: What do you do? (present) → I work …; Did you like school? (past) → Yes, I did …\n৬) সাধারণ ভুল: শুধু 'Yes.' বলে থেমে যাওয়া, 'Because …' দিয়ে আলাদা বাক্য শুরু করে অর্ধেক রেখে দেওয়া, মুখস্থ লম্বা উত্তর — পরীক্ষক স্বাভাবিক কথা শুনতে চান।",
+    "en": "1) In Part 1 a one-word answer sounds weak. Rule: answer + reason (because) + example (for example). Do you like your job? — Yes, I do, because my colleagues are kind. For example, they help me with new tasks.\n2) so = the result: It was raining, so I stayed at home. because = the reason: I stayed at home because it was raining.\n3) although = a contrast: Although Dhaka is crowded, I like it. Do not add but as in Bangla 'jodio … kintu' — 'Although it is small, but it is nice' is wrong; drop but.\n4) which adds information about a place or a thing: I'm from Sylhet, which is famous for tea. For people use who: My father, who is a teacher, …\n5) Match the tense of the question: What do you do? (present) → I work …; Did you like school? (past) → Yes, I did ….\n6) Common mistakes: stopping at 'Yes.', a half sentence that starts with 'Because …', long learnt-by-heart answers — the examiner wants natural speech."
+   },
+   "table": [
+    [
+     "reason",
+     "because",
+     "I like my job because my colleagues are kind."
+    ],
+    [
+     "result / contrast",
+     "so · although",
+     "It rained, so I stayed home. Although it is small, it is nice."
+    ],
+    [
+     "extra information",
+     "which (things) · who (people)",
+     "Sylhet, which is famous for tea · my father, who is a teacher"
+    ]
+   ],
+   "items": [
+    {
+     "id": "iel-p1-u01-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "answer + because + for example",
+     "pron_bn": "আনসার · বিকজ · ফর এগজাম্পল",
+     "bn": "উত্তর + কারণ + উদাহরণ (উত্তর বাড়ানোর নিয়ম)",
+     "en": "a simple pattern for a longer answer",
+     "example": {
+      "target": "Yes, I like it, because it is peaceful. For example, there is no traffic.",
+      "bn": "হ্যাঁ, ভালো লাগে, কারণ নিরিবিলি। যেমন, যানজট নেই।",
+      "en": "Yes, I enjoy it, as it is calm; there is no traffic, for one thing."
+     }
+    },
+    {
+     "id": "iel-p1-u01-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "although · so",
+     "pron_bn": "অলদো · সো",
+     "bn": "যদিও (বিপরীত) · তাই (ফল)",
+     "en": "words for a contrast and a result",
+     "example": {
+      "target": "Although I was tired, I finished my homework, so I could sleep.",
+      "bn": "যদিও ক্লান্ত ছিলাম, হোমওয়ার্ক শেষ করলাম, তাই ঘুমাতে পারলাম।",
+      "en": "I was tired but I finished my homework, and then I could sleep."
+     }
+    },
+    {
+     "id": "iel-p1-u01-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "which · who",
+     "pron_bn": "হুইচ · হু",
+     "bn": "যা/যেটা (জিনিস, জায়গা) · যিনি (মানুষ)",
+     "en": "words that add information about a thing or a person",
+     "example": {
+      "target": "My mother, who is a nurse, works at night.",
+      "bn": "আমার মা, যিনি একজন নার্স, রাতে কাজ করেন।",
+      "en": "My mother is a nurse and works at night."
+     }
+    },
+    {
+     "id": "iel-p1-u01-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Do you …? · Yes, I do, because …",
+     "pron_bn": "ডু ইউ · ইয়েস, আই ডু, বিকজ",
+     "bn": "প্রশ্নের কাল মিলিয়ে উত্তর + কারণ",
+     "en": "answer in the same tense and add a reason",
+     "forms": [
+      "relaxes",
+      "cooking"
+     ],
+     "example": {
+      "target": "Do you like cooking? Yes, I do, because it relaxes me.",
+      "bn": "রান্না করতে ভালো লাগে? হ্যাঁ, লাগে, কারণ এতে মন শান্ত হয়।",
+      "en": "Is cooking fun for you? Yes, as it makes me calm."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u01-g-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "although-এর সাথে but নয়।",
+      "en": "No but with although."
+     },
+     "options": [
+      "Although it is small, but it is nice.",
+      "Although it is small, it is nice.",
+      "Although small, but nice it is."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "iel-p1-u01-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "because বা so লিখুন।",
+      "en": "Write because or so."
+     },
+     "explain": {
+      "bn": "ফল বলছে: so।",
+      "en": "It shows the result: so."
+     },
+     "target": "I want to study abroad, ___ I am learning English.",
+     "answer": [
+      "so"
+     ]
+    },
+    {
+     "id": "iel-p1-u01-g-x3",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "which বা who লিখুন।",
+      "en": "Write which or who."
+     },
+     "explain": {
+      "bn": "জায়গার তথ্য: which।",
+      "en": "Information about a place: which."
+     },
+     "target": "I live in Rajshahi, ___ is famous for mangoes.",
+     "answer": [
+      "which"
+     ]
+    },
+    {
+     "id": "iel-p1-u01-g-x4",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'Do you like your home town?' — সবচেয়ে ভালো উত্তর কোনটা?",
+      "en": "'Do you like your home town?' — which is the best answer?"
+     },
+     "explain": {
+      "bn": "উত্তর + কারণ + উদাহরণ।",
+      "en": "Answer + reason + example."
+     },
+     "options": [
+      "Yes.",
+      "Because green.",
+      "Yes, I do, because it is green and peaceful. For example, I can walk by the river."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u01-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: পরীক্ষার চার অংশ এক নজরে",
+    "en": "Reading: the four parts of the test at a glance"
+   },
+   "text": {
+    "target": "AN IELTS-STYLE TEST AT A GLANCE (a guide by Assisto)\nThe test has four parts. Listening takes about 30 minutes: you hear four recordings, only once, and answer 40 questions. Reading takes 60 minutes: three long texts and 40 questions, such as true, false or not given, matching headings and completing sentences. In the academic version the texts come from books and journals; in the general version they are about everyday life and work. Writing takes 60 minutes and has two tasks. Task 2, an essay, is longer and more important, so spend about 40 minutes on it. Speaking is a conversation of 11 to 14 minutes with an examiner, in three parts. Tip: in Listening and Reading, check the word limit, because a correct answer with too many words is marked wrong.",
+    "bn": "এক নজরে IELTS-ধাঁচের পরীক্ষা (Assisto-র গাইড)\nপরীক্ষার চারটা অংশ। লিসেনিং প্রায় ৩০ মিনিট: চারটা রেকর্ডিং একবার করে শুনে ৪০টা প্রশ্নের উত্তর দেবেন। রিডিং ৬০ মিনিট: তিনটা লম্বা লেখা আর ৪০টা প্রশ্ন, যেমন true, false বা not given, শিরোনাম মেলানো আর বাক্য পূরণ। একাডেমিক সংস্করণে লেখাগুলো বই ও জার্নাল থেকে; জেনারেল সংস্করণে প্রতিদিনের জীবন ও কাজ নিয়ে। রাইটিং ৬০ মিনিট, দুটো কাজ। টাস্ক ২ (রচনা) লম্বা ও বেশি গুরুত্বপূর্ণ, তাই এতে প্রায় ৪০ মিনিট দিন। স্পিকিং পরীক্ষকের সাথে ১১ থেকে ১৪ মিনিটের কথোপকথন, তিন অংশে। পরামর্শ: লিসেনিং ও রিডিংয়ে শব্দসীমা দেখুন, কারণ ঠিক উত্তরেও বেশি শব্দ থাকলে ভুল ধরা হয়।",
+    "en": "A guide to the four parts: Listening (about 30 minutes, four recordings heard once, 40 questions), Reading (60 minutes, three texts, 40 questions), Writing (60 minutes, two tasks; give Task 2 about 40 minutes) and Speaking (11-14 minutes, three parts). Always check the word limit."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u01-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "recording",
+     "pron_bn": "রেকর্ডিং",
+     "bn": "রেকর্ডিং (রেকর্ড করা কথা)",
+     "en": "speech that was recorded so you can listen to it",
+     "plural": "recordings",
+     "example": {
+      "target": "You hear each recording only once.",
+      "bn": "প্রতিটা রেকর্ডিং মাত্র একবার শুনবেন।",
+      "en": "Every piece of recorded speech plays one time."
+     }
+    },
+    {
+     "id": "iel-p1-u01-r02",
+     "type": "word",
+     "pos": "verb",
+     "target": "write an essay",
+     "pron_bn": "রাইট অ্যান এসে",
+     "bn": "রচনা লেখা",
+     "en": "to write a piece that gives your ideas about a topic",
+     "conj": {
+      "base": "write an essay",
+      "s3": "writes an essay",
+      "ing": "writing an essay",
+      "past": "wrote an essay"
+     },
+     "forms": [
+      "essay",
+      "essays",
+      "topic",
+      "ideas"
+     ],
+     "example": {
+      "target": "In Task 2 you write an essay of 250 words.",
+      "bn": "টাস্ক ২-এ ২৫০ শব্দের একটা রচনা লিখতে হয়।",
+      "en": "In Task 2 you give your ideas in 250 words."
+     }
+    },
+    {
+     "id": "iel-p1-u01-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "examiner",
+     "pron_bn": "এগজামিনার",
+     "bn": "পরীক্ষক",
+     "en": "a person who asks the questions or marks the test",
+     "plural": "examiners",
+     "example": {
+      "target": "The examiner asked me about my job.",
+      "bn": "পরীক্ষক আমার চাকরি নিয়ে জিজ্ঞেস করেছিলেন।",
+      "en": "The person who tests me asked about my work."
+     }
+    },
+    {
+     "id": "iel-p1-u01-r04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "not given",
+     "pron_bn": "নট গিভেন",
+     "bn": "লেখায় দেওয়া নেই (সত্য-মিথ্যা বোঝা যায় না)",
+     "en": "the text does not say if it is true or false",
+     "example": {
+      "target": "The text does not say it, so the answer is not given.",
+      "bn": "লেখায় এটা বলা নেই, তাই উত্তর not given।",
+      "en": "The text gives no information, so we cannot say true or false."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u01-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "লিসেনিংয়ে প্রতিটা রেকর্ডিং দুবার শোনা যায়।",
+      "en": "In Listening you hear each recording twice."
+     },
+     "explain": {
+      "bn": "লেখায় আছে only once — মাত্র একবার।",
+      "en": "The text says only once."
+     },
+     "answer": false
+    },
+    {
+     "id": "iel-p1-u01-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "রাইটিং টাস্ক ২-এ প্রায় কত মিনিট দেওয়া উচিত?",
+      "en": "About how many minutes should you spend on Writing Task 2?"
+     },
+     "explain": {
+      "bn": "spend about 40 minutes on it।",
+      "en": "spend about 40 minutes on it."
+     },
+     "options": [
+      "40 minutes",
+      "20 minutes",
+      "60 minutes"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "iel-p1-u01-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "শব্দসীমার বেশি লিখলে ঠিক উত্তরও ভুল হতে পারে।",
+      "en": "A correct answer with too many words can be marked wrong."
+     },
+     "explain": {
+      "bn": "a correct answer with too many words is marked wrong।",
+      "en": "a correct answer with too many words is marked wrong."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u01-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: Speaking Part 1-এর একটা নমুনা",
+    "en": "Listening: a sample of Speaking Part 1"
+   },
+   "script": [
+    {
+     "spk": "Examiner",
+     "text": "Let's talk about your home town. Where is your home town?",
+     "bn": "চলুন আপনার এলাকা নিয়ে কথা বলি। আপনার এলাকা কোথায়?",
+     "en": "We can talk about the town you come from. Where is it?"
+    },
+    {
+     "spk": "Candidate",
+     "text": "I'm from Rajshahi, which is in the north-west of Bangladesh. It's famous for mangoes and silk.",
+     "bn": "আমি রাজশাহীর, বাংলাদেশের উত্তর-পশ্চিমে। জায়গাটা আম আর রেশমের জন্য বিখ্যাত।",
+     "en": "Rajshahi, in the north-west; it is well known for mangoes and silk."
+    },
+    {
+     "spk": "Examiner",
+     "text": "What do you like about it?",
+     "bn": "জায়গাটার কী আপনার ভালো লাগে?",
+     "en": "Which things do you enjoy there?"
+    },
+    {
+     "spk": "Candidate",
+     "text": "Well, it's very clean and green, so it's a good place for families. For example, there is a long walk by the Padma river.",
+     "bn": "আচ্ছা, শহরটা খুব পরিষ্কার আর সবুজ, তাই পরিবারের জন্য ভালো জায়গা। যেমন, পদ্মার পাড়ে লম্বা হাঁটার পথ আছে।",
+     "en": "It is clean and green, so families like it; for one thing, there is a long path by the Padma."
+    },
+    {
+     "spk": "Examiner",
+     "text": "Is there anything you don't like?",
+     "bn": "কিছু কি আপনার ভালো লাগে না?",
+     "en": "Is there a thing you dislike?"
+    },
+    {
+     "spk": "Candidate",
+     "text": "To be honest, it's very hot in summer. Although I grew up there, I still find the heat difficult.",
+     "bn": "সত্যি বলতে, গরমকালে খুব গরম। যদিও সেখানে বড় হয়েছি, তবুও গরমটা আমার কষ্টের লাগে।",
+     "en": "Truly, summer is very hot; I grew up there, but the heat is still hard for me."
+    }
+   ],
+   "items": [
+    {
+     "id": "iel-p1-u01-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "candidate",
+     "pron_bn": "ক্যান্ডিডেট",
+     "bn": "পরীক্ষার্থী",
+     "en": "a person who takes a test",
+     "plural": "candidates",
+     "example": {
+      "target": "Each candidate speaks for about twelve minutes.",
+      "bn": "প্রত্যেক পরীক্ষার্থী প্রায় বারো মিনিট কথা বলেন।",
+      "en": "Every test taker talks for around twelve minutes."
+     }
+    },
+    {
+     "id": "iel-p1-u01-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "silk",
+     "pron_bn": "সিল্ক",
+     "bn": "রেশম, সিল্ক",
+     "en": "soft, shiny cloth",
+     "plural": "-",
+     "example": {
+      "target": "Rajshahi is famous for silk.",
+      "bn": "রাজশাহী রেশমের জন্য বিখ্যাত।",
+      "en": "Rajshahi is well known for soft, shiny cloth."
+     }
+    },
+    {
+     "id": "iel-p1-u01-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "heat",
+     "pron_bn": "হিট",
+     "bn": "গরম, তাপ",
+     "en": "high temperature",
+     "plural": "-",
+     "example": {
+      "target": "I can't sleep in this heat.",
+      "bn": "এই গরমে আমি ঘুমাতে পারি না।",
+      "en": "I can't sleep because the temperature is so high."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u01-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: পরীক্ষার্থীর এলাকা কিসের জন্য বিখ্যাত?",
+      "en": "Listen: what is the candidate's home town famous for?"
+     },
+     "explain": {
+      "bn": "famous for mangoes and silk — আম আর রেশম।",
+      "en": "famous for mangoes and silk."
+     },
+     "tts": "I'm from Rajshahi, which is in the north-west of Bangladesh. It's famous for mangoes and silk.",
+     "options": [
+      "tea and hills",
+      "mangoes and silk",
+      "fish and rivers"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "iel-p1-u01-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কেন শহরটা পরিবারের জন্য ভালো?",
+      "en": "Listen: why is the town good for families?"
+     },
+     "explain": {
+      "bn": "clean and green, so … good for families।",
+      "en": "clean and green, so … good for families."
+     },
+     "tts": "Well, it's very clean and green, so it's a good place for families. For example, there is a long walk by the Padma river.",
+     "options": [
+      "It is cheap.",
+      "It has big shops.",
+      "It is clean and green."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "iel-p1-u01-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: পরীক্ষার্থীর কী ভালো লাগে না?",
+      "en": "Listen: what doesn't the candidate like?"
+     },
+     "explain": {
+      "bn": "it's very hot in summer — গ্রীষ্মের গরম।",
+      "en": "it's very hot in summer."
+     },
+     "tts": "To be honest, it's very hot in summer. Although I grew up there, I still find the heat difficult.",
+     "options": [
+      "the summer heat",
+      "the traffic",
+      "the rain"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u01-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: Part 1-এর উত্তর লিখে অনুশীলন",
+    "en": "Writing: write out your Part 1 answers"
+   },
+   "task": {
+    "bn": "Speaking Part 1-এর তিনটা প্রশ্নের উত্তর লিখুন, প্রতিটা ২-৩ বাক্যে (মোট প্রায় ৬০ শব্দ): Where is your home town? Do you work or study? What do you do in your free time? প্রতিটা উত্তরে because, for example, although বা which-এর অন্তত একটা ব্যবহার করুন। তারপর জোরে পড়ুন।",
+    "en": "Write answers to three Speaking Part 1 questions, 2-3 sentences each (about 60 words in all): Where is your home town? Do you work or study? What do you do in your free time? Use at least one of because, for example, although or which in each answer. Then read them aloud."
+   },
+   "min_words": 60,
+   "checks": [
+    {
+     "any": [
+      "i'm from",
+      "i am from",
+      "my home town"
+     ],
+     "bn": "এলাকার উত্তর",
+     "en": "Home town answer"
+    },
+    {
+     "any": [
+      "i work",
+      "i study",
+      "i'm studying",
+      "i am studying"
+     ],
+     "bn": "কাজ বা পড়াশোনার উত্তর",
+     "en": "Work or study answer"
+    },
+    {
+     "any": [
+      "free time",
+      "i like",
+      "i enjoy",
+      "hobby"
+     ],
+     "bn": "অবসরের উত্তর",
+     "en": "Free time answer"
+    },
+    {
+     "any": [
+      "because",
+      "for example",
+      "although",
+      "which"
+     ],
+     "bn": "উত্তর বাড়ানোর শব্দ",
+     "en": "Words that extend answers"
+    },
+    {
+     "any": [
+      "so ",
+      "especially",
+      "to be honest",
+      "well,"
+     ],
+     "bn": "স্বাভাবিক সংযোগ শব্দ",
+     "en": "Natural linking words"
+    }
+   ],
+   "model": {
+    "target": "I'm from Cumilla, which is a busy city near Dhaka. It's famous for its sweets, especially rasmalai. I study accounting at a college, because I want to work in a bank. In my free time I play cricket with my friends. For example, last Friday we played for three hours, although it was very hot.",
+    "bn": "আমি কুমিল্লার, ঢাকার কাছের একটা ব্যস্ত শহর। জায়গাটা মিষ্টির জন্য বিখ্যাত, বিশেষ করে রসমালাই। আমি একটা কলেজে হিসাববিজ্ঞান পড়ি, কারণ ব্যাংকে কাজ করতে চাই। অবসরে বন্ধুদের সাথে ক্রিকেট খেলি। যেমন, গত শুক্রবার খুব গরম থাকা সত্ত্বেও তিন ঘণ্টা খেলেছি।",
+    "en": "Three extended Part 1 answers: Cumilla (busy, famous for rasmalai), accounting studies to work in a bank, and cricket in free time (three hours last Friday despite the heat)."
+   },
+   "ai_feedback": {
+    "kind": "speaking",
+    "part": "p1"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u01-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "It's famous for its sweets, especially rasmalai.",
+     "pron_bn": "ইটস ফেমাস ফর ইটস সুইটস, ইস্পেশালি রসমালাই",
+     "bn": "জায়গাটা মিষ্টির জন্য বিখ্যাত, বিশেষ করে রসমালাই।",
+     "en": "People know the town for desserts, most of all rasmalai.",
+     "forms": [
+      "rasmalai",
+      "sweets",
+      "desserts"
+     ],
+     "example": {
+      "target": "Cumilla is famous for its sweets, especially rasmalai.",
+      "bn": "কুমিল্লা মিষ্টির জন্য বিখ্যাত, বিশেষ করে রসমালাই।",
+      "en": "People know Cumilla for desserts, most of all rasmalai."
+     }
+    },
+    {
+     "id": "iel-p1-u01-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I study accounting because I want to work in a bank.",
+     "pron_bn": "আই স্টাডি অ্যাকাউন্টিং বিকজ আই ওয়ান্ট টু ওয়ার্ক ইন আ ব্যাংক",
+     "bn": "আমি হিসাববিজ্ঞান পড়ি কারণ ব্যাংকে কাজ করতে চাই।",
+     "en": "My subject is accounting, as my plan is a bank job.",
+     "example": {
+      "target": "At college I study accounting because I want to work in a bank.",
+      "bn": "কলেজে আমি হিসাববিজ্ঞান পড়ি কারণ ব্যাংকে কাজ করতে চাই।",
+      "en": "At college my subject is accounting, as my plan is a bank job."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u01-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: Speaking Part 1 অনুশীলন",
+    "en": "Speaking: Speaking Part 1 practice"
+   },
+   "task": {
+    "bn": "জোরে উত্তর দিন (প্রতিটা ২০-৩০ সেকেন্ড): Let's talk about your home town. Where is it? What do you like about it? Do you work or study? What do you enjoy doing at the weekend? প্রতিটা উত্তরে একটা কারণ আর একটা উদাহরণ দিন; দরকার হলে বলুন 'Could you repeat the question, please?'",
+    "en": "Answer aloud (20-30 seconds each): Let's talk about your home town. Where is it? What do you like about it? Do you work or study? What do you enjoy doing at the weekend? Give a reason and an example in every answer; if needed, say 'Could you repeat the question, please?'"
+   },
+   "checks": [
+    {
+     "any": [
+      "i'm from",
+      "i am from",
+      "my home town"
+     ],
+     "bn": "এলাকা বলেছেন",
+     "en": "You named your home town"
+    },
+    {
+     "any": [
+      "because"
+     ],
+     "bn": "কারণ দিয়েছেন",
+     "en": "You gave a reason"
+    },
+    {
+     "any": [
+      "for example",
+      "for instance",
+      "such as"
+     ],
+     "bn": "উদাহরণ দিয়েছেন",
+     "en": "You gave an example"
+    },
+    {
+     "any": [
+      "i work",
+      "i study",
+      "i'm studying",
+      "i am studying"
+     ],
+     "bn": "কাজ/পড়াশোনা বলেছেন",
+     "en": "You talked about work or study"
+    },
+    {
+     "any": [
+      "weekend",
+      "free time",
+      "friday",
+      "saturday"
+     ],
+     "bn": "সপ্তাহান্তের কথা",
+     "en": "You talked about the weekend"
+    }
+   ],
+   "model": {
+    "target": "I'm from Barishal, which is in the south. I like it because there are rivers everywhere; for example, you can travel by launch. I'm studying English at a language centre because I want to work abroad. At the weekend I enjoy cooking, especially fish curry, although I'm not a very good cook!",
+    "bn": "আমি বরিশালের, দক্ষিণে। জায়গাটা ভালো লাগে কারণ সবখানে নদী; যেমন, লঞ্চে যাতায়াত করা যায়। আমি একটা ভাষা কেন্দ্রে ইংরেজি পড়ছি কারণ বিদেশে কাজ করতে চাই। সপ্তাহান্তে রান্না করতে ভালো লাগে, বিশেষ করে মাছের তরকারি, যদিও আমি খুব ভালো রাঁধুনি নই!",
+    "en": "A Part 1 style answer: Barishal (rivers, travel by launch), studying English to work abroad, cooking fish curry at weekends."
+   },
+   "ai_feedback": {
+    "kind": "speaking",
+    "part": "p1"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u01-k01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Let's talk about …",
+     "pron_bn": "লেটস টক অ্যাবাউট",
+     "bn": "চলুন … নিয়ে কথা বলি (পরীক্ষকের বাক্য)",
+     "en": "the examiner's way to start a new topic",
+     "example": {
+      "target": "Let's talk about your free time.",
+      "bn": "চলুন আপনার অবসর নিয়ে কথা বলি।",
+      "en": "Now the topic is your free time."
+     }
+    },
+    {
+     "id": "iel-p1-u01-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "At the weekend I enjoy cooking.",
+     "pron_bn": "অ্যাট দ্য উইকেন্ড আই এনজয় কুকিং",
+     "bn": "সপ্তাহান্তে আমি রান্না করতে ভালোবাসি।",
+     "en": "Cooking is my favourite thing on days off.",
+     "example": {
+      "target": "At the weekend I enjoy cooking, especially fish curry.",
+      "bn": "সপ্তাহান্তে আমি রান্না করতে ভালোবাসি, বিশেষ করে মাছের তরকারি।",
+      "en": "Cooking is my favourite thing on days off, most of all fish curry."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "iel-p1-u01-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'candidate' মানে কী?",
+     "en": "What does 'candidate' mean?"
+    },
+    "explain": {
+     "bn": "candidate = পরীক্ষার্থী।",
+     "en": "candidate = a person who takes a test."
+    },
+    "options": [
+     "পরীক্ষক / an examiner",
+     "পরীক্ষার্থী / a person who takes a test",
+     "উত্তরপত্র / an answer sheet"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u01-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'not given' মানে কী?",
+     "en": "What does 'not given' mean?"
+    },
+    "explain": {
+     "bn": "not given = লেখায় তথ্য নেই।",
+     "en": "not given = the text does not say."
+    },
+    "options": [
+     "লেখায় বলা আছে, সত্য / true",
+     "লেখায় উল্টো বলা / false",
+     "লেখায় তথ্যই নেই / the text does not say"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u01-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "শব্দসীমাকে ইংরেজিতে বলে …",
+     "en": "The most words you may write is the …"
+    },
+    "explain": {
+     "bn": "word limit = শব্দসীমা।",
+     "en": "word limit."
+    },
+    "options": [
+     "word limit",
+     "key word",
+     "answer sheet"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u01-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "because বা so লিখুন।",
+     "en": "Write because or so."
+    },
+    "explain": {
+     "bn": "কারণ বলছে: because।",
+     "en": "It gives the reason: because."
+    },
+    "target": "I stayed at home ___ it was raining.",
+    "answer": [
+     "because"
+    ]
+   },
+   {
+    "id": "iel-p1-u01-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "which বা who লিখুন।",
+     "en": "Write which or who."
+    },
+    "explain": {
+     "bn": "মানুষ: who।",
+     "en": "A person: who."
+    },
+    "target": "My uncle, ___ is a doctor, lives in Sylhet.",
+    "answer": [
+     "who"
+    ]
+   },
+   {
+    "id": "iel-p1-u01-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "although-এর সাথে but বা so নয়।",
+     "en": "No but or so with although."
+    },
+    "options": [
+     "Although I was tired, but I studied.",
+     "Although I was tired, I studied.",
+     "Although tired, so I studied."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u01-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Part 1-এ সবচেয়ে ভালো উত্তর: 'Do you like cooking?'",
+     "en": "Best Part 1 answer: 'Do you like cooking?'"
+    },
+    "explain": {
+     "bn": "উত্তর + কারণ + উদাহরণ।",
+     "en": "Answer + reason + example."
+    },
+    "options": [
+     "No.",
+     "Cooking.",
+     "Yes, I do, because it relaxes me. For example, I cook biryani every Friday."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u01-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: পরীক্ষার্থী কী পড়ছেন?",
+     "en": "Listen: what is the candidate studying?"
+    },
+    "explain": {
+     "bn": "computer science।",
+     "en": "computer science."
+    },
+    "tts": "I'm studying computer science at a university in Dhaka.",
+    "options": [
+     "computer science",
+     "business",
+     "English"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u01-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: পরীক্ষক এখন কোন বিষয়ে কথা বলবেন?",
+     "en": "Listen: what topic will the examiner talk about now?"
+    },
+    "explain": {
+     "bn": "let's talk about music।",
+     "en": "let's talk about music."
+    },
+    "tts": "Now let's talk about music.",
+    "options": [
+     "food",
+     "music",
+     "sport"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u01-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: পরীক্ষার্থী কী চাইলেন?",
+     "en": "Listen: what does the candidate ask for?"
+    },
+    "explain": {
+     "bn": "could you repeat the question — প্রশ্নটা আবার।",
+     "en": "could you repeat the question."
+    },
+    "tts": "Sorry, could you repeat the question, please?",
+    "options": [
+     "more time",
+     "a pen",
+     "the question again"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u01-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Writing has two tasks. Task 2 is longer and more important.' — টাস্ক ১ বেশি গুরুত্বপূর্ণ।",
+     "en": "Read: 'Writing has two tasks. Task 2 is longer and more important.' — Task 1 is more important."
+    },
+    "explain": {
+     "bn": "Task 2 is … more important।",
+     "en": "Task 2 is … more important."
+    },
+    "answer": false
+   },
+   {
+    "id": "iel-p1-u01-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Write NO MORE THAN TWO WORDS.' — কোন উত্তর গ্রহণযোগ্য?",
+     "en": "Read: 'Write NO MORE THAN TWO WORDS.' — Which answer is acceptable?"
+    },
+    "explain": {
+     "bn": "দুই শব্দের বেশি নয়: blue bag।",
+     "en": "No more than two words: blue bag."
+    },
+    "options": [
+     "blue bag",
+     "a small blue bag",
+     "a very small blue bag"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u01-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'প্রশ্নটা আরেকবার বলবেন?' (Could you …)",
+     "en": "Write in English: 'Will you say the question again?' (start with Could you)"
+    },
+    "explain": {
+     "bn": "Could you repeat the question, please?",
+     "en": "Could you repeat the question, please?"
+    },
+    "answer": [
+     "Could you repeat the question, please?",
+     "Could you repeat the question please?",
+     "Could you repeat the question?"
+    ]
+   },
+   {
+    "id": "iel-p1-u01-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "উত্তর + especially + উদাহরণ।",
+     "en": "Answer + especially + example."
+    },
+    "answer": [
+     "I",
+     "like",
+     "fruit,",
+     "especially",
+     "mangoes."
+    ]
+   }
+  ]
+ }
+}

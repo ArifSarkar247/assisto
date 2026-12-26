@@ -46,6 +46,9 @@ SCALES = {
     "TOPIK": ["T1", "T2", "T3", "T4", "T5", "T6"],
     "EPS-TOPIK": ["EPS"],
     "IELTS": ["B4", "B5", "B6", "B7", "B8", "B9"],
+    # exam-preparation courses (e.g. IELTS-style preparation, course "iel"): steps of
+    # a preparation path, never a band or a score
+    "PREP": ["P1", "P2", "P3"],
     "QURAN": ["Q1", "Q2", "Q3", "Q4"],
 }
 
@@ -447,6 +450,8 @@ def _english_plugin():
 
 
 LANG_RULES["en"] = _english_plugin()
+# IELTS-style preparation (course "iel") is English too: the same English rules
+LANG_RULES["iel"] = LANG_RULES["en"]
 
 
 # --------------------------------------------------------------------------
@@ -849,6 +854,22 @@ def check_course(root):
     plans = course.get("plan") or {}
     lex = (LANG_RULES.get(lang, {}).get("lexicon") or DeLexicon)()
     known = set()
+    # a course that builds on another one (course.json "builds_on": "en") knows that
+    # course's words: its examples may use them, and its grammar rules know its nouns/verbs
+    base = course.get("builds_on")
+    if base and re.match(r"^[a-z]{2,3}$", str(base)) and base != lang:
+        broot = os.path.join(os.path.dirname(os.path.abspath(root)), base)
+        if os.path.isfile(os.path.join(broot, "course.json")):
+            bfiles = course_files(broot)
+            for blv in bfiles["levels"].values():
+                for u in blv["units"]:
+                    for les in u.get("lessons") or []:
+                        for it in les.get("items") or []:
+                            lex.add(it)
+                            if lang in LANG_RULES:
+                                known |= LANG_RULES[lang]["forms"](it)
+        else:
+            res.errors.append(f"course.json: builds_on course '{base}' not found")
     seen_ids = set()
     seen_targets = {}
     for lvl in course.get("levels", []):

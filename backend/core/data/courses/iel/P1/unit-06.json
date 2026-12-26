@@ -1,0 +1,1677 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "iel",
+ "level": "P1",
+ "unit": 6,
+ "id": "iel-p1-u06",
+ "version": 1,
+ "title": {
+  "bn": "রাইটিং টাস্ক ১: চার্ট ও গ্রাফের বর্ণনা",
+  "en": "Writing Task 1: describing charts and graphs"
+ },
+ "can_do": {
+  "bn": "লাইন গ্রাফ, বার চার্ট বা টেবিলের মূল প্রবণতা (বাড়া, কমা, স্থির থাকা) বর্ণনা করতে পারবেন; সংখ্যা ও তুলনা ঠিকভাবে লিখতে পারবেন (from … to …, by, twice as many); টাস্ক ১-এর কাঠামো মেনে (ভূমিকা, overview, বিবরণ) প্রায় ১৫০ শব্দের রিপোর্ট লিখতে পারবেন।",
+  "en": "Describe the main trends of a line graph, a bar chart or a table (rise, fall, stay the same); write numbers and comparisons correctly (from … to …, by, twice as many); write a report of about 150 words in the Task 1 structure (introduction, overview, details)."
+ },
+ "lessons": [
+  {
+   "id": "iel-p1-u06-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: প্রবণতা — বাড়া, কমা, স্থির থাকা",
+    "en": "Words: trends — rise, fall, stay the same"
+   },
+   "intro": {
+    "bn": "টাস্ক ১-এ একই শব্দ বারবার না লিখে বিকল্প শব্দ ব্যবহার করুন: increase / rise / grow, decrease / fall / drop। এই ইউনিটের সব সংখ্যা Assisto-র বানানো উদাহরণ।",
+    "en": "In Task 1 do not repeat one word; use alternatives: increase / rise / grow, decrease / fall / drop. All figures in this unit are Assisto's own example numbers."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u06-v01",
+     "type": "word",
+     "pos": "verb",
+     "target": "rise",
+     "pron_bn": "রাইজ",
+     "bn": "বাড়া, ওঠা",
+     "en": "to go up",
+     "conj": {
+      "base": "rise",
+      "s3": "rises",
+      "ing": "rising",
+      "past": "rose"
+     },
+     "forms": [
+      "risen"
+     ],
+     "example": {
+      "target": "Prices rose in 2022.",
+      "bn": "২০২২ সালে দাম বেড়েছিল।",
+      "en": "Prices went up in 2022."
+     }
+    },
+    {
+     "id": "iel-p1-u06-v02",
+     "type": "word",
+     "pos": "verb",
+     "target": "fall",
+     "pron_bn": "ফল",
+     "bn": "কমা, নেমে যাওয়া (সংখ্যা)",
+     "en": "to go down",
+     "conj": {
+      "base": "fall",
+      "s3": "falls",
+      "ing": "falling",
+      "past": "fell"
+     },
+     "forms": [
+      "fallen",
+      "fewer"
+     ],
+     "example": {
+      "target": "The number of visitors fell in the rainy season.",
+      "bn": "বর্ষায় দর্শনার্থীর সংখ্যা কমে গিয়েছিল।",
+      "en": "Fewer people visited in the monsoon."
+     }
+    },
+    {
+     "id": "iel-p1-u06-v03",
+     "type": "word",
+     "pos": "verb",
+     "target": "drop",
+     "pron_bn": "ড্রপ",
+     "bn": "হঠাৎ কমে যাওয়া",
+     "en": "to fall, often quickly",
+     "conj": {
+      "base": "drop",
+      "s3": "drops",
+      "ing": "dropping",
+      "past": "dropped"
+     },
+     "forms": [
+      "sales"
+     ],
+     "example": {
+      "target": "Sales dropped by 10 percent.",
+      "bn": "বিক্রি ১০ শতাংশ কমে গিয়েছিল।",
+      "en": "Sales went down by 10 percent."
+     }
+    },
+    {
+     "id": "iel-p1-u06-v04",
+     "type": "word",
+     "pos": "verb",
+     "target": "decrease",
+     "pron_bn": "ডিক্রিজ",
+     "bn": "কমা, হ্রাস পাওয়া",
+     "en": "to become smaller in number",
+     "conj": {
+      "base": "decrease",
+      "s3": "decreases",
+      "ing": "decreasing",
+      "past": "decreased"
+     },
+     "forms": [
+      "passed"
+     ],
+     "example": {
+      "target": "The use of letters decreased over the years.",
+      "bn": "বছরের পর বছর চিঠির ব্যবহার কমেছে।",
+      "en": "People wrote fewer letters as time passed."
+     }
+    },
+    {
+     "id": "iel-p1-u06-v05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "remain stable",
+     "pron_bn": "রিমেইন স্টেবল",
+     "bn": "স্থির থাকা",
+     "en": "to stay at the same level",
+     "forms": [
+      "remained",
+      "stable"
+     ],
+     "example": {
+      "target": "The price of rice remained stable in 2023.",
+      "bn": "২০২৩ সালে চালের দাম স্থির ছিল।",
+      "en": "The price of rice stayed at one level in 2023."
+     }
+    },
+    {
+     "id": "iel-p1-u06-v06",
+     "type": "word",
+     "pos": "verb",
+     "target": "double",
+     "pron_bn": "ডাবল",
+     "bn": "দ্বিগুণ হওয়া",
+     "en": "to become two times bigger",
+     "conj": {
+      "base": "double",
+      "s3": "doubles",
+      "ing": "doubling",
+      "past": "doubled"
+     },
+     "example": {
+      "target": "The number of users doubled in five years.",
+      "bn": "পাঁচ বছরে ব্যবহারকারীর সংখ্যা দ্বিগুণ হয়েছে।",
+      "en": "In five years the number of users became two times bigger."
+     }
+    },
+    {
+     "id": "iel-p1-u06-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "peak",
+     "pron_bn": "পিক",
+     "bn": "সর্বোচ্চ বিন্দু",
+     "en": "the highest point",
+     "plural": "peaks",
+     "forms": [
+      "highest"
+     ],
+     "example": {
+      "target": "Visitors reached a peak in December.",
+      "bn": "ডিসেম্বরে দর্শনার্থী সর্বোচ্চে পৌঁছায়।",
+      "en": "The number of visitors was highest in December."
+     }
+    },
+    {
+     "id": "iel-p1-u06-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "trend",
+     "pron_bn": "ট্রেন্ড",
+     "bn": "প্রবণতা",
+     "en": "the general direction of change",
+     "plural": "trends",
+     "forms": [
+      "upward",
+      "general"
+     ],
+     "example": {
+      "target": "The main trend is upward.",
+      "bn": "মূল প্রবণতা ঊর্ধ্বমুখী।",
+      "en": "In general the numbers go up."
+     }
+    },
+    {
+     "id": "iel-p1-u06-v09",
+     "type": "word",
+     "pos": "adj",
+     "target": "sharp",
+     "pron_bn": "শার্প",
+     "bn": "হঠাৎ ও বড় (পরিবর্তন)",
+     "en": "big and fast",
+     "forms": [
+      "sharply"
+     ],
+     "example": {
+      "target": "There was a sharp rise in prices.",
+      "bn": "দামে হঠাৎ বড় বৃদ্ধি হয়েছিল।",
+      "en": "Prices went up a lot and fast."
+     }
+    },
+    {
+     "id": "iel-p1-u06-v10",
+     "type": "word",
+     "pos": "adj",
+     "target": "gradual",
+     "pron_bn": "গ্র্যাজুয়াল",
+     "bn": "ধীরে ধীরে",
+     "en": "slow and steady",
+     "forms": [
+      "gradually",
+      "steadily",
+      "increase"
+     ],
+     "example": {
+      "target": "There was a gradual increase in users.",
+      "bn": "ব্যবহারকারী ধীরে ধীরে বেড়েছিল।",
+      "en": "The number of users went up slowly and steadily."
+     }
+    },
+    {
+     "id": "iel-p1-u06-v11",
+     "type": "word",
+     "pos": "adj",
+     "target": "slight",
+     "pron_bn": "স্লাইট",
+     "bn": "সামান্য",
+     "en": "small",
+     "forms": [
+      "slightly"
+     ],
+     "example": {
+      "target": "There was a slight fall in 2020.",
+      "bn": "২০২০ সালে সামান্য কমেছিল।",
+      "en": "The number went down a little in 2020."
+     }
+    },
+    {
+     "id": "iel-p1-u06-v12",
+     "type": "word",
+     "pos": "adv",
+     "target": "sharply",
+     "pron_bn": "শার্পলি",
+     "bn": "হঠাৎ অনেকটা",
+     "en": "quickly and by a lot",
+     "example": {
+      "target": "The price of onions rose sharply.",
+      "bn": "পেঁয়াজের দাম হঠাৎ অনেক বেড়ে গিয়েছিল।",
+      "en": "Onions became much more expensive very fast."
+     }
+    },
+    {
+     "id": "iel-p1-u06-v13",
+     "type": "word",
+     "pos": "adv",
+     "target": "steadily",
+     "pron_bn": "স্টেডিলি",
+     "bn": "স্থিরভাবে, একটানা",
+     "en": "at an even speed, without stopping",
+     "forms": [
+      "even",
+      "stopping"
+     ],
+     "example": {
+      "target": "The number of students grew steadily.",
+      "bn": "ছাত্রছাত্রীর সংখ্যা একটানা বেড়েছে।",
+      "en": "The number of students went up at an even speed."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u06-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: চার্ট, সংখ্যা ও তুলনা",
+    "en": "Words: charts, numbers and comparisons"
+   },
+   "intro": {
+    "bn": "চার্টের ধরন চিনুন: line graph, bar chart, pie chart, table। শতাংশ, অনুপাত আর তুলনার শব্দ রিপোর্টে খুব কাজে লাগে।",
+    "en": "Know the chart types: line graph, bar chart, pie chart, table. Words for percentages, proportions and comparisons are very useful in a report."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u06-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "line graph",
+     "pron_bn": "লাইন গ্রাফ",
+     "bn": "রেখাচিত্র",
+     "en": "a chart with lines that show change over time",
+     "plural": "line graphs",
+     "example": {
+      "target": "The line graph shows internet users from 2015 to 2025.",
+      "bn": "রেখাচিত্রটা ২০১৫ থেকে ২০২৫ পর্যন্ত ইন্টারনেট ব্যবহারকারী দেখায়।",
+      "en": "The chart with lines gives internet users between 2015 and 2025."
+     }
+    },
+    {
+     "id": "iel-p1-u06-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "bar chart",
+     "pron_bn": "বার চার্ট",
+     "bn": "স্তম্ভচিত্র",
+     "en": "a chart with bars of different heights",
+     "plural": "bar charts",
+     "forms": [
+      "bars",
+      "heights",
+      "side"
+     ],
+     "example": {
+      "target": "The bar chart compares five cities.",
+      "bn": "স্তম্ভচিত্রটা পাঁচটা শহরের তুলনা করে।",
+      "en": "The chart with bars puts five cities side by side."
+     }
+    },
+    {
+     "id": "iel-p1-u06-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "pie chart",
+     "pron_bn": "পাই চার্ট",
+     "bn": "বৃত্তচিত্র",
+     "en": "a round chart divided into parts like a cake",
+     "plural": "pie charts",
+     "forms": [
+      "round",
+      "divided",
+      "cake",
+      "parts"
+     ],
+     "example": {
+      "target": "The pie chart shows how families spend their money.",
+      "bn": "বৃত্তচিত্রটা দেখায় পরিবারগুলো টাকা কীভাবে খরচ করে।",
+      "en": "The round chart gives how families use their money."
+     }
+    },
+    {
+     "id": "iel-p1-u06-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "table",
+     "pron_bn": "টেবল",
+     "bn": "সারণি, টেবিল (তথ্যের)",
+     "en": "information in rows and columns",
+     "plural": "tables",
+     "forms": [
+      "rows",
+      "columns"
+     ],
+     "example": {
+      "target": "The table gives the price of rice in four years.",
+      "bn": "সারণিতে চার বছরের চালের দাম দেওয়া আছে।",
+      "en": "The rows and columns show the rice price in four years."
+     }
+    },
+    {
+     "id": "iel-p1-u06-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "figure",
+     "pron_bn": "ফিগার",
+     "bn": "সংখ্যা, পরিসংখ্যান",
+     "en": "a number in a report",
+     "plural": "figures",
+     "example": {
+      "target": "The figure for 2025 is the highest.",
+      "bn": "২০২৫ সালের সংখ্যাটা সবচেয়ে বেশি।",
+      "en": "The number for 2025 is the biggest."
+     }
+    },
+    {
+     "id": "iel-p1-u06-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "proportion",
+     "pron_bn": "প্রোপোরশন",
+     "bn": "অনুপাত, অংশ",
+     "en": "a part of a whole, often as a percentage",
+     "plural": "proportions",
+     "forms": [
+      "whole",
+      "percentage"
+     ],
+     "example": {
+      "target": "A large proportion of students use phones to study.",
+      "bn": "ছাত্রছাত্রীদের একটা বড় অংশ পড়ার জন্য ফোন ব্যবহার করে।",
+      "en": "Many of the students study with phones."
+     }
+    },
+    {
+     "id": "iel-p1-u06-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "period",
+     "pron_bn": "পিরিয়ড",
+     "bn": "সময়কাল",
+     "en": "a length of time",
+     "plural": "periods",
+     "forms": [
+      "doubled",
+      "double"
+     ],
+     "example": {
+      "target": "Over the period, the number doubled.",
+      "bn": "পুরো সময়কালে সংখ্যাটা দ্বিগুণ হয়েছিল।",
+      "en": "During this time the number became two times bigger."
+     }
+    },
+    {
+     "id": "iel-p1-u06-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "compare",
+     "pron_bn": "কম্পেয়ার",
+     "bn": "তুলনা করা",
+     "en": "to show how two or more things are the same or different",
+     "conj": {
+      "base": "compare",
+      "s3": "compares",
+      "ing": "comparing",
+      "past": "compared"
+     },
+     "forms": [
+      "men",
+      "women"
+     ],
+     "example": {
+      "target": "The chart compares men and women.",
+      "bn": "চার্টটা পুরুষ ও নারীর তুলনা করে।",
+      "en": "The chart shows men and women side by side."
+     }
+    },
+    {
+     "id": "iel-p1-u06-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "show",
+     "pron_bn": "শো",
+     "bn": "দেখানো",
+     "en": "to let people see something",
+     "conj": {
+      "base": "show",
+      "s3": "shows",
+      "ing": "showing",
+      "past": "showed"
+     },
+     "forms": [
+      "shown",
+      "graph",
+      "clearly"
+     ],
+     "example": {
+      "target": "The graph shows a clear rise.",
+      "bn": "গ্রাফটা একটা স্পষ্ট বৃদ্ধি দেখায়।",
+      "en": "In the graph you can see numbers going up clearly."
+     }
+    },
+    {
+     "id": "iel-p1-u06-n10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "twice as many",
+     "pron_bn": "টোয়াইস অ্যাজ মেনি",
+     "bn": "দ্বিগুণ (গোনা যায় এমন)",
+     "en": "two times the number",
+     "example": {
+      "target": "There were twice as many users in 2025 as in 2020.",
+      "bn": "২০২০-এর তুলনায় ২০২৫-এ দ্বিগুণ ব্যবহারকারী ছিল।",
+      "en": "The 2025 number of users was two times the 2020 number."
+     }
+    },
+    {
+     "id": "iel-p1-u06-n11",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "from … to …",
+     "pron_bn": "ফ্রম … টু",
+     "bn": "… থেকে … পর্যন্ত",
+     "en": "the starting and the ending number or time",
+     "example": {
+      "target": "Users rose from 30 million to 90 million.",
+      "bn": "ব্যবহারকারী ৩০ মিলিয়ন থেকে ৯০ মিলিয়নে উঠেছিল।",
+      "en": "The number of users went up, starting at 30 million and ending at 90 million."
+     }
+    },
+    {
+     "id": "iel-p1-u06-n12",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "by 20 percent",
+     "pron_bn": "বাই টোয়েন্টি পারসেন্ট",
+     "bn": "২০ শতাংশ (পরিবর্তনের পরিমাণ)",
+     "en": "the size of the change: 20 percent",
+     "example": {
+      "target": "Sales grew by 20 percent.",
+      "bn": "বিক্রি ২০ শতাংশ বেড়েছিল।",
+      "en": "Sales went up; the change was 20 percent."
+     }
+    },
+    {
+     "id": "iel-p1-u06-n13",
+     "type": "word",
+     "pos": "adv",
+     "target": "overall",
+     "pron_bn": "ওভারঅল",
+     "bn": "সব মিলিয়ে",
+     "en": "when you look at everything together",
+     "example": {
+      "target": "Overall, the number of users increased.",
+      "bn": "সব মিলিয়ে ব্যবহারকারীর সংখ্যা বেড়েছে।",
+      "en": "Looking at everything, the number of users went up."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u06-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: টাস্ক ১-এর রিপোর্টের ভাষা",
+    "en": "Phrases: the language of a Task 1 report"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u06-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "The graph shows …",
+     "pron_bn": "দ্য গ্রাফ শোজ",
+     "bn": "গ্রাফটা দেখায় … (ভূমিকা)",
+     "en": "a way to start: what the chart is about",
+     "example": {
+      "target": "The graph shows the number of tourists from 2018 to 2024.",
+      "bn": "গ্রাফটা ২০১৮ থেকে ২০২৪ পর্যন্ত পর্যটকের সংখ্যা দেখায়।",
+      "en": "The chart is about how many tourists came between 2018 and 2024."
+     }
+    },
+    {
+     "id": "iel-p1-u06-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Overall, it is clear that …",
+     "pron_bn": "ওভারঅল, ইট ইজ ক্লিয়ার দ্যাট",
+     "bn": "সব মিলিয়ে স্পষ্ট যে … (overview)",
+     "en": "a way to give the general picture",
+     "forms": [
+      "picture"
+     ],
+     "example": {
+      "target": "Overall, it is clear that prices went up.",
+      "bn": "সব মিলিয়ে স্পষ্ট যে দাম বেড়েছে।",
+      "en": "In general, the prices became higher."
+     }
+    },
+    {
+     "id": "iel-p1-u06-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "There was a sharp rise in …",
+     "pron_bn": "দেয়ার ওয়াজ আ শার্প রাইজ ইন",
+     "bn": "… এ হঠাৎ বড় বৃদ্ধি হয়েছিল",
+     "en": "the number went up a lot and fast",
+     "example": {
+      "target": "There was a sharp rise in internet use in 2020.",
+      "bn": "২০২০ সালে ইন্টারনেট ব্যবহারে হঠাৎ বড় বৃদ্ধি হয়েছিল।",
+      "en": "Internet use went up a lot and fast in 2020."
+     }
+    },
+    {
+     "id": "iel-p1-u06-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "reached a peak of …",
+     "pron_bn": "রিচড আ পিক অফ",
+     "bn": "সর্বোচ্চ … তে পৌঁছেছিল",
+     "en": "got to its highest point at …",
+     "example": {
+      "target": "Visitors reached a peak of 5,000 in December.",
+      "bn": "ডিসেম্বরে দর্শনার্থী সর্বোচ্চ ৫,০০০-এ পৌঁছেছিল।",
+      "en": "The highest number of visitors was 5,000, in December."
+     }
+    },
+    {
+     "id": "iel-p1-u06-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "compared with",
+     "pron_bn": "কম্পেয়ার্ড উইথ",
+     "bn": "… এর তুলনায়",
+     "en": "when you look at it next to",
+     "example": {
+      "target": "Compared with 2020, sales were better in 2025.",
+      "bn": "২০২০-এর তুলনায় ২০২৫-এ বিক্রি ভালো ছিল।",
+      "en": "Sales in 2025 were better than in 2020."
+     }
+    },
+    {
+     "id": "iel-p1-u06-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "while",
+     "pron_bn": "হোয়াইল",
+     "bn": "অন্যদিকে, যেখানে (তুলনায়)",
+     "en": "used to compare two different facts",
+     "example": {
+      "target": "Rice prices rose, while fish prices fell.",
+      "bn": "চালের দাম বেড়েছে, অন্যদিকে মাছের দাম কমেছে।",
+      "en": "Rice became more expensive, but fish became cheaper."
+     }
+    },
+    {
+     "id": "iel-p1-u06-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "the highest · the lowest",
+     "pron_bn": "দ্য হায়েস্ট · দ্য লোয়েস্ট",
+     "bn": "সবচেয়ে বেশি · সবচেয়ে কম",
+     "en": "the top and the bottom figures",
+     "forms": [
+      "lowest",
+      "bottom",
+      "top"
+     ],
+     "example": {
+      "target": "Dhaka had the highest number, and Barishal the lowest.",
+      "bn": "ঢাকায় সংখ্যা সবচেয়ে বেশি, আর বরিশালে সবচেয়ে কম।",
+      "en": "Dhaka was top and Barishal was bottom."
+     }
+    },
+    {
+     "id": "iel-p1-u06-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "In conclusion, …",
+     "pron_bn": "ইন কনক্লুশন",
+     "bn": "উপসংহারে, … (রচনার শেষে)",
+     "en": "a way to begin the last part of an essay",
+     "forms": [
+      "conclusion"
+     ],
+     "example": {
+      "target": "In conclusion, the number of users grew a lot.",
+      "bn": "উপসংহারে, ব্যবহারকারীর সংখ্যা অনেক বেড়েছে।",
+      "en": "To finish: the number of users went up a lot."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u06-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: গ্রাফের বর্ণনা",
+    "en": "Sentences: describing a graph"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u06-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The number of internet users rose steadily from 2015 to 2025.",
+     "pron_bn": "দ্য নাম্বার অফ ইন্টারনেট ইউজার্স রোজ স্টেডিলি ফ্রম টোয়েন্টি ফিফটিন টু টোয়েন্টি টোয়েন্টি-ফাইভ",
+     "bn": "২০১৫ থেকে ২০২৫ পর্যন্ত ইন্টারনেট ব্যবহারকারীর সংখ্যা একটানা বেড়েছে।",
+     "en": "Between 2015 and 2025 more and more people used the internet, year after year.",
+     "example": {
+      "target": "The graph shows that the number of internet users rose steadily from 2015 to 2025.",
+      "bn": "গ্রাফ দেখায় যে ২০১৫ থেকে ২০২৫ পর্যন্ত ইন্টারনেট ব্যবহারকারীর সংখ্যা একটানা বেড়েছে।",
+      "en": "The graph shows more and more people used the internet between 2015 and 2025."
+     }
+    },
+    {
+     "id": "iel-p1-u06-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The price of onions doubled in 2019.",
+     "pron_bn": "দ্য প্রাইস অফ অনিয়নস ডাবলড ইন টোয়েন্টি নাইনটিন",
+     "bn": "২০১৯ সালে পেঁয়াজের দাম দ্বিগুণ হয়েছিল।",
+     "en": "In 2019 onions became two times more expensive.",
+     "example": {
+      "target": "The table shows that the price of onions doubled in 2019.",
+      "bn": "সারণি দেখায় যে ২০১৯ সালে পেঁয়াজের দাম দ্বিগুণ হয়েছিল।",
+      "en": "The table shows that in 2019 onions became two times more expensive."
+     }
+    },
+    {
+     "id": "iel-p1-u06-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Rice production remained stable between 2021 and 2023.",
+     "pron_bn": "রাইস প্রোডাকশন রিমেইনড স্টেবল বিটুইন টোয়েন্টি টোয়েন্টি-ওয়ান অ্যান্ড টোয়েন্টি টোয়েন্টি-থ্রি",
+     "bn": "২০২১ থেকে ২০২৩ সালের মধ্যে ধানের উৎপাদন স্থির ছিল।",
+     "en": "From 2021 to 2023 the amount of rice grown stayed at one level.",
+     "forms": [
+      "production"
+     ],
+     "example": {
+      "target": "After a rise, rice production remained stable between 2021 and 2023.",
+      "bn": "বৃদ্ধির পরে ২০২১ থেকে ২০২৩ সালের মধ্যে ধানের উৎপাদন স্থির ছিল।",
+      "en": "After going up, the amount of rice grown stayed at one level from 2021 to 2023."
+     }
+    },
+    {
+     "id": "iel-p1-u06-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Dhaka had twice as many visitors as Sylhet.",
+     "pron_bn": "ঢাকা হ্যাড টোয়াইস অ্যাজ মেনি ভিজিটরস অ্যাজ সিলেট",
+     "bn": "ঢাকায় সিলেটের দ্বিগুণ দর্শনার্থী ছিল।",
+     "en": "The number of visitors in Dhaka was two times the number in Sylhet.",
+     "example": {
+      "target": "In 2024, Dhaka had twice as many visitors as Sylhet.",
+      "bn": "২০২৪ সালে ঢাকায় সিলেটের দ্বিগুণ দর্শনার্থী ছিল।",
+      "en": "In 2024, the number of visitors in Dhaka was two times the number in Sylhet."
+     }
+    },
+    {
+     "id": "iel-p1-u06-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "There was a slight fall in sales in 2020.",
+     "pron_bn": "দেয়ার ওয়াজ আ স্লাইট ফল ইন সেলস ইন টোয়েন্টি টোয়েন্টি",
+     "bn": "২০২০ সালে বিক্রি সামান্য কমেছিল।",
+     "en": "Sales went down a little in 2020.",
+     "forms": [
+      "pandemic"
+     ],
+     "example": {
+      "target": "Because of the pandemic, there was a slight fall in sales in 2020.",
+      "bn": "মহামারির কারণে ২০২০ সালে বিক্রি সামান্য কমেছিল।",
+      "en": "Because of the pandemic, sales went down a little in 2020."
+     }
+    },
+    {
+     "id": "iel-p1-u06-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Overall, the figures for women increased more than those for men.",
+     "pron_bn": "ওভারঅল, দ্য ফিগার্স ফর উইমেন ইনক্রিজড মোর দ্যান দোজ ফর মেন",
+     "bn": "সব মিলিয়ে নারীদের সংখ্যা পুরুষদের চেয়ে বেশি বেড়েছে।",
+     "en": "In general, the women's numbers went up more than the men's.",
+     "example": {
+      "target": "Overall, the figures for women increased more than those for men.",
+      "bn": "সব মিলিয়ে নারীদের সংখ্যা পুরুষদের চেয়ে বেশি বেড়েছে।",
+      "en": "Looking at everything, the women's numbers went up more than the men's."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u06-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: প্রবণতা বর্ণনা — rose sharply / a sharp rise, from … to …, by",
+    "en": "Grammar: describing trends — rose sharply / a sharp rise, from … to …, by"
+   },
+   "explain": {
+    "bn": "১) একই কথা দুইভাবে: ক্রিয়া + ক্রিয়াবিশেষণ — Users rose sharply; অথবা There was + a + বিশেষণ + বিশেষ্য — There was a sharp rise in users। দুটো মিশিয়ে লিখলে লেখা বৈচিত্র্যময় হয়।\n২) ক্রিয়াবিশেষণ (-ly): sharply, gradually, steadily, slightly, significantly। বিশেষণ: sharp, gradual, steady, slight।\n৩) সংখ্যার প্রিপোজিশন: from 30 to 90 (শুরু ও শেষ), by 20 percent (পরিবর্তনের পরিমাণ), at 50 (একটা সংখ্যায় স্থির), reached a peak of 5,000।\n৪) চার্টের সময় অতীত হলে past simple (rose, fell, remained); ভবিষ্যতের পূর্বাভাস হলে is expected to rise।\n৫) কাঠামো: ভূমিকা (প্রশ্নটা প্যারাফ্রেজ) → overview (মূল দুই প্রবণতা, সংখ্যা ছাড়া) → দুই অনুচ্ছেদে বিবরণ (সংখ্যাসহ তুলনা)। টাস্ক ১-এ নিজের মতামত নয়।\n৬) সাধারণ ভুল: 'increased from 30 until 90' (ঠিক: from 30 to 90), 'rose with 20 percent' (ঠিক: by 20 percent), 'There was a sharply rise' (ঠিক: a sharp rise)।",
+    "en": "1) The same idea two ways: verb + adverb — Users rose sharply; or There was + a + adjective + noun — There was a sharp rise in users. Mixing both makes your writing varied.\n2) Adverbs (-ly): sharply, gradually, steadily, slightly, significantly. Adjectives: sharp, gradual, steady, slight.\n3) Prepositions with numbers: from 30 to 90 (start and end), by 20 percent (the size of the change), at 50 (stable at one number), reached a peak of 5,000.\n4) If the chart is about the past, use the past simple (rose, fell, remained); for forecasts, is expected to rise.\n5) Structure: introduction (paraphrase the question) → overview (the two main trends, no numbers) → two paragraphs of details (comparisons with numbers). No personal opinion in Task 1.\n6) Common mistakes: 'increased from 30 until 90' (right: from 30 to 90), 'rose with 20 percent' (right: by 20 percent), 'There was a sharply rise' (right: a sharp rise)."
+   },
+   "table": [
+    [
+     "verb + adverb",
+     "rose sharply · fell slightly",
+     "Users rose sharply in 2020."
+    ],
+    [
+     "noun phrase",
+     "a sharp rise · a slight fall",
+     "There was a sharp rise in users."
+    ],
+    [
+     "numbers",
+     "from … to … · by … · a peak of …",
+     "It rose from 30 to 90, by 200 percent."
+    ]
+   ],
+   "items": [
+    {
+     "id": "iel-p1-u06-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "rose sharply · a sharp rise",
+     "pron_bn": "রোজ শার্পলি · আ শার্প রাইজ",
+     "bn": "ক্রিয়া + -ly অথবা a + বিশেষণ + বিশেষ্য",
+     "en": "two ways to describe one change",
+     "example": {
+      "target": "Prices rose sharply. There was a sharp rise in prices.",
+      "bn": "দাম হঠাৎ অনেক বেড়েছিল। দামে হঠাৎ বড় বৃদ্ধি হয়েছিল।",
+      "en": "Both sentences say prices went up a lot and fast."
+     }
+    },
+    {
+     "id": "iel-p1-u06-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "fell slightly · a slight fall",
+     "pron_bn": "ফেল স্লাইটলি · আ স্লাইট ফল",
+     "bn": "সামান্য কমেছিল · সামান্য হ্রাস",
+     "en": "a small change down, said two ways",
+     "example": {
+      "target": "Sales fell slightly in May.",
+      "bn": "মে মাসে বিক্রি সামান্য কমেছিল।",
+      "en": "Sales went down a little in May."
+     }
+    },
+    {
+     "id": "iel-p1-u06-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "from 30 to 90 · by 20 percent",
+     "pron_bn": "ফ্রম থার্টি টু নাইনটি · বাই টোয়েন্টি পারসেন্ট",
+     "bn": "শুরু ৩০ থেকে শেষ ৯০ (from … to …) · পরিবর্তনের পরিমাণ ২০ শতাংশ (by)",
+     "en": "the start (30) and the end (90), and the size of a change (20 percent)",
+     "example": {
+      "target": "It rose from 40 to 60, by 50 percent.",
+      "bn": "এটা ৪০ থেকে ৬০-এ উঠেছিল, ৫০ শতাংশ।",
+      "en": "It went up, starting at 40 and ending at 60, a 50 percent change."
+     }
+    },
+    {
+     "id": "iel-p1-u06-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "is expected to rise",
+     "pron_bn": "ইজ এক্সপেক্টেড টু রাইজ",
+     "bn": "বাড়বে বলে আশা করা হচ্ছে (পূর্বাভাস)",
+     "en": "a forecast: people think it will go up",
+     "forms": [
+      "expected",
+      "expect"
+     ],
+     "example": {
+      "target": "The number of users is expected to rise.",
+      "bn": "ব্যবহারকারীর সংখ্যা বাড়বে বলে আশা করা হচ্ছে।",
+      "en": "People think the number of users will go up."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u06-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "ঠিক শব্দ লিখুন।",
+      "en": "Fill in the gap."
+     },
+     "explain": {
+      "bn": "from … to …।",
+      "en": "from … to …."
+     },
+     "target": "Users increased from 20 million ___ 50 million.",
+     "answer": [
+      "to"
+     ]
+    },
+    {
+     "id": "iel-p1-u06-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "a + বিশেষণ (sharp) + বিশেষ্য (rise)।",
+      "en": "a + adjective (sharp) + noun (rise)."
+     },
+     "options": [
+      "There was a sharp rise in prices.",
+      "There was a sharply rise in prices.",
+      "There was sharp rising of prices."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "iel-p1-u06-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "পরিবর্তনের পরিমাণ: by।",
+      "en": "The size of the change: by."
+     },
+     "options": [
+      "Sales grew with 10 percent.",
+      "Sales grew by 10 percent.",
+      "Sales grew of 10 percent."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "iel-p1-u06-g-x4",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "বন্ধনীর শব্দের ক্রিয়াবিশেষণ লিখুন: (gradual)",
+      "en": "Write the adverb: (gradual)"
+     },
+     "explain": {
+      "bn": "gradual + ly = gradually।",
+      "en": "gradual + ly = gradually."
+     },
+     "target": "The number rose ___ over ten years.",
+     "answer": [
+      "gradually"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u06-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: একটা নমুনা রিপোর্ট (Assisto-র বানানো তথ্য)",
+    "en": "Reading: a model report (Assisto's example data)"
+   },
+   "text": {
+    "target": "MODEL TASK 1 REPORT (example figures by Assisto)\nThe line graph shows the percentage of households in three cities that used mobile money from 2016 to 2024.\nOverall, the use of mobile money increased in all three cities, and Dhaka had the highest figures throughout the period.\nIn 2016, 30 percent of households in Dhaka used mobile money, compared with 20 percent in Chattogram and only 10 percent in Rangpur. Over the next four years, the figure for Dhaka rose sharply to 60 percent, while the figures for the other two cities grew gradually.\nAfter 2020, Dhaka remained stable at about 60 percent. In contrast, Rangpur saw the biggest change, rising from 25 percent to 55 percent by 2024. Chattogram reached 50 percent in the same year.",
+    "bn": "নমুনা টাস্ক ১ রিপোর্ট (Assisto-র বানানো সংখ্যা)\nরেখাচিত্রটা ২০১৬ থেকে ২০২৪ পর্যন্ত তিনটা শহরে মোবাইল ব্যাংকিং ব্যবহারকারী পরিবারের শতাংশ দেখায়।\nসব মিলিয়ে তিন শহরেই মোবাইল ব্যাংকিংয়ের ব্যবহার বেড়েছে, আর পুরো সময়কালে ঢাকার সংখ্যা ছিল সবচেয়ে বেশি।\n২০১৬ সালে ঢাকার ৩০ শতাংশ পরিবার মোবাইল ব্যাংকিং ব্যবহার করত, চট্টগ্রামে ২০ শতাংশ আর রংপুরে মাত্র ১০ শতাংশ। পরের চার বছরে ঢাকার সংখ্যা হঠাৎ বেড়ে ৬০ শতাংশ হয়, অন্য দুই শহরে ধীরে ধীরে বাড়ে।\n২০২০-এর পরে ঢাকা প্রায় ৬০ শতাংশে স্থির থাকে। বিপরীতে রংপুরে সবচেয়ে বড় পরিবর্তন, ২০২৪ সালের মধ্যে ২৫ থেকে ৫৫ শতাংশ। একই বছর চট্টগ্রাম ৫০ শতাংশে পৌঁছায়।",
+    "en": "A model report on example data: mobile money use grew in Dhaka, Chattogram and Rangpur from 2016 to 2024; Dhaka rose sharply to 60 percent by 2020 and then stayed stable; Rangpur changed most (25 to 55 percent); Chattogram reached 50 percent."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u06-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "household",
+     "pron_bn": "হাউসহোল্ড",
+     "bn": "পরিবার, খানা (একসাথে থাকা মানুষ)",
+     "en": "all the people who live together in one home",
+     "plural": "households",
+     "example": {
+      "target": "Most households have a mobile phone.",
+      "bn": "বেশিরভাগ পরিবারে মোবাইল ফোন আছে।",
+      "en": "In most homes people have a mobile phone."
+     }
+    },
+    {
+     "id": "iel-p1-u06-r02",
+     "type": "word",
+     "pos": "prep",
+     "target": "throughout",
+     "pron_bn": "থ্রুআউট",
+     "bn": "পুরো সময় ধরে",
+     "en": "during the whole time",
+     "example": {
+      "target": "Dhaka was highest throughout the period.",
+      "bn": "পুরো সময়কাল জুড়ে ঢাকা সবচেয়ে বেশি ছিল।",
+      "en": "Dhaka was top during the whole time."
+     }
+    },
+    {
+     "id": "iel-p1-u06-r03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in contrast",
+     "pron_bn": "ইন কন্ট্রাস্ট",
+     "bn": "বিপরীতে",
+     "en": "used to show a big difference",
+     "example": {
+      "target": "Dhaka stayed stable. In contrast, Rangpur rose.",
+      "bn": "ঢাকা স্থির ছিল। বিপরীতে রংপুর বেড়েছিল।",
+      "en": "Dhaka stayed at one level, but Rangpur went up."
+     }
+    },
+    {
+     "id": "iel-p1-u06-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "percentage",
+     "pron_bn": "পারসেন্টেজ",
+     "bn": "শতাংশ (হার)",
+     "en": "an amount shown as part of 100",
+     "plural": "percentages",
+     "forms": [
+      "share"
+     ],
+     "example": {
+      "target": "The percentage of users grew every year.",
+      "bn": "ব্যবহারকারীর শতাংশ প্রতি বছর বেড়েছে।",
+      "en": "The share of users out of 100 went up every year."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u06-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "পুরো সময়কালে ঢাকার সংখ্যা সবচেয়ে বেশি ছিল।",
+      "en": "Dhaka had the highest figures for the whole period."
+     },
+     "explain": {
+      "bn": "Dhaka had the highest figures throughout the period।",
+      "en": "Dhaka had the highest figures throughout the period."
+     },
+     "answer": true
+    },
+    {
+     "id": "iel-p1-u06-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কোন শহরে সবচেয়ে বড় পরিবর্তন হয়েছিল?",
+      "en": "Which city saw the biggest change?"
+     },
+     "explain": {
+      "bn": "Rangpur saw the biggest change (২৫ → ৫৫ শতাংশ)।",
+      "en": "Rangpur saw the biggest change (25 to 55 percent)."
+     },
+     "options": [
+      "Dhaka",
+      "Chattogram",
+      "Rangpur"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "iel-p1-u06-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "২০২০-এর পরে ঢাকার সংখ্যা হঠাৎ বেড়েছিল।",
+      "en": "After 2020 the figure for Dhaka rose sharply."
+     },
+     "explain": {
+      "bn": "After 2020, Dhaka remained stable — স্থির ছিল।",
+      "en": "After 2020, Dhaka remained stable."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u06-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: শিক্ষকের টাস্ক ১ পরামর্শ",
+    "en": "Listening: a teacher's advice on Task 1"
+   },
+   "script": [
+    {
+     "spk": "Teacher",
+     "text": "In Task 1 you have about twenty minutes, and you must write at least 150 words.",
+     "bn": "টাস্ক ১-এ আপনার প্রায় বিশ মিনিট, আর কমপক্ষে ১৫০ শব্দ লিখতে হবে।",
+     "en": "Task 1 gives you about 20 minutes, and you need 150 words or more."
+    },
+    {
+     "spk": "Teacher",
+     "text": "Start by paraphrasing the question. Don't copy it word for word.",
+     "bn": "প্রশ্নটা প্যারাফ্রেজ করে শুরু করুন। হুবহু কপি করবেন না।",
+     "en": "Begin by saying the question in your own words; never copy it exactly."
+    },
+    {
+     "spk": "Teacher",
+     "text": "The most important part is the overview. Many students forget it. Write two main trends, with no numbers.",
+     "bn": "সবচেয়ে গুরুত্বপূর্ণ অংশ overview। অনেক ছাত্রছাত্রী এটা ভুলে যায়। দুটো মূল প্রবণতা লিখুন, কোনো সংখ্যা ছাড়া।",
+     "en": "The overview matters most and many students forget it: two main trends, and no numbers."
+    },
+    {
+     "spk": "Teacher",
+     "text": "Then give details and compare the figures. Use the past tense if the dates are in the past.",
+     "bn": "তারপর বিবরণ দিন আর সংখ্যার তুলনা করুন। তারিখগুলো অতীতের হলে অতীত কাল ব্যবহার করুন।",
+     "en": "Next, add details and compare numbers; past dates need past verbs."
+    },
+    {
+     "spk": "Teacher",
+     "text": "And remember, Task 1 is not an essay. Don't give your opinion.",
+     "bn": "আর মনে রাখুন, টাস্ক ১ রচনা নয়। নিজের মতামত দেবেন না।",
+     "en": "Also, Task 1 is a report, so keep your own opinion out."
+    }
+   ],
+   "items": [
+    {
+     "id": "iel-p1-u06-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "at least 150 words",
+     "pron_bn": "অ্যাট লিস্ট ওয়ান ফিফটি ওয়ার্ডস",
+     "bn": "কমপক্ষে ১৫০ শব্দ",
+     "en": "150 words or more",
+     "example": {
+      "target": "Task 1 needs at least 150 words.",
+      "bn": "টাস্ক ১-এ কমপক্ষে ১৫০ শব্দ লাগে।",
+      "en": "In Task 1 you write 150 words or more."
+     }
+    },
+    {
+     "id": "iel-p1-u06-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "word for word",
+     "pron_bn": "ওয়ার্ড ফর ওয়ার্ড",
+     "bn": "হুবহু",
+     "en": "using exactly the same words",
+     "forms": [
+      "copy"
+     ],
+     "example": {
+      "target": "Don't copy the question word for word.",
+      "bn": "প্রশ্ন হুবহু কপি করবেন না।",
+      "en": "Do not copy the exact words of the question."
+     }
+    },
+    {
+     "id": "iel-p1-u06-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "overview",
+     "pron_bn": "ওভারভিউ",
+     "bn": "সংক্ষিপ্ত সার (মূল প্রবণতা)",
+     "en": "a short summary of the main points",
+     "plural": "overviews",
+     "forms": [
+      "summary"
+     ],
+     "example": {
+      "target": "The overview gives the two main trends.",
+      "bn": "overview দুটো মূল প্রবণতা জানায়।",
+      "en": "The summary gives the two most important changes."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u06-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: টাস্ক ১-এ কমপক্ষে কত শব্দ?",
+      "en": "Listen: how many words must you write in Task 1?"
+     },
+     "explain": {
+      "bn": "at least 150 words।",
+      "en": "at least 150 words."
+     },
+     "tts": "In Task 1 you have about twenty minutes, and you must write at least 150 words.",
+     "options": [
+      "150",
+      "120",
+      "250"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "iel-p1-u06-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সবচেয়ে গুরুত্বপূর্ণ অংশ কোনটা?",
+      "en": "Listen: what is the most important part?"
+     },
+     "explain": {
+      "bn": "The most important part is the overview।",
+      "en": "The most important part is the overview."
+     },
+     "tts": "The most important part is the overview. Many students forget it. Write two main trends, with no numbers.",
+     "options": [
+      "the introduction",
+      "the overview",
+      "the conclusion"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "iel-p1-u06-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: টাস্ক ১-এ কী করবেন না?",
+      "en": "Listen: what should you not do in Task 1?"
+     },
+     "explain": {
+      "bn": "Don't give your opinion।",
+      "en": "Don't give your opinion."
+     },
+     "tts": "And remember, Task 1 is not an essay. Don't give your opinion.",
+     "options": [
+      "compare figures",
+      "use the past tense",
+      "give your opinion"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u06-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: একটা টাস্ক ১ রিপোর্ট (প্রায় ১৫০ শব্দ)",
+    "en": "Writing: a Task 1 report (about 150 words)"
+   },
+   "task": {
+    "bn": "নিচের তথ্য (Assisto-র বানানো) নিয়ে প্রায় ১৫০ শব্দের রিপোর্ট লিখুন। টেবিল: একটা অনলাইন দোকানে মাসিক অর্ডার, ২০২৪ — জানুয়ারি ২,০০০; মার্চ ৩,০০০; মে ২,৮০০; জুলাই ৫,০০০ (ঈদের মাস); সেপ্টেম্বর ৩,২০০; নভেম্বর ৩,৫০০। কাঠামো: ভূমিকা, overview (সংখ্যা ছাড়া), দুই অনুচ্ছেদে বিবরণ। মতামত নয়।",
+    "en": "Write a report of about 150 words on this data (Assisto's example). Table: monthly orders at an online shop, 2024 — January 2,000; March 3,000; May 2,800; July 5,000 (Eid month); September 3,200; November 3,500. Structure: introduction, overview (no numbers), two paragraphs of details. No opinion."
+   },
+   "min_words": 150,
+   "checks": [
+    {
+     "any": [
+      "the table shows",
+      "the table gives",
+      "the table illustrates"
+     ],
+     "bn": "ভূমিকা (প্যারাফ্রেজ)",
+     "en": "Introduction (paraphrase)"
+    },
+    {
+     "any": [
+      "overall"
+     ],
+     "bn": "overview",
+     "en": "Overview"
+    },
+    {
+     "any": [
+      "rose",
+      "increased",
+      "grew",
+      "fell",
+      "dropped",
+      "decreased"
+     ],
+     "bn": "প্রবণতার ক্রিয়া",
+     "en": "Trend verbs"
+    },
+    {
+     "any": [
+      "peak",
+      "the highest",
+      "the lowest"
+     ],
+     "bn": "সর্বোচ্চ/সর্বনিম্ন",
+     "en": "Highest or lowest point"
+    },
+    {
+     "any": [
+      "from ",
+      " to ",
+      " by "
+     ],
+     "bn": "সংখ্যার প্রিপোজিশন",
+     "en": "Number prepositions"
+    }
+   ],
+   "model": {
+    "target": "The table shows the number of orders that an online shop received each month in 2024.\nOverall, orders increased over the year, and there was a clear peak in July, the month of Eid.\nIn January the shop received 2,000 orders. This figure rose to 3,000 in March, before it fell slightly to 2,800 in May. In July, orders rose sharply and reached a peak of 5,000, which was two and a half times the January figure.\nAfter Eid, orders dropped to 3,200 in September. However, they grew gradually again and reached 3,500 in November, which was 1,500 more than at the start of the year.",
+    "bn": "টেবিলটা ২০২৪ সালে একটা অনলাইন দোকানের প্রতি মাসের অর্ডারের সংখ্যা দেখায়।\nসব মিলিয়ে বছর জুড়ে অর্ডার বেড়েছে, আর জুলাইয়ে, ঈদের মাসে, স্পষ্ট সর্বোচ্চ বিন্দু ছিল।\nজানুয়ারিতে দোকানটা ২,০০০ অর্ডার পায়। মার্চে এটা বেড়ে ৩,০০০ হয়, তারপর মে মাসে সামান্য কমে ২,৮০০। জুলাইয়ে অর্ডার হঠাৎ অনেক বেড়ে সর্বোচ্চ ৫,০০০-এ পৌঁছায়, যা জানুয়ারির আড়াই গুণ।\nঈদের পরে সেপ্টেম্বরে অর্ডার কমে ৩,২০০ হয়। তবে আবার ধীরে ধীরে বেড়ে নভেম্বরে ৩,৫০০-তে পৌঁছায়, যা বছরের শুরুর চেয়ে ১,৫০০ বেশি।",
+    "en": "A model report: orders grew over 2024 with a peak of 5,000 in July (Eid), from 2,000 in January; a dip after Eid and a gradual rise to 3,500 by November."
+   },
+   "ai_feedback": {
+    "kind": "writing",
+    "task": "t1"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u06-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Orders rose sharply and reached a peak of 5,000 in July.",
+     "pron_bn": "অর্ডার্স রোজ শার্পলি অ্যান্ড রিচড আ পিক অফ ফাইভ থাউজ্যান্ড ইন জুলাই",
+     "bn": "জুলাইয়ে অর্ডার হঠাৎ অনেক বেড়ে সর্বোচ্চ ৫,০০০-এ পৌঁছায়।",
+     "en": "In July the number of orders went up fast to its highest point, 5,000.",
+     "forms": [
+      "orders",
+      "order"
+     ],
+     "example": {
+      "target": "At Eid, orders rose sharply and reached a peak of 5,000 in July.",
+      "bn": "ঈদের সময় জুলাইয়ে অর্ডার হঠাৎ অনেক বেড়ে সর্বোচ্চ ৫,০০০-এ পৌঁছায়।",
+      "en": "At Eid, in July, the number of orders went up fast to its highest point, 5,000."
+     }
+    },
+    {
+     "id": "iel-p1-u06-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Overall, orders increased over the year.",
+     "pron_bn": "ওভারঅল, অর্ডার্স ইনক্রিজড ওভার দ্য ইয়ার",
+     "bn": "সব মিলিয়ে বছর জুড়ে অর্ডার বেড়েছে।",
+     "en": "Looking at the whole year, the shop got more and more orders.",
+     "example": {
+      "target": "Overall, orders increased over the year, with a peak in July.",
+      "bn": "সব মিলিয়ে বছর জুড়ে অর্ডার বেড়েছে, জুলাইয়ে সর্বোচ্চ।",
+      "en": "Looking at the whole year, the shop got more orders, most of all in July."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u06-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: একটা চার্ট মুখে বর্ণনা",
+    "en": "Speaking: describe a chart aloud"
+   },
+   "task": {
+    "bn": "জোরে বলুন (প্রায় এক মিনিট): আপনার জীবনের একটা সংখ্যা কয়েক বছরে কীভাবে বদলেছে বলুন — যেমন আপনার মাসিক মোবাইল খরচ, এলাকার বাজারে চালের দাম, বা আপনার পড়ার ঘণ্টা। শুরু ও শেষের সংখ্যা (from … to …), একটা হঠাৎ পরিবর্তন (sharply), একটা স্থির সময় (remained stable) আর overall দিয়ে সারাংশ।",
+    "en": "Say aloud (about one minute): describe how a number in your life changed over a few years — for example your monthly phone bill, the price of rice in your market, or your study hours. Give the start and end figures (from … to …), one sudden change (sharply), one stable time (remained stable) and a summary with overall."
+   },
+   "checks": [
+    {
+     "any": [
+      "from ",
+      " to "
+     ],
+     "bn": "from … to …",
+     "en": "from … to …"
+    },
+    {
+     "any": [
+      "sharply",
+      "a sharp",
+      "suddenly"
+     ],
+     "bn": "হঠাৎ পরিবর্তন",
+     "en": "A sudden change"
+    },
+    {
+     "any": [
+      "remained stable",
+      "stayed the same",
+      "stable"
+     ],
+     "bn": "স্থির সময়",
+     "en": "A stable time"
+    },
+    {
+     "any": [
+      "overall"
+     ],
+     "bn": "overall দিয়ে সারাংশ",
+     "en": "A summary with overall"
+    },
+    {
+     "any": [
+      "rose",
+      "fell",
+      "increased",
+      "decreased",
+      "went up",
+      "went down"
+     ],
+     "bn": "প্রবণতার ক্রিয়া",
+     "en": "Trend verbs"
+    }
+   ],
+   "model": {
+    "target": "I'd like to describe my monthly phone bill. In 2021 it was 300 taka. It remained stable for about a year. Then, in 2023, it rose sharply to 800 taka, because I started online classes and used a lot of data. Last year it fell slightly to 700 taka. Overall, my bill more than doubled from 2021 to 2025.",
+    "bn": "আমি আমার মাসিক মোবাইল বিলের কথা বলতে চাই। ২০২১ সালে এটা ছিল ৩০০ টাকা। প্রায় এক বছর স্থির ছিল। তারপর ২০২৩ সালে হঠাৎ বেড়ে ৮০০ টাকা হয়, কারণ আমি অনলাইন ক্লাস শুরু করে অনেক ডেটা ব্যবহার করতাম। গত বছর সামান্য কমে ৭০০ টাকা। সব মিলিয়ে ২০২১ থেকে ২০২৫ সালে আমার বিল দ্বিগুণের বেশি হয়েছে।",
+    "en": "The speaker's phone bill was stable at 300 taka, rose sharply to 800 taka in 2023 because of online classes, fell slightly to 700 taka, and more than doubled overall."
+   },
+   "ai_feedback": {
+    "kind": "speaking",
+    "part": "p2"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u06-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "It rose sharply to 800 taka in 2023.",
+     "pron_bn": "ইট রোজ শার্পলি টু এইট হান্ড্রেড টাকা ইন টোয়েন্টি টোয়েন্টি-থ্রি",
+     "bn": "২০২৩ সালে এটা হঠাৎ বেড়ে ৮০০ টাকা হয়।",
+     "en": "In 2023 it went up fast to 800 taka.",
+     "example": {
+      "target": "My phone bill rose sharply to 800 taka in 2023.",
+      "bn": "২০২৩ সালে আমার মোবাইল বিল হঠাৎ বেড়ে ৮০০ টাকা হয়।",
+      "en": "In 2023 my phone bill went up fast to 800 taka."
+     }
+    },
+    {
+     "id": "iel-p1-u06-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My bill more than doubled.",
+     "pron_bn": "মাই বিল মোর দ্যান ডাবলড",
+     "bn": "আমার বিল দ্বিগুণের বেশি হয়েছে।",
+     "en": "My bill became over two times bigger.",
+     "example": {
+      "target": "From 2021 to 2025, my bill more than doubled.",
+      "bn": "২০২১ থেকে ২০২৫ সালে আমার বিল দ্বিগুণের বেশি হয়েছে।",
+      "en": "From 2021 to 2025, my bill became over two times bigger."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "iel-p1-u06-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'remain stable' মানে কী?",
+     "en": "What does 'remain stable' mean?"
+    },
+    "explain": {
+     "bn": "remain stable = স্থির থাকা।",
+     "en": "remain stable = stay at the same level."
+    },
+    "options": [
+     "স্থির থাকা / stay at the same level",
+     "হঠাৎ বাড়া / rise sharply",
+     "কমে যাওয়া / fall"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u06-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'peak' মানে কী?",
+     "en": "What does 'peak' mean?"
+    },
+    "explain": {
+     "bn": "peak = সর্বোচ্চ বিন্দু।",
+     "en": "peak = the highest point."
+    },
+    "options": [
+     "সর্বনিম্ন / the lowest point",
+     "সর্বোচ্চ বিন্দু / the highest point",
+     "গড় / the average"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u06-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "বৃত্তের মতো চার্টকে বলে …",
+     "en": "A round chart divided into parts is a …"
+    },
+    "explain": {
+     "bn": "pie chart।",
+     "en": "pie chart."
+    },
+    "options": [
+     "bar chart",
+     "line graph",
+     "pie chart"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u06-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "ঠিক শব্দ লিখুন।",
+     "en": "Fill in the gap."
+    },
+    "explain": {
+     "bn": "পরিবর্তনের পরিমাণ: by।",
+     "en": "The size of the change: by."
+    },
+    "target": "Prices rose ___ 15 percent last year.",
+    "answer": [
+     "by"
+    ]
+   },
+   {
+    "id": "iel-p1-u06-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বন্ধনীর শব্দের ক্রিয়াবিশেষণ লিখুন: (sharp)",
+     "en": "Write the adverb: (sharp)"
+    },
+    "explain": {
+     "bn": "sharp + ly।",
+     "en": "sharp + ly."
+    },
+    "target": "The number of users rose ___.",
+    "answer": [
+     "sharply"
+    ]
+   },
+   {
+    "id": "iel-p1-u06-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "a + বিশেষণ slight + বিশেষ্য fall।",
+     "en": "a + adjective slight + noun fall."
+    },
+    "options": [
+     "There was a slight fall in 2020.",
+     "There was a slightly fall in 2020.",
+     "There was slight falling in 2020."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u06-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "টাস্ক ১-এ কোনটা লিখবেন না?",
+     "en": "What should you not write in Task 1?"
+    },
+    "explain": {
+     "bn": "টাস্ক ১-এ মতামত নয়।",
+     "en": "No opinion in Task 1."
+    },
+    "options": [
+     "Overall, sales increased.",
+     "In my opinion, this is a great shop.",
+     "The table shows the number of orders."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u06-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: সংখ্যাটা কত থেকে কত হলো?",
+     "en": "Listen: what were the start and end figures?"
+    },
+    "explain": {
+     "bn": "from forty to seventy = ৪০ থেকে ৭০।",
+     "en": "from forty to seventy."
+    },
+    "tts": "The figure rose from forty to seventy percent.",
+    "options": [
+     "14 to 17 percent",
+     "40 to 17 percent",
+     "40 to 70 percent"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u06-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কখন সর্বোচ্চ ছিল?",
+     "en": "Listen: when was the peak?"
+    },
+    "explain": {
+     "bn": "a peak in April।",
+     "en": "a peak in April."
+    },
+    "tts": "Sales reached a peak in April and then fell.",
+    "options": [
+     "in April",
+     "in August",
+     "in March"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u06-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: পরিবর্তনটা কেমন ছিল?",
+     "en": "Listen: what kind of change was it?"
+    },
+    "explain": {
+     "bn": "a gradual increase।",
+     "en": "a gradual increase."
+    },
+    "tts": "There was a gradual increase over the whole period.",
+    "options": [
+     "a sharp fall",
+     "a gradual increase",
+     "no change"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u06-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: '2020: 40%. 2025: 80%.' — বক্তব্য: 'The figure doubled.'",
+     "en": "Read: '2020: 40%. 2025: 80%.' — Statement: 'The figure doubled.'"
+    },
+    "explain": {
+     "bn": "৪০ থেকে ৮০ = দ্বিগুণ।",
+     "en": "40 to 80 = doubled."
+    },
+    "answer": true
+   },
+   {
+    "id": "iel-p1-u06-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Dhaka 60%, Rangpur 30%.' — কোন বাক্যটা ঠিক?",
+     "en": "Read: 'Dhaka 60%, Rangpur 30%.' — Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "৬০ = ৩০ × ২।",
+     "en": "60 = 30 × 2."
+    },
+    "options": [
+     "Rangpur had twice as many as Dhaka.",
+     "They were the same.",
+     "Dhaka had twice the figure of Rangpur."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u06-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "অন্যভাবে লিখুন: 'Prices rose sharply.' (There was …)",
+     "en": "Rewrite: 'Prices rose sharply.' (start with There was)"
+    },
+    "explain": {
+     "bn": "There was a sharp rise in prices।",
+     "en": "There was a sharp rise in prices."
+    },
+    "answer": [
+     "There was a sharp rise in prices.",
+     "There was a sharp rise in prices",
+     "There was a sharp increase in prices."
+    ]
+   },
+   {
+    "id": "iel-p1-u06-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "কর্তা + ক্রিয়া + from … to …।",
+     "en": "Subject + verb + from … to …."
+    },
+    "answer": [
+     "Users",
+     "rose",
+     "from",
+     "30",
+     "to",
+     "90",
+     "million."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1720 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "iel",
+ "level": "P1",
+ "unit": 4,
+ "id": "iel-p1-u04",
+ "version": 1,
+ "title": {
+  "bn": "রিডিং: True / False / Not Given ও স্ক্যানিং",
+  "en": "Reading: True / False / Not Given and scanning"
+ },
+ "can_do": {
+  "bn": "লম্বা লেখায় দ্রুত নির্দিষ্ট তথ্য খুঁজে পেতে পারবেন (scanning — নাম, সংখ্যা, তারিখ); True, False আর Not Given-এর পার্থক্য বুঝে উত্তর দিতে পারবেন; লেখায় খুব বেশি আসা passive voice (is grown, was built) চিনতে ও ব্যবহার করতে পারবেন।",
+  "en": "Find specific information fast in a long text (scanning — names, numbers, dates); answer True, False and Not Given questions by telling them apart; recognise and use the passive voice that is common in reading texts (is grown, was built)."
+ },
+ "lessons": [
+  {
+   "id": "iel-p1-u04-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: পরিবেশ ও কৃষি",
+    "en": "Words: the environment and farming"
+   },
+   "intro": {
+    "bn": "রিডিংয়ের লেখা প্রায়ই পরিবেশ, কৃষি, ইতিহাস বা বিজ্ঞান নিয়ে। বাংলাদেশের পাট, নদী আর ধান নিয়ে এই শব্দগুলো শিখুন।",
+    "en": "Reading texts are often about the environment, farming, history or science. Learn these words through Bangladesh's jute, rivers and rice."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u04-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "crop",
+     "pron_bn": "ক্রপ",
+     "bn": "ফসল",
+     "en": "a plant that farmers grow for food or money",
+     "plural": "crops",
+     "example": {
+      "target": "Rice is the main crop in Bangladesh.",
+      "bn": "ধান বাংলাদেশের প্রধান ফসল।",
+      "en": "Rice is the most important plant that farmers grow in Bangladesh."
+     }
+    },
+    {
+     "id": "iel-p1-u04-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "jute",
+     "pron_bn": "জুট",
+     "bn": "পাট",
+     "en": "a plant used to make strong bags and rope",
+     "plural": "-",
+     "forms": [
+      "called",
+      "golden",
+      "fibre",
+      "rope"
+     ],
+     "example": {
+      "target": "Jute is called the golden fibre.",
+      "bn": "পাটকে সোনালি আঁশ বলা হয়।",
+      "en": "People call this plant the golden fibre."
+     }
+    },
+    {
+     "id": "iel-p1-u04-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "farmer",
+     "pron_bn": "ফার্মার",
+     "bn": "কৃষক",
+     "en": "a person who grows crops or keeps animals",
+     "plural": "farmers",
+     "forms": [
+      "farms",
+      "farm"
+     ],
+     "example": {
+      "target": "Many farmers grow jute in the rainy season.",
+      "bn": "অনেক কৃষক বর্ষায় পাট চাষ করেন।",
+      "en": "Lots of people on farms grow jute in the monsoon."
+     }
+    },
+    {
+     "id": "iel-p1-u04-v04",
+     "type": "word",
+     "pos": "verb",
+     "target": "grow",
+     "pron_bn": "গ্রো",
+     "bn": "চাষ করা; বেড়ে ওঠা",
+     "en": "to plant and look after a crop; to become bigger",
+     "conj": {
+      "base": "grow",
+      "s3": "grows",
+      "ing": "growing",
+      "past": "grew"
+     },
+     "forms": [
+      "grown"
+     ],
+     "example": {
+      "target": "Tea is grown in the hills of Sylhet.",
+      "bn": "সিলেটের পাহাড়ে চা চাষ হয়।",
+      "en": "Farmers plant tea in the hills of Sylhet."
+     }
+    },
+    {
+     "id": "iel-p1-u04-v05",
+     "type": "word",
+     "pos": "verb",
+     "target": "produce",
+     "pron_bn": "প্রডিউস",
+     "bn": "উৎপাদন করা",
+     "en": "to make or grow something in large amounts",
+     "conj": {
+      "base": "produce",
+      "s3": "produces",
+      "ing": "producing",
+      "past": "produced"
+     },
+     "forms": [
+      "amount",
+      "large"
+     ],
+     "example": {
+      "target": "Bangladesh produces a lot of rice.",
+      "bn": "বাংলাদেশ প্রচুর ধান উৎপাদন করে।",
+      "en": "Bangladesh grows a large amount of rice."
+     }
+    },
+    {
+     "id": "iel-p1-u04-v06",
+     "type": "word",
+     "pos": "verb",
+     "target": "export",
+     "pron_bn": "এক্সপোর্ট",
+     "bn": "রপ্তানি করা",
+     "en": "to sell goods to another country",
+     "conj": {
+      "base": "export",
+      "s3": "exports",
+      "ing": "exporting",
+      "past": "exported"
+     },
+     "forms": [
+      "goods"
+     ],
+     "example": {
+      "target": "Bangladesh exports clothes to many countries.",
+      "bn": "বাংলাদেশ অনেক দেশে পোশাক রপ্তানি করে।",
+      "en": "Bangladesh sells clothes abroad to many countries."
+     }
+    },
+    {
+     "id": "iel-p1-u04-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "product",
+     "pron_bn": "প্রডাক্ট",
+     "bn": "পণ্য",
+     "en": "something that is made or grown to be sold",
+     "plural": "products",
+     "forms": [
+      "europe"
+     ],
+     "example": {
+      "target": "Jute bags are popular products in Europe.",
+      "bn": "ইউরোপে পাটের ব্যাগ জনপ্রিয় পণ্য।",
+      "en": "People in Europe like to buy jute bags."
+     }
+    },
+    {
+     "id": "iel-p1-u04-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "environment",
+     "pron_bn": "এনভায়রনমেন্ট",
+     "bn": "পরিবেশ",
+     "en": "the air, water and land around us",
+     "plural": "-",
+     "example": {
+      "target": "Plastic bags are bad for the environment.",
+      "bn": "প্লাস্টিকের ব্যাগ পরিবেশের জন্য খারাপ।",
+      "en": "Plastic bags hurt the air, water and land."
+     }
+    },
+    {
+     "id": "iel-p1-u04-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "soil",
+     "pron_bn": "সয়েল",
+     "bn": "মাটি",
+     "en": "the top layer of the ground where plants grow",
+     "plural": "-",
+     "forms": [
+      "rich",
+      "layer"
+     ],
+     "example": {
+      "target": "The soil near the river is very rich.",
+      "bn": "নদীর কাছের মাটি খুব উর্বর।",
+      "en": "The ground by the river is very good for plants."
+     }
+    },
+    {
+     "id": "iel-p1-u04-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "factory worker",
+     "pron_bn": "ফ্যাক্টরি ওয়ার্কার",
+     "bn": "কারখানার শ্রমিক",
+     "en": "a person who works in a factory",
+     "plural": "factory workers",
+     "forms": [
+      "thousands"
+     ],
+     "example": {
+      "target": "Thousands of factory workers live in Gazipur.",
+      "bn": "গাজীপুরে হাজার হাজার কারখানার শ্রমিক থাকেন।",
+      "en": "Many thousands of people who work in factories live in Gazipur."
+     }
+    },
+    {
+     "id": "iel-p1-u04-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "material",
+     "pron_bn": "ম্যাটেরিয়াল",
+     "bn": "উপাদান",
+     "en": "what something is made from",
+     "plural": "materials",
+     "forms": [
+      "natural",
+      "nature"
+     ],
+     "example": {
+      "target": "Jute is a natural material.",
+      "bn": "পাট একটা প্রাকৃতিক উপাদান।",
+      "en": "Jute is a thing from nature used to make goods."
+     }
+    },
+    {
+     "id": "iel-p1-u04-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "natural",
+     "pron_bn": "ন্যাচারাল",
+     "bn": "প্রাকৃতিক",
+     "en": "from nature",
+     "example": {
+      "target": "Jute bags are natural and strong.",
+      "bn": "পাটের ব্যাগ প্রাকৃতিক ও মজবুত।",
+      "en": "Jute bags come from plants and are strong."
+     }
+    },
+    {
+     "id": "iel-p1-u04-v13",
+     "type": "word",
+     "pos": "adv",
+     "target": "recently",
+     "pron_bn": "রিসেন্টলি",
+     "bn": "সম্প্রতি",
+     "en": "a short time ago",
+     "example": {
+      "target": "Jute has recently become popular again.",
+      "bn": "পাট সম্প্রতি আবার জনপ্রিয় হয়েছে।",
+      "en": "A short time ago people started to like jute again."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u04-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: রিডিংয়ের নির্দেশনা ও কৌশল",
+    "en": "Words: reading instructions and skills"
+   },
+   "intro": {
+    "bn": "True = লেখার সাথে মেলে; False = লেখার উল্টো; Not Given = লেখায় এ নিয়ে কিছু নেই। নিজের জ্ঞান নয়, শুধু লেখা দেখে উত্তর দিন।",
+    "en": "True = it agrees with the text; False = the text says the opposite; Not Given = the text says nothing about it. Use only the text, not your own knowledge."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u04-n01",
+     "type": "word",
+     "pos": "verb",
+     "target": "scan",
+     "pron_bn": "স্ক্যান",
+     "bn": "দ্রুত খুঁজে দেখা (নির্দিষ্ট তথ্য)",
+     "en": "to look quickly through a text for one piece of information",
+     "conj": {
+      "base": "scan",
+      "s3": "scans",
+      "ing": "scanning",
+      "past": "scanned"
+     },
+     "example": {
+      "target": "Scan the text for the year.",
+      "bn": "সালটা খুঁজতে লেখাটা দ্রুত দেখুন।",
+      "en": "Look quickly through the text to find the year."
+     }
+    },
+    {
+     "id": "iel-p1-u04-n02",
+     "type": "word",
+     "pos": "verb",
+     "target": "skim",
+     "pron_bn": "স্কিম",
+     "bn": "চোখ বুলিয়ে মূল ভাব বোঝা",
+     "en": "to read quickly to get the general idea",
+     "conj": {
+      "base": "skim",
+      "s3": "skims",
+      "ing": "skimming",
+      "past": "skimmed"
+     },
+     "forms": [
+      "idea"
+     ],
+     "example": {
+      "target": "Skim the passage in two minutes.",
+      "bn": "দুই মিনিটে অনুচ্ছেদটায় চোখ বুলিয়ে নিন।",
+      "en": "Read the text fast for its main idea in two minutes."
+     }
+    },
+    {
+     "id": "iel-p1-u04-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "passage",
+     "pron_bn": "প্যাসেজ",
+     "bn": "অনুচ্ছেদ, পাঠ্যাংশ",
+     "en": "a piece of writing that you read in a test",
+     "plural": "passages",
+     "example": {
+      "target": "The first passage is about rivers.",
+      "bn": "প্রথম অনুচ্ছেদটা নদী নিয়ে।",
+      "en": "The first text in the test is about rivers."
+     }
+    },
+    {
+     "id": "iel-p1-u04-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "paragraph",
+     "pron_bn": "প্যারাগ্রাফ",
+     "bn": "অনুচ্ছেদ (একটা অংশ)",
+     "en": "a group of sentences about one idea",
+     "plural": "paragraphs",
+     "forms": [
+      "sentences",
+      "sentence"
+     ],
+     "example": {
+      "target": "The answer is in paragraph C.",
+      "bn": "উত্তরটা অনুচ্ছেদ C-তে।",
+      "en": "You find the answer in part C of the text."
+     }
+    },
+    {
+     "id": "iel-p1-u04-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "agree with",
+     "pron_bn": "অ্যাগ্রি উইথ",
+     "bn": "মিল থাকা, একমত হওয়া",
+     "en": "to say the same as",
+     "conj": {
+      "base": "agree with",
+      "s3": "agrees with",
+      "ing": "agreeing with",
+      "past": "agreed with"
+     },
+     "forms": [
+      "statement",
+      "agree"
+     ],
+     "example": {
+      "target": "Does the statement agree with the text?",
+      "bn": "বাক্যটা কি লেখার সাথে মেলে?",
+      "en": "Does the sentence say the same as the text?"
+     }
+    },
+    {
+     "id": "iel-p1-u04-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "statement",
+     "pron_bn": "স্টেটমেন্ট",
+     "bn": "বক্তব্য, বাক্য (প্রশ্নের)",
+     "en": "a sentence that says something is a fact",
+     "plural": "statements",
+     "example": {
+      "target": "Read each statement carefully.",
+      "bn": "প্রতিটা বক্তব্য মনোযোগ দিয়ে পড়ুন।",
+      "en": "Look closely at every sentence."
+     }
+    },
+    {
+     "id": "iel-p1-u04-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "opposite",
+     "pron_bn": "অপজিট",
+     "bn": "বিপরীত",
+     "en": "something completely different",
+     "plural": "opposites",
+     "forms": [
+      "completely"
+     ],
+     "example": {
+      "target": "Hot is the opposite of cold.",
+      "bn": "গরম হলো ঠান্ডার বিপরীত।",
+      "en": "Hot and cold are completely different."
+     }
+    },
+    {
+     "id": "iel-p1-u04-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "synonym",
+     "pron_bn": "সিনোনিম",
+     "bn": "সমার্থক শব্দ",
+     "en": "a word with the same meaning as another word",
+     "plural": "synonyms",
+     "forms": [
+      "meaning"
+     ],
+     "example": {
+      "target": "'Big' is a synonym of 'large'.",
+      "bn": "'big' আর 'large' সমার্থক।",
+      "en": "'Big' and 'large' mean the same."
+     }
+    },
+    {
+     "id": "iel-p1-u04-n09",
+     "type": "word",
+     "pos": "adj",
+     "target": "main",
+     "pron_bn": "মেইন",
+     "bn": "প্রধান",
+     "en": "the most important",
+     "example": {
+      "target": "What is the main idea of the passage?",
+      "bn": "অনুচ্ছেদের মূল ভাব কী?",
+      "en": "What is the most important idea of the text?"
+     }
+    },
+    {
+     "id": "iel-p1-u04-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "detail",
+     "pron_bn": "ডিটেইল",
+     "bn": "খুঁটিনাটি তথ্য",
+     "en": "a small fact or piece of information",
+     "plural": "details",
+     "example": {
+      "target": "The question asks about a detail in paragraph B.",
+      "bn": "প্রশ্নটা অনুচ্ছেদ B-র একটা খুঁটিনাটি নিয়ে।",
+      "en": "The question is about a small fact in part B."
+     }
+    },
+    {
+     "id": "iel-p1-u04-n11",
+     "type": "word",
+     "pos": "adv",
+     "target": "only",
+     "pron_bn": "ওনলি",
+     "bn": "শুধু, কেবল",
+     "en": "just",
+     "example": {
+      "target": "Use only the information in the text.",
+      "bn": "শুধু লেখার তথ্য ব্যবহার করুন।",
+      "en": "Use just the text's information."
+     }
+    },
+    {
+     "id": "iel-p1-u04-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "knowledge",
+     "pron_bn": "নলেজ",
+     "bn": "জ্ঞান",
+     "en": "what you know",
+     "plural": "-",
+     "example": {
+      "target": "Don't use your knowledge of the topic.",
+      "bn": "বিষয়টা নিয়ে নিজের জ্ঞান ব্যবহার করবেন না।",
+      "en": "Use the text, not what you know."
+     }
+    },
+    {
+     "id": "iel-p1-u04-n13",
+     "type": "word",
+     "pos": "verb",
+     "target": "mention",
+     "pron_bn": "মেনশন",
+     "bn": "উল্লেখ করা",
+     "en": "to talk or write about something briefly",
+     "conj": {
+      "base": "mention",
+      "s3": "mentions",
+      "ing": "mentioning",
+      "past": "mentioned"
+     },
+     "forms": [
+      "briefly"
+     ],
+     "example": {
+      "target": "The text does not mention the price.",
+      "bn": "লেখায় দামের উল্লেখ নেই।",
+      "en": "The price is not in the text."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u04-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: লেখার ভাষা",
+    "en": "Phrases: the language of texts"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u04-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "It is believed that …",
+     "pron_bn": "ইট ইজ বিলিভড দ্যাট",
+     "bn": "মনে করা হয় যে …",
+     "en": "many people think that …",
+     "forms": [
+      "believed",
+      "bengal"
+     ],
+     "example": {
+      "target": "It is believed that jute was first grown in Bengal.",
+      "bn": "মনে করা হয় যে পাট প্রথম বাংলায় চাষ হয়েছিল।",
+      "en": "Many people think that Bengal grew jute first."
+     }
+    },
+    {
+     "id": "iel-p1-u04-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "according to",
+     "pron_bn": "অ্যাকর্ডিং টু",
+     "bn": "… এর মতে / … অনুযায়ী",
+     "en": "as said by",
+     "example": {
+      "target": "According to the text, rice needs a lot of water.",
+      "bn": "লেখা অনুযায়ী, ধানের অনেক পানি লাগে।",
+      "en": "As the text says, rice needs much water."
+     }
+    },
+    {
+     "id": "iel-p1-u04-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "at the same time",
+     "pron_bn": "অ্যাট দ্য সেইম টাইম",
+     "bn": "একই সময়ে; তবুও",
+     "en": "together; also, on the other hand",
+     "example": {
+      "target": "Jute is cheap. At the same time, it is strong.",
+      "bn": "পাট সস্তা। আবার একই সঙ্গে মজবুত।",
+      "en": "Jute costs little and is also strong."
+     }
+    },
+    {
+     "id": "iel-p1-u04-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "such as",
+     "pron_bn": "সাচ অ্যাজ",
+     "bn": "যেমন",
+     "en": "for example",
+     "example": {
+      "target": "Crops such as rice and jute need water.",
+      "bn": "ধান আর পাটের মতো ফসলে পানি লাগে।",
+      "en": "Crops, for example rice and jute, need water."
+     }
+    },
+    {
+     "id": "iel-p1-u04-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in the past",
+     "pron_bn": "ইন দ্য পাস্ট",
+     "bn": "আগের দিনে, অতীতে",
+     "en": "at an earlier time",
+     "example": {
+      "target": "In the past, most families were farmers.",
+      "bn": "আগের দিনে বেশিরভাগ পরিবার কৃষক ছিল।",
+      "en": "At an earlier time, most families worked on farms."
+     }
+    },
+    {
+     "id": "iel-p1-u04-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "as a result",
+     "pron_bn": "অ্যাজ আ রেজাল্ট",
+     "bn": "ফলে",
+     "en": "because of this",
+     "forms": [
+      "fell",
+      "fall"
+     ],
+     "example": {
+      "target": "Prices went down. As a result, farmers lost money.",
+      "bn": "দাম কমে গেল। ফলে কৃষকেরা টাকা হারালেন।",
+      "en": "Prices fell, and because of this farmers lost money."
+     }
+    },
+    {
+     "id": "iel-p1-u04-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "more and more",
+     "pron_bn": "মোর অ্যান্ড মোর",
+     "bn": "দিন দিন বেশি",
+     "en": "a growing number or amount",
+     "example": {
+      "target": "More and more people use jute bags.",
+      "bn": "দিন দিন বেশি মানুষ পাটের ব্যাগ ব্যবহার করছেন।",
+      "en": "A growing number of people use jute bags."
+     }
+    },
+    {
+     "id": "iel-p1-u04-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "for this reason",
+     "pron_bn": "ফর দিস রিজন",
+     "bn": "এই কারণে",
+     "en": "because of this",
+     "forms": [
+      "harmful",
+      "harm",
+      "causes"
+     ],
+     "example": {
+      "target": "Plastic is harmful. For this reason, many shops sell jute bags.",
+      "bn": "প্লাস্টিক ক্ষতিকর। এই কারণে অনেক দোকান পাটের ব্যাগ বিক্রি করে।",
+      "en": "Plastic causes harm, so lots of shops sell jute bags."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u04-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: লেখার মতো বাক্য (passive)",
+    "en": "Sentences: text-style sentences (passive)"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u04-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Jute is grown mainly in the north of Bangladesh.",
+     "pron_bn": "জুট ইজ গ্রোন মেইনলি ইন দ্য নর্থ অফ বাংলাদেশ",
+     "bn": "পাট মূলত বাংলাদেশের উত্তরাঞ্চলে চাষ হয়।",
+     "en": "Farmers grow jute mostly in the top part of Bangladesh.",
+     "forms": [
+      "mainly",
+      "mostly"
+     ],
+     "example": {
+      "target": "Today jute is grown mainly in the north of Bangladesh.",
+      "bn": "আজ পাট মূলত বাংলাদেশের উত্তরাঞ্চলে চাষ হয়।",
+      "en": "Today farmers grow jute mostly in the top part of Bangladesh."
+     }
+    },
+    {
+     "id": "iel-p1-u04-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The bridge was built in 2022.",
+     "pron_bn": "দ্য ব্রিজ ওয়াজ বিল্ট ইন টোয়েন্টি টোয়েন্টি-টু",
+     "bn": "সেতুটা ২০২২ সালে তৈরি হয়েছিল।",
+     "en": "Workers finished the bridge in 2022.",
+     "forms": [
+      "built",
+      "build"
+     ],
+     "example": {
+      "target": "The Padma Bridge was built in 2022.",
+      "bn": "পদ্মা সেতু ২০২২ সালে তৈরি হয়েছিল।",
+      "en": "Workers finished the Padma Bridge in 2022."
+     }
+    },
+    {
+     "id": "iel-p1-u04-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Most of the rice is eaten in the country.",
+     "pron_bn": "মোস্ট অফ দ্য রাইস ইজ ইটেন ইন দ্য কান্ট্রি",
+     "bn": "বেশিরভাগ চাল দেশের ভেতরেই খাওয়া হয়।",
+     "en": "People in Bangladesh eat nearly all of their rice.",
+     "forms": [
+      "nearly"
+     ],
+     "example": {
+      "target": "Bangladesh grows a lot, but most of the rice is eaten in the country.",
+      "bn": "বাংলাদেশ অনেক ধান উৎপাদন করে, কিন্তু বেশিরভাগ চাল দেশের ভেতরেই খাওয়া হয়।",
+      "en": "Bangladesh grows a lot, but people here eat nearly all of it."
+     }
+    },
+    {
+     "id": "iel-p1-u04-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Jute bags are made by hand in many villages.",
+     "pron_bn": "জুট ব্যাগস আর মেইড বাই হ্যান্ড ইন মেনি ভিলেজেস",
+     "bn": "অনেক গ্রামে পাটের ব্যাগ হাতে তৈরি হয়।",
+     "en": "In lots of villages people make jute bags with their hands.",
+     "example": {
+      "target": "In Rangpur, jute bags are made by hand in many villages.",
+      "bn": "রংপুরে অনেক গ্রামে পাটের ব্যাগ হাতে তৈরি হয়।",
+      "en": "In Rangpur, people in lots of villages make jute bags with their hands."
+     }
+    },
+    {
+     "id": "iel-p1-u04-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The text does not say how much the bags cost.",
+     "pron_bn": "দ্য টেক্সট ডাজ নট সে হাউ মাচ দ্য ব্যাগস কস্ট",
+     "bn": "ব্যাগের দাম কত, লেখায় তা বলা নেই।",
+     "en": "The price of the bags is not in the text, so the answer is not given.",
+     "forms": [
+      "text"
+     ],
+     "example": {
+      "target": "The text does not say how much the bags cost, so the answer is Not Given.",
+      "bn": "ব্যাগের দাম কত লেখায় বলা নেই, তাই উত্তর Not Given।",
+      "en": "The price is not in the text, so the answer is Not Given."
+     }
+    },
+    {
+     "id": "iel-p1-u04-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "This statement is false because the text says the opposite.",
+     "pron_bn": "দিস স্টেটমেন্ট ইজ ফলস বিকজ দ্য টেক্সট সেজ দ্য অপজিট",
+     "bn": "বক্তব্যটা মিথ্যা, কারণ লেখায় উল্টোটা বলা আছে।",
+     "en": "The sentence is wrong as the text tells us the reverse.",
+     "forms": [
+      "false",
+      "reverse",
+      "wrong"
+     ],
+     "example": {
+      "target": "Look at paragraph B: this statement is false because the text says the opposite.",
+      "bn": "অনুচ্ছেদ B দেখুন: বক্তব্যটা মিথ্যা, কারণ লেখায় উল্টোটা বলা আছে।",
+      "en": "Look at part B: the sentence is wrong as the text tells us the reverse."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u04-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: passive voice — is grown, was built",
+    "en": "Grammar: the passive voice — is grown, was built"
+   },
+   "explain": {
+    "bn": "১) passive = কাজটা কে করল তার চেয়ে কী হলো সেটা জরুরি। গঠন: be + ক্রিয়ার তৃতীয় রূপ। Farmers grow jute (active) → Jute is grown (passive)। বাংলায় 'চাষ হয়, তৈরি হয়েছিল' — ঠিক এই ভাব।\n২) বর্তমান: am/is/are + তৃতীয় রূপ: Tea is grown in Sylhet. Jute bags are made by hand।\n৩) অতীত: was/were + তৃতীয় রূপ: The bridge was built in 2022. The houses were damaged by the flood।\n৪) কে করেছে বলতে চাইলে by: The book was written by a teacher। বেশিরভাগ সময় by বাদ থাকে।\n৫) রিডিংয়ে কৌশল: প্রশ্নে active থাকলে লেখায় passive খুঁজুন (Farmers grow jute ↔ Jute is grown by farmers) — অর্থ একই, তাই True।\n৬) সাধারণ ভুল: 'Jute is grow' (ঠিক: is grown), 'The bridge built in 2022' (ঠিক: was built), 'It was build' (ঠিক: was built)।",
+    "en": "1) The passive puts what happened before who did it. Form: be + the third form of the verb. Farmers grow jute (active) → Jute is grown (passive). Bangla 'chash hoy, toiri hoyechhilo' has the same idea.\n2) Present: am/is/are + third form: Tea is grown in Sylhet. Jute bags are made by hand.\n3) Past: was/were + third form: The bridge was built in 2022. The houses were damaged by the flood.\n4) To say who did it, add by: The book was written by a teacher. Most of the time by is left out.\n5) Reading strategy: if the question is active, look for a passive in the text (Farmers grow jute ↔ Jute is grown by farmers) — same meaning, so True.\n6) Common mistakes: 'Jute is grow' (right: is grown), 'The bridge built in 2022' (right: was built), 'It was build' (right: was built)."
+   },
+   "table": [
+    [
+     "present passive",
+     "am/is/are + third form",
+     "Tea is grown in Sylhet."
+    ],
+    [
+     "past passive",
+     "was/were + third form",
+     "The bridge was built in 2022."
+    ],
+    [
+     "with by",
+     "… by + who",
+     "The book was written by a teacher."
+    ]
+   ],
+   "items": [
+    {
+     "id": "iel-p1-u04-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "is grown · are made",
+     "pron_bn": "ইজ গ্রোন · আর মেইড",
+     "bn": "বর্তমান passive: চাষ হয়, তৈরি হয়",
+     "en": "present passive forms",
+     "example": {
+      "target": "Silk is made in Rajshahi.",
+      "bn": "রাজশাহীতে রেশম তৈরি হয়।",
+      "en": "People in Rajshahi make silk."
+     }
+    },
+    {
+     "id": "iel-p1-u04-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "was built · were damaged",
+     "pron_bn": "ওয়াজ বিল্ট · ওয়্যার ড্যামেজড",
+     "bn": "অতীত passive: তৈরি হয়েছিল, ক্ষতিগ্রস্ত হয়েছিল",
+     "en": "past passive forms",
+     "forms": [
+      "damaged",
+      "damage"
+     ],
+     "example": {
+      "target": "Many houses were damaged by the cyclone.",
+      "bn": "ঘূর্ণিঝড়ে অনেক বাড়ি ক্ষতিগ্রস্ত হয়েছিল।",
+      "en": "The cyclone hurt lots of houses."
+     }
+    },
+    {
+     "id": "iel-p1-u04-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "by a teacher",
+     "pron_bn": "বাই আ টিচার",
+     "bn": "একজন শিক্ষকের দ্বারা (কে করেছে)",
+     "en": "who did the action, after a passive",
+     "example": {
+      "target": "This book was written by a teacher from Khulna.",
+      "bn": "এই বইটা খুলনার একজন শিক্ষকের লেখা।",
+      "en": "A teacher from Khulna wrote this book."
+     }
+    },
+    {
+     "id": "iel-p1-u04-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Farmers grow jute. · Jute is grown by farmers.",
+     "pron_bn": "ফার্মার্স গ্রো জুট · জুট ইজ গ্রোন বাই ফার্মার্স",
+     "bn": "active আর passive — অর্থ একই",
+     "en": "the same meaning in active and passive",
+     "forms": [
+      "spoken",
+      "language"
+     ],
+     "example": {
+      "target": "People speak Bangla here. Bangla is spoken here.",
+      "bn": "এখানে মানুষ বাংলা বলে। এখানে বাংলা বলা হয়।",
+      "en": "Both sentences say that Bangla is the language here."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u04-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "বন্ধনীর ক্রিয়ার তৃতীয় রূপ লিখুন: (grow)",
+      "en": "Write the third form: (grow)"
+     },
+     "explain": {
+      "bn": "is + তৃতীয় রূপ grown।",
+      "en": "is + third form grown."
+     },
+     "target": "Tea is ___ in Sylhet.",
+     "answer": [
+      "grown"
+     ]
+    },
+    {
+     "id": "iel-p1-u04-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "was + built।",
+      "en": "was + built."
+     },
+     "options": [
+      "The bridge built in 2022.",
+      "The bridge was built in 2022.",
+      "The bridge was build in 2022."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "iel-p1-u04-g-x3",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "is, are, was বা were লিখুন।",
+      "en": "Write is, are, was or were."
+     },
+     "explain": {
+      "bn": "অতীত + বহুবচন → were।",
+      "en": "Past + plural → were."
+     },
+     "target": "Many houses ___ damaged by the flood last year.",
+     "answer": [
+      "were"
+     ]
+    },
+    {
+     "id": "iel-p1-u04-g-x4",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'Farmers produce a lot of rice.'-এর passive কোনটা?",
+      "en": "Which is the passive of 'Farmers produce a lot of rice.'?"
+     },
+     "explain": {
+      "bn": "is + produced + by farmers।",
+      "en": "is + produced + by farmers."
+     },
+     "options": [
+      "A lot of rice produces farmers.",
+      "A lot of rice is produce by farmers.",
+      "A lot of rice is produced by farmers."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u04-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: সোনালি আঁশের ফিরে আসা",
+    "en": "Reading: the return of the golden fibre"
+   },
+   "text": {
+    "target": "THE RETURN OF THE GOLDEN FIBRE\nA. For centuries, jute has been grown in the wet lands of Bengal. In the past it was called the golden fibre, because it brought a lot of money to farmers and to the country. In the 1950s and 1960s, jute was the main product that Bangladesh sold to the world.\nB. Later, plastic bags became cheap and popular. As a result, demand for jute fell, and many jute mills were closed. Thousands of farmers stopped growing it.\nC. Recently, however, jute has become popular again. More and more people want natural materials, and some countries do not allow plastic shopping bags. Jute bags, shoes and even car parts are now made in Bangladesh and exported to Europe and Asia.\nD. Jute is also good for the environment. The plant grows in about four months, needs little fertiliser and improves the soil for the next crop.",
+    "bn": "সোনালি আঁশের ফিরে আসা\nক. শত শত বছর ধরে বাংলার ভেজা জমিতে পাট চাষ হয়ে আসছে। আগে একে সোনালি আঁশ বলা হতো, কারণ এটা কৃষক আর দেশের জন্য অনেক টাকা আনত। ১৯৫০ ও ১৯৬০-এর দশকে পাট ছিল বাংলাদেশের প্রধান রপ্তানি পণ্য।\nখ. পরে প্লাস্টিকের ব্যাগ সস্তা ও জনপ্রিয় হলো। ফলে পাটের চাহিদা কমে গেল, অনেক পাটকল বন্ধ হলো। হাজার হাজার কৃষক পাট চাষ ছেড়ে দিলেন।\nগ. তবে সম্প্রতি পাট আবার জনপ্রিয় হয়েছে। দিন দিন বেশি মানুষ প্রাকৃতিক উপাদান চান, আর কিছু দেশ প্লাস্টিকের শপিং ব্যাগ নিষিদ্ধ করেছে। পাটের ব্যাগ, জুতা, এমনকি গাড়ির যন্ত্রাংশ এখন বাংলাদেশে তৈরি হয়ে ইউরোপ ও এশিয়ায় রপ্তানি হচ্ছে।\nঘ. পাট পরিবেশের জন্যও ভালো। গাছটা প্রায় চার মাসে বড় হয়, সার কম লাগে, আর পরের ফসলের জন্য মাটি ভালো করে।",
+    "en": "Jute, once Bangladesh's main export (the golden fibre), lost its market to cheap plastic, and many mills closed. Now it is popular again: people want natural materials, some countries ban plastic bags, and jute products are exported. It also grows fast, needs little fertiliser and improves the soil."
+   },
+   "items": [
+    {
+     "id": "iel-p1-u04-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "demand",
+     "pron_bn": "ডিমান্ড",
+     "bn": "চাহিদা",
+     "en": "how much people want to buy something",
+     "plural": "-",
+     "example": {
+      "target": "Demand for jute bags is growing.",
+      "bn": "পাটের ব্যাগের চাহিদা বাড়ছে।",
+      "en": "People want to buy more jute bags."
+     }
+    },
+    {
+     "id": "iel-p1-u04-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "mill",
+     "pron_bn": "মিল",
+     "bn": "কল, কারখানা (পাটকল)",
+     "en": "a factory where a material like jute or cotton is made",
+     "plural": "mills",
+     "forms": [
+      "cotton",
+      "shut"
+     ],
+     "example": {
+      "target": "Many jute mills were closed.",
+      "bn": "অনেক পাটকল বন্ধ হয়েছিল।",
+      "en": "Lots of jute factories shut."
+     }
+    },
+    {
+     "id": "iel-p1-u04-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "fertiliser",
+     "pron_bn": "ফার্টিলাইজার",
+     "bn": "সার",
+     "en": "something you put on soil to help plants grow",
+     "plural": "-",
+     "example": {
+      "target": "Jute needs little fertiliser.",
+      "bn": "পাটে সার কম লাগে।",
+      "en": "Jute grows well with only a small amount of plant food."
+     }
+    },
+    {
+     "id": "iel-p1-u04-r04",
+     "type": "word",
+     "pos": "adv",
+     "target": "however",
+     "pron_bn": "হাউএভার",
+     "bn": "তবে, তবুও",
+     "en": "but; used to show a different idea",
+     "forms": [
+      "harms"
+     ],
+     "example": {
+      "target": "Plastic is cheap. However, it harms the environment.",
+      "bn": "প্লাস্টিক সস্তা। তবে এটা পরিবেশের ক্ষতি করে।",
+      "en": "Plastic costs little, but it hurts nature."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u04-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "১৯৫০-৬০-এর দশকে পাট ছিল বাংলাদেশের প্রধান রপ্তানি পণ্য।",
+      "en": "In the 1950s and 1960s jute was Bangladesh's main export."
+     },
+     "explain": {
+      "bn": "অনুচ্ছেদ A: jute was the main product that Bangladesh sold to the world।",
+      "en": "Paragraph A: jute was the main product that Bangladesh sold to the world."
+     },
+     "answer": true
+    },
+    {
+     "id": "iel-p1-u04-r-x2",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সব দেশ প্লাস্টিকের ব্যাগ নিষিদ্ধ করেছে।",
+      "en": "All countries have banned plastic bags."
+     },
+     "explain": {
+      "bn": "অনুচ্ছেদ C: some countries — কিছু দেশ, সব নয়।",
+      "en": "Paragraph C: some countries — not all."
+     },
+     "answer": false
+    },
+    {
+     "id": "iel-p1-u04-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "পাটের দাম এখন কত, সে সম্পর্কে লেখা কী বলে?",
+      "en": "What does the text say about the price of jute today?"
+     },
+     "explain": {
+      "bn": "লেখায় আজকের দামের কথা নেই — Not Given।",
+      "en": "The text does not mention today's price — Not Given."
+     },
+     "options": [
+      "The text says nothing about it (Not Given).",
+      "It is higher than in the 1950s.",
+      "It is lower than plastic."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u04-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: দুই ছাত্রের রিডিং কৌশল নিয়ে আলাপ",
+    "en": "Listening: two students discuss reading strategies"
+   },
+   "script": [
+    {
+     "spk": "Rafi",
+     "text": "I always run out of time in the reading test. What do you do?",
+     "bn": "রিডিং পরীক্ষায় আমার সবসময় সময় ফুরিয়ে যায়। তুমি কী করো?",
+     "en": "I never have enough time in the reading test. What is your way?"
+    },
+    {
+     "spk": "Mitu",
+     "text": "First I skim the passage for two minutes to get the main idea. Then I read the questions.",
+     "bn": "প্রথমে দুই মিনিট অনুচ্ছেদে চোখ বুলিয়ে মূল ভাব বুঝি। তারপর প্রশ্ন পড়ি।",
+     "en": "I read the text fast for two minutes for the main idea, then the questions."
+    },
+    {
+     "spk": "Rafi",
+     "text": "And for True, False, Not Given?",
+     "bn": "আর True, False, Not Given-এর জন্য?",
+     "en": "What about True, False and Not Given?"
+    },
+    {
+     "spk": "Mitu",
+     "text": "I underline the key words and scan for them. If the text says the opposite, it's False. If I can't find it at all, it's Not Given.",
+     "bn": "মূল শব্দের নিচে দাগ দিয়ে সেগুলো খুঁজি। লেখায় উল্টো বললে False। একদমই খুঁজে না পেলে Not Given।",
+     "en": "I mark the key words and look for them; the reverse in the text means False, and nothing at all means Not Given."
+    },
+    {
+     "spk": "Rafi",
+     "text": "Do you use your own knowledge?",
+     "bn": "তুমি কি নিজের জ্ঞান ব্যবহার করো?",
+     "en": "Does what you know help you?"
+    },
+    {
+     "spk": "Mitu",
+     "text": "Never. Only the text counts. And I don't spend more than twenty minutes on one passage.",
+     "bn": "কখনো না। শুধু লেখাটাই হিসাব। আর এক অনুচ্ছেদে বিশ মিনিটের বেশি দিই না।",
+     "en": "No; just the text matters. I also give a text twenty minutes at most."
+    }
+   ],
+   "items": [
+    {
+     "id": "iel-p1-u04-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "run out of time",
+     "pron_bn": "রান আউট অফ টাইম",
+     "bn": "সময় ফুরিয়ে যাওয়া",
+     "en": "to use all your time before you finish",
+     "forms": [
+      "left"
+     ],
+     "example": {
+      "target": "Don't run out of time in the test.",
+      "bn": "পরীক্ষায় সময় যেন ফুরিয়ে না যায়।",
+      "en": "Do not use all your time before the end of the test."
+     }
+    },
+    {
+     "id": "iel-p1-u04-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "at all",
+     "pron_bn": "অ্যাট অল",
+     "bn": "একদমই (না-বাচকে জোর দিতে)",
+     "en": "used to make a negative stronger",
+     "forms": [
+      "sign",
+      "anywhere"
+     ],
+     "example": {
+      "target": "I can't find the answer at all.",
+      "bn": "উত্তরটা একদমই খুঁজে পাচ্ছি না।",
+      "en": "There is no sign of the answer anywhere."
+     }
+    },
+    {
+     "id": "iel-p1-u04-h03",
+     "type": "word",
+     "pos": "verb",
+     "target": "count",
+     "pron_bn": "কাউন্ট",
+     "bn": "গোনা; গুরুত্ব রাখা",
+     "en": "to say numbers in order; also, to be important",
+     "conj": {
+      "base": "count",
+      "s3": "counts",
+      "ing": "counting",
+      "past": "counted"
+     },
+     "example": {
+      "target": "Only the text counts.",
+      "bn": "শুধু লেখাটাই হিসাব।",
+      "en": "Only the text is important."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "iel-p1-u04-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: মিতু প্রথমে কী করে?",
+      "en": "Listen: what does Mitu do first?"
+     },
+     "explain": {
+      "bn": "First I skim the passage।",
+      "en": "First I skim the passage."
+     },
+     "tts": "First I skim the passage for two minutes to get the main idea. Then I read the questions.",
+     "options": [
+      "She reads the questions.",
+      "She skims the passage.",
+      "She writes the answers."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "iel-p1-u04-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: লেখায় তথ্য একদমই না থাকলে উত্তর কী?",
+      "en": "Listen: what is the answer if the information is not in the text at all?"
+     },
+     "explain": {
+      "bn": "If I can't find it at all, it's Not Given।",
+      "en": "If I can't find it at all, it's Not Given."
+     },
+     "tts": "I underline the key words and scan for them. If the text says the opposite, it's False. If I can't find it at all, it's Not Given.",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "iel-p1-u04-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: এক অনুচ্ছেদে মিতু সর্বোচ্চ কত মিনিট দেয়?",
+      "en": "Listen: what is the most time Mitu spends on one passage?"
+     },
+     "explain": {
+      "bn": "more than twenty minutes — সর্বোচ্চ বিশ মিনিট।",
+      "en": "no more than twenty minutes."
+     },
+     "tts": "Never. Only the text counts. And I don't spend more than twenty minutes on one passage.",
+     "options": [
+      "twenty minutes",
+      "ten minutes",
+      "two minutes"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u04-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: passive দিয়ে একটা প্রক্রিয়ার বর্ণনা",
+    "en": "Writing: describe a process with the passive"
+   },
+   "task": {
+    "bn": "একটা পরিচিত প্রক্রিয়ার বর্ণনা লিখুন passive দিয়ে (প্রায় ৭০ শব্দ) — যেমন চা কীভাবে তৈরি হয়, পাটের ব্যাগ কীভাবে বানানো হয়, বা ধান থেকে চাল। ধাপের শব্দ (first, then, after that, finally) আর অন্তত চারটা passive (is grown, are cut, is dried …) ব্যবহার করুন।",
+    "en": "Describe a process you know using the passive (about 70 words) — for example how tea is made, how jute bags are produced, or rice from the field to the plate. Use step words (first, then, after that, finally) and at least four passives (is grown, are cut, is dried …)."
+   },
+   "min_words": 70,
+   "checks": [
+    {
+     "any": [
+      "first"
+     ],
+     "bn": "First দিয়ে শুরু",
+     "en": "Starts with First"
+    },
+    {
+     "any": [
+      "then",
+      "after that",
+      "next"
+     ],
+     "bn": "ধাপের শব্দ",
+     "en": "Step words"
+    },
+    {
+     "any": [
+      "is grown",
+      "are grown",
+      "is cut",
+      "are cut",
+      "is dried",
+      "are dried",
+      "is made",
+      "are made",
+      "is picked",
+      "are picked",
+      "is washed",
+      "is sold",
+      "are sold",
+      "is packed",
+      "are packed"
+     ],
+     "bn": "passive",
+     "en": "Passive forms"
+    },
+    {
+     "any": [
+      "finally",
+      "in the end"
+     ],
+     "bn": "শেষ ধাপ",
+     "en": "A final step"
+    },
+    {
+     "any": [
+      "by "
+     ],
+     "bn": "by দিয়ে কে করে",
+     "en": "by + who"
+    }
+   ],
+   "model": {
+    "target": "Tea is grown on the hills of Sylhet. First, the young leaves are picked by hand, usually by women workers. Then the leaves are taken to a factory, where they are dried for several hours. After that, they are cut into small pieces and dried again with hot air. Next, the tea is checked and sorted by quality. Finally, it is packed in boxes and sold in Bangladesh and abroad.",
+    "bn": "সিলেটের পাহাড়ে চা চাষ হয়। প্রথমে কচি পাতাগুলো হাতে তোলা হয়, সাধারণত নারী শ্রমিকেরা তোলেন। তারপর পাতাগুলো কারখানায় নিয়ে কয়েক ঘণ্টা শুকানো হয়। এরপর সেগুলো ছোট টুকরা করে কেটে আবার গরম বাতাসে শুকানো হয়। এরপর মান অনুযায়ী চা পরীক্ষা ও বাছাই করা হয়। সবশেষে বাক্সে প্যাক করে দেশে ও বিদেশে বিক্রি হয়।",
+    "en": "How tea is made in Sylhet: leaves are picked by hand, dried in a factory, cut and dried again, checked and sorted, and finally packed and sold."
+   },
+   "ai_feedback": {
+    "kind": "writing",
+    "task": "t1"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u04-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The leaves are picked by hand.",
+     "pron_bn": "দ্য লিভস আর পিকড বাই হ্যান্ড",
+     "bn": "পাতাগুলো হাতে তোলা হয়।",
+     "en": "Workers take the leaves off the plants with their hands.",
+     "forms": [
+      "leaves",
+      "picked",
+      "pick",
+      "plants",
+      "plant"
+     ],
+     "example": {
+      "target": "In Sylhet, the tea leaves are picked by hand.",
+      "bn": "সিলেটে চায়ের পাতাগুলো হাতে তোলা হয়।",
+      "en": "In Sylhet, workers take the tea leaves off with their hands."
+     }
+    },
+    {
+     "id": "iel-p1-u04-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Finally, the tea is packed and sold.",
+     "pron_bn": "ফাইনালি, দ্য টি ইজ প্যাকড অ্যান্ড সোল্ড",
+     "bn": "সবশেষে চা প্যাক করে বিক্রি করা হয়।",
+     "en": "In the last step, workers put the tea in boxes and shops sell it.",
+     "forms": [
+      "sold",
+      "sale",
+      "sent",
+      "boxes"
+     ],
+     "example": {
+      "target": "Finally, the tea is packed and sold abroad.",
+      "bn": "সবশেষে চা প্যাক করে বিদেশে বিক্রি করা হয়।",
+      "en": "In the last step, the tea goes into boxes and is sent abroad for sale."
+     }
+    }
+   ]
+  },
+  {
+   "id": "iel-p1-u04-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: আপনার এলাকার একটা পণ্য",
+    "en": "Speaking: a product from your area"
+   },
+   "task": {
+    "bn": "জোরে বলুন (প্রায় এক মিনিট): আপনার এলাকায় তৈরি বা চাষ হয় এমন একটা পণ্যের কথা বলুন (চা, আম, রেশম, পাট, মিষ্টি …) — কোথায় তৈরি/চাষ হয়, কীভাবে তৈরি হয় (দুটো passive), আগে কেমন ছিল (in the past) আর এখন কেমন, আর কেন এটা গুরুত্বপূর্ণ।",
+    "en": "Say aloud (about one minute): talk about a product made or grown in your area (tea, mangoes, silk, jute, sweets …) — where it is made or grown, how it is made (two passives), how it was in the past and how it is now, and why it is important."
+   },
+   "checks": [
+    {
+     "any": [
+      "is grown",
+      "are grown",
+      "is made",
+      "are made",
+      "is produced"
+     ],
+     "bn": "passive দিয়ে বর্ণনা",
+     "en": "A description with the passive"
+    },
+    {
+     "any": [
+      "in the past",
+      "years ago",
+      "used to"
+     ],
+     "bn": "আগের কথা",
+     "en": "The past"
+    },
+    {
+     "any": [
+      "now",
+      "today",
+      "these days"
+     ],
+     "bn": "এখনকার কথা",
+     "en": "Now"
+    },
+    {
+     "any": [
+      "because",
+      "important"
+     ],
+     "bn": "কেন গুরুত্বপূর্ণ",
+     "en": "Why it is important"
+    },
+    {
+     "any": [
+      "such as",
+      "for example"
+     ],
+     "bn": "উদাহরণ",
+     "en": "An example"
+    }
+   ],
+   "model": {
+    "target": "I'd like to talk about mangoes from Rajshahi. They are grown in big gardens, and they are picked in June and July. In the past, most mangoes were sold only in local markets, but now they are sent all over the country by courier, and some are exported. Mangoes are important because many families earn money from them, for example farmers and drivers.",
+    "bn": "আমি রাজশাহীর আমের কথা বলতে চাই। এগুলো বড় বাগানে চাষ হয়, আর জুন-জুলাইয়ে পাড়া হয়। আগে বেশিরভাগ আম শুধু স্থানীয় বাজারে বিক্রি হতো, কিন্তু এখন কুরিয়ারে সারা দেশে পাঠানো হয়, কিছু রপ্তানিও হয়। আম গুরুত্বপূর্ণ কারণ অনেক পরিবার এ থেকে আয় করে, যেমন কৃষক আর চালকেরা।",
+    "en": "The speaker talks about Rajshahi mangoes: grown in gardens, picked in June and July, once sold only locally but now sent across the country and exported, and important for many families' income."
+   },
+   "ai_feedback": {
+    "kind": "speaking",
+    "part": "p2"
+   },
+   "items": [
+    {
+     "id": "iel-p1-u04-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mangoes are grown in big gardens in Rajshahi.",
+     "pron_bn": "ম্যাঙ্গোজ আর গ্রোন ইন বিগ গার্ডেনস ইন রাজশাহী",
+     "bn": "রাজশাহীতে বড় বড় বাগানে আম চাষ হয়।",
+     "en": "Farmers in Rajshahi grow mangoes in large gardens.",
+     "example": {
+      "target": "Most mangoes are grown in big gardens in Rajshahi.",
+      "bn": "বেশিরভাগ আম রাজশাহীর বড় বড় বাগানে চাষ হয়।",
+      "en": "Farmers in Rajshahi grow most mangoes in large gardens."
+     }
+    },
+    {
+     "id": "iel-p1-u04-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Now they are sent all over the country.",
+     "pron_bn": "নাউ দে আর সেন্ট অল ওভার দ্য কান্ট্রি",
+     "bn": "এখন সেগুলো সারা দেশে পাঠানো হয়।",
+     "en": "These days people send them to every part of the country.",
+     "forms": [
+      "courier",
+      "companies"
+     ],
+     "example": {
+      "target": "Now they are sent all over the country by courier.",
+      "bn": "এখন সেগুলো কুরিয়ারে সারা দেশে পাঠানো হয়।",
+      "en": "These days companies send them to every part of the country."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "iel-p1-u04-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'scan' মানে কী?",
+     "en": "What does 'scan' mean?"
+    },
+    "explain": {
+     "bn": "scan = নির্দিষ্ট তথ্য খোঁজা।",
+     "en": "scan = look quickly for one fact."
+    },
+    "options": [
+     "ধীরে প্রতিটা শব্দ পড়া / read every word slowly",
+     "নির্দিষ্ট তথ্য দ্রুত খোঁজা / look quickly for one fact",
+     "জোরে পড়া / read aloud"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u04-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "লেখায় কোনো তথ্যই না থাকলে উত্তর …",
+     "en": "If the text has no information about it, the answer is …"
+    },
+    "explain": {
+     "bn": "Not Given।",
+     "en": "Not Given."
+    },
+    "options": [
+     "True",
+     "False",
+     "Not Given"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u04-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'export' মানে কী?",
+     "en": "What does 'export' mean?"
+    },
+    "explain": {
+     "bn": "export = রপ্তানি।",
+     "en": "export = sell to another country."
+    },
+    "options": [
+     "রপ্তানি করা / sell to another country",
+     "আমদানি করা / buy from abroad",
+     "উৎপাদন করা / produce"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u04-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বন্ধনীর ক্রিয়ার তৃতীয় রূপ লিখুন: (make)",
+     "en": "Write the third form: (make)"
+    },
+    "explain": {
+     "bn": "are + made।",
+     "en": "are + made."
+    },
+    "target": "These bags are ___ by hand.",
+    "answer": [
+     "made"
+    ]
+   },
+   {
+    "id": "iel-p1-u04-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "is, are, was বা were লিখুন।",
+     "en": "Write is, are, was or were."
+    },
+    "explain": {
+     "bn": "অতীত + এক → was।",
+     "en": "Past + singular → was."
+    },
+    "target": "The museum ___ built in 1913.",
+    "answer": [
+     "was"
+    ]
+   },
+   {
+    "id": "iel-p1-u04-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "is + grown।",
+     "en": "is + grown."
+    },
+    "options": [
+     "Rice is grow in Bogura.",
+     "Rice is grown in Bogura.",
+     "Rice grown is in Bogura."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u04-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'People speak English in many countries.'-এর passive?",
+     "en": "The passive of 'People speak English in many countries.'?"
+    },
+    "explain": {
+     "bn": "is + spoken।",
+     "en": "is + spoken."
+    },
+    "options": [
+     "English speaks in many countries.",
+     "English is speak in many countries.",
+     "English is spoken in many countries."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u04-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: বক্তার মতে কোনটা সবচেয়ে জরুরি?",
+     "en": "Listen: what does the speaker say is most important?"
+    },
+    "explain": {
+     "bn": "read the instructions first।",
+     "en": "read the instructions first."
+    },
+    "tts": "The most important thing is to read the instructions first.",
+    "options": [
+     "to read the instructions first",
+     "to answer fast",
+     "to use a pencil"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u04-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: সেতুটা কবে তৈরি হয়েছিল?",
+     "en": "Listen: when was the bridge built?"
+    },
+    "explain": {
+     "bn": "nineteen ninety-eight = ১৯৯৮।",
+     "en": "nineteen ninety-eight = 1998."
+    },
+    "tts": "The old bridge was built in nineteen ninety-eight.",
+    "options": [
+     "1989",
+     "1998",
+     "2008"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "iel-p1-u04-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: পাট কোথায় বেশি চাষ হয়?",
+     "en": "Listen: where is most jute grown?"
+    },
+    "explain": {
+     "bn": "in the north and the centre।",
+     "en": "in the north and the centre."
+    },
+    "tts": "Most jute is grown in the north and the centre of the country.",
+    "options": [
+     "in the south",
+     "in the hills",
+     "in the north and the centre"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "iel-p1-u04-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Tea is grown in Sylhet and Chattogram.' — বক্তব্য: 'Tea is grown only in Sylhet.'",
+     "en": "Read: 'Tea is grown in Sylhet and Chattogram.' — Statement: 'Tea is grown only in Sylhet.'"
+    },
+    "explain": {
+     "bn": "লেখায় চট্টগ্রামও আছে — only Sylhet মিথ্যা।",
+     "en": "The text also says Chattogram — only Sylhet is false."
+    },
+    "answer": false
+   },
+   {
+    "id": "iel-p1-u04-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'The factory was opened in 2010.' — বক্তব্য: 'The factory has 500 workers.'",
+     "en": "Read: 'The factory was opened in 2010.' — Statement: 'The factory has 500 workers.'"
+    },
+    "explain": {
+     "bn": "শ্রমিকের সংখ্যা লেখায় নেই — Not Given।",
+     "en": "The number of workers is not in the text — Not Given."
+    },
+    "options": [
+     "Not Given",
+     "True",
+     "False"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "iel-p1-u04-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "passive করুন: 'Workers built the bridge in 2022.'",
+     "en": "Make it passive: 'Workers built the bridge in 2022.'"
+    },
+    "explain": {
+     "bn": "The bridge was built in 2022।",
+     "en": "The bridge was built in 2022."
+    },
+    "answer": [
+     "The bridge was built in 2022.",
+     "The bridge was built by workers in 2022.",
+     "The bridge was built in 2022 by workers."
+    ]
+   },
+   {
+    "id": "iel-p1-u04-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "জিনিস + is + তৃতীয় রূপ + জায়গা।",
+     "en": "Thing + is + third form + place."
+    },
+    "answer": [
+     "Jute",
+     "is",
+     "grown",
+     "in",
+     "the",
+     "north."
+    ]
+   }
+  ]
+ }
+}
