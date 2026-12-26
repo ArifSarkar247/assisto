@@ -223,6 +223,22 @@ bool _bloodList() {
           .isNotEmpty;
 }
 
+/// The app's one-time start-up prompt — the "Add an email to protect your
+/// account" sheet (EmailNudge: once per app run, after GET /account/security
+/// a few seconds after the app opens) — must never land inside a timed step.
+/// sz46 (run 51885765939): it slid over the blood hub ~20 s into the flow, so
+/// every hub step "timed out" behind it. Wait (max 30 s, once per run: the
+/// HTTP recorder spans the whole run) until the app has asked, let the sheet
+/// show, then tap "Later" like a user. No sheet = nothing to do.
+Future<void> _startupPromptDone(RFlow f) async {
+  for (var i = 0; i < 60; i++) {
+    if (f.h.recorder.hits.any((x) => x.path.startsWith('/account/security'))) break;
+    await f.pumpFor(const Duration(milliseconds: 500));
+  }
+  await f.pumpFor(const Duration(milliseconds: 1500));
+  await f.dismissNudges();
+}
+
 void registerSpeedproofSzFlows() {
   // ------------------------------------------------- row 53: Nearby
   perfFlow(
@@ -232,6 +248,7 @@ void registerSpeedproofSzFlows() {
         'switch category, search',
     (p) async {
       final f = p.f;
+      await _startupPromptDone(f);
       final cache = AreaCache(FileAreaStore());
       // cold = this phone has no saved area yet
       await f.net(() async {
@@ -320,6 +337,7 @@ void registerSpeedproofSzFlows() {
         'metro fare cold/warm + another station pair',
     (p) async {
       final f = p.f;
+      await _startupPromptDone(f);
       Widget screen() => const CityServiceScreen(
         debugHere: (lat: 23.7577, lon: 90.3897),
         debugTo: (name: 'Motijheel', address: '', lat: 23.7330, lng: 90.4177),
@@ -386,6 +404,7 @@ void registerSpeedproofSzFlows() {
         'urgent request form',
     (p) async {
       final f = p.f;
+      await _startupPromptDone(f);
       await f.backToHome();
       for (final k in const ['cold', 'warm']) {
         await _guard(p, 'blood_hub_$k', () async {
